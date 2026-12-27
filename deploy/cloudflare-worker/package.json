@@ -1,0 +1,17 @@
+{
+  "name": "access-lag-atlas-worker",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Zero-ops Cloudflare Worker serving Access Lag Atlas read-only REST API (/v1/*), Streamable HTTP MCP (/mcp), and static Parquet/DuckDB/SQLite/Croissant assets.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

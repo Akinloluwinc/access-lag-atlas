@@ -1,0 +1,29 @@
+iso3,name,regulator,register_url,register_status
+NGA,Nigeria,NAFDAC,https://greenbook.nafdac.gov.ng/,"current licence cycle date shown; first registration not shown, except that six-digit numbers (issued since late 2020) show the date the number was issued (checked 2026-12-10)"
+GHA,Ghana,Food and Drugs Authority,https://verifypermit.fdaghana.gov.gh/publicsearch,"detail view shows registration and expiry dates but no registration number; expired registrations drop out, so the date may be the current licence and gives no first registration (pages saved by hand 2026-12-11; the site's certificate had expired)"
+RWA,Rwanda,Rwanda FDA,https://monitoring.rwandafda.gov.rw/register/hmdr/,"first registration by Rwanda FDA shown, to the day; the register starts in 2021 (checked 2026-12-10)"
+ZWE,Zimbabwe,Medicines Control Authority of Zimbabwe,https://onlineservices.mcaz.co.zw/onlineregister/,"first registration dates shown, to the day (checked 2026-12-10)"
+TZA,Tanzania,Tanzania Medicines and Medical Devices Authority,https://imis2.tmda.go.tz/portal/#/public/registered-medicines,current licence cycle date shown; year of first registration is in the registration number (checked 2026-12-10)
+UGA,Uganda,National Drug Authority,https://www.nda.or.ug/human-medicines/,first registration dates in PDF editions; mostly year only up to 2017 (checked 2026-12-10 on the 2022-02 and 2024-04 editions)
+COD,DR Congo,ACOREP,https://acorep.cd/,no machine-readable public register archived yet (regulator publishes a PDF register not yet extracted)
+BFA,Burkina Faso,ANRP (Faso FDA),https://fasofda.bf/fr/appGestion/listeDonnees/Nomenclature%20-%20Produit%20de%20sant%C3%A9/,saved 2026-12-12: current licence year and expiry only; no first-registration date
+ZMB,Zambia,ZAMRA,https://app.zamra.co.zm:42882/,register runs on non-standard port 42882 unreachable from restricted runners
+MOZ,Mozambique,ANARME,,no public machine-readable register found yet
+KEN,Kenya,Pharmacy and Poisons Board,https://products.pharmacyboardkenya.org/ppb_admin/pages/public_view_retention_products.php,registrations in force only (saved 2026-12-19); lists none of the 12 tracked vaccines
+ETH,Ethiopia,Ethiopian Food and Drug Authority (EFDA),https://eris.efda.gov.et/,licences in force only (saved 2026-12-19); lists 10 tracked vaccines mostly as renewals/variations plus derived R21 (2024-04-07) and new-registration Typbar-TCV (2025-05-17 upper_bound)
+SEN,Senegal,Agence sénégalaise de Réglementation pharmaceutique (ARP),https://arp.sn/bases-de-donnees/medicaments-autorises,list of authorised medicines (saved 2026-12-19): authorisation numbers and some renewal dates only; no first-authorisation date
+ZAF,South Africa,SAHPRA,https://medapps.sahpra.org.za:6006/,"first registration dates shown to the day (saved 2026-12-22, 21,510 entries 1965-2026; retains Canceled/Old Medicine)"
+MWI,Malawi,PMRA,https://www.pmra.mw/registers/,PMRA Products register link (?page_id=281) returned 404 on 2026-12-22; no bulk public register archived yet
+CIV,Côte d'Ivoire,AIRP,https://www.airp.ci/,JS SPA without public bulk export as of 2026-12-22; no machine-readable register archived yet
+CMR,Cameroon,DPML,https://www.dpml.cm/repertoireDesAmm/index.php,"Répertoire des AMM (saved 2026-12-22): retains expired entries; Date d'autorisation gives first registration day when consistent with AMM year, else year from AMM number"
+BWA,Botswana,BOMRA,https://brims.bomra.co.bw/#/public/human-medicines,"BOMRA BRIMS API (saved 2026-12-22, 5,856 entries 1997-2026): registration_date matches BOT<YY> year for 95.6% of entries; renewals dated by BOT<YY> year only"
+NAM,Namibia,NMRC,,NMRC maintains Human Medicines Register internally; no public portal as of 2026-12-22
+SWZ,Eswatini,Ministry of Health (Eswatini),,no public machine-readable register found as of 2026-12-22
+IND,India,CDSCO,https://cdscoonline.gov.in/CDSCO/homepage,CDSCO SUGAM / New Drugs portal timed out from automated script probes on 2026-12-23; authority of record for Indian-manufactured vaccines (Form 28D archived separately).
+IDN,Indonesia,BPOM,https://cekbpom.pom.go.id/,CekBPOM portal uses interactive CSRF/session tokens without bulk public CSV export as of 2026-12-23; monitored by dedicated JS watcher.
+PHL,Philippines,FDA Philippines,https://verification.fda.gov.ph/,FDA Philippines Verification Portal migrated to a client-side SPA without bulk static export as of 2026-12-23; monitored by dedicated JS watcher.
+BGD,Bangladesh,DGDA,https://dgda.gov.bd/,DGDA migrated public portals; no bulk machine-readable dated registration export archived as of 2026-12-23.
+PAK,Pakistan,DRAP,https://www.dra.gov.pk/,DRAP public registered-products endpoint returned 404 on 2026-12-23; no bulk dated register archived yet.
+VNM,Viet Nam,DAV,https://dichvucong.dav.gov.vn/congbothuoc/index,DAV AngularJS public portal requires interactive client session; monitored by dedicated JS watcher.
+BRA,Brazil,ANVISA,https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv,"ANVISA Open Data bulk CSVs (saved 2026-12-23): DADOS_ABERTOS_MEDICAMENTOS.csv (230,420 entries: 85,777 Ativo + 144,643 Inativo) and TA_PRODUTO_SAUDE_SITE.csv (117,519 medical device/IVD entries). DATA_FINALIZACAO_PROCESSO / DT_PUB_REGISTRO_CADASTRO preserve original registration dates to the day even after multi-decade renewals."
+PER,Peru,DIGEMID,https://www.digemid.minsa.gob.pe/rsProductosFarmaceuticos/,DIGEMID portal returned HTTP 403 to non-browser clients on 2026-12-23 (never bypassed); monitored by dedicated JS watcher.

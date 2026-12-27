@@ -1,0 +1,693 @@
+{
+  "schema_version": "1.1",
+  "baseline_countries": 13,
+  "candidate_countries": 25,
+  "projected_total_countries": 38,
+  "candidates": [
+    {
+      "iso3": "ZAF",
+      "name": "South Africa",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "SAHPRA",
+      "nra_url": "https://www.sahpra.org.za/registered-health-products/",
+      "m3_readiness": "High (searchable public SAHPRA portal)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 6513,
+      "archived_gf_pqr_target_meds": [
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 47,
+      "archived_who_crp_target_meds": [
+        "AS_inj",
+        "DTG"
+      ],
+      "archived_who_tb_bdq_first_year": 2013,
+      "archived_who_tb_bdq_years": 8,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "MWI",
+      "name": "Malawi",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "PMRA",
+      "nra_url": "https://www.pmra.mw/",
+      "m3_readiness": "High (PMRA register + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "PCV",
+        "Rota",
+        "TCV"
+      ],
+      "archived_who_vax_class_count": 5,
+      "archived_gf_pqr_orders": 1588,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 64,
+      "archived_who_crp_target_meds": [
+        "AS_inj",
+        "DTG"
+      ],
+      "archived_who_tb_bdq_first_year": 2018,
+      "archived_who_tb_bdq_years": 4,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "CIV",
+      "name": "C\u00f4te d'Ivoire",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "AIRP",
+      "nra_url": "https://www.airp.ci/",
+      "m3_readiness": "Medium (PDF register + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 5,
+      "archived_gf_pqr_orders": 1075,
+      "archived_gf_pqr_target_meds": [
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA",
+        "PyrAS"
+      ],
+      "archived_who_crp_rows": 5,
+      "archived_who_crp_target_meds": [
+        "AS_inj"
+      ],
+      "archived_who_tb_bdq_first_year": 2015,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "CMR",
+      "name": "Cameroon",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "DPML",
+      "nra_url": "https://www.dpml.cm/",
+      "m3_readiness": "Medium (PDF register + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 4,
+      "archived_gf_pqr_orders": 1285,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG"
+      ],
+      "archived_who_crp_rows": 8,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2014,
+      "archived_who_tb_bdq_years": 6,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "BWA",
+      "name": "Botswana",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "BOMRA",
+      "nra_url": "https://www.bomra.co.bw/",
+      "m3_readiness": "High (BOMRA public register + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 5,
+      "archived_gf_pqr_target_meds": [],
+      "archived_who_crp_rows": 84,
+      "archived_who_crp_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG"
+      ],
+      "archived_who_tb_bdq_first_year": 2013,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "NAM",
+      "name": "Namibia",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "NMRC",
+      "nra_url": "https://www.nmrc.com.na/",
+      "m3_readiness": "High (NMRC register + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 317,
+      "archived_gf_pqr_target_meds": [
+        "DTG"
+      ],
+      "archived_who_crp_rows": 69,
+      "archived_who_crp_target_meds": [
+        "AS_inj",
+        "DTG"
+      ],
+      "archived_who_tb_bdq_first_year": 2017,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "SWZ",
+      "name": "Eswatini",
+      "who_region": "AFRO",
+      "wave": "Wave 1 (Africa Priority)",
+      "nra": "MoH / Eswatini",
+      "nra_url": "",
+      "m3_readiness": "Medium (WHO CRP + Lenacapavir day-1 launch)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 531,
+      "archived_gf_pqr_target_meds": [
+        "DLM",
+        "DTG"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2013,
+      "archived_who_tb_bdq_years": 8,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "who_region": "SEARO",
+      "wave": "Wave 2 (Asia Anchors)",
+      "nra": "CDSCO",
+      "nra_url": "https://cdsco.gov.in/",
+      "m3_readiness": "High (Form 28D/New Drugs + NRA of record)",
+      "archived_who_vax_classes": [
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 2,
+      "archived_gf_pqr_orders": 4632,
+      "archived_gf_pqr_target_meds": [],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2014,
+      "archived_who_tb_bdq_years": 7,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "who_region": "SEARO",
+      "wave": "Wave 2 (Asia Anchors)",
+      "nra": "BPOM",
+      "nra_url": "https://cekbpom.pom.go.id/",
+      "m3_readiness": "High (dated BPOM portal)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 835,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2015,
+      "archived_who_tb_bdq_years": 6,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "PHL",
+      "name": "Philippines",
+      "who_region": "WPRO",
+      "wave": "Wave 2 (Asia Anchors)",
+      "nra": "FDA Philippines",
+      "nra_url": "https://verification.fda.gov.ph/",
+      "m3_readiness": "High (dated FDA verification portal)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 926,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA",
+        "PyrAS"
+      ],
+      "archived_who_crp_rows": 61,
+      "archived_who_crp_target_meds": [
+        "DTG"
+      ],
+      "archived_who_tb_bdq_first_year": 2017,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "BGD",
+      "name": "Bangladesh",
+      "who_region": "SEARO",
+      "wave": "Wave 2 (Asia Anchors)",
+      "nra": "DGDA",
+      "nra_url": "https://dgdagov.info/",
+      "m3_readiness": "High (searchable DGDA portal + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV"
+      ],
+      "archived_who_vax_class_count": 2,
+      "archived_gf_pqr_orders": 1236,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2013,
+      "archived_who_tb_bdq_years": 8,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "who_region": "EMRO",
+      "wave": "Wave 2 (Asia Anchors)",
+      "nra": "DRAP",
+      "nra_url": "https://www.dra.gov.pk/",
+      "m3_readiness": "Medium (DRAP lists + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota",
+        "TCV"
+      ],
+      "archived_who_vax_class_count": 4,
+      "archived_gf_pqr_orders": 1387,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 1,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2017,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "VNM",
+      "name": "Viet Nam",
+      "who_region": "WPRO",
+      "wave": "Wave 2 (Asia Anchors)",
+      "nra": "DAV",
+      "nra_url": "https://dichvucong.dav.gov.vn/",
+      "m3_readiness": "Medium (DAV portal + WHO CRP)",
+      "archived_who_vax_classes": [
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 1,
+      "archived_gf_pqr_orders": 1024,
+      "archived_gf_pqr_target_meds": [
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2015,
+      "archived_who_tb_bdq_years": 6,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "who_region": "AMRO",
+      "wave": "Wave 3 (LATAM Open NRAs)",
+      "nra": "ANVISA",
+      "nra_url": "https://consultas.anvisa.gov.br/",
+      "m3_readiness": "Very High (gold-standard dated open register)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 4,
+      "archived_gf_pqr_orders": 7,
+      "archived_gf_pqr_target_meds": [],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2017,
+      "archived_who_tb_bdq_years": 4,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "COL",
+      "name": "Colombia",
+      "who_region": "AMRO",
+      "wave": "Wave 3 (LATAM Open NRAs)",
+      "nra": "INVIMA",
+      "nra_url": "https://consultaregistro.invima.gov.co/",
+      "m3_readiness": "Very High (dated open register)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 4,
+      "archived_gf_pqr_orders": 658,
+      "archived_gf_pqr_target_meds": [
+        "DTG"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2019,
+      "archived_who_tb_bdq_years": 3,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "who_region": "AMRO",
+      "wave": "Wave 3 (LATAM Open NRAs)",
+      "nra": "COFEPRIS",
+      "nra_url": "https://tramiteselectronicos02.cofepris.gob.mx/",
+      "m3_readiness": "High (dated public register)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 39,
+      "archived_gf_pqr_target_meds": [],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2017,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "PER",
+      "name": "Peru",
+      "who_region": "AMRO",
+      "wave": "Wave 3 (LATAM Open NRAs)",
+      "nra": "DIGEMID",
+      "nra_url": "https://www.digemid.minsa.gob.pe/",
+      "m3_readiness": "High (dated public register)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 185,
+      "archived_gf_pqr_target_meds": [
+        "BDQ",
+        "PA"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2013,
+      "archived_who_tb_bdq_years": 6,
+      "gavi_eligible_2026_page": false
+    },
+    {
+      "iso3": "MLI",
+      "name": "Mali",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "DPM",
+      "nra_url": "https://www.sante.gov.ml/",
+      "m3_readiness": "Medium (WHO CRP + Gavi/GF bulk)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 5,
+      "archived_gf_pqr_orders": 1067,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 10,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2019,
+      "archived_who_tb_bdq_years": 3,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "BEN",
+      "name": "Benin",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "ABMed",
+      "nra_url": "https://abmed.bj/",
+      "m3_readiness": "Medium (ABMed register + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 5,
+      "archived_gf_pqr_orders": 986,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA",
+        "PyrAS"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2015,
+      "archived_who_tb_bdq_years": 1,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "NER",
+      "name": "Niger",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "DPH/MT",
+      "nra_url": "",
+      "m3_readiness": "Low-Med (WHO CRP + Gavi/GF bulk)",
+      "archived_who_vax_classes": [
+        "Malaria",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 4,
+      "archived_gf_pqr_orders": 915,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2013,
+      "archived_who_tb_bdq_years": 8,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "TGO",
+      "name": "Togo",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "DPL",
+      "nra_url": "",
+      "m3_readiness": "Low-Med (WHO CRP + Gavi/GF bulk)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "Men",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 5,
+      "archived_gf_pqr_orders": 794,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "DTG"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2021,
+      "archived_who_tb_bdq_years": 1,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "SLE",
+      "name": "Sierra Leone",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "PBSL",
+      "nra_url": "https://pbsl.gov.sl/",
+      "m3_readiness": "Medium (PBSL + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "Malaria",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 4,
+      "archived_gf_pqr_orders": 741,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "DTG"
+      ],
+      "archived_who_crp_rows": 3,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2017,
+      "archived_who_tb_bdq_years": 5,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "MDG",
+      "name": "Madagascar",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "AGMM",
+      "nra_url": "",
+      "m3_readiness": "Low-Med (WHO CRP + Gavi/GF bulk)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 1019,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG"
+      ],
+      "archived_who_crp_rows": 14,
+      "archived_who_crp_target_meds": [
+        "AS_inj",
+        "DTG"
+      ],
+      "archived_who_tb_bdq_first_year": null,
+      "archived_who_tb_bdq_years": 0,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "AGO",
+      "name": "Angola",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "ARMED",
+      "nra_url": "",
+      "m3_readiness": "Low-Med (Gavi/GF bulk + WHO CRP)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 741,
+      "archived_gf_pqr_target_meds": [
+        "AS_inj",
+        "BDQ",
+        "DLM",
+        "DTG"
+      ],
+      "archived_who_crp_rows": 8,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2019,
+      "archived_who_tb_bdq_years": 3,
+      "gavi_eligible_2026_page": true
+    },
+    {
+      "iso3": "LSO",
+      "name": "Lesotho",
+      "who_region": "AFRO",
+      "wave": "Wave 4 (Africa Depth)",
+      "nra": "MoH / Lesotho",
+      "nra_url": "",
+      "m3_readiness": "Low-Med (GF/TB/PrEP + Gavi bulk)",
+      "archived_who_vax_classes": [
+        "HPV",
+        "PCV",
+        "Rota"
+      ],
+      "archived_who_vax_class_count": 3,
+      "archived_gf_pqr_orders": 566,
+      "archived_gf_pqr_target_meds": [
+        "BDQ",
+        "DLM",
+        "DTG",
+        "PA"
+      ],
+      "archived_who_crp_rows": 0,
+      "archived_who_crp_target_meds": [],
+      "archived_who_tb_bdq_first_year": 2014,
+      "archived_who_tb_bdq_years": 7,
+      "gavi_eligible_2026_page": true
+    }
+  ]
+}

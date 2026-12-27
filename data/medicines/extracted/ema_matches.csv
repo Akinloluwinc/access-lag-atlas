@@ -1,0 +1,10 @@
+product_id,medicine,ema_number,active_substance,status,marketing_authorisation_date
+as_inj,Artesunate Amivas,EMEA/H/C/005550,artesunate,Authorised,2021-11-22
+bdq,Sirturo,EMEA/H/C/002614,bedaquiline fumarate,Authorised,2014-03-05
+cab_la,Vocabria,EMEA/H/C/004976,cabotegavir sodium;cabotegravir,Authorised,2020-12-17
+cab_la,Apretude,EMEA/H/C/005756,cabotegravir,Authorised,2023-09-15
+dlm,Deltyba,EMEA/H/C/002552,Delamanid,Authorised,2014-04-27
+dtg50,Tivicay,EMEA/H/C/002753,dolutegravir,Authorised,2014-01-16
+len_inj,Sunlenca,EMEA/H/C/005638,lenacapavir sodium,Authorised,2022-08-17
+len_inj,Yeytuo,EMEA/H/C/006658,lenacapavir sodium,Authorised,2025-08-25
+pa,Dovprela (previously Pretomanid FGK),EMEA/H/C/005167,pretomanid,Authorised,2020-07-31

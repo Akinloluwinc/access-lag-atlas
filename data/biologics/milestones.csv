@@ -1,0 +1,457 @@
+product_id,iso3,milestone_code,date,date_precision,status,source_id,evidence,confidence,notes
+trastuzumab,,M1,1998-09-25,day,found,med_fda_2026_12_12,FDA ORIG AP 1998-09-25: ApplNo 103792 HERCEPTIN (TRASTUZUMAB VIAL; INTRAVENOUS 21MG/ML),high,US FDA original approval from Drugs@FDA.
+trastuzumab,,M2,2019-12-18,day,found,med_who_pq_2026_12_12,WHO PQ 2019-12-18: BT-ON001 Trastuzumab Powder for concentrate for solution for infusion 150 mg (Samsung Bioepis NL B.V.; Prequalification - Abridged),high,Earliest WHO prequalified biotherapeutic product (10 prequalified presentations listed).
+rituximab,,M1,1997-11-26,day,found,med_fda_2026_12_12,FDA ORIG AP 1997-11-26: ApplNo 103705 RITUXAN (RITUXIMAB SOLUTION;INTRAVENOUS 100MG/10ML (10MG/ML)),high,US FDA original approval from Drugs@FDA.
+rituximab,,M2,2020-05-25,day,found,med_who_pq_2026_12_12,WHO PQ 2020-05-25: BT-ON004 Rituximab Concentrate for solution for infusion 100mg/10mL (Celltrion Inc.; Prequalification - Abridged),high,Earliest WHO prequalified biotherapeutic product (8 prequalified presentations listed).
+insulin_glargine,,M1,2000-04-20,day,found,med_fda_2026_12_12,FDA ORIG AP 2000-04-20: ApplNo 021081 LANTUS (INSULIN GLARGINE RECOMBINANT INJECTABLE;INJECTION 100 UNITS/ML),high,US FDA original approval from Drugs@FDA.
+insulin_glargine,,M2,2023-05-05,day,found,med_who_pq_2026_12_12,WHO PQ 2023-05-05: BT-DM005 Insulin Glargine Solution for injection 100 U/mL (Sanofi-Aventis Deutschland GmbH; Prequalification - Abridged),high,Earliest WHO prequalified biotherapeutic product (3 prequalified presentations listed).
+tocilizumab,,M1,2009-01-16,day,found,med_ema_2026_12_12,"EMA Marketing authorisation 2009-01-16: RoActemra (EMEA/H/C/000955, tocilizumab)",high,EMA human marketing authorisation.
+tocilizumab,,M2,2022-02-10,day,found,med_who_pq_2026_12_12,WHO PQ 2022-02-10: BT-CV001 Tocilizumab Concentrate for solution for infusion 20mg/ml (Each vial contains 80 mg of tocilizumab in 4 mL) (Roche Registration GmbH; Prequalification - Abridged),high,Earliest WHO prequalified biotherapeutic product (3 prequalified presentations listed).
+trastuzumab,NGA,M3,,,not_found,nafdac_greenbook_2026_12_10,,medium,Not listed in archived NAFDAC snapshot.
+trastuzumab,NGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,NGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,NGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,GHA,M3,,,not_found,,,low,No machine-readable dated register archived for Ghana (Food and Drugs Authority).
+trastuzumab,GHA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,GHA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,GHA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,RWA,M3,2023-07-08,day,found,rwanda_fda_register_2026_12_10,HERCEPTIN SOLUTION FOR INJECTION 600MG/5ML | Rwanda FDA-HMP-MA-0027 | Reg. Date 08/07/2023 | F. HOFFMANN-LA ROCHE LTD,medium,Earliest of 5 dated single-agent registration(s) in Rwanda FDA. Treated as upper_bound because register is active-only or floor-bounded.
+trastuzumab,RWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,RWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,RWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,ZWE,M3,2014-01-21,day,found,mcaz_register_2026_12_10,HERCEPTIN | 2014/9.7/4830 | Date Registered 2014-01-21 | F. HOFFMAN-LA ROCHE LTD,high,Earliest of 4 dated single-agent registration(s) in Medicines Control Authority of Zimbabwe.
+trastuzumab,ZWE,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ZWE,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ZWE,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,TZA,M3,2019,year,found,tmda_register_2026_12_10,herceptin SC | TZ 19 H 0077 | year 2019 in certificate number | F.Hoffmann-La Roche Limited,medium,Earliest of 8 dated single-agent registration(s) in Tanzania Medicines and Medical Devices Authority.
+trastuzumab,TZA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,TZA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,TZA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,UGA,M3,2016,year,found,nda_uga_register_2024_04,HERCEPTIN 150MG | NDA/MAL/HDP/4292 | Date of registration 01/07/2016 | F. HOFFMANN LA- ROCHE,medium,Earliest of 2 dated single-agent registration(s) in National Drug Authority.
+trastuzumab,UGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,UGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,UGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,COD,M3,,,not_found,,,low,No machine-readable dated register archived for DR Congo (ACOREP (Autorité Congolaise de Réglementation Pharmaceutique)).
+trastuzumab,COD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,COD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,COD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,BFA,M3,,,not_found,,,low,No machine-readable dated register archived for Burkina Faso (ANRP (Faso FDA)).
+trastuzumab,BFA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BFA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BFA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,ZMB,M3,,,not_found,,,low,No machine-readable dated register archived for Zambia (ZAMRA (Zambia Medicines Regulatory Authority)).
+trastuzumab,ZMB,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ZMB,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ZMB,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,MOZ,M3,,,not_found,,,low,No machine-readable dated register archived for Mozambique (ANARME (Autoridade Nacional Reguladora de Medicamento)).
+trastuzumab,MOZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,MOZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,MOZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,KEN,M3,2009,year,found,med_register_ken,HERCEPTIN 440MG | H2009/20372/210/R1 | F. HOFFMAN-LA ROCHE LTD,medium,Earliest of 7 dated single-agent registration(s) in Pharmacy and Poisons Board. Year 2009 taken from PPB registration number prefix (H2009/20372/210/R1); renewal date excluded. Treated as upper_bound because register is active-only or floor-bounded.
+trastuzumab,KEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,KEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,KEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,ETH,M3,2025-05-18,day,found,med_register_eth,TUZDANT | 08707/NMR/2020 | Approval Date 2025-05-18 | BIOCAD JSC,medium,Earliest of 3 dated single-agent registration(s) in Ethiopian Food and Drug Authority (EFDA). Treated as upper_bound because register is active-only or floor-bounded.
+trastuzumab,ETH,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ETH,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ETH,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,SEN,M3,,,not_found,,,low,No machine-readable dated register archived for Senegal (Agence sénégalaise de Réglementation pharmaceutique (ARP)).
+trastuzumab,SEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,SEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,SEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,ZAF,M3,2001-06-04,day,found,sahpra_zaf_register_2026_12_22,HERCEPTIN 21 mg/ml IV | 34/26/0419 | Date Registered 2001-06-04 (status Registered) | Roche Products (Pty) Ltd,high,Earliest of 13 dated single-agent registration(s) in SAHPRA (South African Health Products Regulatory Authority).
+trastuzumab,ZAF,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ZAF,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,ZAF,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,MWI,M3,,,not_found,,,low,No machine-readable dated register archived for Malawi (PMRA (Pharmacy and Medicines Regulatory Authority)).
+trastuzumab,MWI,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,MWI,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,MWI,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,CIV,M3,,,not_found,,,low,No machine-readable dated register archived for Côte d'Ivoire (AIRP (Autorité Ivoirienne de Régulation Pharmaceutique)).
+trastuzumab,CIV,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,CIV,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,CIV,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,CMR,M3,,,not_found,,,low,"No machine-readable dated register archived for Cameroon (DPML (Direction de la Pharmacie, du Médicament et des Laboratoires))."
+trastuzumab,CMR,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,CMR,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,CMR,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,BWA,M3,2009-03-13,day,found,bomra_bwa_register_2026_12_22,"HERCEPTIN | BOT0901519 | registration_date 2009-03-13, certificate_issue_date 2009-03-13 (matches BOT0901519 year 2009) | ROCHE PRODUCTS (PTY) LTD 90 Bekker Road, Hertford Office Park Building E, Vorna Valley, Midrand Johanneburg,1686, South Africa",high,Earliest of 4 dated single-agent registration(s) in BOMRA (Botswana Medicines Regulatory Authority).
+trastuzumab,BWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,NAM,M3,,,not_found,,,low,No machine-readable dated register archived for Namibia (NMRC (Namibia Medicines Regulatory Council)).
+trastuzumab,NAM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,NAM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,NAM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,SWZ,M3,,,not_found,,,low,No machine-readable dated register archived for Eswatini (Ministry of Health (Eswatini)).
+trastuzumab,SWZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,SWZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,SWZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,IND,M3,,,not_found,,,low,No machine-readable dated register archived for India (CDSCO).
+trastuzumab,IND,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,IND,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,IND,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,IDN,M3,,,not_found,,,low,No machine-readable dated register archived for Indonesia (BPOM).
+trastuzumab,IDN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,IDN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,IDN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,PHL,M3,,,not_found,,,low,No machine-readable dated register archived for Philippines (FDA Philippines).
+trastuzumab,PHL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,PHL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,PHL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,BGD,M3,,,not_found,,,low,No machine-readable dated register archived for Bangladesh (DGDA).
+trastuzumab,BGD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BGD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BGD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,PAK,M3,,,not_found,,,low,No machine-readable dated register archived for Pakistan (DRAP).
+trastuzumab,PAK,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,PAK,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,PAK,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,VNM,M3,,,not_found,,,low,No machine-readable dated register archived for Viet Nam (DAV).
+trastuzumab,VNM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,VNM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,BRA,M3,1999-09-16,day,found,bra_anvisa_meds_2026_12_23,"HERCEPTIN | 101000552 | DATA_FINALIZACAO_PROCESSO 1999-09-16 (Novo, Inativo) | PRODUTOS ROCHE QUÍMICOS E FARMACÊUTICOS S.A.",high,Earliest of 11 dated single-agent registration(s) in ANVISA.
+trastuzumab,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
+trastuzumab,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,PER,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,NGA,M3,,,not_found,nafdac_greenbook_2026_12_10,,medium,"Listed in NAFDAC (4 entry/entries, e.g. MabThera 100 mg Concentrate for Solution for Infusion A6-0266) only as current-cycle/renewal without verifiable first-registration date."
+rituximab,NGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,NGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,NGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,GHA,M3,,,not_found,,,low,No machine-readable dated register archived for Ghana (Food and Drugs Authority).
+rituximab,GHA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,GHA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,GHA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,RWA,M3,2023-07-08,day,found,rwanda_fda_register_2026_12_10,RITUXIMAB (RIXIMYO) | Rwanda FDA-HBP-MA-0023 | Reg. Date 08/07/2023 | SANDOZ PHARMACEUTICALS D.D.,medium,Earliest of 7 dated single-agent registration(s) in Rwanda FDA. Treated as upper_bound because register is active-only or floor-bounded.
+rituximab,RWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,RWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,RWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,ZWE,M3,2016-03-15,day,found,mcaz_register_2026_12_10,MABTHERA 100 | 2016/9.7/5175 | Date Registered 2016-03-15 | F. HOFFMAN-LA ROCHE LTD,high,Earliest of 3 dated single-agent registration(s) in Medicines Control Authority of Zimbabwe.
+rituximab,ZWE,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ZWE,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ZWE,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,TZA,M3,2018,year,found,tmda_register_2026_12_10,Rilast 100 | TZ 18 H 0184 | year 2018 in certificate number | HETERO BIOPHARMA LIMITED,medium,Earliest of 4 dated single-agent registration(s) in Tanzania Medicines and Medical Devices Authority.
+rituximab,TZA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,TZA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,TZA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,UGA,M3,2018-09-26,day,found,nda_uga_register_2024_04,MABTHERA® 100MG/10M L | NDA/MAL/HDP/9053 | Date of registration 26/09/2018 | F. HOFFMANN LA- ROCHE,high,Earliest of 3 dated single-agent registration(s) in National Drug Authority.
+rituximab,UGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,UGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,UGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,COD,M3,,,not_found,,,low,No machine-readable dated register archived for DR Congo (ACOREP (Autorité Congolaise de Réglementation Pharmaceutique)).
+rituximab,COD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,COD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,COD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,BFA,M3,,,not_found,,,low,No machine-readable dated register archived for Burkina Faso (ANRP (Faso FDA)).
+rituximab,BFA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BFA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BFA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,ZMB,M3,,,not_found,,,low,No machine-readable dated register archived for Zambia (ZAMRA (Zambia Medicines Regulatory Authority)).
+rituximab,ZMB,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ZMB,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ZMB,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,MOZ,M3,,,not_found,,,low,No machine-readable dated register archived for Mozambique (ANARME (Autoridade Nacional Reguladora de Medicamento)).
+rituximab,MOZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,MOZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,MOZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,KEN,M3,2005,year,found,med_register_ken,MABTHERA 500 | H2005/273/R1 | F. HOFFMAN-LA ROCHE LTD,medium,Earliest of 5 dated single-agent registration(s) in Pharmacy and Poisons Board. Year 2005 taken from PPB registration number prefix (H2005/273/R1); renewal date excluded. Treated as upper_bound because register is active-only or floor-bounded.
+rituximab,KEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,KEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,KEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,ETH,M3,2025-05-24,day,found,med_register_eth,RITUXELL | 08711/NMR/2020 | Approval Date 2025-05-24 | BIOCAD JSC,medium,Earliest of 1 dated single-agent registration(s) in Ethiopian Food and Drug Authority (EFDA). Treated as upper_bound because register is active-only or floor-bounded.
+rituximab,ETH,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ETH,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ETH,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,SEN,M3,,,not_found,,,low,No machine-readable dated register archived for Senegal (Agence sénégalaise de Réglementation pharmaceutique (ARP)).
+rituximab,SEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,SEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,SEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,ZAF,M3,1999-01-09,day,found,sahpra_zaf_register_2026_12_22,MABTHERA 100 | 32/26/0578 | Date Registered 1999-01-09 (status Registered) | Roche Products (Pty) Ltd,high,Earliest of 11 dated single-agent registration(s) in SAHPRA (South African Health Products Regulatory Authority).
+rituximab,ZAF,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ZAF,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,ZAF,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,MWI,M3,,,not_found,,,low,No machine-readable dated register archived for Malawi (PMRA (Pharmacy and Medicines Regulatory Authority)).
+rituximab,MWI,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,MWI,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,MWI,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,CIV,M3,,,not_found,,,low,No machine-readable dated register archived for Côte d'Ivoire (AIRP (Autorité Ivoirienne de Régulation Pharmaceutique)).
+rituximab,CIV,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,CIV,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,CIV,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,CMR,M3,,,not_found,,,low,"No machine-readable dated register archived for Cameroon (DPML (Direction de la Pharmacie, du Médicament et des Laboratoires))."
+rituximab,CMR,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,CMR,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,CMR,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,BWA,M3,2007-07-06,day,found,bomra_bwa_register_2026_12_22,"MABTHERA INFUSION | BOT0700968A | registration_date 2007-07-06, certificate_issue_date 2007-07-06 (matches BOT0700968A year 2007) | ROCHE PRODUCTS (PTY) LTD 90 Bekker Road, Hertford Office Park Building E, Vorna Valley, Midrand Johanneburg,1686, South Africa",high,Earliest of 9 dated single-agent registration(s) in BOMRA (Botswana Medicines Regulatory Authority).
+rituximab,BWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,NAM,M3,,,not_found,,,low,No machine-readable dated register archived for Namibia (NMRC (Namibia Medicines Regulatory Council)).
+rituximab,NAM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,NAM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,NAM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,SWZ,M3,,,not_found,,,low,No machine-readable dated register archived for Eswatini (Ministry of Health (Eswatini)).
+rituximab,SWZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,SWZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,SWZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,IND,M3,,,not_found,,,low,No machine-readable dated register archived for India (CDSCO).
+rituximab,IND,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,IND,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,IND,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,IDN,M3,,,not_found,,,low,No machine-readable dated register archived for Indonesia (BPOM).
+rituximab,IDN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,IDN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,IDN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,PHL,M3,,,not_found,,,low,No machine-readable dated register archived for Philippines (FDA Philippines).
+rituximab,PHL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,PHL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,PHL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,BGD,M3,,,not_found,,,low,No machine-readable dated register archived for Bangladesh (DGDA).
+rituximab,BGD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BGD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BGD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,PAK,M3,,,not_found,,,low,No machine-readable dated register archived for Pakistan (DRAP).
+rituximab,PAK,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,PAK,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,PAK,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,VNM,M3,,,not_found,,,low,No machine-readable dated register archived for Viet Nam (DAV).
+rituximab,VNM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,VNM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,BRA,M3,1998-06-29,day,found,bra_anvisa_meds_2026_12_23,"MABTHERA | 101000548 | DATA_FINALIZACAO_PROCESSO 1998-06-29 (Biológico, Inativo) | PRODUTOS ROCHE QUÍMICOS E FARMACÊUTICOS S.A.",high,Earliest of 8 dated single-agent registration(s) in ANVISA.
+rituximab,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
+rituximab,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,PER,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,NGA,M3,2025-03-25,day,found,nafdac_greenbook_2026_12_10,Basagine Injection 100 units/mL | A6-100190 | approval_date 2025-03-25; first issue of this registration number (six-digit number; date fits the numbers next to it) | Getz Pharma Nigeria Limited,medium,Earliest of 1 dated single-agent registration(s) in NAFDAC. Treated as upper_bound because register is active-only or floor-bounded.
+insulin_glargine,NGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,NGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,NGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,GHA,M3,,,not_found,,,low,No machine-readable dated register archived for Ghana (Food and Drugs Authority).
+insulin_glargine,GHA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,GHA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,GHA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,RWA,M3,2024-02-26,day,found,rwanda_fda_register_2026_12_10,"GLARITUS 100 IU/ML | Rwanda FDA-HBP-MA-0113 | Reg. Date 26/02/2024 | WOCKHARDT LIMITED, INDIA",medium,Earliest of 4 dated single-agent registration(s) in Rwanda FDA. Treated as upper_bound because register is active-only or floor-bounded.
+insulin_glargine,RWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,RWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,RWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,ZWE,M3,2014-07-15,day,found,mcaz_register_2026_12_10,LANTUS | 2014/17.6/4911 | Date Registered 2014-07-15 | SANOFI-AVENTIS SOUTH AFRICA (PTY) LTD,high,Earliest of 4 dated single-agent registration(s) in Medicines Control Authority of Zimbabwe.
+insulin_glargine,ZWE,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ZWE,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ZWE,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,TZA,M3,2005,year,found,tmda_register_2026_12_10,"Lantus | TAN 05,735 A10A AVE | year 2005 in certificate number | Sanofi Pasteur",medium,Earliest of 3 dated single-agent registration(s) in Tanzania Medicines and Medical Devices Authority.
+insulin_glargine,TZA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,TZA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,TZA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,UGA,M3,2018-01-31,day,found,nda_uga_register_2024_04,GLARITUS 100IU/ML | NDA/MAL/HDP/8477 | Date of registration 31/01/2018 | WOCKHARDT LTD,high,Earliest of 1 dated single-agent registration(s) in National Drug Authority.
+insulin_glargine,UGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,UGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,UGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,COD,M3,,,not_found,,,low,No machine-readable dated register archived for DR Congo (ACOREP (Autorité Congolaise de Réglementation Pharmaceutique)).
+insulin_glargine,COD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,COD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,COD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,BFA,M3,,,not_found,,,low,No machine-readable dated register archived for Burkina Faso (ANRP (Faso FDA)).
+insulin_glargine,BFA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BFA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BFA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,ZMB,M3,,,not_found,,,low,No machine-readable dated register archived for Zambia (ZAMRA (Zambia Medicines Regulatory Authority)).
+insulin_glargine,ZMB,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ZMB,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ZMB,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,MOZ,M3,,,not_found,,,low,No machine-readable dated register archived for Mozambique (ANARME (Autoridade Nacional Reguladora de Medicamento)).
+insulin_glargine,MOZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,MOZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,MOZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,KEN,M3,,,not_found,med_register_ken,,medium,Not listed in archived Pharmacy and Poisons Board snapshot.
+insulin_glargine,KEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,KEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,KEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,ETH,M3,2024-05-14,day,found,med_register_eth,SemgleeTM | 08269/NMR/2020 | Approval Date 2024-05-14 | MYLAN LABORATORIES LIMITED,medium,Earliest of 3 dated single-agent registration(s) in Ethiopian Food and Drug Authority (EFDA). Treated as upper_bound because register is active-only or floor-bounded.
+insulin_glargine,ETH,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ETH,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ETH,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,SEN,M3,,,not_found,,,low,No machine-readable dated register archived for Senegal (Agence sénégalaise de Réglementation pharmaceutique (ARP)).
+insulin_glargine,SEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,SEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,SEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,ZAF,M3,2000-09-18,day,found,sahpra_zaf_register_2026_12_22,LANTUS | 34/21.1/0248 | Date Registered 2000-09-18 (status Registered) | Sanofi-Aventis South Africa (Pty) Ltd,high,Earliest of 8 dated single-agent registration(s) in SAHPRA (South African Health Products Regulatory Authority).
+insulin_glargine,ZAF,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ZAF,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,ZAF,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,MWI,M3,,,not_found,,,low,No machine-readable dated register archived for Malawi (PMRA (Pharmacy and Medicines Regulatory Authority)).
+insulin_glargine,MWI,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,MWI,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,MWI,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,CIV,M3,,,not_found,,,low,No machine-readable dated register archived for Côte d'Ivoire (AIRP (Autorité Ivoirienne de Régulation Pharmaceutique)).
+insulin_glargine,CIV,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,CIV,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,CIV,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,CMR,M3,,,not_found,,,low,"No machine-readable dated register archived for Cameroon (DPML (Direction de la Pharmacie, du Médicament et des Laboratoires))."
+insulin_glargine,CMR,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,CMR,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,CMR,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,BWA,M3,2017-06-27,day,found,bomra_bwa_register_2026_12_22,"BASAGLAR CATRIDGE | BOT1703125 | registration_date 2017-06-27, certificate_issue_date none (matches BOT1703125 year 2017) | ELI LILLY (S.A.) (PTY) LTD First Floor, Golden Oak House, Ballyoaks Office Park, 35 Ballyclare Drive, Bryanston, 2191, Johannesburg, SOUTH AFRICA",high,Earliest of 4 dated single-agent registration(s) in BOMRA (Botswana Medicines Regulatory Authority).
+insulin_glargine,BWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,NAM,M3,,,not_found,,,low,No machine-readable dated register archived for Namibia (NMRC (Namibia Medicines Regulatory Council)).
+insulin_glargine,NAM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,NAM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,NAM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,SWZ,M3,,,not_found,,,low,No machine-readable dated register archived for Eswatini (Ministry of Health (Eswatini)).
+insulin_glargine,SWZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,SWZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,SWZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,IND,M3,,,not_found,,,low,No machine-readable dated register archived for India (CDSCO).
+insulin_glargine,IND,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,IND,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,IND,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,IDN,M3,,,not_found,,,low,No machine-readable dated register archived for Indonesia (BPOM).
+insulin_glargine,IDN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,IDN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,IDN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,PHL,M3,,,not_found,,,low,No machine-readable dated register archived for Philippines (FDA Philippines).
+insulin_glargine,PHL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,PHL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,PHL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,BGD,M3,,,not_found,,,low,No machine-readable dated register archived for Bangladesh (DGDA).
+insulin_glargine,BGD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BGD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BGD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,PAK,M3,,,not_found,,,low,No machine-readable dated register archived for Pakistan (DRAP).
+insulin_glargine,PAK,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,PAK,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,PAK,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,VNM,M3,,,not_found,,,low,No machine-readable dated register archived for Viet Nam (DAV).
+insulin_glargine,VNM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,VNM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,BRA,M3,2000-11-10,day,found,bra_anvisa_meds_2026_12_23,"LANTUS | 113000285 | DATA_FINALIZACAO_PROCESSO 2000-11-10 (Novo, Inativo) | SANOFI-AVENTIS FARMACÊUTICA LTDA",high,Earliest of 12 dated single-agent registration(s) in ANVISA.
+insulin_glargine,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+insulin_glargine,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
+insulin_glargine,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,PER,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,NGA,M3,2022-12-18,day,found,nafdac_greenbook_2026_12_10,Actemra 200 mg | A6-100067 | approval_date 2022-12-18; first issue of this registration number (six-digit number; date fits the numbers next to it) | Roche Products Limited,medium,Earliest of 4 dated single-agent registration(s) in NAFDAC. Treated as upper_bound because register is active-only or floor-bounded.
+tocilizumab,NGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,NGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,NGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,GHA,M3,,,not_found,,,low,No machine-readable dated register archived for Ghana (Food and Drugs Authority).
+tocilizumab,GHA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,GHA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,GHA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,RWA,M3,,,not_found,rwanda_fda_register_2026_12_10,,medium,Not listed in archived Rwanda FDA snapshot.
+tocilizumab,RWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,RWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,RWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,ZWE,M3,,,not_found,mcaz_register_2026_12_10,,medium,Not listed in archived Medicines Control Authority of Zimbabwe snapshot.
+tocilizumab,ZWE,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ZWE,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ZWE,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,TZA,M3,,,not_found,tmda_register_2026_12_10,,medium,Not listed in archived Tanzania Medicines and Medical Devices Authority snapshot.
+tocilizumab,TZA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,TZA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,TZA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,UGA,M3,,,not_found,nda_uga_register_2024_04,,medium,Not listed in archived National Drug Authority snapshot.
+tocilizumab,UGA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,UGA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,UGA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,COD,M3,,,not_found,,,low,No machine-readable dated register archived for DR Congo (ACOREP (Autorité Congolaise de Réglementation Pharmaceutique)).
+tocilizumab,COD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,COD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,COD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,BFA,M3,,,not_found,,,low,No machine-readable dated register archived for Burkina Faso (ANRP (Faso FDA)).
+tocilizumab,BFA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BFA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BFA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,ZMB,M3,,,not_found,,,low,No machine-readable dated register archived for Zambia (ZAMRA (Zambia Medicines Regulatory Authority)).
+tocilizumab,ZMB,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ZMB,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ZMB,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,MOZ,M3,,,not_found,,,low,No machine-readable dated register archived for Mozambique (ANARME (Autoridade Nacional Reguladora de Medicamento)).
+tocilizumab,MOZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,MOZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,MOZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,KEN,M3,2009,year,found,med_register_ken,ACTEMRA 80MG | H2009/20681/319/R1 | F. HOFFMAN-LA ROCHE LTD,medium,Earliest of 2 dated single-agent registration(s) in Pharmacy and Poisons Board. Year 2009 taken from PPB registration number prefix (H2009/20681/319/R1); renewal date excluded. Treated as upper_bound because register is active-only or floor-bounded.
+tocilizumab,KEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,KEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,KEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,ETH,M3,,,not_found,med_register_eth,,medium,Not listed in archived Ethiopian Food and Drug Authority (EFDA) snapshot.
+tocilizumab,ETH,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ETH,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ETH,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,SEN,M3,,,not_found,,,low,No machine-readable dated register archived for Senegal (Agence sénégalaise de Réglementation pharmaceutique (ARP)).
+tocilizumab,SEN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,SEN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,SEN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,ZAF,M3,2011-04-03,day,found,sahpra_zaf_register_2026_12_22,ACTEMRA 80 | 43/30.1/0944 | Date Registered 2011-04-03 (status Registered) | Roche Products (Pty) Ltd,high,Earliest of 4 dated single-agent registration(s) in SAHPRA (South African Health Products Regulatory Authority).
+tocilizumab,ZAF,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ZAF,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,ZAF,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,MWI,M3,,,not_found,,,low,No machine-readable dated register archived for Malawi (PMRA (Pharmacy and Medicines Regulatory Authority)).
+tocilizumab,MWI,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,MWI,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,MWI,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,CIV,M3,,,not_found,,,low,No machine-readable dated register archived for Côte d'Ivoire (AIRP (Autorité Ivoirienne de Régulation Pharmaceutique)).
+tocilizumab,CIV,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,CIV,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,CIV,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,CMR,M3,,,not_found,,,low,"No machine-readable dated register archived for Cameroon (DPML (Direction de la Pharmacie, du Médicament et des Laboratoires))."
+tocilizumab,CMR,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,CMR,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,CMR,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,BWA,M3,2015-10-23,day,found,bomra_bwa_register_2026_12_22,"ACTEMRA | BOT1502806 | registration_date 2015-10-23, certificate_issue_date 2015-10-23 (matches BOT1502806 year 2015) | ROCHE PRODUCTS (PTY) LTD 90 Bekker Road, Hertford Office Park Building E, Vorna Valley, Midrand Johanneburg,1686, South Africa",high,Earliest of 3 dated single-agent registration(s) in BOMRA (Botswana Medicines Regulatory Authority).
+tocilizumab,BWA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BWA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BWA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,NAM,M3,,,not_found,,,low,No machine-readable dated register archived for Namibia (NMRC (Namibia Medicines Regulatory Council)).
+tocilizumab,NAM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,NAM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,NAM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,SWZ,M3,,,not_found,,,low,No machine-readable dated register archived for Eswatini (Ministry of Health (Eswatini)).
+tocilizumab,SWZ,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,SWZ,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,SWZ,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,IND,M3,,,not_found,,,low,No machine-readable dated register archived for India (CDSCO).
+tocilizumab,IND,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,IND,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,IND,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,IDN,M3,,,not_found,,,low,No machine-readable dated register archived for Indonesia (BPOM).
+tocilizumab,IDN,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,IDN,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,IDN,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,PHL,M3,,,not_found,,,low,No machine-readable dated register archived for Philippines (FDA Philippines).
+tocilizumab,PHL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,PHL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,PHL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,BGD,M3,,,not_found,,,low,No machine-readable dated register archived for Bangladesh (DGDA).
+tocilizumab,BGD,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BGD,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BGD,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,PAK,M3,,,not_found,,,low,No machine-readable dated register archived for Pakistan (DRAP).
+tocilizumab,PAK,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,PAK,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,PAK,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,VNM,M3,,,not_found,,,low,No machine-readable dated register archived for Viet Nam (DAV).
+tocilizumab,VNM,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,VNM,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,BRA,M3,2009-01-19,day,found,bra_anvisa_meds_2026_12_23,"ACTEMRA | 101000655 | DATA_FINALIZACAO_PROCESSO 2009-01-19 (Biológico, Ativo) | PRODUTOS ROCHE QUÍMICOS E FARMACÊUTICOS S.A.",high,Earliest of 3 dated single-agent registration(s) in ANVISA.
+tocilizumab,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
+tocilizumab,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,PER,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.

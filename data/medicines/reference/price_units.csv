@@ -1,0 +1,9 @@
+product_id,unit,units_per_person,period,basis
+dtg50,tablet,365,per person per year,One 50 mg tablet a day (the standard adult dose) for a year.
+tld,tablet,365,per person per year,One tablet a day (the standard adult dose) for a year.
+dtg_ped,tablet,,,Not computed: the number of tablets a day depends on the child's weight.
+bdq,tablet,188,per six-month course,"400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle."
+dlm,tablet,672,per 24-week course,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack."
+pa,tablet,182,per 26-week course,"200 mg a day for 26 weeks, as in the six-month BPaLM regimen."
+as_inj,vial,,,Not computed: the dose depends on body weight and on how many doses are needed before the patient can swallow tablets.
+pyras,tablet or sachet,,,Not computed: the three-day dose depends on body weight.

@@ -1,0 +1,29 @@
+iso3,name,in_vaccine_pilot,global_fund_name,who_name,national_register
+NGA,Nigeria,yes,Nigeria,Nigeria,NAFDAC Greenbook (saved 2026-12-10): current licences only; six-digit numbers show the date the number was issued
+GHA,Ghana,yes,Ghana,Ghana,none usable for medicines: the public register could not be read by script and shows current registrations only
+RWA,Rwanda,yes,Rwanda,Rwanda,Rwanda FDA register (saved 2026-12-10): first registration by Rwanda FDA; starts in 2021
+ZWE,Zimbabwe,yes,Zimbabwe,Zimbabwe,"MCAZ online register (saved 2026-12-10): first registration, to the day"
+TZA,Tanzania,yes,Tanzania (United Republic),United Republic of Tanzania,TMDA register (saved 2026-12-10): year of first registration in the certificate number
+UGA,Uganda,yes,Uganda,Uganda,"National Drug Register, April 2024 edition: first registration; year only for most entries up to 2017; nothing after April 2024"
+COD,DR Congo,no,Congo (Democratic Republic),Democratic Republic of the Congo,"none read yet: the regulator publishes a PDF register, not yet extracted"
+BFA,Burkina Faso,no,Burkina Faso,Burkina Faso,"Faso FDA product list (saved 2026-12-12): licence number, whose digits include the year of the current licence, and expiry; no first-registration date"
+ZMB,Zambia,no,Zambia,Zambia,none: the regulator's register could not be reached by script
+MOZ,Mozambique,no,Mozambique,Mozambique,none found
+KEN,Kenya,no,Kenya,Kenya,"Pharmacy and Poisons Board public register (saved 2026-12-19): registrations in force only; the number carries the year it was issued, and entries not yet renewed show the day of first registration"
+ETH,Ethiopia,no,Ethiopia,Ethiopia,"EFDA eRIS public list (saved 2026-12-19): licences in force only; new registrations show their approval day, renewals and variations show only the current licence"
+SEN,Senegal,no,Senegal,Senegal,ARP list of authorised medicines (saved 2026-12-19): authorisation number and some renewal dates; no first-authorisation date
+ZAF,South Africa,no,South Africa,South Africa,"SAHPRA register (saved 2026-12-22, 21,510 entries): first registration to the day (1965-2026), retains canceled entries"
+MWI,Malawi,no,Malawi,Malawi,none read yet: PMRA Products register link (?page_id=281) returned 404 on 2026-12-22
+CIV,Côte d'Ivoire,no,Côte d'Ivoire,Côte d'Ivoire,none read yet: AIRP portal is a JS SPA without public bulk export
+CMR,Cameroon,no,Cameroon,Cameroon,"DPML Repertoire des AMM (saved 2026-12-22): first registration day where consistent with AMM year, else year from AMM number"
+BWA,Botswana,no,Botswana,Botswana,"BOMRA BRIMS register (saved 2026-12-22, 5,856 entries): first registration day where registration_date matches BOT<YY> year, else year from BOT<YY>"
+NAM,Namibia,no,Namibia,Namibia,none: NMRC maintains register internally without public online portal
+SWZ,Eswatini,no,Eswatini,Eswatini,none found
+IND,India,no,India,India,CDSCO SUGAM / New Drugs portal timed out from automated script probes on 2026-12-23; authority of record for Indian-manufactured vaccines (Form 28D archived separately).
+IDN,Indonesia,no,Indonesia,Indonesia,CekBPOM portal uses interactive CSRF/session tokens without bulk public CSV export as of 2026-12-23; monitored by dedicated JS watcher.
+PHL,Philippines,no,Philippines,Philippines,FDA Philippines Verification Portal migrated to a client-side SPA without bulk static export as of 2026-12-23; monitored by dedicated JS watcher.
+BGD,Bangladesh,no,Bangladesh,Bangladesh,DGDA migrated public portals; no bulk machine-readable dated registration export archived as of 2026-12-23.
+PAK,Pakistan,no,Pakistan,Pakistan,DRAP public registered-products endpoint returned 404 on 2026-12-23; no bulk dated register archived yet.
+VNM,Viet Nam,no,Viet Nam,Viet Nam,DAV AngularJS public portal requires interactive client session; monitored by dedicated JS watcher.
+BRA,Brazil,no,Brazil,Brazil,"ANVISA Open Data bulk CSVs (saved 2026-12-23): DADOS_ABERTOS_MEDICAMENTOS.csv (230,420 entries: 85,777 Ativo + 144,643 Inativo) and TA_PRODUTO_SAUDE_SITE.csv (117,519 medical device/IVD entries). DATA_FINALIZACAO_PROCESSO / DT_PUB_REGISTRO_CADASTRO preserve original registration dates to the day even after multi-decade renewals."
+PER,Peru,no,Peru,Peru,DIGEMID portal returned HTTP 403 to non-browser clients on 2026-12-23 (never bypassed); monitored by dedicated JS watcher.

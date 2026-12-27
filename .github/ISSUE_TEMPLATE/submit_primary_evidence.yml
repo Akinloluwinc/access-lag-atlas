@@ -1,0 +1,207 @@
+name: Submit Primary Evidence
+description: Submit a verified primary-source milestone date (M1–M6) for SHA-256 archival and review.
+title: "[Evidence]: <product_id> <iso3> <M3-M6>"
+labels: ["evidence-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a primary-source milestone date for Access Lag Atlas. A maintainer archives the source (SHA-256), screens the date against `METHODOLOGY.md` (renewal traps, ceremony traps, quote fidelity, bound honesty) and, if it holds, adds it to the Atlas.
+
+        **Golden Rules:**
+        - **Never submit a renewal date as M3.**
+        - **Never submit a future pledge or ceremonial announcement as M6.**
+        - **Copy a verbatim quote directly from the primary source.**
+
+  - type: dropdown
+    id: product_id
+    attributes:
+      label: Product ID
+      description: Select the tracked vaccine, medicine, diagnostic, or biologic (all 30 products).
+      options:
+        - prevenar13 — Prevenar 13 (PCV13)
+        - synflorix — Synflorix (PCV10)
+        - pneumosil — Pneumosil (PCV10)
+        - rotarix — Rotarix
+        - rotateq — RotaTeq
+        - rotavac — Rotavac
+        - gardasil4 — Gardasil (4v HPV)
+        - gardasil9 — Gardasil 9 (9v HPV)
+        - menafrivac — MenAfriVac
+        - mosquirix — Mosquirix (RTS,S/AS01)
+        - r21 — R21/Matrix-M
+        - typbar_tcv — Typbar-TCV
+        - dtg50 — Dolutegravir 50 mg
+        - tld — Tenofovir + lamivudine + dolutegravir (TLD)
+        - dtg_ped — Dolutegravir dispersible for children
+        - cab_la — Cabotegravir long-acting (PrEP)
+        - len_inj — Lenacapavir injection (PrEP)
+        - bdq — Bedaquiline
+        - dlm — Delamanid
+        - pa — Pretomanid
+        - as_inj — Injectable artesunate
+        - pyras — Pyronaridine + artesunate (Pyramax)
+        - xpert_mtb_rif — Cepheid Xpert MTB/RIF
+        - xpert_mtb_ultra — Cepheid Xpert MTB/RIF Ultra
+        - xpert_mtb_xdr — Cepheid Xpert MTB/XDR
+        - oraquick_hiv_st — OraQuick HIV Self-Test
+        - trastuzumab — Trastuzumab
+        - rituximab — Rituximab
+        - insulin_glargine — Insulin glargine
+        - tocilizumab — Tocilizumab
+    validations:
+      required: true
+
+  - type: dropdown
+    id: iso3
+    attributes:
+      label: Country (ISO3)
+      description: Select the tracked country (28 countries across Africa, Asia, and Latin America), or GLOBAL for M1/M2.
+      options:
+        - GLOBAL — Global Milestone (M1/M2)
+        - BFA — Burkina Faso
+        - BGD — Bangladesh
+        - BRA — Brazil
+        - BWA — Botswana
+        - CIV — Côte d'Ivoire
+        - CMR — Cameroon
+        - COD — DR Congo
+        - ETH — Ethiopia
+        - GHA — Ghana
+        - IDN — Indonesia
+        - IND — India
+        - KEN — Kenya
+        - MOZ — Mozambique
+        - MWI — Malawi
+        - NAM — Namibia
+        - NGA — Nigeria
+        - PAK — Pakistan
+        - PER — Peru
+        - PHL — Philippines
+        - RWA — Rwanda
+        - SEN — Senegal
+        - SWZ — Eswatini
+        - TZA — Tanzania
+        - UGA — Uganda
+        - VNM — Viet Nam
+        - ZAF — South Africa
+        - ZMB — Zambia
+        - ZWE — Zimbabwe
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone_code
+    attributes:
+      label: Milestone Code
+      options:
+        - M1 — First stringent / NRA-of-record approval
+        - M2 — WHO prequalification / FDA tentative approval
+        - M3 — First national regulatory registration
+        - M4 — First funding decision / purchase order
+        - M5 — First doses delivered in country
+        - M6 — First operational rollout / patient use
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Observed Date
+      description: Use exact precision only (`YYYY-MM-DD`, `YYYY-MM`, or `YYYY`). Never invent a day or month.
+      placeholder: "2024-07-15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: date_precision
+    attributes:
+      label: Date Precision
+      options:
+        - day
+        - month
+        - year
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary Source URL
+      description: Direct link to official NRA register, WHO/UNICEF/Gavi document, Ministry of Health press release, or peer-reviewed primary report.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: input
+    id: publisher
+    attributes:
+      label: Source Publisher
+      placeholder: "e.g., Kenya Ministry of Health / Senegal ARP / WHO AFRO"
+    validations:
+      required: true
+
+  - type: input
+    id: source_title
+    attributes:
+      label: Source Title
+      placeholder: "Exact document or webpage title"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verbatim Evidence Quote
+      description: Copy an exact verbatim substring directly from the primary source proving the date and milestone.
+      placeholder: "Exact quote from source document..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: m6_scope
+    attributes:
+      label: M6 Rollout Scope (if M6)
+      options:
+        - None
+        - national_programme
+        - ministry_pilot
+        - policy_adoption
+        - clinic_network_sample
+
+  - type: dropdown
+    id: regulatory_pathway
+    attributes:
+      label: M3 Regulatory Pathway (if M3)
+      options:
+        - None
+        - national_standard
+        - who_crp
+        - special_or_emergency_auth
+        - regional_joint_review
+
+  - type: dropdown
+    id: caveat
+    attributes:
+      label: Caveat (if date is an upper bound or excluded)
+      options:
+        - None
+        - upper_bound
+        - exclude
+
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence
+      options:
+        - high
+        - medium
+        - low
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Caveat Reason / Submitter Notes
+      description: Explain register semantics, caveat reason (if applicable), or corroborating context.

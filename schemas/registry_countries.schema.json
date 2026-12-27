@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/registry_countries.schema.json",
+  "title": "Access Lag Atlas Declarative Country Registry",
+  "type": "object",
+  "required": ["schema_version", "countries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "countries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "iso3",
+          "name",
+          "active_modalities",
+          "who_name",
+          "global_fund_name",
+          "regulator",
+          "register"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "active_modalities": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"] },
+            "minItems": 1
+          },
+          "who_name": { "type": "string", "minLength": 1 },
+          "global_fund_name": { "type": "string", "minLength": 1 },
+          "unicef_name": { "type": "string" },
+          "regulator": { "type": "string", "minLength": 1 },
+          "register": {
+            "type": "object",
+            "required": ["url", "fetchable_by_script", "date_meaning", "lapsed_dropped", "notes"],
+            "additionalProperties": false,
+            "properties": {
+              "url": { "type": "string" },
+              "fetchable_by_script": { "type": "boolean" },
+              "date_meaning": {
+                "type": "string",
+                "enum": [
+                  "first_registration_day",
+                  "first_registration_year_in_number",
+                  "first_registration_since_floor",
+                  "mixed_new_and_renewal",
+                  "current_licence_only",
+                  "unavailable"
+                ]
+              },
+              "floor_year": { "type": ["integer", "null"] },
+              "lapsed_dropped": { "type": "boolean" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

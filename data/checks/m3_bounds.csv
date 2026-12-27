@@ -1,0 +1,25 @@
+product_id,iso3,m3_status,m3_date,m3_confidence,earliest_possible,earliest_source,latest_possible,latest_source,records_needed
+prevenar13,NGA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+synflorix,NGA,not_found,,medium,,,2017-12-06,nafdac_registered_vaccines_2016_2018,yes: first registration date
+rotarix,NGA,not_found,,medium,,,2017-06-01,nafdac_registered_vaccines_2016_2018,yes: first registration date
+rotateq,NGA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+gardasil4,NGA,found,2009,low,,,2016-06-06,cera_2016_nga_hpv,yes: confirm the date
+menafrivac,NGA,found,2022-10-20,medium,,,2022-10-20,nafdac_greenbook_2026_12_10,yes: first registration date
+mosquirix,NGA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+r21,NGA,found,2023-04-17,medium,,,,,no
+r21,GHA,found,2023-03-28,medium,,,,,no
+prevenar13,GHA,found,2012-01,medium,2010-12,gha_fdb_register_2011_03,2012-01,gha_fdb_register_2012_01,yes: first registration date
+synflorix,GHA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+rotarix,GHA,found,2010-12,medium,2010-12,gha_fdb_register_2011_03,2012-01,gha_fdb_register_2012_01,yes: confirm the date
+rotateq,GHA,not_found,,medium,2012-01,gha_fdb_register_2012_01,2024-08-12,fda_ghana_register_2026_12_11,yes: first registration date
+gardasil4,GHA,not_found,,medium,2012-01,gha_fdb_register_2012_01,2026-06-17,fda_ghana_register_2026_12_11,yes: first registration date
+menafrivac,GHA,found,2011-02,medium,2010-12,gha_fdb_register_2011_03,2012-01,gha_fdb_register_2012_01,yes: confirm the date
+mosquirix,GHA,found,2018-05,medium,,,,,no
+pneumosil,NGA,found,2025-03-25,medium,,,,,no
+rotavac,NGA,found,2023-12-23,medium,,,2023-12-23,nafdac_greenbook_2026_12_10,yes: first registration date
+gardasil9,NGA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+pneumosil,GHA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+rotavac,GHA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+gardasil9,GHA,not_found,,medium,,,2025-04-29,fda_ghana_register_2026_12_11,yes: first registration date
+typbar_tcv,GHA,not_found,,medium,,,,,"yes: whether it was ever registered, and when"
+typbar_tcv,NGA,found,2023-12-23,medium,,,,,no

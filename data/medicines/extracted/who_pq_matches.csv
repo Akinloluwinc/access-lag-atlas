@@ -1,0 +1,64 @@
+product_id,match_basis,who_reference,description,applicant,basis_of_listing,date_of_prequalification
+as_inj,full,MA051,Artesunate Powder for solution for injection 60mg,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2010-11-05
+as_inj,full,MA089,Artesunate Powder for solution for injection 30mg,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2013-05-23
+as_inj,full,MA090,Artesunate Powder for solution for injection 120mg/vial,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2013-05-23
+as_inj,full,MA135,Artesunate Powder for solution for injection 60mg,Ipca Laboratories Ltd,Prequalification - Full,2018-12-18
+as_inj,full,MA152,Artesunate Powder for solution for injection 60mg,Macleods Pharmaceuticals Ltd,Prequalification - Full,2021-04-13
+as_inj,full,MA168,Artesunate Powder for solution for injection 60mg,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2023-06-27
+as_inj,full,MA186,Artesunate Powder for solution for injection 120 mg,Ipca Laboratories Ltd,Prequalification - Full,2023-09-05
+as_inj,full,MA194,Artesunate Powder for solution for injection 120mg,Macleods Pharmaceuticals Ltd,Prequalification - Full,2024-05-29
+as_inj,full,MA195,Artesunate Powder for solution for injection 180mg,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2024-12-12
+as_inj,full,MA200,Artesunate Powder for solution for injection 120mg,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2024-12-12
+as_inj,full,MA201,Artesunate Powder for solution for injection 30mg,"Guilin Pharmaceutical Co., Ltd.",Prequalification - Full,2025-08-19
+bdq,full,TB396,Bedaquiline fumarate Tablet 100mg,Lupin Ltd,Prequalification - Full,2023-11-16
+bdq,full,TB390,Bedaquiline fumarate Tablet 100mg,Macleods Pharmaceuticals Ltd,Prequalification - Full,2024-11-04
+bdq,full,TB395,Bedaquiline (fumarate) Tablet 100mg,MSN Laboratories Private Limited,Prequalification - Full,2024-12-19
+bdq,full,TB408,Bedaquiline (fumarate) Tablet 100mg,Mylan Laboratories Ltd.,Prequalification - Full,2026-03-23
+cab_la,full,HA789,Cabotegravir Suspension for injection 600mg/3mL,ViiV Healthcare Pty Ltd,Prequalification - Abridged,2023-12-22
+dlm,full,TB388,"Delamanid Tablet, Film-coated 50mg",Mylan Laboratories Ltd.,Prequalification - Full,2022-11-24
+dtg50,full,HA634,"Dolutegravir (sodium) Tablet, Film-coated 50mg",ViiV Healthcare BV,Prequalification - Abridged,2014-10-14
+dtg50,full,HA680,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Cipla Ltd,Prequalification - Full,2017-10-24
+dtg50,full,HA682,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Hetero Labs Ltd,Prequalification - Full,2018-07-17
+dtg50,full,HA678,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Mylan Laboratories Ltd.,Prequalification - Full,2018-10-31
+dtg50,full,HA718,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Laurus Labs Limited,Prequalification - Full,2019-10-14
+dtg50,full,HA701,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Emcure Pharmaceuticals Limited,Prequalification - Full,2020-03-03
+dtg50,full,HA708,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Sun Pharmaceutical Industries Limited,Prequalification - Full,2020-08-18
+dtg50,full,HA694,"Dolutegravir (sodium) Tablet, Film-coated 50mg","Shanghai Desano Bio-Pharmaceutical Co., Ltd.",Prequalification - Full,2020-11-02
+dtg50,full,HA751,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Micro Labs Limited,Prequalification - Full,2021-01-06
+dtg50,full,HA731,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Strides Pharma Science Limited,Prequalification - Full,2022-08-23
+dtg50,full,HA794,"Dolutegravir (sodium) Tablet, Film-coated 50mg",RV Lifesciences Limited,Prequalification - Full,2026-06-19
+dtg50,full,ANDA 208355 USFDA,Dolutegravir (sodium) Tablet 50mg,Aurobindo Pharma Ltd,Alternative Listing,
+dtg50,full,ANDA 210036 USFDA,Dolutegravir Tablet 50mg,Emcure Pharmaceuticals Limited,,
+dtg50,full,ANDA 210963 USFDA,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Laurus Labs Limited,Alternative Listing,
+dtg50,full,ANDA 214397 USFDA,"Dolutegravir (sodium) Tablet, Film-coated 50mg",Macleods Pharmaceuticals Ltd,Alternative Listing,
+dtg_ped,full,HA768,"Dolutegravir (sodium) Tablet, Dispersible 5mg",ViiV Healthcare BV,Prequalification - Abridged,2021-07-01
+dtg_ped,full,HA765,"Dolutegravir (sodium) Tablet, Dispersible 10mg",Macleods Pharmaceuticals Ltd,Prequalification - Full,2021-12-14
+dtg_ped,full,HA793,"Dolutegravir (sodium) Tablet, Dispersible 10mg",Micro Labs Limited,Prequalification - Full,2025-07-17
+dtg_ped,full,NDA 214521 USFDA,"Dolutegravir (sodium) Tablet, Dispersible 10mg",Mylan Laboratories Ltd.,Alternative Listing,
+dtg_ped,full,NDA 214566 USFDA,"Dolutegravir (sodium) Tablet, Dispersible 10mg",Macleods Pharmaceuticals Ltd,Alternative Listing,
+len_inj,full,HA811,Lenacapavir Solution for injection 463.5 mg/1.5 mL,Gilead Sciences Ireland UC,Prequalification - Abridged,2025-10-06
+pa,full,TB386,Pretomanid Tablet 200mg,Mylan Laboratories Ltd.,Prequalification - Abridged,2020-11-25
+pa,full,TB397,Pretomanid Tablet 200 mg,Macleods Pharmaceuticals Ltd,Prequalification - Full,2024-10-28
+pa,full,TB403,Pretomanid Tablet 200mg,Lupin Ltd,Prequalification - Full,2025-09-09
+pyras,full,EMA Art 58 H-W-2319-2,"Artesunate/Pyronaridine (phosphate) Tablet, Film-coated 60mg/180mg",Shin Poong Pharmaceutical Co Ltd,Alternative Listing,
+pyras,full,EMA Art 58 H-W-2319-3,Artesunate/Pyronaridine (phosphate) Granules for Oral suspension 20mg/60mg,Shin Poong Pharmaceutical Co Ltd,Alternative Listing,
+tld,full,HA688,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Mylan Laboratories Ltd.,Prequalification - Full,2018-12-18
+tld,full,HA702,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Cipla Ltd,Prequalification - Full,2019-04-05
+tld,full,HA707,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Laurus Labs Limited,Prequalification - Full,2019-11-19
+tld,full,HA699,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Sun Pharmaceutical Industries Limited,Prequalification - Full,2019-12-17
+tld,full,HA696,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Hetero Labs Ltd,Prequalification - Full,2019-12-19
+tld,full,HA713,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Macleods Pharmaceuticals Ltd,Prequalification - Full,2020-05-21
+tld,full,HA729,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Strides Pharma Science Limited,Prequalification - Full,2020-06-12
+tld,full,HA722,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Emcure Pharmaceuticals Limited,Prequalification - Full,2021-02-22
+tld,full,HA755,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Micro Labs Limited,Prequalification - Full,2022-04-26
+tld,full,HA746,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Desano Pharmaceuticals Private Limited,Prequalification - Full,2022-09-02
+tld,full,HA737,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Lupin Ltd,Prequalification - Full,2022-12-09
+tld,full,HA786,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Emcure Pharmaceuticals Limited,Prequalification - Full,2024-07-15
+tld,full,HA800,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Strides Pharma Science Limited,Prequalification - Full,2026-09-25
+tld,full,NDA 209618 USFDA,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Aurobindo Pharma Ltd,Alternative Listing,
+tld,full,NDA 210787 USFDA,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Laurus Labs Limited,Alternative Listing,
+tld,full,NDA 210796 USFDA,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Macleods Pharmaceuticals Ltd,Alternative Listing,
+tld,full,NDA 210880 USFDA,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Hetero Labs Ltd,Alternative Listing,
+tld,full,NDA 211868 USFDA,"Dolutegravir (Sodium), Lamivudine and Tenofovir Disoproxil Fumarate Tablet, 50 mg/300 mg/300 mg",Emcure Pharmaceuticals Limited,,
+tld,full,NDA 211912 USFDA,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50mg/300mg/300mg",Celltrion Inc.,Alternative Listing,
+tld,full,NDA 219804 USFDA,"Dolutegravir (sodium)/Lamivudine/Tenofovir disoproxil fumarate Tablet, Film-coated 50 mg/300 mg/300 mg",Aspen SA Operations (Pty) Ltd,,

@@ -1,0 +1,188 @@
+"""Build programme introduction (M6) rows for every pilot pair.
+
+WHO's introduction data say when a country added a vaccine type (PCV,
+rotavirus, HPV, ...) to its programme, not which brand it used. This script
+joins three things to get a date per product and country:
+
+  data/reference/m6_events.csv          curated launch events, one per product and
+                                        country that was actually used: the date from a
+                                        WHO, Gavi, UNICEF or journal source, and how the
+                                        brand is known (named in the source, or inferred)
+  data/extracted/who_intro_pilot.csv    first partial and national introduction year per
+                                        country and vaccine type (from build_m4_m5.py)
+  data/extracted/unicef_gavi_shipments.csv
+                                        which brands each country received, 2016 on
+
+Every pair gets one of five roles:
+
+  first_introduction  the product the country introduced the vaccine type with
+  switch              a later replacement of another brand (for example Rwanda's
+                      PCV7 to PCV13 in 2011)
+  addition            a second brand used alongside the first (Ghana's R21 next to
+                      Mosquirix)
+  other_brand         the country introduced the vaccine type with a different brand and
+                      never received this one (status not_applicable)
+  not_introduced      no introduction of the vaccine type reported to WHO through the
+                      last year of WHO data (status not_applicable; the lag is still open)
+
+Outputs
+  data/extracted/m6_from_intro.csv      one row per pair in the milestones.csv layout
+  data/extracted/m6_roles.csv           role of every pair, for the lag script
+
+With --apply the rows are appended to data/milestones.csv; a product, country
+and milestone that already has a row there is skipped, never overwritten.
+
+Usage: python3 scripts/build_m6.py [--apply]
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import re
+import sys
+
+from build_m4_m5 import (EXTRACTED, MILESTONE_FIELDS, REPO, WHO_INTRO_NAME, append_to_milestones,
+                         read_csv, write_csv)
+
+EVENTS = REPO / "data" / "reference" / "m6_events.csv"
+ROLES_FOUND = {"first_introduction", "switch", "addition"}
+TYPE_LABEL = {
+    "PCV (Pneumococcal conjugate vaccine)": "pneumococcal conjugate vaccine",
+    "Rotavirus vaccine": "rotavirus vaccine",
+    "HPV (Human papillomavirus) vaccine": "HPV vaccine",
+    "Meningococcal meningitis vaccines (any strain)": "meningococcal vaccine",
+    "Malaria vaccine": "malaria vaccine",
+    "Typhoid conjugate vaccine": "typhoid conjugate vaccine",
+}
+DATE_FORMAT = {"day": r"\d{4}-\d{2}-\d{2}", "month": r"\d{4}-\d{2}", "year": r"\d{4}"}
+
+
+def brands_received(countries: dict, brand_names: dict) -> dict:
+    """{(iso3, WHO vaccine name): {brand: first delivery date}} from every delivered shipment line."""
+    names = {r["product_raw"].strip(): r for r in read_csv(REPO / "data" / "reference" / "unicef_product_names.csv")}
+    iso = {r["unicef_name"]: r["iso3"] for r in read_csv(REPO / "data" / "reference" / "unicef_country_names.csv")}
+    type_of = {"pcv": "PCV (Pneumococcal conjugate vaccine)", "rotavirus": "Rotavirus vaccine",
+               "hpv": "HPV (Human papillomavirus) vaccine",
+               "meningococcal_a": "Meningococcal meningitis vaccines (any strain)", "malaria": "Malaria vaccine",
+               "typhoid": "Typhoid conjugate vaccine"}
+    out: dict = collections.defaultdict(dict)
+    for r in read_csv(EXTRACTED / "unicef_gavi_shipments.csv"):
+        c, n, d = iso.get(r["country"].strip()), names.get(r["product_raw"].strip()), r["actual_delivery_date"]
+        if c not in countries or not n or not d:
+            continue
+        brand = brand_names.get(n["product_id"], n["brand_label"])
+        key = (c, type_of[n["vaccine_type"]])
+        out[key][brand] = min(out[key].get(brand, d), d)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--apply", action="store_true", help="append missing rows to data/milestones.csv")
+    args = ap.parse_args()
+
+    products = {r["product_id"]: r for r in read_csv(REPO / "data" / "products.csv")}
+    countries = {r["iso3"]: r for r in read_csv(REPO / "data" / "countries.csv")}
+    brand = {pid: r["brand_name"] for pid, r in products.items()}
+    sources = {r["source_id"] for r in read_csv(REPO / "data" / "sources.csv")}
+    intro = {(r["iso3"], r["who_vaccine"]): r for r in read_csv(EXTRACTED / "who_intro_pilot.csv")}
+    received = brands_received(countries, brand)
+
+    events, problems = {}, []
+    for e in read_csv(EVENTS):
+        key = (e["product_id"], e["iso3"])
+        if e["product_id"] not in products or e["iso3"] not in countries:
+            problems.append(f"{key}: not a pilot pair")
+        if e["event"] not in ROLES_FOUND:
+            problems.append(f"{key}: unknown event {e['event']!r}")
+        if not re.fullmatch(DATE_FORMAT.get(e["date_precision"], "x"), e["date"]):
+            problems.append(f"{key}: date {e['date']!r} does not match precision {e['date_precision']!r}")
+        if e["source_id"] not in sources:
+            problems.append(f"{key}: source {e['source_id']!r} is not in data/sources.csv")
+        if key in events:
+            problems.append(f"{key}: more than one event")
+        events[key] = e
+    if problems:
+        raise SystemExit("m6_events.csv problems:\n  " + "\n  ".join(problems))
+
+    rows, roles, warnings = [], [], []
+    for pid in products:
+        who_name = WHO_INTRO_NAME[pid]
+        label = TYPE_LABEL[who_name]
+        for iso3, country in countries.items():
+            w = intro.get((iso3, who_name), {})
+            partial, national = w.get("first_year_partial", ""), w.get("first_year_national", "")
+            through = w.get("data_through", "")
+            first_year = min((int(y) for y in (partial, national) if y), default=None)
+            who_text = (f"WHO introduction data for {iso3} {who_name}: first partial year {partial or 'none'}, "
+                        f"first national year {national or 'none'}, data through {through or 'unknown'}.")
+            got = received.get((iso3, who_name), {})
+            got_text = ", ".join(f"{b} (first {d})" for b, d in sorted(got.items(), key=lambda kv: kv[1])) or "none"
+            row = {"product_id": pid, "iso3": iso3, "milestone_code": "M6"}
+            e = events.get((pid, iso3))
+            if e:
+                role = e["event"]
+                row.update(date=e["date"], date_precision=e["date_precision"], status="found",
+                           source_id=e["source_id"], evidence=e["evidence"], confidence=e["confidence"],
+                           notes=" ".join(x for x in (
+                               {"first_introduction": f"First introduction of {label} in {country['name']}.",
+                                "switch": f"Switch to {brand[pid]}, not the first {label} in {country['name']}.",
+                                "addition": f"{brand[pid]} added alongside another {label} brand."}[role],
+                               e["notes"], f"Brand: {e['brand_basis']}.", who_text) if x))
+                year = int(e["date"][:4])
+                if role == "first_introduction" and first_year and abs(year - first_year) > 1:
+                    warnings.append(f"{pid} {iso3}: event year {year}, WHO first year {first_year}")
+                if role == "first_introduction" and not first_year:
+                    warnings.append(f"{pid} {iso3}: first introduction but WHO reports none")
+            elif first_year is None:
+                role = "not_introduced"
+                extra = ""
+                if brand[pid] in got:
+                    extra = (f" {brand[pid]} was delivered once or more (first {got[brand[pid]]}), "
+                             f"outside a routine introduction.")
+                row.update(date="", date_precision="", status="not_applicable", source_id="who_intro_raw",
+                           evidence=who_text, confidence="medium",
+                           notes=f"Not introduced: {country['name']} reported no {label} introduction to WHO "
+                                 f"through {through}. The lag is still open.{extra}")
+            else:
+                firsts = [(ev["date"], brand[p]) for (p, c), ev in events.items()
+                          if c == iso3 and WHO_INTRO_NAME[p] == who_name and ev["event"] == "first_introduction"]
+                intro_brands = [b for _, b in sorted(firsts)]
+                intro_year = min(d for d, _ in firsts)[:4] if firsts else first_year
+                if brand[pid] in got:
+                    role = "needs_review"
+                    row.update(date="", date_precision="", status="not_found", source_id="who_intro_raw",
+                               evidence=who_text, confidence="low",
+                               notes=f"{brand[pid]} was delivered (first {got[brand[pid]]}) but no introduction "
+                                     f"record has been found. Shipments: {got_text}.")
+                    warnings.append(f"{pid} {iso3}: delivered but no event; add one to m6_events.csv")
+                else:
+                    role = "other_brand"
+                    with_brand = (" with " + " and ".join(intro_brands) if intro_brands else
+                                  f" with another brand ({', '.join(sorted(got))} in the shipment reports)" if got
+                                  else " with another brand")
+                    row.update(date="", date_precision="", status="not_applicable", source_id="who_intro_raw",
+                               evidence=f"{who_text} Brands in the 2016-2026 shipment reports: {got_text}.",
+                               confidence="medium",
+                               notes=f"Other brand: {country['name']} introduced {label} in {intro_year}{with_brand} "
+                                     f"and received no {brand[pid]} in the 2016-2026 shipment reports.")
+            rows.append(row)
+            roles.append({"product_id": pid, "iso3": iso3, "vaccine_type": who_name, "role": role,
+                          "m6_date": row["date"], "who_first_year": first_year or "",
+                          "who_first_national_year": national, "brands_received_2016_2026": got_text})
+
+    write_csv(EXTRACTED / "m6_from_intro.csv", MILESTONE_FIELDS, rows)
+    write_csv(EXTRACTED / "m6_roles.csv", list(roles[0]), roles)
+    if args.apply:
+        added, skipped = append_to_milestones(rows)
+        print(f"appended {added} rows to data/milestones.csv ({skipped} already there, left untouched)")
+    print(f"{len(rows)} M6 rows written")
+    for key, n in sorted(collections.Counter((r["role"]) for r in roles).items()):
+        print(f"   {key}: {n}")
+    for w in warnings:
+        print("warning:", w, file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

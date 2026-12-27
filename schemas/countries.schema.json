@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/countries.schema.json",
+  "title": "Unified Countries Table Row",
+  "type": "object",
+  "required": [
+    "iso3",
+    "name",
+    "in_vaccine_slice",
+    "in_medicine_slice",
+    "in_diagnostic_slice",
+    "in_biologic_slice",
+    "regulator",
+    "register_url",
+    "register_date_meaning",
+    "register_lapsed_dropped",
+    "who_name",
+    "global_fund_name",
+    "unicef_name",
+    "register_notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "in_vaccine_slice": { "type": "string", "enum": ["yes", "no"] },
+    "in_medicine_slice": { "type": "string", "enum": ["yes", "no"] },
+    "in_diagnostic_slice": { "type": "string", "enum": ["yes", "no"] },
+    "in_biologic_slice": { "type": "string", "enum": ["yes", "no"] },
+    "regulator": { "type": "string", "minLength": 1 },
+    "register_url": { "type": "string" },
+    "register_date_meaning": {
+      "type": "string",
+      "enum": [
+        "first_registration_day",
+        "first_registration_year_in_number",
+        "first_registration_since_floor",
+        "mixed_new_and_renewal",
+        "current_licence_only",
+        "unavailable"
+      ]
+    },
+    "register_lapsed_dropped": { "type": "string", "enum": ["yes", "no"] },
+    "who_name": { "type": "string", "minLength": 1 },
+    "global_fund_name": { "type": "string", "minLength": 1 },
+    "unicef_name": { "type": "string" },
+    "register_notes": { "type": "string" }
+  }
+}

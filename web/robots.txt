@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# AI Agent & Machine-Readable Discovery Endpoints
+# https://accesslagatlas.org/llms.txt
+# https://accesslagatlas.org/llms-full.txt
+# https://accesslagatlas.org/openapi.json
+# https://accesslagatlas.org/croissant.json
+# https://accesslagatlas.org/datapackage.json

@@ -1,0 +1,52 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Access Lag Atlas",
+  "version": "1.2.0",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-23",
+  "description": "AI-native, byte-provenance-verified global health database, pure-build epistemic engine, DuckDB/Parquet distribution compiler, anti-hallucination MCP/REST server, and interactive Web Atlas measuring access lags (M1-M6) and unit prices across 30 essential vaccines, medicines, diagnostics, and biologics in 28 countries across Africa, Asia, and Latin America.",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "url": "https://accesslagatlas.org",
+  "codeRepository": "https://github.com/Akinloluwinc/access-lag-atlas",
+  "issueTracker": "https://github.com/Akinloluwinc/access-lag-atlas/issues",
+  "programmingLanguage": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "SQL"
+  ],
+  "runtimePlatform": [
+    "Python 3.9+",
+    "Cloudflare Workers",
+    "DuckDB-WASM"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Olaoluwa",
+      "familyName": "Akinloluwa"
+    },
+    {
+      "@type": "Organization",
+      "name": "Access Lag Atlas Contributors"
+    }
+  ],
+  "keywords": [
+    "global-health",
+    "access-lag",
+    "vaccines",
+    "essential-medicines",
+    "who-prequalification",
+    "regulatory-science",
+    "health-economics",
+    "model-context-protocol",
+    "croissant",
+    "duckdb"
+  ],
+  "developmentStatus": "active",
+  "referencePublication": "https://github.com/Akinloluwinc/access-lag-atlas/blob/main/reports/launch_investment_research_brief.md"
+}

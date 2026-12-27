@@ -1,0 +1,62 @@
+name: Sync Dataset to Hugging Face Hub
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      repo_id:
+        description: "Target Hugging Face dataset repo (leave blank for akinloluwa/lag-atlas)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Validate staging & SHA-256 hashes without pushing to Hugging Face"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync-hf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Build unified tables, compile Parquet + Croissant 1.0, and verify QC
+        run: |
+          python3 -m atlas build
+          uv run --no-project --with duckdb python3 -m atlas compile
+          python3 -m atlas check
+
+      - name: Publish to Hugging Face Datasets
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DEFAULT_REPO: ${{ vars.HF_DATASET_REPO || '' }}
+        run: |
+          TARGET_REPO="${{ inputs.repo_id }}"
+          if [ -z "$TARGET_REPO" ]; then
+            TARGET_REPO="$DEFAULT_REPO"
+          fi
+          REPO_ARGS=()
+          if [ -n "$TARGET_REPO" ]; then
+            REPO_ARGS=(--repo-id "$TARGET_REPO")
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ] || [ -z "$HF_TOKEN" ]; then
+            echo "Running dry-run verification (dry_run=${{ inputs.dry_run }}, HF_TOKEN configured=$([ -n "$HF_TOKEN" ] && echo yes || echo no))"
+            python3 scripts/publish_hf.py "${REPO_ARGS[@]}" --dry-run
+          else
+            uv run --no-project --with huggingface_hub \
+              python3 scripts/publish_hf.py "${REPO_ARGS[@]}"
+          fi

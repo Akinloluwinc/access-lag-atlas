@@ -1,0 +1,894 @@
+{
+  "profile": "tabular-data-package",
+  "name": "access-lag-atlas",
+  "title": "Access Lag Atlas",
+  "version": "1.2.0",
+  "created": "2026-12-27T21:57:16Z",
+  "homepage": "https://accesslagatlas.org",
+  "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 28 countries across Africa, Asia, and Latin America.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "keywords": [
+    "global-health",
+    "access-lag",
+    "vaccines",
+    "essential-medicines",
+    "diagnostics",
+    "biologics",
+    "who-prequalification",
+    "regulatory-science",
+    "health-economics",
+    "global-south"
+  ],
+  "resources": [
+    {
+      "profile": "tabular-data-resource",
+      "name": "products",
+      "path": "csv/products.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 7590,
+      "hash": "sha256:c68f11ed6df9f19c4b4919f3c5957d3bef484e4cfa48957cb80f9f1a8e4f6bf5",
+      "description": "Canonical catalog of tracked health products across 4 modalities (vaccines, medicines, diagnostics, biologics).",
+      "schema": {
+        "fields": [
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "display_name",
+            "type": "string"
+          },
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "entity_granularity",
+            "type": "string"
+          },
+          {
+            "name": "therapeutic_area",
+            "type": "string"
+          },
+          {
+            "name": "specification",
+            "type": "string"
+          },
+          {
+            "name": "manufacturer",
+            "type": "string"
+          },
+          {
+            "name": "who_product_ids",
+            "type": "string"
+          },
+          {
+            "name": "nra_of_record",
+            "type": "string"
+          },
+          {
+            "name": "approval_route",
+            "type": "string"
+          },
+          {
+            "name": "definition",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 30
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "countries",
+      "path": "csv/countries.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9045,
+      "hash": "sha256:5c2da119d6842656313da0a23ecc086ae3d11c896b85d02cff99435760a02b21",
+      "description": "Tracked countries with national regulatory authority metadata and register forensic semantics.",
+      "schema": {
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "in_vaccine_slice",
+            "type": "string"
+          },
+          {
+            "name": "in_medicine_slice",
+            "type": "string"
+          },
+          {
+            "name": "in_diagnostic_slice",
+            "type": "string"
+          },
+          {
+            "name": "in_biologic_slice",
+            "type": "string"
+          },
+          {
+            "name": "regulator",
+            "type": "string"
+          },
+          {
+            "name": "register_url",
+            "type": "string"
+          },
+          {
+            "name": "register_date_meaning",
+            "type": "string"
+          },
+          {
+            "name": "register_lapsed_dropped",
+            "type": "string"
+          },
+          {
+            "name": "who_name",
+            "type": "string"
+          },
+          {
+            "name": "global_fund_name",
+            "type": "string"
+          },
+          {
+            "name": "unicef_name",
+            "type": "string"
+          },
+          {
+            "name": "register_notes",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 28
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "sources",
+      "path": "csv/sources.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 94548,
+      "hash": "sha256:1486aa8360869ce5f0865714f0b9dca88a77f4bc9835e9e7c4ae2330ac22de28",
+      "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "modality_origin",
+            "type": "string"
+          },
+          {
+            "name": "publisher",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "type": "string"
+          },
+          {
+            "name": "retrieved_on",
+            "type": "string"
+          },
+          {
+            "name": "access_method",
+            "type": "string"
+          },
+          {
+            "name": "archived_copy",
+            "type": "string"
+          },
+          {
+            "name": "archive_status",
+            "type": "string"
+          },
+          {
+            "name": "sha256",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 220
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "milestones",
+      "path": "csv/milestones.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1299496,
+      "hash": "sha256:bdce6e5d3c95b5f445fb5a02223976c7821bdd59b3881a9b4893ae056c363ebe",
+      "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
+      "schema": {
+        "fields": [
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "milestone_code",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "string"
+          },
+          {
+            "name": "date_precision",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "evidence",
+            "type": "string"
+          },
+          {
+            "name": "confidence",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "m6_scope",
+            "type": "string"
+          },
+          {
+            "name": "regulatory_pathway",
+            "type": "string"
+          },
+          {
+            "name": "source_sha256",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 3420
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "caveats",
+      "path": "csv/caveats.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 125622,
+      "hash": "sha256:ebfe7aff5bc985039a7e9adb7e228ab13cab43ab6f3df028a58b374231af97b7",
+      "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
+      "schema": {
+        "fields": [
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "milestone_code",
+            "type": "string"
+          },
+          {
+            "name": "caveat",
+            "type": "string"
+          },
+          {
+            "name": "segments",
+            "type": "string"
+          },
+          {
+            "name": "reason",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 683
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "lags",
+      "path": "csv/lags.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1123940,
+      "hash": "sha256:07e6ac0c056f2923c2feeef625028b2edde4c3a7c2079ea05a0c8116f9aab5f8",
+      "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "m6_scope",
+            "type": "string"
+          },
+          {
+            "name": "segment",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "from_code",
+            "type": "string"
+          },
+          {
+            "name": "to_code",
+            "type": "string"
+          },
+          {
+            "name": "from_date",
+            "type": "string"
+          },
+          {
+            "name": "from_precision",
+            "type": "string"
+          },
+          {
+            "name": "to_date",
+            "type": "string"
+          },
+          {
+            "name": "to_precision",
+            "type": "string"
+          },
+          {
+            "name": "lag_low_months",
+            "type": "number"
+          },
+          {
+            "name": "lag_high_months",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "bound",
+            "type": "string"
+          },
+          {
+            "name": "flags",
+            "type": "string"
+          },
+          {
+            "name": "min_confidence",
+            "type": "string"
+          },
+          {
+            "name": "caveats",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 7896
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "lag_summary",
+      "path": "csv/lag_summary.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3774,
+      "hash": "sha256:0828f4214d0408555aff7af1e31316cee416cd651dbf35ffb81460ed0a3a571a",
+      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.",
+      "schema": {
+        "fields": [
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "segment",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "computed_pairs",
+            "type": "integer"
+          },
+          {
+            "name": "clean_pairs",
+            "type": "integer"
+          },
+          {
+            "name": "median_low_months",
+            "type": "number"
+          },
+          {
+            "name": "median_high_months",
+            "type": "number"
+          },
+          {
+            "name": "shortest_low_months",
+            "type": "number"
+          },
+          {
+            "name": "longest_high_months",
+            "type": "number"
+          },
+          {
+            "name": "negative_clean",
+            "type": "integer"
+          },
+          {
+            "name": "upper_bound_pairs",
+            "type": "integer"
+          },
+          {
+            "name": "lower_bound_pairs",
+            "type": "integer"
+          },
+          {
+            "name": "unknown_bound_pairs",
+            "type": "integer"
+          },
+          {
+            "name": "excluded_pairs",
+            "type": "integer"
+          }
+        ]
+      },
+      "rowCount": 56
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "prices_annual",
+      "path": "csv/prices_annual.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 311352,
+      "hash": "sha256:70f5b6ec10aff0a8c178a43e4cabd20e7992586948d49566ec039defea0b5469",
+      "description": "Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).",
+      "schema": {
+        "fields": [
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "presentation",
+            "type": "string"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "currency",
+            "type": "string"
+          },
+          {
+            "name": "price_low",
+            "type": "number"
+          },
+          {
+            "name": "price_high",
+            "type": "number"
+          },
+          {
+            "name": "median_price",
+            "type": "number"
+          },
+          {
+            "name": "volume_weighted_price",
+            "type": "number"
+          },
+          {
+            "name": "transactions",
+            "type": "integer"
+          },
+          {
+            "name": "flagged",
+            "type": "integer"
+          },
+          {
+            "name": "supplier_or_segment",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "basis",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 1217
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "lag_prices",
+      "path": "csv/lag_prices.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 130299,
+      "hash": "sha256:53eff63627dc51908a7207a0f5c143e1f845a3c8a9e4def73975f6c59463ac44",
+      "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
+      "schema": {
+        "fields": [
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "headline_lag_segment",
+            "type": "string"
+          },
+          {
+            "name": "headline_lag_low_months",
+            "type": "number"
+          },
+          {
+            "name": "headline_lag_high_months",
+            "type": "number"
+          },
+          {
+            "name": "headline_lag_status",
+            "type": "string"
+          },
+          {
+            "name": "headline_lag_bound",
+            "type": "string"
+          },
+          {
+            "name": "first_delivery_date",
+            "type": "string"
+          },
+          {
+            "name": "first_delivery_currency",
+            "type": "string"
+          },
+          {
+            "name": "first_delivery_price_low",
+            "type": "number"
+          },
+          {
+            "name": "first_delivery_price_high",
+            "type": "number"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "latest_year",
+            "type": "integer"
+          },
+          {
+            "name": "latest_currency",
+            "type": "string"
+          },
+          {
+            "name": "latest_price_low",
+            "type": "number"
+          },
+          {
+            "name": "latest_price_high",
+            "type": "number"
+          },
+          {
+            "name": "cost_per_person_first_usd",
+            "type": "number"
+          },
+          {
+            "name": "cost_per_person_latest_usd",
+            "type": "number"
+          },
+          {
+            "name": "cost_per_person_basis",
+            "type": "string"
+          },
+          {
+            "name": "price_note",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 840
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "findings",
+      "path": "csv/findings.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 44911,
+      "hash": "sha256:c3b9b00ca13e99a41c171427e0a8372e77b9d22e75174c0c05202792aac6b1ee",
+      "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
+      "schema": {
+        "fields": [
+          {
+            "name": "modality",
+            "type": "string"
+          },
+          {
+            "name": "figure",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "pairs",
+            "type": "integer"
+          },
+          {
+            "name": "median_low_months",
+            "type": "number"
+          },
+          {
+            "name": "median_high_months",
+            "type": "number"
+          },
+          {
+            "name": "shortest_months",
+            "type": "number"
+          },
+          {
+            "name": "longest_months",
+            "type": "number"
+          },
+          {
+            "name": "median_share_low",
+            "type": "number"
+          },
+          {
+            "name": "median_share_high",
+            "type": "number"
+          },
+          {
+            "name": "smallest_share",
+            "type": "number"
+          },
+          {
+            "name": "largest_share",
+            "type": "number"
+          },
+          {
+            "name": "bounded_or_excluded",
+            "type": "integer"
+          },
+          {
+            "name": "waiting",
+            "type": "integer"
+          },
+          {
+            "name": "which",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 173
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "context_country",
+      "path": "csv/context_country.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 8185,
+      "hash": "sha256:41501e930f53830b808700bb889fd076343942ab5b4078f1266de0729409435b",
+      "description": "Strictly separated World Bank income/population cohorts, Gavi transition phases, and Global Fund volume.",
+      "schema": {
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string"
+          },
+          {
+            "name": "country_name",
+            "type": "string"
+          },
+          {
+            "name": "world_bank_income_group",
+            "type": "string"
+          },
+          {
+            "name": "gni_per_capita_usd",
+            "type": "number"
+          },
+          {
+            "name": "gni_year",
+            "type": "integer"
+          },
+          {
+            "name": "population_total",
+            "type": "integer"
+          },
+          {
+            "name": "population_0_14",
+            "type": "integer"
+          },
+          {
+            "name": "population_year",
+            "type": "integer"
+          },
+          {
+            "name": "gavi_eligible",
+            "type": "string"
+          },
+          {
+            "name": "gavi_transition_phase",
+            "type": "string"
+          },
+          {
+            "name": "global_fund_tracked_deliveries",
+            "type": "integer"
+          },
+          {
+            "name": "who_region",
+            "type": "string"
+          },
+          {
+            "name": "context_sources",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 28
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "decisions",
+      "path": "csv/decisions.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 10812,
+      "hash": "sha256:6ada557f3d6aecbadf1c6e557fd027e9c4165433461479e815a1a0a39cb4ff56",
+      "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
+      "schema": {
+        "fields": [
+          {
+            "name": "decision_id",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "tier",
+            "type": "integer"
+          },
+          {
+            "name": "decided_by",
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "rule",
+            "type": "string"
+          },
+          {
+            "name": "rationale",
+            "type": "string"
+          }
+        ]
+      },
+      "rowCount": 17
+    }
+  ]
+}

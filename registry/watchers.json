@@ -1,0 +1,920 @@
+{
+  "schema_version": "1.0",
+  "watchers": [
+    {
+      "watcher_id": "who_pq_vaccines",
+      "name": "WHO Prequalified Vaccines Database",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "vaccine",
+      "url": "https://extranet.who.int/prequal/vaccines/prequalified-vaccines",
+      "fetcher_script": "scripts/fetch_who_pq.py",
+      "archive_subdir": "sources/who_pq",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Bulk WHO PQ vaccine presentations; governs M2 effective dates.",
+      "tracks": [
+        {
+          "label": "Prequalified vaccine products (CSV export)",
+          "compare": "csv_lines",
+          "urls": [
+            "https://extranet.who.int/prequal/vaccines/prequalified/finished-vaccine-products/export?page&_format=csv"
+          ]
+        },
+        {
+          "label": "Prequalified vaccines (CSV export)",
+          "compare": "csv_lines",
+          "urls": [
+            "https://extranet.who.int/prequal/vaccines/prequalified/export?page&_format=csv"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "who_vaccine_intro",
+      "name": "WHO Immunization Data — Vaccine Introductions",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "vaccine",
+      "url": "https://immunizationdata.who.int/global/wiise-detail-page/introduction-of-vaccine",
+      "fetcher_script": "scripts/fetch_who_intro.py",
+      "archive_subdir": "sources/who_intro",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Bulk country vaccine introduction years & data_through horizon (M6 / open lags).",
+      "tracks": [
+        {
+          "label": "Vaccine introduction workbook",
+          "compare": "xlsx_rows",
+          "urls": [
+            "https://srhdpeuwpubsa-geecgzbpd5h0fueu.z01.azurefd.net/whdh/WIISE/export/vaccine-introduction-data.xlsx"
+          ],
+          "ignore": "^Created: .*"
+        }
+      ]
+    },
+    {
+      "watcher_id": "unicef_gavi_shipments",
+      "name": "UNICEF Supply Division Gavi Vaccine Shipments",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "vaccine",
+      "url": "https://www.unicef.org/supply/documents/gavi-vaccine-shipments",
+      "fetcher_script": "scripts/fetch_unicef_gavi.py",
+      "archive_subdir": "sources/unicef_gavi",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Gavi-funded vaccine delivery dates (M5) and allocation years (M4 upper_bound).",
+      "tracks": [
+        {
+          "label": "Shipment reports listed on the page",
+          "compare": "html_links",
+          "urls": [
+            "https://www.unicef.org/supply/documents/gavi-shipment-reports"
+          ],
+          "pattern": "/supply/[^\"]*shipments?[^\"]*\\.pdf"
+        }
+      ]
+    },
+    {
+      "watcher_id": "unicef_vaccine_prices",
+      "name": "UNICEF Supply Division Vaccine Price Data",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "vaccine",
+      "url": "https://www.unicef.org/supply/vaccines-pricing-data",
+      "fetcher_script": "scripts/fetch_unicef_prices.py",
+      "archive_subdir": "sources/unicef_prices",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Awarded Gavi FCA unit prices in original currency (USD/EUR); forecast years excluded.",
+      "tracks": [
+        {
+          "label": "Price documents listed on the page",
+          "compare": "html_links",
+          "urls": [
+            "https://www.unicef.org/supply/vaccines-pricing-data?page=0",
+            "https://www.unicef.org/supply/vaccines-pricing-data?page=1",
+            "https://www.unicef.org/supply/vaccines-pricing-data?page=2"
+          ],
+          "pattern": "/supply/media/\\d+/file/[^\"]+\\.pdf"
+        }
+      ]
+    },
+    {
+      "watcher_id": "medicines_global_bulk",
+      "name": "WHO PQ Medicines, FDA Tentative Approval & Global Fund PQR",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "medicine",
+      "url": "https://extranet.who.int/prequal/medicines/prequalified/finished-pharmaceutical-products",
+      "fetcher_script": "scripts/fetch_medicine_sources.py",
+      "archive_subdir": "sources/medicines",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Global bulk feeds for medicine M1/M2/M4/M5/M6 and Global Fund PQR delivery prices.",
+      "tracks": [
+        {
+          "label": "WHO prequalified medicines (CSV export)",
+          "compare": "csv_lines",
+          "urls": [
+            "https://extranet.who.int/prequal/medicines/prequalified/finished-pharmaceutical-products/export?page&_format=csv"
+          ]
+        },
+        {
+          "label": "WHO collaborative registration list",
+          "compare": "xlsx_rows",
+          "urls": [
+            "https://cdn.who.int/media/docs/default-source/medicines/regulatory-updates/fpi/pq-crp-registered-products.xlsx"
+          ],
+          "ignore": "^\\d+ \\| "
+        },
+        {
+          "label": "Drugs@FDA data files",
+          "compare": "zip_contents",
+          "urls": [
+            "https://www.fda.gov/media/89850/download"
+          ]
+        },
+        {
+          "label": "EMA medicines list",
+          "compare": "xlsx_rows",
+          "urls": [
+            "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx"
+          ],
+          "ignore": "on www\\.ema\\.europa\\.eu on: \\| .*"
+        },
+        {
+          "label": "Global Fund price and quality transactions",
+          "compare": "csv_lines",
+          "urls": [
+            "https://insights.theglobalfund.org/t/Public/views/PriceQualityReportingTransactionSummary/TransactionSummary.csv"
+          ]
+        },
+        {
+          "label": "WHO TB notifications",
+          "compare": "csv_lines",
+          "urls": [
+            "https://extranet.who.int/tme/generateCSV.asp?ds=notifications"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "world_bank_gavi_context",
+      "name": "World Bank WDI & Gavi Eligibility Transition Tables",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "context",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GNP.PCAP.CD?format=json&per_page=400",
+      "fetcher_script": "",
+      "archive_subdir": "sources/context",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Strictly separated country investment context (GNI, population, 0-14 cohorts, Gavi phases).",
+      "tracks": [
+        {
+          "label": "World Bank country indicators",
+          "compare": "json_rows",
+          "urls": [
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER?format=json&per_page=100",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=200",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=200",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=200"
+          ],
+          "key": "1"
+        },
+        {
+          "label": "Gavi eligibility phases",
+          "compare": "html_text",
+          "urls": [
+            "https://www.gavi.org/types-support/sustainability/eligibility"
+          ],
+          "pattern": "English (Initial self-financing .*?) ELIGIBILITY SINCE"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_tza_tmda",
+      "name": "Tanzania TMDA Registered Products Portal",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "TZA",
+      "url": "https://www.tmda.go.tz/pages/registered-products",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/TZA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Active-only register with first registration date semantics.",
+      "tracks": [
+        {
+          "label": "Number of registered medicines",
+          "compare": "json_value",
+          "urls": [
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=0&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D"
+          ],
+          "key": "totalCount"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_uga_nda",
+      "name": "Uganda NDA Drug Register",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "UGA",
+      "url": "https://www.nda.or.ug/drug-register/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/UGA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Active-only register; requires renewal-date check before setting M3.",
+      "manual_check": "No comparable copy: the current file (April 2024) was archived without its web address. Look for a newer register at the address above."
+    },
+    {
+      "watcher_id": "nra_ken_ppb",
+      "name": "Kenya Pharmacy and Poisons Board (PPB) Register",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "KEN",
+      "url": "https://products.pharmacyboardkenya.org/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/KEN",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Dated national register; verify retention vs first registration date.",
+      "tracks": [
+        {
+          "label": "Most recently registered products (first page)",
+          "compare": "html_rows",
+          "urls": [
+            "https://products.pharmacyboardkenya.org/ppb_admin/pages/public_view_retention_products.php"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_eth_efda",
+      "name": "Ethiopia EFDA Market Authorization Register",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "ETH",
+      "url": "https://eris.efda.gov.et/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/ETH",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Exclude ROTAVAC 5D from rotavac per scripts/README.md.",
+      "manual_check": "The list only answers a form request, which this check does not send. Run `python3 scripts/fetch_registers.py ETH` and compare."
+    },
+    {
+      "watcher_id": "nra_gha_fda",
+      "name": "Ghana FDA Registered Products Register",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "GHA",
+      "url": "https://fdaghana.gov.gh/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/GHA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Watch for 3-year renewal cycle dates (never treat renewal as M3).",
+      "manual_check": "The site's security certificate had expired at the last check, so the archived pages were saved by hand."
+    },
+    {
+      "watcher_id": "nra_nga_nafdac",
+      "name": "Nigeria NAFDAC Greenbook Portal",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "NGA",
+      "url": "https://greenbook.nafdac.gov.ng/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/NGA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Greenbook publishes renewal dates — never write Greenbook date as clean M3.",
+      "tracks": [
+        {
+          "label": "Number of registered products",
+          "compare": "json_value",
+          "urls": [
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=0&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false"
+          ],
+          "key": "recordsTotal",
+          "send_as": "ajax"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_rwa_fda",
+      "name": "Rwanda FDA Registered Human Medicinal Products",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "RWA",
+      "url": "https://rwandafda.gov.rw/registered-products/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/RWA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Published PDF/Excel register snapshots.",
+      "tracks": [
+        {
+          "label": "Registered human medicines",
+          "compare": "html_rows",
+          "urls": [
+            "https://monitoring.rwandafda.gov.rw/register/hmdr/"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_zwe_mcaz",
+      "name": "Zimbabwe MCAZ Register of Approved Medicines",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "ZWE",
+      "url": "https://www.mcaz.co.zw/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/ZWE",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "First registration dates; lapsed items may drop.",
+      "manual_check": "The list only answers a form request with a one-time token, which this check does not send. Run `python3 scripts/fetch_registers.py ZWE` and compare."
+    },
+    {
+      "watcher_id": "nra_sen_arp",
+      "name": "Senegal ARP Registered Medicines Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "SEN",
+      "url": "https://www.arp.sn/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/SEN",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Plain HTTP request works: the archived pages were saved that way.",
+      "tracks": [
+        {
+          "label": "Searches for the tracked products",
+          "compare": "html_rows",
+          "urls": [
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=artesunate&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=artesunate&page=2",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=artesunate&page=3",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=art%C3%A9sunate&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=bedaquiline&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=b%C3%A9daquiline&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=cabotegravir&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=cabot%C3%A9gravir&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=delamanid&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=dolutegravir&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=dolut%C3%A9gravir&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=d%C3%A9lamanid&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=lenacapavir&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=l%C3%A9nacapavir&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=pretomanid&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=pr%C3%A9tomanid&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?q=pyronaridine&page=1",
+            "https://arp.sn/bases-de-donnees/medicaments-autorises?f_vaccine_classification=vaccin_confirme&page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_bfa_anrp",
+      "name": "Burkina Faso ANRP National Register",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "BFA",
+      "url": "https://www.anrp.bf/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/medicines",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Plain HTTP request works: the archived pages were saved that way. List is on the Faso FDA site.",
+      "tracks": [
+        {
+          "label": "Registered health products",
+          "compare": "html_rows",
+          "urls": [
+            "https://fasofda.bf/fr/appGestion/listeDonnees/Nomenclature%20-%20Produit%20de%20sant%C3%A9/"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_moz_anarme",
+      "name": "Mozambique ANARME Product Registry",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "MOZ",
+      "url": "https://www.anarme.gov.mz/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/MOZ",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": true,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Dedicated runner for intermittent / non-standard port portal.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_zmb_zamra",
+      "name": "Zambia ZAMRA Registered Medicines Database",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "ZMB",
+      "url": "https://www.zamra.co.zm/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/ZMB",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Dedicated runner for JS-driven search database.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_cod_acorep",
+      "name": "DR Congo ACOREP Registered Medicines List",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "COD",
+      "url": "https://acorep.cd/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/COD",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Dedicated runner; escalate to Tier 2 human request if CAPTCHA or TLS error occurs.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_zaf_sahpra",
+      "name": "South Africa SAHPRA Registered Health Products Portal",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "ZAF",
+      "url": "https://medapps.sahpra.org.za:6006/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/ZAF",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": true,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Server-side DataTables JSON API (/Home/getData); original Date Registered to day, retains Canceled/Old Medicine; exclude ROTAVAC 5 DROPS from rotavac.",
+      "tracks": [
+        {
+          "label": "Number of registered products",
+          "compare": "json_value",
+          "urls": [
+            "https://medapps.sahpra.org.za:6006/Home/getData?start=0&length=5000"
+          ],
+          "key": "recordsTotal",
+          "send_as": "form"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_bwa_bomra",
+      "name": "Botswana BOMRA BRIMS Registered Human Medicines API",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "BWA",
+      "url": "https://brims.bomra.co.bw/api/publicaccess/onSearchPublicRegisteredproducts?skip=0&take=5&section_id=2",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/BWA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "iRIMS public JSON API; check BOT<YY> year vs registration_date to avoid renewal-date trap; exclude ROTAVAC 5D from rotavac.",
+      "tracks": [
+        {
+          "label": "Number of registered medicines",
+          "compare": "json_value",
+          "urls": [
+            "https://brims.bomra.co.bw/api/publicaccess/onSearchPublicRegisteredproducts?skip=0&take=1000&section_id=2"
+          ],
+          "key": "totalCount"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_cmr_dpml",
+      "name": "Cameroon DPML Repertoire des AMM",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "both",
+      "iso3": "CMR",
+      "url": "https://www.dpml.cm/repertoireDesAmm/index.php",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/CMR",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "POST func/recherche.php search directory; check AMM penultimate two-digit year vs Date d'autorisation to catch renewals.",
+      "tracks": [
+        {
+          "label": "Searches for the tracked products",
+          "compare": "html_rows",
+          "urls": [
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=dolutegravir",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=cabotegravir",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=lenacapavir",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=bedaquiline",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=delamanid",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=pretomanid",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=artesunate",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=DCI&val=pyronaridine",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=prevenar",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=synflorix",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=rotarix",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=rotateq",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=gardasil",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=menafrivac",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=mosquirix",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=pneumosil",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=rotavac",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=typbar",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=r21",
+            "https://www.dpml.cm/repertoireDesAmm/func/recherche.php?choix=NomCommercial&val=cyvac"
+          ],
+          "send_as": "form"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_mwi_pmra",
+      "name": "Malawi PMRA Medicines Register",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "MWI",
+      "url": "https://www.pmra.mw/registers/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/MWI",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Monitor PMRA Products register page restoration; currently relies on WHO CRP + primary records.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_civ_airp",
+      "name": "Cote d'Ivoire AIRP Registered Medicines Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "CIV",
+      "url": "https://www.airp.ci/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/CIV",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Client-rendered SPA; monitor for machine-readable AMM register release.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_nam_nmrc",
+      "name": "Namibia NMRC Human Medicines Register",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "NAM",
+      "url": "https://mhss.gov.na/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/NAM",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Internal MoHSS/NMRC register; currently relies on WHO CRP list.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_swz_moh",
+      "name": "Eswatini Ministry of Health Medicines Registry",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 15 * *",
+      "modality": "both",
+      "iso3": "SWZ",
+      "url": "https://www.gov.sz/",
+      "fetcher_script": "scripts/fetch_registers.py",
+      "archive_subdir": "sources/registers/SWZ",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Monitor for launch of public Eswatini medicines register.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "who_pq_ivd",
+      "name": "WHO Prequalification of In Vitro Diagnostics (IVDs) CSV",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "diagnostic",
+      "url": "https://extranet.who.int/prequal/vitro-diagnostics/prequalified/in-vitro-diagnostics/export?page&_format=csv",
+      "fetcher_script": "scripts/build_diagnostics.py",
+      "archive_subdir": "sources/diagnostics",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Bulk WHO PQ IVD CSV governing M2 prequalification years for diagnostics.",
+      "tracks": [
+        {
+          "label": "Prequalified diagnostics (CSV export)",
+          "compare": "csv_lines",
+          "urls": [
+            "https://extranet.who.int/prequal/vitro-diagnostics/prequalified/in-vitro-diagnostics/export?page&_format=csv"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "who_tb_labs",
+      "name": "WHO Global TB Programme Laboratories Dataset (lab_xpert)",
+      "group": "weekly_global_feeds",
+      "schedule": "0 6 * * 1",
+      "modality": "diagnostic",
+      "url": "https://extranet.who.int/tme/generateCSV.asp?ds=labs",
+      "fetcher_script": "scripts/build_diagnostics.py",
+      "archive_subdir": "sources/diagnostics",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Bulk WHO Global TB laboratories CSV tracking GeneXpert site rollout (M6).",
+      "tracks": [
+        {
+          "label": "TB laboratories dataset",
+          "compare": "csv_lines",
+          "urls": [
+            "https://extranet.who.int/tme/generateCSV.asp?ds=labs"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_bra_anvisa_meds",
+      "name": "Brazil ANVISA Open Data Medicines, Vaccines & Biologics CSV",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "BRA",
+      "url": "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv",
+      "fetcher_script": "scripts/registers_wave2.py",
+      "archive_subdir": "sources/registers/BRA",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Open bulk CSV (230k rows, active+inactive) with exact first registration day.",
+      "tracks": [
+        {
+          "label": "Registered medicines (CSV)",
+          "compare": "csv_lines",
+          "urls": [
+            "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_bra_anvisa_ivd",
+      "name": "Brazil ANVISA Open Data Medical Devices & IVDs CSV",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "diagnostic",
+      "iso3": "BRA",
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+      "fetcher_script": "scripts/registers_wave2.py",
+      "archive_subdir": "sources/registers/BRA",
+      "expected_tier": 0,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Open bulk CSV (117k rows) governing M3 registration dates for IVDs in Brazil.",
+      "tracks": [
+        {
+          "label": "Registered health products (CSV)",
+          "compare": "csv_lines",
+          "urls": [
+            "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv"
+          ],
+          "ignore": ";\\d\\d/\\d\\d/\\d{4} \\d\\d:\\d\\d:\\d\\d$"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_ind_cdsco",
+      "name": "India CDSCO SUGAM Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "IND",
+      "url": "https://cdscoonline.gov.in/CDSCO/homepage",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/IND",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "CDSCO SUGAM portal; timed out to headless HTTP on 2026-12-23.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_idn_bpom",
+      "name": "Indonesia BPOM CekBPOM Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "IDN",
+      "url": "https://cekbpom.pom.go.id/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/IDN",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Interactive CSRF/session-gated portal; no bulk open CSV.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_phl_fda",
+      "name": "Philippines FDA Verification Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "PHL",
+      "url": "https://verification.fda.gov.ph/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/PHL",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Client-rendered SPA without static bulk export.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_bgd_dgda",
+      "name": "Bangladesh DGDA Registered Products Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "BGD",
+      "url": "https://dgda.gov.bd/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/BGD",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Portal restructured; requires JS/interactive search.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_pak_drap",
+      "name": "Pakistan DRAP Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "PAK",
+      "url": "https://www.dra.gov.pk/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/PAK",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Public registered-products table unavailable via script.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_vnm_dav",
+      "name": "Viet Nam DAV Drug Registration Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "VNM",
+      "url": "https://dichvucong.dav.gov.vn/congbothuoc/index",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/VNM",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "AngularJS public portal requiring browser session.",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_per_digemid",
+      "name": "Peru DIGEMID Registro Sanitario Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "PER",
+      "url": "https://www.digemid.minsa.gob.pe/rsProductosFarmaceuticos/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/PER",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Returns HTTP 403 to non-browser clients (never bypassed).",
+      "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    }
+  ]
+}

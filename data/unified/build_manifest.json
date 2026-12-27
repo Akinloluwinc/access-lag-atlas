@@ -1,0 +1,65 @@
+{
+  "atlas_engine_version": "1.2.0",
+  "built_at_utc": "2026-12-27T21:57:16Z",
+  "counts": {
+    "caveats": 683,
+    "context_country": 28,
+    "countries": 28,
+    "findings": 173,
+    "lag_prices": 840,
+    "lag_summary": 56,
+    "lags": 7896,
+    "milestones": 3420,
+    "milestones_found": 1120,
+    "prices_annual": 1217,
+    "products": 30,
+    "sources": 220
+  },
+  "files": {
+    "caveats.csv": {
+      "bytes": 125622,
+      "sha256": "ebfe7aff5bc985039a7e9adb7e228ab13cab43ab6f3df028a58b374231af97b7"
+    },
+    "context_country.csv": {
+      "bytes": 8185,
+      "sha256": "41501e930f53830b808700bb889fd076343942ab5b4078f1266de0729409435b"
+    },
+    "countries.csv": {
+      "bytes": 9045,
+      "sha256": "5c2da119d6842656313da0a23ecc086ae3d11c896b85d02cff99435760a02b21"
+    },
+    "findings.csv": {
+      "bytes": 44911,
+      "sha256": "c3b9b00ca13e99a41c171427e0a8372e77b9d22e75174c0c05202792aac6b1ee"
+    },
+    "lag_prices.csv": {
+      "bytes": 130299,
+      "sha256": "53eff63627dc51908a7207a0f5c143e1f845a3c8a9e4def73975f6c59463ac44"
+    },
+    "lag_summary.csv": {
+      "bytes": 3774,
+      "sha256": "0828f4214d0408555aff7af1e31316cee416cd651dbf35ffb81460ed0a3a571a"
+    },
+    "lags.csv": {
+      "bytes": 1123940,
+      "sha256": "07e6ac0c056f2923c2feeef625028b2edde4c3a7c2079ea05a0c8116f9aab5f8"
+    },
+    "milestones.csv": {
+      "bytes": 1299496,
+      "sha256": "bdce6e5d3c95b5f445fb5a02223976c7821bdd59b3881a9b4893ae056c363ebe"
+    },
+    "prices_annual.csv": {
+      "bytes": 311352,
+      "sha256": "70f5b6ec10aff0a8c178a43e4cabd20e7992586948d49566ec039defea0b5469"
+    },
+    "products.csv": {
+      "bytes": 7590,
+      "sha256": "c68f11ed6df9f19c4b4919f3c5957d3bef484e4cfa48957cb80f9f1a8e4f6bf5"
+    },
+    "sources.csv": {
+      "bytes": 94548,
+      "sha256": "1486aa8360869ce5f0865714f0b9dca88a77f4bc9835e9e7c4ae2330ac22de28"
+    }
+  },
+  "schema_version": "1.0.0"
+}

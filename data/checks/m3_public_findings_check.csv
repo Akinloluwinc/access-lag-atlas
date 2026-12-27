@@ -1,0 +1,48 @@
+product_id,iso3,kind,date,source_id,check,text,archived_copy,result
+mosquirix,GHA,date,2018-05,who_mvip_qa,quote,"Following a joint review convened by the African Vaccine Regulatory Forum (AVAREF) in May 2018, the National Regulatory Authorities of Ghana, Kenya and Malawi authorized the RTS,S vaccine for use in the pilot areas",sources/web/2026-12-12/who_mvip_qa.html,ok
+mosquirix,GHA,context,2018-05,gsk_mosquirix_rmp_v8,quote,Special Authorization for use of Mosquirix in the pilot were obtained from the respective National Regulatory Authorities of the 3 countries between April and May 2018,sources/web/2026-12-12/gsk_mosquirix_rmp_v8.pdf,ok
+mosquirix,GHA,context,2018,who_2019_gha_rtss_brief,quote,"In 2018, the Ghana Food and Drugs Authority approved the vaccine for use in the phased introduction",sources/web/2026-12-12/who_2019_gha_rtss_brief.pdf,ok
+rotarix,GHA,lower_bound,2008-10,gha_fdb_register_2008_10,absent,ROTARIX|ROTAVIRUS,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+rotateq,GHA,lower_bound,2008-10,gha_fdb_register_2008_10,absent,ROTATEQ|ROTA TEQ|ROTAVIRUS,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+gardasil4,GHA,lower_bound,2008-10,gha_fdb_register_2008_10,absent,GARDASIL|PAPILLOMA|CERVARIX,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+gardasil4,GHA,context,,fda_ghana_hpv_faq_2025,quote,HPV vaccines have been licensed for use and with continuous monitoring by FDA in Ghana for over 10 years,sources/web/2026-12-12/fda_ghana_hpv_faq_2025.html,ok
+_control,GHA,control,,gha_fdb_register_2008_10,quote,PRODUCTS WITH VALID FDB REGISTRATION,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+_control,GHA,control,,gha_fdb_register_2008_10,quote,October 2008,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+_control,GHA,control,,gha_fdb_register_2008_10,quote,PRIORIX,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+_control,GHA,control,,gha_fdb_register_2008_10,quote,ENGERIX,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+synflorix,NGA,upper_bound,2017-12-06,nafdac_registered_vaccines_2016_2018,quote,SYNFLORIX A6-0126 PNEUMOCOCCAL 1 X 0.5 PREFILLED GLAXOSMITH GLAXOSMITHKLINE 06/12/2017 05/12/2022,sources/web/2026-12-12/nafdac_registered_vaccines_2016_2018.pdf,ok
+rotarix,NGA,upper_bound,2017-06-01,nafdac_registered_vaccines_2016_2018,quote,ROTARIX A6-0137 HUMAN 1 DOSE (1ML) GLAXOSMITH GLAXOSMITHKLINE 01/06/2017 31/05/2022,sources/web/2026-12-12/nafdac_registered_vaccines_2016_2018.pdf,ok
+rotarix,NGA,context,2017-07-04,nafdac_registered_vaccines_2016_2018,quote,ROTARIX A6-0136 HUMAN 1 x 1DOSE (1.5ML) GLAXOSMITH GLAXOSMITHKLINE 04/07/2017 03/07/2022,sources/web/2026-12-12/nafdac_registered_vaccines_2016_2018.pdf,ok
+gardasil4,NGA,date,2009,nmj_2015_nga_hpv,quote,The vaccines were licensed and introduced in Nigeria in 2009,sources/web/2026-12-12/nmj_2015_nga_hpv.html,ok
+gardasil4,NGA,context,2008,jegh_2012_nga_hpv,quote,The HPV vaccine was licensed in Nigeria in 2008,sources/web/2026-12-12/jegh_2012_nga_hpv.html,ok
+gardasil4,NGA,upper_bound,2016-06-06,cera_2016_nga_hpv,quote,are both licensed in Nigeria,sources/web/2026-12-12/cera_2016_nga_hpv.html,ok
+gardasil4,NGA,context,,gavi_2023_nga_hpv_application,quote,The HPV vaccine is prequalified by WHO and approved by the local Regulatory body. Currently it is being used in the private facility within the country,sources/web/2026-12-12/gavi_2023_nga_hpv_application.pdf,ok
+gardasil4,NGA,context,2023-06-15,gavi_2023_nga_hpv_decision_letter,quote,Date of Decision Letter: 15 June 2023,sources/web/2026-12-12/gavi_2023_nga_hpv_decision_letter.pdf,ok
+gardasil4,NGA,context,,nafdac_registered_vaccines_2016_2018,absent,GARDASIL,sources/web/2026-12-12/nafdac_registered_vaccines_2016_2018.pdf,ok
+_control,NGA,control,,nafdac_registered_vaccines_2016_2018,quote,List of Registered Vaccines (2016-2018),sources/web/2026-12-12/nafdac_registered_vaccines_2016_2018.pdf,ok
+_control,NGA,control,,nafdac_registered_vaccines_2016_2018,quote,CERVARIX A6-0160,sources/web/2026-12-12/nafdac_registered_vaccines_2016_2018.pdf,ok
+rotarix,GHA,date,2010-12,gha_fdb_register_2012_01,expiry_less_term,1509 ROTARIX STRAIN 10 E 6 CCID50 Oral Drops S. A. BIOLOGICALS S. A. OFFICE 01/12/2013,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+rotarix,GHA,lower_bound,2010-12,gha_fdb_register_2011_03,absent,ROTARIX|ROTAVIRUS,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+rotarix,GHA,upper_bound,2012-01,gha_fdb_register_2012_01,quote,1509 ROTARIX,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+menafrivac,GHA,date,2011-02,gha_fdb_register_2012_01,expiry_less_term,1094 MENAFRIVAC SED) 33 mcg (lyophilized) INDIA OF INDIA ALS LTD 01/02/2014,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+menafrivac,GHA,lower_bound,2010-12,gha_fdb_register_2011_03,absent,MENAFRIVAC|MENINGOCOCCAL,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+menafrivac,GHA,upper_bound,2012-01,gha_fdb_register_2012_01,quote,1094 MENAFRIVAC,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+prevenar13,GHA,date,2012-01,gha_fdb_register_2012_01,quote,1408 PREVANAR 13 VACCINE Multiple Suspension LIMITED INC 16/01/2016,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+prevenar13,GHA,lower_bound,2010-12,gha_fdb_register_2011_03,absent,PREVENAR|PREVANAR|PREVNAR|PNEUMOCOCCAL,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+rotateq,GHA,lower_bound,2012-01,gha_fdb_register_2012_01,absent,ROTATEQ|ROTA TEQ,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+gardasil4,GHA,lower_bound,2012-01,gha_fdb_register_2012_01,absent,GARDASIL|PAPILLOMA|CERVARIX,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+gardasil4,GHA,context,,gha_fdb_register_2011_03,absent,GARDASIL|PAPILLOMA|CERVARIX,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+rotateq,GHA,context,,gha_fdb_register_2011_03,absent,ROTATEQ|ROTA TEQ|ROTAVIRUS,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+synflorix,GHA,context,,gha_fdb_register_2011_03,absent,SYNFLORIX|PNEUMOCOCCAL,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+synflorix,GHA,context,,gha_fdb_register_2012_01,absent,SYNFLORIX,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+synflorix,GHA,context,,gha_fdb_register_2008_10,absent,SYNFLORIX|PNEUMOCOCCAL,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+_control,GHA,control,,gha_fdb_register_2011_03,quote,CURRENT DRUG REGISTER,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+_control,GHA,control,,gha_fdb_register_2011_03,quote,"MARCH 1, 2011",sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+_control,GHA,control,,gha_fdb_register_2011_03,quote,MENCEVAX,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+_control,GHA,control,,gha_fdb_register_2011_03,quote,HAVRIX,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok
+_control,GHA,control,,gha_fdb_register_2012_01,quote,PRODUCTS WITH VALID FDB REGISTRATION NUMBERS,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+_control,GHA,control,,gha_fdb_register_2012_01,quote,JAN 2012,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+_control,GHA,control,,gha_fdb_register_2012_01,quote,VARILRIX,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+_control,GHA,control,,gha_fdb_register_2008_10,term,mdy 2011-10,sources/web/2026-12-12/gha_fdb_register_2008_10.pdf,ok
+_control,GHA,control,,gha_fdb_register_2012_01,term,dmy 2014-12,sources/web/2026-12-12/gha_fdb_register_2012_01.pdf,ok
+_control,GHA,control,,gha_fdb_register_2011_03,term,mdy 2013-11,sources/web/2026-12-12/gha_fdb_register_2011_03.pdf,ok

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/lags.schema.json",
+  "title": "Unified Computed Lags Table Row",
+  "type": "object",
+  "required": [
+    "product_id",
+    "modality",
+    "iso3",
+    "role",
+    "m6_scope",
+    "segment",
+    "kind",
+    "from_code",
+    "to_code",
+    "from_date",
+    "from_precision",
+    "to_date",
+    "to_precision",
+    "lag_low_months",
+    "lag_high_months",
+    "status",
+    "bound",
+    "flags",
+    "min_confidence",
+    "caveats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "product_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "modality": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"] },
+    "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "role": { "type": "string", "minLength": 1 },
+    "m6_scope": { "type": "string" },
+    "segment": {
+      "type": "string",
+      "enum": [
+        "A", "B", "C", "D", "E", "Total",
+        "PQ_to_rollout", "reg_to_rollout", "to_first_doses", "PQ_to_first_doses",
+        "approval_to_registration", "approval_to_delivery", "registration_to_delivery"
+      ]
+    },
+    "kind": { "type": "string", "enum": ["core", "supplementary", "headline"] },
+    "from_code": { "type": "string", "enum": ["M1", "M2", "M3", "M4", "M5"] },
+    "to_code": { "type": "string", "enum": ["M2", "M3", "M4", "M5", "M6"] },
+    "from_date": { "type": "string" },
+    "from_precision": { "type": "string", "enum": ["day", "month", "year", ""] },
+    "to_date": { "type": "string" },
+    "to_precision": { "type": "string", "enum": ["day", "month", "year", ""] },
+    "lag_low_months": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "lag_high_months": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "status": { "type": "string", "minLength": 1 },
+    "bound": { "type": "string", "enum": ["", "upper_bound", "lower_bound", "unknown_bound", "excluded"] },
+    "flags": { "type": "string" },
+    "min_confidence": { "type": "string", "enum": ["high", "medium", "low", ""] },
+    "caveats": { "type": "string" }
+  }
+}

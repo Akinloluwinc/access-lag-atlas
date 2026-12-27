@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.netlify
+uv.lock
+*.egg-info/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+deploy/cloudflare-worker/node_modules/
+deploy/cloudflare-worker/.wrangler/
+deploy/cloudflare-worker/.dryrun/
+# Archived source files belong to their publishers and stay out of this repository
+sources/*
+!sources/README.md
+!sources/manifest.csv

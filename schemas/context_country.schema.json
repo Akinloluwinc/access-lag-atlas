@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/context_country.schema.json",
+  "title": "Unified Investment Context Country Table Row",
+  "type": "object",
+  "required": [
+    "iso3",
+    "country_name",
+    "world_bank_income_group",
+    "gni_per_capita_usd",
+    "gni_year",
+    "population_total",
+    "population_0_14",
+    "population_year",
+    "gavi_eligible",
+    "gavi_transition_phase",
+    "global_fund_tracked_deliveries",
+    "who_region",
+    "context_sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "country_name": { "type": "string", "minLength": 1 },
+    "world_bank_income_group": { "type": "string", "minLength": 1 },
+    "gni_per_capita_usd": { "type": "string", "pattern": "^\\d+(\\.\\d+)?$" },
+    "gni_year": { "type": "string", "pattern": "^\\d{4}$" },
+    "population_total": { "type": "string", "pattern": "^\\d+$" },
+    "population_0_14": { "type": "string", "pattern": "^\\d+$" },
+    "population_year": { "type": "string", "pattern": "^\\d{4}$" },
+    "gavi_eligible": { "type": "string", "enum": ["yes", "no"] },
+    "gavi_transition_phase": {
+      "type": "string",
+      "enum": ["initial_self_financing", "preparatory_transition", "accelerated_transition", "fully_self_financing", "not_eligible"]
+    },
+    "global_fund_tracked_deliveries": { "type": "string", "pattern": "^\\d+$" },
+    "who_region": { "type": "string", "enum": ["AFRO", "EMRO", "EURO", "PAHO", "SEARO", "WPRO"] },
+    "context_sources": { "type": "string", "minLength": 1 }
+  }
+}

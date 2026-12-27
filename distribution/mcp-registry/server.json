@@ -1,0 +1,66 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "org.accesslagatlas/access-lag-atlas",
+  "title": "Access Lag Atlas MCP Server",
+  "description": "Anti-hallucination epistemic MCP server over a byte-provenance-verified global health database measuring M1-M6 regulatory, financing, procurement, and rollout access lags and unit price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 28 countries across Africa, Asia, and Latin America.",
+  "version": "1.2.0",
+  "websiteUrl": "https://accesslagatlas.org",
+  "repository": {
+    "url": "https://github.com/Akinloluwinc/access-lag-atlas",
+    "source": "github"
+  },
+  "license": "MIT",
+  "dataLicense": "CC-BY-4.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://accesslagatlas.org/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "lag-atlas",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "python3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "lag-atlas-mcp"
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "readOnly": true,
+    "tools": [
+      "get_methodology",
+      "query_lags",
+      "get_bottleneck_breakdown",
+      "get_product_dossier",
+      "get_country_dossier",
+      "get_price_vs_lag",
+      "trace_provenance",
+      "format_citation",
+      "run_sql"
+    ],
+    "resources": [
+      "atlas://methodology",
+      "atlas://decisions",
+      "atlas://manifest",
+      "atlas://llms.txt",
+      "atlas://llms-full.txt",
+      "atlas://openapi.json"
+    ]
+  },
+  "epistemicGuarantees": {
+    "cleanVsBoundedSeparation": true,
+    "intervalPrecisionPreserved": true,
+    "sha256ByteProvenance": true,
+    "readOnlySqlGuard": true,
+    "evalBenchmarkScore": "20/20"
+  }
+}

@@ -1,0 +1,9 @@
+sources/
+deploy/
+.git/
+.venv/
+tests/
+notebooks/
+benchmarks/
+scripts/
+data/

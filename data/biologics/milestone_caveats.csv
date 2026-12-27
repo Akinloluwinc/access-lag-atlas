@@ -1,0 +1,12 @@
+product_id,iso3,milestone_code,caveat,segments,reason
+trastuzumab,RWA,M3,upper_bound,,Rwanda FDA register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+trastuzumab,KEN,M3,upper_bound,,Pharmacy and Poisons Board register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+trastuzumab,ETH,M3,upper_bound,,Ethiopian Food and Drug Authority (EFDA) register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+rituximab,RWA,M3,upper_bound,,Rwanda FDA register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+rituximab,KEN,M3,upper_bound,,Pharmacy and Poisons Board register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+rituximab,ETH,M3,upper_bound,,Ethiopian Food and Drug Authority (EFDA) register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+insulin_glargine,NGA,M3,upper_bound,,NAFDAC register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+insulin_glargine,RWA,M3,upper_bound,,Rwanda FDA register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+insulin_glargine,ETH,M3,upper_bound,,Ethiopian Food and Drug Authority (EFDA) register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+tocilizumab,NGA,M3,upper_bound,,NAFDAC register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.
+tocilizumab,KEN,M3,upper_bound,,Pharmacy and Poisons Board register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.

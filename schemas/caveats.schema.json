@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/caveats.schema.json",
+  "title": "Unified Milestone Caveats Table Row",
+  "type": "object",
+  "required": ["product_id", "modality", "iso3", "milestone_code", "caveat", "segments", "reason"],
+  "additionalProperties": false,
+  "properties": {
+    "product_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "modality": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"] },
+    "iso3": { "type": "string", "pattern": "^([A-Z]{3})?$" },
+    "milestone_code": { "type": "string", "enum": ["M1", "M2", "M3", "M4", "M5", "M6"] },
+    "caveat": { "type": "string", "enum": ["upper_bound", "exclude"] },
+    "segments": { "type": "string" },
+    "reason": { "type": "string", "minLength": 1 }
+  }
+}

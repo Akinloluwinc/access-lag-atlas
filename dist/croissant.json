@@ -1,0 +1,2704 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "recordSet": "cr:recordSet",
+    "sc": "https://schema.org/",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Access Lag Atlas",
+  "description": "AI-native, byte-provenance-verified database of regulatory, financing, procurement, and country-rollout access lags (M1-M6) and unit price trajectories for 30 essential health products (vaccines, medicines, diagnostics, biologics) across 28 countries in Africa, Asia, and Latin America.",
+  "url": "https://accesslagatlas.org",
+  "sameAs": "https://github.com/Akinloluwinc/access-lag-atlas",
+  "version": "1.2.0",
+  "datePublished": "2026-12-27",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citeAs": "Access Lag Atlas (1.2.0, 2026-12-27). https://github.com/Akinloluwinc/access-lag-atlas",
+  "isLiveDataset": true,
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "products-csv",
+      "name": "products.csv",
+      "description": "Canonical catalog of tracked health products across 4 modalities (vaccines, medicines, diagnostics, biologics).",
+      "contentUrl": "csv/products.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "c68f11ed6df9f19c4b4919f3c5957d3bef484e4cfa48957cb80f9f1a8e4f6bf5"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "products-parquet",
+      "name": "products.parquet",
+      "description": "Parquet columnar export of products.",
+      "contentUrl": "parquet/products.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "8ecba81e9d33af30dc8e91f44daa8b6436a59b5d6b4df817daf182c863affbbc"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "countries-csv",
+      "name": "countries.csv",
+      "description": "Tracked countries with national regulatory authority metadata and register forensic semantics.",
+      "contentUrl": "csv/countries.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "5c2da119d6842656313da0a23ecc086ae3d11c896b85d02cff99435760a02b21"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "countries-parquet",
+      "name": "countries.parquet",
+      "description": "Parquet columnar export of countries.",
+      "contentUrl": "parquet/countries.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "04c98be91f8c663048e2ade54ef70ca99d6237a90906139189c6136edc622865"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sources-csv",
+      "name": "sources.csv",
+      "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
+      "contentUrl": "csv/sources.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "1486aa8360869ce5f0865714f0b9dca88a77f4bc9835e9e7c4ae2330ac22de28"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sources-parquet",
+      "name": "sources.parquet",
+      "description": "Parquet columnar export of sources.",
+      "contentUrl": "parquet/sources.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "4674cd46bdb42cc4a646e399c52e468b4ea7d0d9facd8b0fe42c3272a2877396"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "milestones-csv",
+      "name": "milestones.csv",
+      "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
+      "contentUrl": "csv/milestones.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "bdce6e5d3c95b5f445fb5a02223976c7821bdd59b3881a9b4893ae056c363ebe"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "milestones-parquet",
+      "name": "milestones.parquet",
+      "description": "Parquet columnar export of milestones.",
+      "contentUrl": "parquet/milestones.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "1463dbbbe78e47a94f0ba63727b47bd3f12a724c5e15b59724cd8c2a5ed3f4b3"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "caveats-csv",
+      "name": "caveats.csv",
+      "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
+      "contentUrl": "csv/caveats.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "ebfe7aff5bc985039a7e9adb7e228ab13cab43ab6f3df028a58b374231af97b7"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "caveats-parquet",
+      "name": "caveats.parquet",
+      "description": "Parquet columnar export of caveats.",
+      "contentUrl": "parquet/caveats.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "5903021af1bf3eb3536359e5005f55f15a0802ac231edbd1b0603c666210cb8c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "lags-csv",
+      "name": "lags.csv",
+      "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
+      "contentUrl": "csv/lags.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "07e6ac0c056f2923c2feeef625028b2edde4c3a7c2079ea05a0c8116f9aab5f8"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "lags-parquet",
+      "name": "lags.parquet",
+      "description": "Parquet columnar export of lags.",
+      "contentUrl": "parquet/lags.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "f899701569ec005d8b97ffcc2c043b6f99964fda799f0ea7a0847079959ca046"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "lag_summary-csv",
+      "name": "lag_summary.csv",
+      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.",
+      "contentUrl": "csv/lag_summary.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0828f4214d0408555aff7af1e31316cee416cd651dbf35ffb81460ed0a3a571a"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "lag_summary-parquet",
+      "name": "lag_summary.parquet",
+      "description": "Parquet columnar export of lag_summary.",
+      "contentUrl": "parquet/lag_summary.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "3c7c1eda7f85c87caa5795f31aced2f43a3ab4d4e18fbcb32704f1f0dceca5bb"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "prices_annual-csv",
+      "name": "prices_annual.csv",
+      "description": "Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).",
+      "contentUrl": "csv/prices_annual.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "70f5b6ec10aff0a8c178a43e4cabd20e7992586948d49566ec039defea0b5469"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "prices_annual-parquet",
+      "name": "prices_annual.parquet",
+      "description": "Parquet columnar export of prices_annual.",
+      "contentUrl": "parquet/prices_annual.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "524a5a15ae696bf4c4a995ba892b2522a88daeb669678cf535ee0e6261065f7d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "lag_prices-csv",
+      "name": "lag_prices.csv",
+      "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
+      "contentUrl": "csv/lag_prices.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "53eff63627dc51908a7207a0f5c143e1f845a3c8a9e4def73975f6c59463ac44"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "lag_prices-parquet",
+      "name": "lag_prices.parquet",
+      "description": "Parquet columnar export of lag_prices.",
+      "contentUrl": "parquet/lag_prices.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "5e1d3a69611396bc6c892e954c30f3ed3ea6494dff980633765739d14fd716aa"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "findings-csv",
+      "name": "findings.csv",
+      "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
+      "contentUrl": "csv/findings.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "c3b9b00ca13e99a41c171427e0a8372e77b9d22e75174c0c05202792aac6b1ee"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "findings-parquet",
+      "name": "findings.parquet",
+      "description": "Parquet columnar export of findings.",
+      "contentUrl": "parquet/findings.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "56e93ed9fd5498f28a8bf1f7a152c317303a0c7b59165a7c073673ab502c20a6"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "context_country-csv",
+      "name": "context_country.csv",
+      "description": "Strictly separated World Bank income/population cohorts, Gavi transition phases, and Global Fund volume.",
+      "contentUrl": "csv/context_country.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "41501e930f53830b808700bb889fd076343942ab5b4078f1266de0729409435b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "context_country-parquet",
+      "name": "context_country.parquet",
+      "description": "Parquet columnar export of context_country.",
+      "contentUrl": "parquet/context_country.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "daf61a87fa7ef43ef2c4d3fa99837083d0f25e896c52e187a5e189bcea11cba8"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "decisions-csv",
+      "name": "decisions.csv",
+      "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
+      "contentUrl": "csv/decisions.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "6ada557f3d6aecbadf1c6e557fd027e9c4165433461479e815a1a0a39cb4ff56"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "decisions-parquet",
+      "name": "decisions.parquet",
+      "description": "Parquet columnar export of decisions.",
+      "contentUrl": "parquet/decisions.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "4b46fe6e98e7c7e7e790530e6e2fca798ffef4563bfd50e1c337f5335d2fb769"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "products",
+      "name": "products",
+      "description": "Canonical catalog of tracked health products across 4 modalities (vaccines, medicines, diagnostics, biologics).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "products/product_id",
+          "name": "product_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/display_name",
+          "name": "display_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "display_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/entity_granularity",
+          "name": "entity_granularity",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "entity_granularity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/therapeutic_area",
+          "name": "therapeutic_area",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "therapeutic_area"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/specification",
+          "name": "specification",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "specification"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/manufacturer",
+          "name": "manufacturer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "manufacturer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/who_product_ids",
+          "name": "who_product_ids",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "who_product_ids"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/nra_of_record",
+          "name": "nra_of_record",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "nra_of_record"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/approval_route",
+          "name": "approval_route",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "approval_route"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "products/definition",
+          "name": "definition",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "products-parquet"
+            },
+            "extract": {
+              "column": "definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "countries",
+      "name": "countries",
+      "description": "Tracked countries with national regulatory authority metadata and register forensic semantics.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "countries/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/name",
+          "name": "name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/in_vaccine_slice",
+          "name": "in_vaccine_slice",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "in_vaccine_slice"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/in_medicine_slice",
+          "name": "in_medicine_slice",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "in_medicine_slice"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/in_diagnostic_slice",
+          "name": "in_diagnostic_slice",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "in_diagnostic_slice"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/in_biologic_slice",
+          "name": "in_biologic_slice",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "in_biologic_slice"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/regulator",
+          "name": "regulator",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "regulator"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/register_url",
+          "name": "register_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "register_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/register_date_meaning",
+          "name": "register_date_meaning",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "register_date_meaning"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/register_lapsed_dropped",
+          "name": "register_lapsed_dropped",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "register_lapsed_dropped"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/who_name",
+          "name": "who_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "who_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/global_fund_name",
+          "name": "global_fund_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "global_fund_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/unicef_name",
+          "name": "unicef_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "unicef_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "countries/register_notes",
+          "name": "register_notes",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "countries-parquet"
+            },
+            "extract": {
+              "column": "register_notes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sources",
+      "name": "sources",
+      "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sources/source_id",
+          "name": "source_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "source_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/modality_origin",
+          "name": "modality_origin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "modality_origin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/publisher",
+          "name": "publisher",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "publisher"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/title",
+          "name": "title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/url",
+          "name": "url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/retrieved_on",
+          "name": "retrieved_on",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "retrieved_on"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/access_method",
+          "name": "access_method",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "access_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/archived_copy",
+          "name": "archived_copy",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "archived_copy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/archive_status",
+          "name": "archive_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "archive_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sources/sha256",
+          "name": "sha256",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sources-parquet"
+            },
+            "extract": {
+              "column": "sha256"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "milestones",
+      "name": "milestones",
+      "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/product_id",
+          "name": "product_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/milestone_code",
+          "name": "milestone_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "milestone_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/date",
+          "name": "date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/date_precision",
+          "name": "date_precision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "date_precision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/status",
+          "name": "status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/source_id",
+          "name": "source_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "source_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/evidence",
+          "name": "evidence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "evidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/confidence",
+          "name": "confidence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "confidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/role",
+          "name": "role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/m6_scope",
+          "name": "m6_scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "m6_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/regulatory_pathway",
+          "name": "regulatory_pathway",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "regulatory_pathway"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/source_sha256",
+          "name": "source_sha256",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "source_sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "milestones/notes",
+          "name": "notes",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "milestones-parquet"
+            },
+            "extract": {
+              "column": "notes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "caveats",
+      "name": "caveats",
+      "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/product_id",
+          "name": "product_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/milestone_code",
+          "name": "milestone_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "milestone_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/caveat",
+          "name": "caveat",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "caveat"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/segments",
+          "name": "segments",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "segments"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "caveats/reason",
+          "name": "reason",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "caveats-parquet"
+            },
+            "extract": {
+              "column": "reason"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "lags",
+      "name": "lags",
+      "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "lags/product_id",
+          "name": "product_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/role",
+          "name": "role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/m6_scope",
+          "name": "m6_scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "m6_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/segment",
+          "name": "segment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "segment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/kind",
+          "name": "kind",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/from_code",
+          "name": "from_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "from_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/to_code",
+          "name": "to_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "to_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/from_date",
+          "name": "from_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "from_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/from_precision",
+          "name": "from_precision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "from_precision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/to_date",
+          "name": "to_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "to_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/to_precision",
+          "name": "to_precision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "to_precision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/lag_low_months",
+          "name": "lag_low_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "lag_low_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/lag_high_months",
+          "name": "lag_high_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "lag_high_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/status",
+          "name": "status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/bound",
+          "name": "bound",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "bound"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/flags",
+          "name": "flags",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "flags"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/min_confidence",
+          "name": "min_confidence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "min_confidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lags/caveats",
+          "name": "caveats",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lags-parquet"
+            },
+            "extract": {
+              "column": "caveats"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "lag_summary",
+      "name": "lag_summary",
+      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/segment",
+          "name": "segment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "segment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/role",
+          "name": "role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/computed_pairs",
+          "name": "computed_pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "computed_pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/clean_pairs",
+          "name": "clean_pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "clean_pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/median_low_months",
+          "name": "median_low_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "median_low_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/median_high_months",
+          "name": "median_high_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "median_high_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/shortest_low_months",
+          "name": "shortest_low_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "shortest_low_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/longest_high_months",
+          "name": "longest_high_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "longest_high_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/negative_clean",
+          "name": "negative_clean",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "negative_clean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/upper_bound_pairs",
+          "name": "upper_bound_pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "upper_bound_pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/lower_bound_pairs",
+          "name": "lower_bound_pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "lower_bound_pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/unknown_bound_pairs",
+          "name": "unknown_bound_pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "unknown_bound_pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_summary/excluded_pairs",
+          "name": "excluded_pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_summary-parquet"
+            },
+            "extract": {
+              "column": "excluded_pairs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "prices_annual",
+      "name": "prices_annual",
+      "description": "Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/product_id",
+          "name": "product_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/scope",
+          "name": "scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/year",
+          "name": "year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/presentation",
+          "name": "presentation",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "presentation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/unit",
+          "name": "unit",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/currency",
+          "name": "currency",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "currency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/price_low",
+          "name": "price_low",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "price_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/price_high",
+          "name": "price_high",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "price_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/median_price",
+          "name": "median_price",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "median_price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/volume_weighted_price",
+          "name": "volume_weighted_price",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "volume_weighted_price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/transactions",
+          "name": "transactions",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "transactions"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/flagged",
+          "name": "flagged",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "flagged"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/supplier_or_segment",
+          "name": "supplier_or_segment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "supplier_or_segment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/source",
+          "name": "source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prices_annual/basis",
+          "name": "basis",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prices_annual-parquet"
+            },
+            "extract": {
+              "column": "basis"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "lag_prices",
+      "name": "lag_prices",
+      "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/product_id",
+          "name": "product_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "product_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/role",
+          "name": "role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/headline_lag_segment",
+          "name": "headline_lag_segment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "headline_lag_segment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/headline_lag_low_months",
+          "name": "headline_lag_low_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "headline_lag_low_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/headline_lag_high_months",
+          "name": "headline_lag_high_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "headline_lag_high_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/headline_lag_status",
+          "name": "headline_lag_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "headline_lag_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/headline_lag_bound",
+          "name": "headline_lag_bound",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "headline_lag_bound"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/first_delivery_date",
+          "name": "first_delivery_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "first_delivery_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/first_delivery_currency",
+          "name": "first_delivery_currency",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "first_delivery_currency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/first_delivery_price_low",
+          "name": "first_delivery_price_low",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "first_delivery_price_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/first_delivery_price_high",
+          "name": "first_delivery_price_high",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "first_delivery_price_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/unit",
+          "name": "unit",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/latest_year",
+          "name": "latest_year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "latest_year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/latest_currency",
+          "name": "latest_currency",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "latest_currency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/latest_price_low",
+          "name": "latest_price_low",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "latest_price_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/latest_price_high",
+          "name": "latest_price_high",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "latest_price_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/cost_per_person_first_usd",
+          "name": "cost_per_person_first_usd",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "cost_per_person_first_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/cost_per_person_latest_usd",
+          "name": "cost_per_person_latest_usd",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "cost_per_person_latest_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/cost_per_person_basis",
+          "name": "cost_per_person_basis",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "cost_per_person_basis"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "lag_prices/price_note",
+          "name": "price_note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "lag_prices-parquet"
+            },
+            "extract": {
+              "column": "price_note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "findings",
+      "name": "findings",
+      "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "findings/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/figure",
+          "name": "figure",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "figure"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/group",
+          "name": "group",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/pairs",
+          "name": "pairs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/median_low_months",
+          "name": "median_low_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "median_low_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/median_high_months",
+          "name": "median_high_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "median_high_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/shortest_months",
+          "name": "shortest_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "shortest_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/longest_months",
+          "name": "longest_months",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "longest_months"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/median_share_low",
+          "name": "median_share_low",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "median_share_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/median_share_high",
+          "name": "median_share_high",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "median_share_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/smallest_share",
+          "name": "smallest_share",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "smallest_share"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/largest_share",
+          "name": "largest_share",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "largest_share"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/bounded_or_excluded",
+          "name": "bounded_or_excluded",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "bounded_or_excluded"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/waiting",
+          "name": "waiting",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "waiting"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/which",
+          "name": "which",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "which"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "findings/note",
+          "name": "note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "findings-parquet"
+            },
+            "extract": {
+              "column": "note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "context_country",
+      "name": "context_country",
+      "description": "Strictly separated World Bank income/population cohorts, Gavi transition phases, and Global Fund volume.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/iso3",
+          "name": "iso3",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "iso3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/country_name",
+          "name": "country_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "country_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/world_bank_income_group",
+          "name": "world_bank_income_group",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "world_bank_income_group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/gni_per_capita_usd",
+          "name": "gni_per_capita_usd",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "gni_per_capita_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/gni_year",
+          "name": "gni_year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "gni_year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/population_total",
+          "name": "population_total",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "population_total"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/population_0_14",
+          "name": "population_0_14",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "population_0_14"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/population_year",
+          "name": "population_year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "population_year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/gavi_eligible",
+          "name": "gavi_eligible",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "gavi_eligible"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/gavi_transition_phase",
+          "name": "gavi_transition_phase",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "gavi_transition_phase"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/global_fund_tracked_deliveries",
+          "name": "global_fund_tracked_deliveries",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "global_fund_tracked_deliveries"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/who_region",
+          "name": "who_region",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "who_region"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "context_country/context_sources",
+          "name": "context_sources",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "context_country-parquet"
+            },
+            "extract": {
+              "column": "context_sources"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "decisions",
+      "name": "decisions",
+      "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/decision_id",
+          "name": "decision_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "decision_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/date",
+          "name": "date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/status",
+          "name": "status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/tier",
+          "name": "tier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/decided_by",
+          "name": "decided_by",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "decided_by"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/scope",
+          "name": "scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/title",
+          "name": "title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/rule",
+          "name": "rule",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "rule"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "decisions/rationale",
+          "name": "rationale",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "decisions-parquet"
+            },
+            "extract": {
+              "column": "rationale"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

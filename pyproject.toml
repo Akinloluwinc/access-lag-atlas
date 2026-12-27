@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lag-atlas"
+version = "1.2.0"
+description = "AI-native, byte-provenance-verified global health Access Lag Atlas engine, SDK, and anti-hallucination MCP/REST server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = [
+    "global-health",
+    "access-lag",
+    "vaccines",
+    "essential-medicines",
+    "diagnostics",
+    "biologics",
+    "mcp",
+    "who-prequalification",
+    "regulatory-science",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+# Core engine, SDK, CLI, SQLite query engine, MCP server, and REST server are 100% pure Python stdlib.
+dependencies = []
+
+[project.optional-dependencies]
+analytics = ["duckdb>=1.0.0"]
+extract = ["pdfplumber>=0.11.0", "openpyxl>=3.1.0", "pypdf>=5.0.0"]
+notebooks = ["duckdb>=1.0.0", "jupyter>=1.0.0"]
+
+[project.urls]
+Homepage = "https://accesslagatlas.org"
+Repository = "https://github.com/Akinloluwinc/access-lag-atlas"
+Documentation = "https://github.com/Akinloluwinc/access-lag-atlas/blob/main/METHODOLOGY.md"
+
+[project.scripts]
+lag-atlas = "atlas.__main__:main"
+lag-atlas-mcp = "atlas.mcp_server:run_stdio_cli"
+
+[tool.setuptools.packages.find]
+include = ["atlas*"]

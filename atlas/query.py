@@ -1,0 +1,916 @@
+"""Epistemic query engine and Python SDK (`AtlasClient`) for Access Lag Atlas.
+
+Zero-dependency pure-stdlib engine over dist/atlas.sqlite. Powers the MCP server,
+REST API, evaluation benchmark, and Python researcher SDK.
+
+Every analytical response returns an Anti-Hallucination Epistemic Envelope:
+  - Clean unbounded summary statistics NEVER silently pool bounded/excluded lags
+  - Interval uncertainty [lag_low_months, lag_high_months] preserved everywhere
+  - Explicit counts of excluded/bounded/open rows + small-n & mixed-m6_scope warnings
+  - Byte-level SHA-256 provenance and pinned version citations
+"""
+from __future__ import annotations
+
+import collections
+import datetime as dt
+import pathlib
+import re
+import sqlite3
+import statistics
+from typing import Any
+
+from atlas import CANONICAL_URL, DATA_LICENSE, DATASET_VERSION, DIST, REPO_URL
+
+EPISTEMIC_NOTICE = (
+    "Clean medians use ONLY computed lags with no bound (bound == ''). "
+    "Dates preserve source precision (day/month/year) as [low, high] month intervals; "
+    "bounded, excluded, and open lags are counted separately and never silently pooled."
+)
+
+
+def _median_round(vals: list[float]) -> float | None:
+    return round(statistics.median(vals), 1) if vals else None
+
+
+def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
+    computed = [r for r in rows if r["status"] == "computed"]
+    clean = [r for r in computed if not (r.get("bound") or "")]
+    bounded = [r for r in computed if (r.get("bound") or "")]
+    open_rows = [r for r in rows if r["status"] == "open"]
+    missing_rows = [r for r in rows if r["status"].startswith("missing_")]
+    other_brand = [r for r in rows if r["status"] == "excluded_other_brand"]
+
+    bound_counts = dict(collections.Counter(r["bound"] for r in bounded))
+    scope_counts = dict(collections.Counter(r["m6_scope"] for r in computed if r.get("m6_scope")))
+    neg_clean = [r for r in clean if "negative" in (r.get("flags") or "")]
+
+    lows = [float(r["lag_low_months"]) for r in clean if r["lag_low_months"] is not None]
+    highs = [float(r["lag_high_months"]) for r in clean if r["lag_high_months"] is not None]
+
+    warnings: list[str] = []
+    if len(clean) == 0 and len(bounded) > 0:
+        warnings.append(
+            f"All {len(bounded)} computed lag(s) carry a bound or exclusion caveat "
+            f"({bound_counts}); no clean unbounded median exists."
+        )
+    elif 0 < len(clean) < 5:
+        warnings.append(f"Small sample size: clean median rests on only n={len(clean)} unbounded pair(s).")
+    if len(bounded) > 0:
+        warnings.append(
+            f"{len(bounded)} bounded/excluded computed row(s) ({bound_counts}) are excluded from the clean median."
+        )
+    if len(open_rows) > 0:
+        warnings.append(
+            f"{len(open_rows)} pair(s) have open lags (vaccine type not yet introduced through latest WHO data)."
+        )
+    if len(scope_counts) > 1:
+        warnings.append(
+            f"Results span multiple m6_scope categories ({scope_counts}); filter by m6_scope for strict apples-to-apples comparison."
+        )
+    if neg_clean:
+        warnings.append(
+            f"{len(neg_clean)} clean lag(s) are negative (real system findings such as pre-PQ rollout or pre-registration delivery)."
+        )
+
+    summary = {
+        "total_rows_matched": len(rows),
+        "computed_pairs": len(computed),
+        "clean_pairs": len(clean),
+        "median_low_months": _median_round(lows),
+        "median_high_months": _median_round(highs),
+        "shortest_low_months": min(lows) if lows else None,
+        "longest_high_months": max(highs) if highs else None,
+        "negative_clean_count": len(neg_clean),
+        "bounded_or_excluded_count": len(bounded),
+        "bound_breakdown": bound_counts,
+        "open_count": len(open_rows),
+        "missing_count": len(missing_rows),
+        "excluded_other_brand_count": len(other_brand),
+        "m6_scope_breakdown": scope_counts,
+    }
+    return summary, warnings
+
+
+class AtlasClient:
+    """Read-only epistemic client for querying Access Lag Atlas."""
+
+    def __init__(self, db_path: pathlib.Path | str | None = None) -> None:
+        self.db_path = pathlib.Path(db_path) if db_path else (DIST / "atlas.sqlite")
+        if not self.db_path.exists():
+            raise FileNotFoundError(
+                f"Compiled database not found at {self.db_path}. Run `python3 -m atlas compile` first."
+            )
+
+    def close(self) -> None:
+        """No persistent connection is held open; provided for API symmetry."""
+        return None
+
+    def __enter__(self) -> AtlasClient:
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def list_products(self, modality: str | None = None) -> dict[str, Any]:
+        if modality:
+            rows = self._fetchall(
+                "SELECT * FROM products WHERE modality = ? ORDER BY modality, product_id",
+                (modality,),
+            )
+        else:
+            rows = self._fetchall("SELECT * FROM products ORDER BY modality, product_id")
+        return self._envelope(
+            {"tool": "list_products", "modality": modality},
+            {"count": len(rows), "products": rows},
+            cite_context=f"products(modality={modality})",
+        )
+
+    def list_countries(self) -> dict[str, Any]:
+        rows = self._fetchall(
+            """
+            SELECT c.*, ctx.world_bank_income_group, ctx.gni_per_capita_usd,
+                   ctx.population_total, ctx.population_0_14,
+                   ctx.gavi_eligible, ctx.gavi_transition_phase,
+                   ctx.global_fund_tracked_deliveries, ctx.who_region
+            FROM countries c
+            LEFT JOIN context_country ctx ON ctx.iso3 = c.iso3
+            ORDER BY c.iso3
+            """
+        )
+        return self._envelope(
+            {"tool": "list_countries"},
+            {"count": len(rows), "countries": rows},
+            cite_context="countries",
+        )
+
+    def list_findings(
+        self,
+        modality: str | None = None,
+        figure: str | None = None,
+    ) -> dict[str, Any]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if modality:
+            clauses.append("modality = ?")
+            params.append(modality)
+        if figure:
+            clauses.append("figure = ?")
+            params.append(figure)
+        where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+        rows = self._fetchall(
+            f'SELECT * FROM findings {where} ORDER BY modality, figure, "group"',
+            tuple(params),
+        )
+        return self._envelope(
+            {"tool": "list_findings", "modality": modality, "figure": figure},
+            {"count": len(rows), "findings": rows},
+            cite_context=f"findings(modality={modality}, figure={figure})",
+        )
+
+    def _connect(self) -> sqlite3.Connection:
+        uri = f"file:{self.db_path.as_posix()}?mode=ro"
+        conn = sqlite3.connect(uri, uri=True)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    def _fetchall(self, sql: str, params: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            return [dict(r) for r in conn.execute(sql, params).fetchall()]
+
+    def _fetchone(self, sql: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(sql, params).fetchone()
+            return dict(row) if row is not None else None
+
+    def format_citation(self, style: str = "all", context: str | None = None) -> dict[str, Any]:
+        today_str = dt.date.today().isoformat()
+        year = today_str[:4]
+        ctx_suffix = f" [Query: {context}]" if context else ""
+        cites = {
+            "dataset_version": DATASET_VERSION,
+            "license": DATA_LICENSE,
+            "accessed": today_str,
+            "inline": f"Access Lag Atlas ({DATASET_VERSION}){ctx_suffix}",
+            "apa": (
+                f"Access Lag Atlas Contributors. ({year}). Access Lag Atlas (Version {DATASET_VERSION}) "
+                f"[Data set]. {CANONICAL_URL} (Repository: {REPO_URL}; License: {DATA_LICENSE})."
+            ),
+            "lancet_nature": (
+                f"Access Lag Atlas, version {DATASET_VERSION} ({year}; {CANONICAL_URL}; accessed {today_str})."
+            ),
+            "investment_memo_footnote": (
+                f"Source: Access Lag Atlas {DATASET_VERSION} ({DATA_LICENSE}, {REPO_URL}){ctx_suffix}. "
+                f"Clean medians exclude bounded/excluded milestones; intervals preserve source precision."
+            ),
+            "bibtex": (
+                f"@dataset{{access_lag_atlas_{DATASET_VERSION.replace('.', '_').replace('-', '_')},\n"
+                f"  title     = {{Access Lag Atlas}},\n"
+                f"  author    = {{Access Lag Atlas Contributors}},\n"
+                f"  version   = {{{DATASET_VERSION}}},\n"
+                f"  year      = {{{year}}},\n"
+                f"  url       = {{{CANONICAL_URL}}},\n"
+                f"  note      = {{Repository: {REPO_URL}; License: {DATA_LICENSE}}}\n"
+                f"}}"
+            ),
+        }
+        if style != "all" and style in cites:
+            return {
+                "dataset_version": DATASET_VERSION,
+                "style": style,
+                "citation": cites[style],
+            }
+        return cites
+
+    def _envelope(
+        self,
+        query: dict[str, Any],
+        payload: dict[str, Any],
+        warnings: list[str] | None = None,
+        cite_context: str | None = None,
+    ) -> dict[str, Any]:
+        return {
+            "dataset_version": DATASET_VERSION,
+            "license": DATA_LICENSE,
+            "epistemic_notice": EPISTEMIC_NOTICE,
+            "warnings": warnings or [],
+            "query": query,
+            **payload,
+            "citation": self.format_citation("all", context=cite_context),
+        }
+
+    # ------------------------------------------------------------------
+    # Tool 1: get_methodology
+    # ------------------------------------------------------------------
+    def get_methodology(self, topic: str | None = None) -> dict[str, Any]:
+        decisions = self._fetchall("SELECT * FROM decisions ORDER BY date, decision_id")
+        if topic:
+            t = topic.lower()
+            decisions = [
+                d for d in decisions
+                if t in (d["scope"] + " " + d["title"] + " " + d["rule"]).lower()
+            ]
+        sections = {
+            "milestones": {
+                "M1": "First stringent regulatory approval (FDA/EMA/FAMHP), WHO NRA of record (CDSCO India), or WHO global endorsement/PQ where no stringent approval existed at introduction; indication-specific for HIV PrEP injectables.",
+                "M2": "Earliest WHO prequalification effective date (vaccines, IVD diagnostics, biotherapeutics) or earlier of WHO PQ and FDA tentative approval (medicines); not_applicable where adopted via WHO policy endorsement before PQ listing (xpert_mtb_rif).",
+                "M3": "First national regulatory registration (or special/emergency authorisation) across national medicine/IVD registers or WHO CRP. Renewal dates are NEVER written as M3.",
+                "M4": "Gavi funding decision paying for first doses (vaccines; not_applicable if donated) or first Global Fund purchase order (medicines & diagnostics, always upper_bound; not_applicable for biologics).",
+                "M5": "First doses/units delivered in country (demo/pilot/campaign/programme; trials excluded). Global Fund medicine & diagnostic deliveries carry upper_bound; not_applicable for biologics.",
+                "M6": "First country rollout/use (including WHO TB lab_xpert operational sites for diagnostics), explicitly tagged by m6_scope.",
+            },
+            "m6_scope_vocabulary": {
+                "national_programme": "Routine national rollout, national switch/addition, national TB programme patient starts, or WHO TB lab_xpert diagnostic rollout.",
+                "ministry_pilot": "Sub-national pilot or early-adopter sites run with the Ministry of Health / national programme.",
+                "policy_adoption": "National treatment guideline/policy adoption year (WHO WMR), where clinic use may follow later.",
+                "clinic_network_sample": "Earliest use observed in research-network clinics (IeDEA), low confidence with upper_bound.",
+            },
+            "regulatory_pathway_vocabulary": {
+                "national_standard": "Routine marketing authorisation in national register or NRA announcement.",
+                "who_crp": "WHO Collaborative Registration Procedure (upper_bound unless national register confirms no earlier registration).",
+                "special_or_emergency_auth": "Conditional, pilot, or emergency authorisation (e.g., MVIP or Ghana R21 conditional approval).",
+                "regional_joint_review": "Regional harmonization pathway (AMA, EAC, ZAZIBONA, ECOWAS).",
+                "secondary_unverified": "Secondary literature without primary NRA record (low confidence, excluded from clean figures).",
+            },
+            "bound_algebra": {
+                "rule": "exclude -> excluded; upper_bound on both A and B -> unknown_bound; upper_bound on B only -> upper_bound (at most); upper_bound on A only -> lower_bound (at least); neither -> clean ('').",
+                "interval_formula": "lag_low = round((b0 - a1).days / 30.4375, 1); lag_high = round((b1 - a0).days / 30.4375, 1).",
+                "quoting_rule": "Headline medians MUST use only clean (bound == '') rows; always report intervals and bounded/excluded counts.",
+            },
+            "price_rules": {
+                "medicines_and_diagnostics": "Global Fund PQR unit price = pack_price_usd / units_per_pack (per tablet/vial/cartridge/test), grouped by delivery year; >4x or <0.25x yearly worldwide median (n>=5) flagged far_from_typical and excluded from stats.",
+                "vaccines": "UNICEF Supply Division Gavi FCA price per dose in original currency (USD/EUR, unconverted); forecast years excluded; donated first doses unpriced.",
+                "biologics": "No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.",
+            },
+        }
+        return self._envelope(
+            {"tool": "get_methodology", "topic": topic},
+            {
+                "methodology": sections,
+                "ratified_decisions": [d for d in decisions if d["status"] == "ratified"],
+                "proposed_decisions": [d for d in decisions if d["status"] == "proposed"],
+            },
+            cite_context="Methodology & ADRs",
+        )
+
+    # ------------------------------------------------------------------
+    # Tool 2: query_lags
+    # ------------------------------------------------------------------
+    def query_lags(
+        self,
+        product_id: str | None = None,
+        iso3: str | None = None,
+        modality: str | None = None,
+        segment: str | None = None,
+        role: str | None = None,
+        m6_scope: str | None = None,
+        therapeutic_area: str | None = None,
+        gavi_transition_phase: str | None = None,
+        include_bounded: bool = False,
+        include_open: bool = False,
+        include_rows: bool = True,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if product_id:
+            clauses.append("l.product_id = ?")
+            params.append(product_id)
+        if iso3:
+            clauses.append("l.iso3 = ?")
+            params.append(iso3.upper())
+        if modality:
+            clauses.append("l.modality = ?")
+            params.append(modality)
+        if segment:
+            clauses.append("l.segment = ?")
+            params.append(segment)
+        if role:
+            clauses.append("l.role = ?")
+            params.append(role)
+        if m6_scope:
+            clauses.append("l.m6_scope = ?")
+            params.append(m6_scope)
+        if therapeutic_area:
+            clauses.append("LOWER(p.therapeutic_area) = LOWER(?)")
+            params.append(therapeutic_area)
+        if gavi_transition_phase:
+            clauses.append("ctx.gavi_transition_phase = ?")
+            params.append(gavi_transition_phase)
+
+        where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+        sql = f"""
+            SELECT l.*, p.display_name, p.therapeutic_area, c.name AS country_name,
+                   ctx.world_bank_income_group, ctx.gavi_transition_phase
+            FROM lags l
+            JOIN products p ON p.product_id = l.product_id
+            JOIN countries c ON c.iso3 = l.iso3
+            LEFT JOIN context_country ctx ON ctx.iso3 = l.iso3
+            {where}
+            ORDER BY l.modality, l.product_id, l.iso3, l.segment
+        """
+        all_rows = self._fetchall(sql, tuple(params))
+        summary, warnings = _summarize_lags(all_rows)
+        if role == "first_introduction":
+            # Waiting pairs carry role 'not_introduced', so the role filter hides them.
+            kept = [(c, v) for c, v in zip(clauses, params) if c not in ("l.role = ?", "l.m6_scope = ?")]
+            open_where = " AND ".join(["l.role = 'not_introduced'", "l.status = 'open'", *(c for c, _ in kept)])
+            summary["not_introduced_count"] = self._fetchone(
+                f"""
+                SELECT COUNT(DISTINCT l.product_id || '|' || l.iso3) AS n
+                FROM lags l
+                JOIN products p ON p.product_id = l.product_id
+                LEFT JOIN context_country ctx ON ctx.iso3 = l.iso3
+                WHERE {open_where}
+                """,
+                tuple(v for _, v in kept),
+            )["n"]
+            if summary["not_introduced_count"]:
+                warnings.append(
+                    f"{summary['not_introduced_count']} product-country pair(s) have not introduced the vaccine type yet; "
+                    "the median covers completed introductions only and understates the typical wait."
+                )
+
+        # Filter returned row list according to include_bounded / include_open while ALWAYS keeping full summary counts
+        filtered: list[dict[str, Any]] = []
+        for r in all_rows:
+            st = r["status"]
+            bd = r.get("bound") or ""
+            if st == "computed" and not bd:
+                keep = True
+            elif st == "computed" and bd:
+                keep = include_bounded
+            elif st == "open":
+                keep = include_open
+            else:
+                keep = False
+            if keep:
+                item = dict(r)
+                item["interval_months"] = [r["lag_low_months"], r["lag_high_months"]]
+                filtered.append(item)
+
+        returned = filtered[:limit] if include_rows else []
+        truncated = include_rows and len(filtered) > limit
+        if truncated:
+            warnings.append(f"Row list truncated to limit={limit} of {len(filtered)} matching display rows (summary reflects all rows).")
+
+        return self._envelope(
+            {
+                "tool": "query_lags",
+                "product_id": product_id,
+                "iso3": iso3,
+                "modality": modality,
+                "segment": segment,
+                "role": role,
+                "m6_scope": m6_scope,
+                "therapeutic_area": therapeutic_area,
+                "gavi_transition_phase": gavi_transition_phase,
+                "include_bounded": include_bounded,
+                "include_open": include_open,
+                "include_rows": include_rows,
+            },
+            {
+                "summary": summary,
+                "returned_rows": len(returned),
+                "truncated": truncated,
+                "results": returned,
+            },
+            warnings=warnings,
+            cite_context=f"lags(modality={modality}, product={product_id}, iso3={iso3}, segment={segment})",
+        )
+
+    # ------------------------------------------------------------------
+    # Tool 3: get_bottleneck_breakdown
+    # ------------------------------------------------------------------
+    def get_bottleneck_breakdown(
+        self,
+        modality: str | None = None,
+        group_by: str = "segment",
+        product_id: str | None = None,
+        iso3: str | None = None,
+        role: str | None = None,
+        m6_scope: str | None = None,
+    ) -> dict[str, Any]:
+        warnings: list[str] = []
+
+        if group_by == "regulatory_pathway":
+            clauses = ["m.milestone_code = 'M3'", "m.status = 'found'"]
+            params: list[Any] = []
+            if modality:
+                clauses.append("m.modality = ?")
+                params.append(modality)
+            if product_id:
+                clauses.append("m.product_id = ?")
+                params.append(product_id)
+            if iso3:
+                clauses.append("m.iso3 = ?")
+                params.append(iso3.upper())
+            rows = self._fetchall(
+                f"""
+                SELECT m.modality, m.regulatory_pathway, m.product_id, m.iso3,
+                       lb.lag_low_months AS pq_to_reg_low, lb.lag_high_months AS pq_to_reg_high, lb.bound AS pq_to_reg_bound, lb.status AS pq_to_reg_status,
+                       la.lag_low_months AS app_to_reg_low, la.lag_high_months AS app_to_reg_high, la.bound AS app_to_reg_bound, la.status AS app_to_reg_status
+                FROM milestones m
+                LEFT JOIN lags lb ON lb.product_id = m.product_id AND lb.iso3 = m.iso3 AND lb.segment = 'B'
+                LEFT JOIN lags la ON la.product_id = m.product_id AND la.iso3 = m.iso3 AND la.segment = 'approval_to_registration'
+                WHERE {' AND '.join(clauses)}
+                """,
+                tuple(params),
+            )
+            groups: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+            for r in rows:
+                groups[(r["modality"], r["regulatory_pathway"])].append(r)
+            breakdown = []
+            for (mod, path), grp in sorted(groups.items()):
+                clean_b = [r for r in grp if r["pq_to_reg_status"] == "computed" and not (r["pq_to_reg_bound"] or "")]
+                ub_b = [r for r in grp if r["pq_to_reg_status"] == "computed" and r["pq_to_reg_bound"] == "upper_bound"]
+                clean_a = [r for r in grp if r["app_to_reg_status"] == "computed" and not (r["app_to_reg_bound"] or "")]
+                ub_a = [r for r in grp if r["app_to_reg_status"] == "computed" and r["app_to_reg_bound"] == "upper_bound"]
+                breakdown.append({
+                    "modality": mod,
+                    "regulatory_pathway": path,
+                    "found_registrations": len(grp),
+                    "pq_to_reg_clean_pairs": len(clean_b),
+                    "pq_to_reg_clean_median_low": _median_round([r["pq_to_reg_low"] for r in clean_b]),
+                    "pq_to_reg_clean_median_high": _median_round([r["pq_to_reg_high"] for r in clean_b]),
+                    "pq_to_reg_upper_bound_pairs": len(ub_b),
+                    "pq_to_reg_upper_bound_median_low": _median_round([r["pq_to_reg_low"] for r in ub_b]),
+                    "approval_to_reg_clean_pairs": len(clean_a),
+                    "approval_to_reg_clean_median_low": _median_round([r["app_to_reg_low"] for r in clean_a]),
+                    "approval_to_reg_upper_bound_pairs": len(ub_a),
+                    "approval_to_reg_upper_bound_median_low": _median_round([r["app_to_reg_low"] for r in ub_a]),
+                })
+            warnings.append(
+                "WHO CRP registrations carry upper_bound caveats because an earlier non-CRP registration cannot be excluded; "
+                "upper-bound medians are reported separately from clean medians."
+            )
+            return self._envelope(
+                {"tool": "get_bottleneck_breakdown", "modality": modality, "group_by": group_by},
+                {"breakdown": breakdown},
+                warnings=warnings,
+                cite_context=f"bottleneck(group_by=regulatory_pathway, modality={modality})",
+            )
+
+        clauses = []
+        params = []
+        if modality:
+            clauses.append("l.modality = ?")
+            params.append(modality)
+        if product_id:
+            clauses.append("l.product_id = ?")
+            params.append(product_id)
+        if iso3:
+            clauses.append("l.iso3 = ?")
+            params.append(iso3.upper())
+        if role:
+            clauses.append("l.role = ?")
+            params.append(role)
+        elif modality == "vaccine" and group_by in ("segment", "cohort"):
+            clauses.append("l.role = 'first_introduction'")
+            warnings.append("Defaulted vaccine bottleneck filter to role='first_introduction' (pass role=None or explicit role to include switches/additions).")
+        if m6_scope:
+            clauses.append("l.m6_scope = ?")
+            params.append(m6_scope)
+
+        where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+        rows = self._fetchall(
+            f"""
+            SELECT l.*, p.display_name, p.therapeutic_area, c.name AS country_name,
+                   m1.date AS m1_date
+            FROM lags l
+            JOIN products p ON p.product_id = l.product_id
+            JOIN countries c ON c.iso3 = l.iso3
+            LEFT JOIN milestones m1 ON m1.product_id = l.product_id AND m1.iso3 = '' AND m1.milestone_code = 'M1'
+            {where}
+            """,
+            tuple(params),
+        )
+
+        # Group according to group_by
+        key_fn = {
+            "segment": lambda r: (r["modality"], r["segment"]),
+            "product": lambda r: (r["modality"], f"{r['product_id']} ({r['display_name']})"),
+            "country": lambda r: (r["modality"], f"{r['iso3']} ({r['country_name']})"),
+            "cohort": lambda r: (r["modality"], (r["m1_date"] or "unknown")[:4]),
+            "m6_scope": lambda r: (r["modality"], r["m6_scope"] or "not_m6_segment"),
+        }.get(group_by)
+        if key_fn is None:
+            raise ValueError(f"Unsupported group_by={group_by!r}. Use segment, product, country, cohort, m6_scope, or regulatory_pathway.")
+
+        # When grouping by product/country/cohort/m6_scope, anchor to Total (M1->M6) unless segment is group_by
+        if group_by == "segment":
+            target_rows = rows
+        elif group_by == "m6_scope":
+            target_rows = [r for r in rows if r["segment"] == "Total" and (r.get("m6_scope") or "")]
+        else:
+            target_rows = [r for r in rows if r["segment"] == "Total"]
+        grouped: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+        for r in target_rows:
+            grouped[key_fn(r)].append(r)
+
+        # Compute share of Total lag after WHO PQ (1 - A/Total) per modality
+        pair_segs: dict[tuple[str, str, str], dict[str, dict[str, Any]]] = collections.defaultdict(dict)
+        for r in rows:
+            pair_segs[(r["modality"], r["product_id"], r["iso3"])][r["segment"]] = r
+        post_pq_shares: dict[str, dict[str, Any]] = {}
+        for mod in ("vaccine", "medicine", "diagnostic", "biologic"):
+            s_lo, s_hi = [], []
+            for (m, _, _), segs in pair_segs.items():
+                if m != mod:
+                    continue
+                t, a = segs.get("Total"), segs.get("A")
+                if (
+                    t and a and t["status"] == "computed" and a["status"] == "computed"
+                    and not (t["bound"] or "") and not (a["bound"] or "")
+                    and t["lag_low_months"] and t["lag_low_months"] > 0
+                    and t["lag_high_months"] and t["lag_high_months"] > 0
+                ):
+                    s_lo.append(1.0 - float(a["lag_high_months"]) / float(t["lag_low_months"]))
+                    s_hi.append(1.0 - float(a["lag_low_months"]) / float(t["lag_high_months"]))
+            if s_lo:
+                post_pq_shares[mod] = {
+                    "pairs": len(s_lo),
+                    "median_share_after_pq_low": round(statistics.median(s_lo), 2),
+                    "median_share_after_pq_high": round(statistics.median(s_hi), 2),
+                }
+
+        breakdown = []
+        for (mod, grp_label), grp_rows in sorted(grouped.items()):
+            s, _ = _summarize_lags(grp_rows)
+            breakdown.append({
+                "modality": mod,
+                "group": grp_label,
+                "clean_pairs": s["clean_pairs"],
+                "small_n_warning": 0 < s["clean_pairs"] < 5,
+                "median_low_months": s["median_low_months"],
+                "median_high_months": s["median_high_months"],
+                "shortest_low_months": s["shortest_low_months"],
+                "longest_high_months": s["longest_high_months"],
+                "negative_clean_count": s["negative_clean_count"],
+                "bounded_or_excluded_count": s["bounded_or_excluded_count"],
+                "bound_breakdown": s["bound_breakdown"],
+                "open_count": s["open_count"],
+            })
+
+        return self._envelope(
+            {
+                "tool": "get_bottleneck_breakdown",
+                "modality": modality,
+                "group_by": group_by,
+                "product_id": product_id,
+                "iso3": iso3,
+                "role": role,
+                "m6_scope": m6_scope,
+            },
+            {
+                "share_of_total_after_pq": post_pq_shares,
+                "breakdown": breakdown,
+            },
+            warnings=warnings,
+            cite_context=f"bottleneck(group_by={group_by}, modality={modality})",
+        )
+
+    # ------------------------------------------------------------------
+    # Tool 4: get_product_dossier
+    # ------------------------------------------------------------------
+    def get_product_dossier(self, product_id: str) -> dict[str, Any]:
+        product = self._fetchone("SELECT * FROM products WHERE product_id = ?", (product_id,))
+        if product is None:
+            known = [r["product_id"] for r in self._fetchall("SELECT product_id FROM products ORDER BY product_id")]
+            raise KeyError(f"Unknown product_id {product_id!r}. Valid IDs: {known}")
+
+        global_ms = self._fetchall(
+            """
+            SELECT * FROM v_milestone_provenance
+            WHERE product_id = ? AND iso3 = ''
+            ORDER BY milestone_code
+            """,
+            (product_id,),
+        )
+        country_ms = self._fetchall(
+            """
+            SELECT * FROM milestones
+            WHERE product_id = ? AND iso3 != ''
+            ORDER BY iso3, milestone_code
+            """,
+            (product_id,),
+        )
+        total_lags = self._fetchall(
+            """
+            SELECT l.*, c.name AS country_name
+            FROM lags l JOIN countries c ON c.iso3 = l.iso3
+            WHERE l.product_id = ? AND l.segment = 'Total'
+            ORDER BY l.iso3
+            """,
+            (product_id,),
+        )
+        prices = self._fetchall(
+            "SELECT * FROM lag_prices WHERE product_id = ? ORDER BY iso3",
+            (product_id,),
+        )
+        annual_prices = self._fetchall(
+            "SELECT * FROM prices_annual WHERE product_id = ? AND scope != 'global_fund_country' ORDER BY year, presentation",
+            (product_id,),
+        )
+
+        summary, warnings = _summarize_lags(total_lags)
+        by_country: dict[str, dict[str, Any]] = {}
+        for m in country_ms:
+            entry = by_country.setdefault(m["iso3"], {"iso3": m["iso3"], "role": m["role"], "milestones": {}})
+            entry["milestones"][m["milestone_code"]] = {
+                "date": m["date"],
+                "date_precision": m["date_precision"],
+                "status": m["status"],
+                "confidence": m["confidence"],
+                "m6_scope": m["m6_scope"],
+                "regulatory_pathway": m["regulatory_pathway"],
+                "source_id": m["source_id"],
+            }
+        lag_by_iso = {r["iso3"]: r for r in total_lags}
+        price_by_iso = {r["iso3"]: r for r in prices}
+        timeline = []
+        for iso, entry in sorted(by_country.items()):
+            lg = lag_by_iso.get(iso, {})
+            pr = price_by_iso.get(iso, {})
+            timeline.append({
+                "iso3": iso,
+                "country_name": lg.get("country_name", ""),
+                "role": entry["role"],
+                "milestones": entry["milestones"],
+                "total_lag": {
+                    "interval_months": [lg.get("lag_low_months"), lg.get("lag_high_months")],
+                    "status": lg.get("status", ""),
+                    "bound": lg.get("bound", ""),
+                    "caveats": lg.get("caveats", ""),
+                },
+                "pricing": {
+                    "first_delivery_price_low": pr.get("first_delivery_price_low"),
+                    "first_delivery_price_high": pr.get("first_delivery_price_high"),
+                    "first_delivery_currency": pr.get("first_delivery_currency", ""),
+                    "latest_year": pr.get("latest_year"),
+                    "latest_price_low": pr.get("latest_price_low"),
+                    "latest_price_high": pr.get("latest_price_high"),
+                    "latest_currency": pr.get("latest_currency", ""),
+                    "cost_per_person_first_usd": pr.get("cost_per_person_first_usd"),
+                    "cost_per_person_latest_usd": pr.get("cost_per_person_latest_usd"),
+                },
+            })
+
+        return self._envelope(
+            {"tool": "get_product_dossier", "product_id": product_id},
+            {
+                "product": product,
+                "global_milestones": global_ms,
+                "total_lag_summary": summary,
+                "country_timelines": timeline,
+                "reference_annual_prices": annual_prices,
+            },
+            warnings=warnings,
+            cite_context=f"product_dossier({product_id})",
+        )
+
+    # ------------------------------------------------------------------
+    # Tool 5: get_country_dossier
+    # ------------------------------------------------------------------
+    def get_country_dossier(self, iso3: str) -> dict[str, Any]:
+        iso = iso3.upper()
+        country = self._fetchone("SELECT * FROM countries WHERE iso3 = ?", (iso,))
+        if country is None:
+            known = [r["iso3"] for r in self._fetchall("SELECT iso3 FROM countries ORDER BY iso3")]
+            raise KeyError(f"Unknown iso3 {iso!r}. Valid ISO3 codes: {known}")
+        context = self._fetchone("SELECT * FROM context_country WHERE iso3 = ?", (iso,))
+        total_lags = self._fetchall(
+            """
+            SELECT l.*, p.display_name, p.therapeutic_area
+            FROM lags l JOIN products p ON p.product_id = l.product_id
+            WHERE l.iso3 = ? AND l.segment = 'Total'
+            ORDER BY l.modality, l.product_id
+            """,
+            (iso,),
+        )
+        m3_rows = self._fetchall(
+            "SELECT product_id, date, date_precision, status, regulatory_pathway, confidence FROM milestones WHERE iso3 = ? AND milestone_code = 'M3'",
+            (iso,),
+        )
+        m3_map = {r["product_id"]: r for r in m3_rows}
+        prices = {r["product_id"]: r for r in self._fetchall("SELECT * FROM lag_prices WHERE iso3 = ?", (iso,))}
+
+        bio_reg_lags = self._fetchall(
+            """
+            SELECT l.*, p.display_name, p.therapeutic_area
+            FROM lags l JOIN products p ON p.product_id = l.product_id
+            WHERE l.iso3 = ? AND l.modality = 'biologic' AND l.segment = 'approval_to_registration'
+            ORDER BY l.product_id
+            """,
+            (iso,),
+        )
+        vax_summary, vax_w = _summarize_lags([r for r in total_lags if r["modality"] == "vaccine" and r["role"] == "first_introduction"])
+        med_summary, med_w = _summarize_lags([r for r in total_lags if r["modality"] == "medicine"])
+        dx_summary, dx_w = _summarize_lags([r for r in total_lags if r["modality"] == "diagnostic"])
+        bio_summary, bio_w = _summarize_lags(bio_reg_lags)
+        warnings = (
+            [f"[vaccine] {w}" for w in vax_w]
+            + [f"[medicine] {w}" for w in med_w]
+            + [f"[diagnostic] {w}" for w in dx_w]
+            + [f"[biologic] {w}" for w in bio_w]
+        )
+
+        products_view = []
+        for r in total_lags:
+            pid = r["product_id"]
+            pr = prices.get(pid, {})
+            products_view.append({
+                "product_id": pid,
+                "display_name": r["display_name"],
+                "modality": r["modality"],
+                "therapeutic_area": r["therapeutic_area"],
+                "role": r["role"],
+                "m6_scope": r["m6_scope"],
+                "m3": m3_map.get(pid, {}),
+                "total_lag_months": [r["lag_low_months"], r["lag_high_months"]],
+                "total_lag_status": r["status"],
+                "total_lag_bound": r["bound"],
+                "first_delivery_price_low": pr.get("first_delivery_price_low"),
+                "first_delivery_currency": pr.get("first_delivery_currency", ""),
+                "latest_price_low": pr.get("latest_price_low"),
+                "latest_currency": pr.get("latest_currency", ""),
+            })
+
+        return self._envelope(
+            {"tool": "get_country_dossier", "iso3": iso},
+            {
+                "country": country,
+                "investment_context": context,
+                "vaccine_first_intro_summary": vax_summary,
+                "medicine_total_lag_summary": med_summary,
+                "diagnostic_total_lag_summary": dx_summary,
+                "biologic_registration_lag_summary": bio_summary,
+                "products": products_view,
+            },
+            warnings=warnings,
+            cite_context=f"country_dossier({iso})",
+        )
+
+    # ------------------------------------------------------------------
+    # Tool 6: get_price_vs_lag
+    # ------------------------------------------------------------------
+    def get_price_vs_lag(
+        self,
+        product_id: str | None = None,
+        iso3: str | None = None,
+        modality: str | None = None,
+    ) -> dict[str, Any]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if product_id:
+            clauses.append("lp.product_id = ?")
+            params.append(product_id)
+        if iso3:
+            clauses.append("lp.iso3 = ?")
+            params.append(iso3.upper())
+        if modality:
+            clauses.append("lp.modality = ?")
+            params.append(modality)
+        where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+        rows = self._fetchall(
+            f"""
+            SELECT lp.*, p.display_name, p.therapeutic_area,
+                   ctx.country_name, ctx.world_bank_income_group, ctx.gavi_transition_phase
+            FROM lag_prices lp
+            JOIN products p ON p.product_id = lp.product_id
+            LEFT JOIN context_country ctx ON ctx.iso3 = lp.iso3
+            {where}
+            ORDER BY lp.modality, lp.product_id, lp.iso3
+            """,
+            tuple(params),
+        )
+        annual_clauses, annual_params = [], []
+        if product_id:
+            annual_clauses.append("product_id = ?")
+            annual_params.append(product_id)
+        if modality:
+            annual_clauses.append("modality = ?")
+            annual_params.append(modality)
+        if iso3:
+            annual_clauses.append("(iso3 = ? OR iso3 = '')")
+            annual_params.append(iso3.upper())
+        awhere = ("WHERE " + " AND ".join(annual_clauses)) if annual_clauses else ""
+        annual = self._fetchall(
+            f"SELECT * FROM prices_annual {awhere} ORDER BY product_id, scope, year",
+            tuple(annual_params),
+        )
+        warnings = [
+            "Prices are nominal in original published currency (USD or EUR; never FX-converted).",
+            "Medicine prices reflect Global Fund PQR deliveries only (other funders may have supplied earlier); vaccine prices are UNICEF Gavi FCA awards (donated first doses carry no price).",
+        ]
+        return self._envelope(
+            {"tool": "get_price_vs_lag", "product_id": product_id, "iso3": iso3, "modality": modality},
+            {
+                "priced_pairs": sum(1 for r in rows if r["first_delivery_price_low"] is not None),
+                "total_pairs": len(rows),
+                "pair_lag_prices": rows,
+                "annual_price_series": annual,
+            },
+            warnings=warnings,
+            cite_context=f"price_vs_lag(product={product_id}, iso3={iso3}, modality={modality})",
+        )
+
+    # ------------------------------------------------------------------
+    # Tool 7: trace_provenance
+    # ------------------------------------------------------------------
+    def trace_provenance(
+        self,
+        product_id: str,
+        milestone_code: str,
+        iso3: str = "",
+    ) -> dict[str, Any]:
+        code = milestone_code.upper()
+        iso = "" if code in ("M1", "M2") else iso3.upper()
+        row = self._fetchone(
+            """
+            SELECT * FROM v_milestone_provenance
+            WHERE product_id = ? AND iso3 = ? AND milestone_code = ?
+            """,
+            (product_id, iso, code),
+        )
+        if row is None:
+            raise KeyError(f"No milestone found for ({product_id!r}, {iso!r}, {code!r}).")
+        caveats = self._fetchall(
+            """
+            SELECT caveat, segments, reason FROM caveats
+            WHERE product_id = ? AND iso3 = ? AND milestone_code = ?
+            """,
+            (product_id, iso, code),
+        )
+        warnings = []
+        if row["status"] == "found" and not row.get("source_sha256") and row.get("archive_status") != "archived_dir":
+            warnings.append("Source has no file-level SHA-256 digest (directory or unarchived reference).")
+        if caveats:
+            warnings.append(f"This milestone carries {len(caveats)} formal caveat(s): {[c['caveat'] for c in caveats]}.")
+        return self._envelope(
+            {"tool": "trace_provenance", "product_id": product_id, "iso3": iso, "milestone_code": code},
+            {
+                "milestone": row,
+                "caveats": caveats,
+            },
+            warnings=warnings,
+            cite_context=f"provenance({product_id}/{iso or 'global'}/{code})",
+        )
+
+    # ------------------------------------------------------------------
+    # Safe Read-Only SQL (for researchers & power-user agents)
+    # ------------------------------------------------------------------
+    def run_sql(self, sql: str, limit: int = 200) -> dict[str, Any]:
+        cleaned = sql.strip().rstrip(";")
+        if not re.match(r"^(?:SELECT|WITH)\b", cleaned, re.I):
+            raise ValueError("Only read-only SELECT / WITH queries are permitted.")
+        if re.search(r"\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|ATTACH|PRAGMA|CREATE|REPLACE)\b", cleaned, re.I):
+            raise ValueError("Write or administrative SQL keywords are not permitted.")
+        rows = self._fetchall(cleaned)
+        truncated = len(rows) > limit
+        warnings = [f"Returned {limit} of {len(rows)} rows."] if truncated else []
+        return self._envelope(
+            {"tool": "run_sql", "sql": cleaned, "limit": limit},
+            {"row_count": len(rows), "truncated": truncated, "results": rows[:limit]},
+            warnings=warnings,
+            cite_context="custom SQL query",
+        )

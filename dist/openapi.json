@@ -1,0 +1,919 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Access Lag Atlas API",
+    "version": "1.2.0",
+    "summary": "AI-native epistemic REST and Streamable HTTP MCP API for global health access lags and unit prices.",
+    "description": "Clean medians use ONLY computed lags with no bound (bound == ''). Dates preserve source precision (day/month/year) as [low, high] month intervals; bounded, excluded, and open lags are counted separately and never silently pooled.",
+    "license": {
+      "name": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "contact": {
+      "name": "Access Lag Atlas Contributors",
+      "url": "https://github.com/Akinloluwinc/access-lag-atlas"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://accesslagatlas.org",
+      "description": "Production Edge API"
+    },
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local `python3 -m atlas serve` instance"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service health and active dataset version",
+        "responses": {
+          "200": {
+            "description": "Healthy response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Concise AI-agent discovery file and epistemic contract",
+        "responses": {
+          "200": {
+            "description": "Markdown discovery index",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "operationId": "getLlmsFullTxt",
+        "summary": "Complete machine-readable Atlas reference manual",
+        "responses": {
+          "200": {
+            "description": "Full Markdown reference",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "summary": "OpenAPI 3.1.0 specification document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "postMcp",
+        "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
+        "description": "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/v1/methodology": {
+      "get": {
+        "operationId": "getMethodology",
+        "summary": "Epistemic methodology rules, vocabularies, bound algebra, and ratified ADRs",
+        "parameters": [
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter across DECISIONS.jsonl",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/lags": {
+      "get": {
+        "operationId": "queryLags",
+        "summary": "Query access lag intervals with clean vs. bounded separation",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "description": "Product ID (e.g., r21, bdq, len_inj, prevenar13, xpert_mtb_rif, trastuzumab)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "iso3",
+            "in": "query",
+            "required": false,
+            "description": "ISO3 country code (e.g., KEN, NGA, ZAF, IND, BRA)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "description": "Product modality",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            }
+          },
+          {
+            "name": "segment",
+            "in": "query",
+            "required": false,
+            "description": "Lag segment (e.g., Total, A, B, C, D, E, PQ_to_rollout, approval_to_registration, approval_to_delivery, registration_to_delivery)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "description": "Country product role",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "first_introduction",
+                "switch",
+                "addition",
+                "not_introduced",
+                "other_brand",
+                "medicine_country",
+                "diagnostic_country",
+                "biologic_country"
+              ]
+            }
+          },
+          {
+            "name": "m6_scope",
+            "in": "query",
+            "required": false,
+            "description": "Explicit M6 rollout scope",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "national_programme",
+                "ministry_pilot",
+                "policy_adoption",
+                "clinic_network_sample"
+              ]
+            }
+          },
+          {
+            "name": "therapeutic_area",
+            "in": "query",
+            "required": false,
+            "description": "Therapeutic area (e.g., Malaria, HIV, TB, HPV, Pneumococcal, Rotavirus, Typhoid, Oncology, Diabetes)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gavi_transition_phase",
+            "in": "query",
+            "required": false,
+            "description": "Gavi transition phase",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "initial_self_financing",
+                "preparatory_transition",
+                "accelerated_transition",
+                "not_eligible"
+              ]
+            }
+          },
+          {
+            "name": "include_bounded",
+            "in": "query",
+            "required": false,
+            "description": "Include bounded/excluded rows in results list (clean summary still excludes them)",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "include_open",
+            "in": "query",
+            "required": false,
+            "description": "Include open right-censored lags in results list",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "include_rows",
+            "in": "query",
+            "required": false,
+            "description": "Return row-level results alongside summary statistics",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum rows to return (1-500)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bottlenecks": {
+      "get": {
+        "operationId": "getBottleneckBreakdown",
+        "summary": "Bottleneck attribution across segments, products, countries, cohorts, m6_scope, or regulatory pathways",
+        "parameters": [
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "description": "Modality filter",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "description": "Grouping dimension",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "segment",
+                "product",
+                "country",
+                "cohort",
+                "m6_scope",
+                "regulatory_pathway"
+              ],
+              "default": "segment"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "description": "Optional product filter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "iso3",
+            "in": "query",
+            "required": false,
+            "description": "Optional ISO3 country filter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "description": "Optional role filter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "m6_scope",
+            "in": "query",
+            "required": false,
+            "description": "Optional M6 scope filter",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/products": {
+      "get": {
+        "operationId": "listProducts",
+        "summary": "List all 30 tracked vaccines, medicines, diagnostics, and biologics",
+        "parameters": [
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "description": "Optional modality filter",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/products/{product_id}": {
+      "get": {
+        "operationId": "getProductDossier",
+        "summary": "Full product dossier (M1-M6 timelines, clean lag summary, and pricing)",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "description": "Canonical product_id (e.g., r21, bdq, len_inj, xpert_mtb_rif, trastuzumab)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/countries": {
+      "get": {
+        "operationId": "listCountries",
+        "summary": "List all 28 tracked countries with regulator metadata and World Bank/Gavi context",
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/countries/{iso3}": {
+      "get": {
+        "operationId": "getCountryDossier",
+        "summary": "Country dossier with register forensics, investment context, and all 30 product lags across 4 modalities",
+        "parameters": [
+          {
+            "name": "iso3",
+            "in": "path",
+            "required": true,
+            "description": "ISO-3166-1 alpha-3 code (e.g., KEN, NGA, ZAF, IND, BRA)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/prices": {
+      "get": {
+        "operationId": "getPriceVsLag",
+        "summary": "Annual unit prices (UNICEF/Global Fund) paired with product-country lags",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "description": "Optional product_id filter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "iso3",
+            "in": "query",
+            "required": false,
+            "description": "Optional ISO3 filter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "description": "Optional modality filter",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/findings": {
+      "get": {
+        "operationId": "listFindings",
+        "summary": "Pre-computed reproducible headline findings table",
+        "parameters": [
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "description": "Optional modality filter",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            }
+          },
+          {
+            "name": "figure",
+            "in": "query",
+            "required": false,
+            "description": "Optional figure name filter (e.g., total_M1_to_M6, approval_to_registration_M1_to_M3)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/provenance/{product_id}/{milestone_code}": {
+      "get": {
+        "operationId": "traceProvenance",
+        "summary": "Trace byte-level SHA-256 provenance, verbatim quote, and caveats for a milestone",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "description": "Canonical product_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "milestone_code",
+            "in": "path",
+            "required": true,
+            "description": "Milestone code (M1, M2, M3, M4, M5, M6)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "iso3",
+            "in": "query",
+            "required": false,
+            "description": "Country ISO3 code (required for M3-M6; omitted for global M1/M2)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/citation": {
+      "get": {
+        "operationId": "formatCitation",
+        "summary": "Generate version-pinned scholarly or investment-memo citations",
+        "parameters": [
+          {
+            "name": "style",
+            "in": "query",
+            "required": false,
+            "description": "Citation format",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "inline",
+                "apa",
+                "lancet_nature",
+                "investment_memo_footnote",
+                "bibtex"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "description": "Optional query context note to embed",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EpistemicEnvelope": {
+        "type": "object",
+        "required": [
+          "dataset_version",
+          "license",
+          "epistemic_notice",
+          "warnings",
+          "query",
+          "citation"
+        ],
+        "properties": {
+          "dataset_version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "epistemic_notice": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "query": {
+            "type": "object"
+          },
+          "citation": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "status"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "x-engine-version": "1.2.0"
+}

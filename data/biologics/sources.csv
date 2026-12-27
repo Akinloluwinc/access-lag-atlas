@@ -1,0 +1,2 @@
+source_id,publisher,title,url,retrieved_on,access_method,archived_copy,notes
+bra_anvisa_meds_2026_12_23,"ANVISA (Agência Nacional de Vigilância Sanitária, Brazil)",Dados Abertos — Medicamentos Registrados (DADOS_ABERTOS_MEDICAMENTOS.csv),https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv,2026-12-23,scripted bulk open-data CSV download (gzipped),sources/registers/BRA/2026-12-23/anvisa_medicamentos.csv.gz,"230,420 active and inactive entries; DATA_FINALIZACAO_PROCESSO preserves first registration day."

@@ -1,0 +1,69 @@
+# Changelog
+
+All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
+
+## [1.2.0] — 2026-12-27
+
+Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Africa, Asia, and Latin America), launch of two new product modalities (**Diagnostics** and **Biologics**, scaling from **22 → 30 products** and **440 → 840 product-country pairs**) under Tier 2 ADR `DEC-2026-12-23-01`, and ratified headline counting rules under Tier 2 ADR `DEC-2026-12-25-01`.
+
+### Ratified Headline Counting Rules (`DEC-2026-12-25-01`)
+- **Vaccines (`Total M1 → M6`, completed first introductions):** `91.2..96.7` months (`n=74` clean; `7` lower-bound excluded), always quoted alongside the `67` country and vaccine-type combinations still waiting and a Kaplan-Meier waiting-inclusive estimate of `150.8..156.0` months (`138.0..148.1` without meningococcal A). `query_lags` reports `not_introduced_count` and `findings.csv` includes a `waiting` column.
+- **Medicines (`Total M1 → M6`, national programmes only):** `24.2..36.1` months (`n=46` clean; `45` upper-bound excluded); `policy_adoption` and `ministry_pilot` scopes are reported separately. Injectable artesunate (`as_inj`) `M1` carries `upper_bound`.
+- **Diagnostics (`Total M1 → M6`, GeneXpert TB):** No clean median quoted while `0` clean pairs remain (`xpert_mtb_rif` `M1` WHO endorsement carries `upper_bound` because European CE-IVD marking came earlier, and `2011` WHO lab first-year dates carry `upper_bound`).
+- **Biologics (`Approval → Registration M1 → M3`):** `115.3` months (`9.6` years; `n=21` clean across `6` countries with usable registers; `11` upper-bound excluded).
+- Exact tie rounding (`91.2`, matching Python `round(med, 1)`) aligned across Python, Netlify Edge API, Cloudflare Worker, and Web Atlas.
+
+### Cross-Continental Expansion (Asia & Latin America)
+- Added 8 global anchor countries across 4 WHO regions: **India (`IND`)**, **Indonesia (`IDN`)**, **Philippines (`PHL`)**, **Bangladesh (`BGD`)**, **Pakistan (`PAK`)**, **Viet Nam (`VNM`)**, **Brazil (`BRA`)**, and **Peru (`PER`)** (`20` AFRO, `3` SEARO, `2` WPRO, `1` EMRO, `2` PAHO).
+- Archived and parsed **Brazil ANVISA** open regulatory registers (`scripts/registers_wave2.py`):
+  - `DADOS_ABERTOS_MEDICAMENTOS.csv` (230,420 entries retaining `144,643 Inativo` + `85,777 Ativo` rows with original approval day preserved: `MabThera` `1998-06-29`, `Herceptin` `1999-09-16`, `Lantus` `2000-11-10`, `Rotarix` `2005-07-11`, `Gardasil` `2006-08-28`, `Actemra` `2009-01-19`, `Prevenar 13` `2010-04-19`, `Tivicay` `2014-02-24`, `Apretude` `2023-06-05`, `Deltyba` `2023-07-25`).
+  - `TA_PRODUTO_SAUDE_SITE.csv` (117,519 IVD/medical device entries: `Xpert MTB/RIF Ultra` `2018-02-19`, `Xpert MTB/XDR` `2022-03-14`, `OraQuick HIV Self-Test` `2025-05-26`).
+- Documented non-bulk Wave 2 NRA portals (`IND` CDSCO, `IDN` BPOM, `PHL` FDA, `BGD` DGDA, `PAK` DRAP, `VNM` DAV, `PER` DIGEMID) honestly as `unavailable` in `registry/countries.json` and added them to `registry/watchers.json` (`37` total targets).
+
+### Two New Product Modalities (`diagnostic` + `biologic`)
+- **Diagnostics (`4` IVDs — `scripts/build_diagnostics.py`):** `xpert_mtb_rif`, `xpert_mtb_ultra`, `xpert_mtb_xdr`, `oraquick_hiv_st` backed by WHO PQ IVD CSV (`437` IVDs), WHO Global TB Laboratories (`lab_xpert`, `27/28` countries), Brazil ANVISA IVD register, and Global Fund PQR diagnostic purchase orders, deliveries, and nominal USD unit prices (`250` diagnostic price rows).
+  - All `27` `xpert_mtb_rif` country lags carry formal bounds under `DEC-2026-12-25-01` (no clean diagnostics median quoted), while WHO PQ IVD (`M2`) trailed Global Fund deliveries of `Xpert MTB/RIF Ultra` (`2024`) and `Xpert MTB/XDR` (`2025`) by 5–6 years.
+- **Biologics (`4` mAbs & insulin analog — `scripts/build_biologics.py`):** `trastuzumab`, `rituximab`, `insulin_glargine`, `tocilizumab` backed by archived Drugs@FDA & EMA M1, WHO PQ Biotherapeutics M2 (`13–23` years after M1), and M3 across all 10 archived national registers (excluding ADCs like `Kadcyla`/`Enhertu` and fixed-dose combinations like `Phesgo` / `Soliqua`).
+  - Clean unbounded `Approval → Registration (M1 → M3)` median across `n=21` clean pairs (`11` upper-bounded excluded): **`115.3` months (9.6 years)** (range `0.1` mo [`BRA Actemra`] to `255.2` mo [21.3 years in Sub-Saharan Africa]).
+
+### Platform, Distribution & Automation
+- Scaled compiled corpus to **3,420 milestones** (`1,120` found across `220` primary sources), **7,896 lag rows** (`2,527` computed), **1,217 annual price observations**, **173 reproducible findings**, **17 ratified ADRs**, and **37 SHA-256 watcher targets**.
+- Upgraded Interactive Web Atlas (`web/`), Python SDK (`AtlasClient`), MCP Server, Netlify Edge API (`9` MCP tools incl. read-only `run_sql`, `6` `atlas://*` resources), Cloudflare Worker, DuckDB-WASM SQL Lab, and Launch Brief to full 4-modality parity.
+- Published live at **https://accesslagatlas.org** and **https://huggingface.co/datasets/akinloluwa/lag-atlas** (`29` verified files: `12` Parquet + `12` CSV + MLCommons Croissant 1.0 + Frictionless DataPackage + SHA-256 manifest), and hardened `.github/workflows/evidence-intake.yml` with maintainer-applied `intake:approved` gating and SSRF protection.
+
+## [1.1.0] — 2026-12-22
+
+Phase 2 Wave 1 expansion scaling Access Lag Atlas from **13 → 20 African countries** (**440 product-country pairs**) under Tier 2 ADR `DEC-2026-12-22-07`.
+
+### Geographic Expansion & Live National Register Forensics
+- Added 7 priority African markets (`ZAF`, `MWI`, `CIV`, `CMR`, `BWA`, `NAM`, `SWZ`) to both vaccine and medicine slices (`registry/countries.json`, `data/countries.csv`, `data/medicines/countries.csv`).
+- Archived and parsed three new live national regulatory registers (`scripts/registers_wave1.py`):
+  - **South Africa SAHPRA** (21,510 entries, 1965–2026, Spearman ρ = 0.8968, retains Canceled/Old Medicine, separate Renewal Date; excludes `ROTAVAC 5 DROPS` from `rotavac`).
+  - **Botswana BOMRA BRIMS** (5,856 human medicines, 1997–2026; 95.6% `registration_date` / `BOT<YY>` year agreement; renewal-trap guard converts renewed entries like `BOT0801180` to year-only `2008`; excludes `ROTAVAC 5D`).
+  - **Cameroon DPML Répertoire des AMM** (retains expired entries; renewal-trap guard converts renewed entries like `Tivicay 1541601` to year-only `2016`).
+- Expanded corpus to **1,804 milestones** (`749` found, 100% SHA-256 archived bytes across `204` primary sources), **4,200 lag rows** (`1,641` computed), **807 annual unit price rows**, **133 findings**, **15 ratified ADRs**, and **26 SHA-256 watcher targets** (`registry/watchers.json`).
+- Updated 20-country World Bank WDI & Gavi 2026 context (`sources/context/2026-12-22b/`), regenerated `dist/` SQLite/DuckDB/Parquet/Web Atlas/MCP/REST bundle and reproducible Launch Brief, and passed `atlas check` (0 errors), 24/24 unit tests, 20/20 AI agent eval, and 8/8 Red-Team Audit.
+
+## [1.0.0] — 2026-12-22
+
+First public, citation-grade, AI-native release (**CC-BY-4.0** data · **MIT** code).
+
+### Corpus & Epistemic Constitution (Weeks 1–2)
+- Locked v1.0 corpus at **22 essential health products** (`12` vaccines, `10` HIV/TB/malaria medicines) × **13 African countries** (`BFA`, `COD`, `ETH`, `GHA`, `KEN`, `MOZ`, `NGA`, `RWA`, `SEN`, `TZA`, `UGA`, `ZMB`, `ZWE`) = **286 product-country pairs**.
+- **1,188 milestones** (`552` found, **100% backed by SHA-256 archived raw bytes** across `186` primary sources), **2,730 lag rows** (`1,189` computed), **663 annual unit price observations** (11/12 vaccines priced including Typbar-TCV; nominal USD/EUR without FX conversion), and **119 reproducible findings**.
+- Ratified **14 Architecture & Methodological Decisions** in `DECISIONS.jsonl`, declarative registries (`registry/products.json`, `registry/countries.json`), 14 JSON Schema Draft 2020-12 contracts (`schemas/`), pure deterministic builds (`python3 -m atlas build`), and strictly separated World Bank 2025 / Gavi 2026 investment context (`context_country.csv`).
+
+### AI-Native Query & Distribution Layer (Week 3)
+- Compiled multi-format distribution under `dist/`: typed `atlas.sqlite`, `atlas.duckdb`, 12 ZSTD `parquet/*.parquet` tables, 6 epistemic SQL views (`v_clean_lags`, `v_bounded_or_excluded_lags`, `v_open_lags`, `v_milestone_provenance`, `v_price_vs_lag`, `v_regulatory_pathways`), Frictionless `datapackage.json`, MLCommons `croissant.json`, OpenAPI 3.1 `openapi.json`, `llms.txt`, and `llms-full.txt`.
+- Shipped pure-stdlib Python SDK (`AtlasClient`), Anti-Hallucination MCP Server (Stdio + Streamable HTTP `POST /mcp`, 9 tools, 6 resources), Read-Only REST API (`/v1/*`), zero-ops Cloudflare Worker scaffold (`deploy/cloudflare-worker/`), 3 verified research notebooks (`notebooks/`), and the **20-Question AI Agent Evaluation Benchmark** (`20/20 PASS`).
+
+### Interactive Web Atlas & Citation Engine (Week 4)
+- Shipped zero-build static Interactive Web Atlas (`web/` → synced into `dist/`) with **zero manually typed statistics**, 7 interactive views (Overview & Investor Waterfall, 22 × 13 Heatmap, Cohort Acceleration & Regulatory Pathways, Price vs. Lag, Canonical Product & Country Dossiers with 13-country swimlanes, Browser **DuckDB-WASM SQL Lab**, Methodology & ADRs), Click-to-Verify Provenance Drawer with 1-click citations, and 1-click **Connect AI Agent** modal (<60 ms local load).
+
+### Autonomous Agent Operating System (Week 5)
+- Shipped 19-target SHA-256 Watcher Fleet (`registry/watchers.json`, `python3 -m atlas watch`), 5-gate Independent Adversarial Verifier & Tiered Autonomy engine (`python3 -m atlas verify`), public **Submit Primary Evidence** Issue Form & Intake Agent (`python3 -m atlas intake`), 6 GitHub Actions workflows (`.github/workflows/`), and **2/2 passing end-to-end autonomous fire drills**.
+
+### Public Release, Academic Credibility & Distribution (Week 6)
+- Added dual licenses (`LICENSE` MIT, `LICENSE-DATA` CC-BY-4.0), academic metadata (`CITATION.cff`, `codemeta.json`, `.zenodo.json`), automated tag-release workflow (`.github/workflows/release-v1.yml`), Hugging Face Datasets card (`distribution/huggingface/README.md`), and Model Context Protocol Registry manifest (`distribution/mcp-registry/server.json`).
+- Built zero-hardcoded reproducible **Launch Investment & Research Brief** generator (`python3 -m atlas brief` → `reports/launch_investment_research_brief.md` & `.html`).
+- Published External Domain Reviewer Red-Team Audit Protocol (`audit/red_team_protocol.md`) and **8-Persona Red-Team Domain Audit Report** (`audit/red_team_audit_report.md`, `8/8 PASS`).

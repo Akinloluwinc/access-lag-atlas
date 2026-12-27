@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/sources.schema.json",
+  "title": "Unified Sources Table Row",
+  "type": "object",
+  "required": [
+    "source_id",
+    "modality_origin",
+    "publisher",
+    "title",
+    "url",
+    "retrieved_on",
+    "access_method",
+    "archived_copy",
+    "archive_status",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source_id": { "type": "string", "minLength": 1 },
+    "modality_origin": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic", "shared"] },
+    "publisher": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "url": { "type": "string" },
+    "retrieved_on": { "type": "string", "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$" },
+    "access_method": { "type": "string" },
+    "archived_copy": { "type": "string" },
+    "archive_status": { "type": "string", "enum": ["archived_file", "archived_dir", "missing"] },
+    "sha256": { "type": "string", "pattern": "^([a-f0-9]{64})?$" }
+  }
+}

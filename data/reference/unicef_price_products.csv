@@ -1,0 +1,13 @@
+product_id,file,presentation_pattern,supplier_pattern,segment_pattern,basis
+prevenar13,pcv.pdf,13 valent,Pfizer,^AMC/Gavi,"Pfizer's 13-valent vaccine at the price for Gavi-supported countries. Where a cell shows 7.00 beside a lower figure, 7.00 was paid on the doses topped up by the Advance Market Commitment and the lower figure (the tail price) on the rest."
+synflorix,pcv.pdf,"10 valent, (two|four) dose",GlaxoSmithKline,^AMC/Gavi,"GSK's 10-valent vaccine at the price for Gavi-supported countries. Where a cell shows 7.00 beside a lower figure, 7.00 was paid on the doses topped up by the Advance Market Commitment and the lower figure (the tail price) on the rest."
+rotarix,rota.pdf,"monovalent, liquid, 1 dose per tube",GlaxoSmithKline,^\*\*$,"GSK's single-dose tube at the price marked ** in the file: Gavi-eligible countries."
+rotarix,rota_2017_edition.pdf,monovalent,GlaxoSmithKline,^\*$,"GSK's single-dose presentation in the 2017 edition of the file, at the price for countries eligible for Gavi support."
+rotateq,rota_2017_edition.pdf,pentavalent,Merck,,Merck's single-dose presentation in the 2017 edition of the file; it is no longer in the current file.
+gardasil4,hpv.pdf,Quadravalent,Merck,^Gavi,Merck's 4-valent vaccine at the price for Gavi-eligible and former Gavi-eligible countries.
+menafrivac,meningococcal.pdf,Meningococcal A conjugate,Serum,,"Serum Institute's meningococcal A conjugate vaccine: the 10 microgram vial used in campaigns and the 5 microgram vial for routine use."
+mosquirix,malaria.pdf,"RTS,S",Glaxo,,"GSK's RTS,S vaccine. The file calls its price a ceiling price."
+r21,malaria.pdf,2 dose vial.*R21,Serum,,"Serum's R21 in the 2-dose vial. The 1-dose vial is listed for countries outside Gavi support only."
+pneumosil,pcv.pdf,"10 valent, (five|one) dose",Serum,^AMC/Gavi,"Serum Institute's 10-valent vaccine at the price for Gavi-supported countries. Where a cell shows 7.00 beside a lower figure, 7.00 was paid on the doses topped up by the Advance Market Commitment and the lower figure (the tail price) on the rest."
+rotavac,rota.pdf,"monovalent, liquid.*(5|10) doses per vial",Bharat,^\*$,"Bharat Biotech's monovalent vaccine (frozen 5-dose and 10-dose vials and the liquid 5-dose vial) at the price marked * in the file: Gavi-eligible and former Gavi-eligible countries."
+typbar_tcv,typhoid.pdf,Typhoid Conjugate Vaccine.*5 dose vial,Bharat Biotech.*price for Gavi countries,,"Bharat Biotech's Typbar-TCV 5-dose vial at the price for Gavi countries ($1.50 in 2018-2025, $0.99 in 2026)."

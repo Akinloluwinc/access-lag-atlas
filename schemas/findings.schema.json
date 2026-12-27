@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/findings.schema.json",
+  "title": "Unified Headline Findings Table Row",
+  "type": "object",
+  "required": [
+    "modality",
+    "figure",
+    "group",
+    "pairs",
+    "median_low_months",
+    "median_high_months",
+    "shortest_months",
+    "longest_months",
+    "median_share_low",
+    "median_share_high",
+    "smallest_share",
+    "largest_share",
+    "bounded_or_excluded",
+    "waiting",
+    "which",
+    "note"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "modality": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic", "all"] },
+    "figure": { "type": "string", "minLength": 1 },
+    "group": { "type": "string", "minLength": 1 },
+    "pairs": { "type": "string", "pattern": "^\\d+$" },
+    "median_low_months": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "median_high_months": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "shortest_months": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "longest_months": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "median_share_low": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "median_share_high": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "smallest_share": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "largest_share": { "type": "string", "pattern": "^(-?\\d+(\\.\\d+)?)?$" },
+    "bounded_or_excluded": { "type": "string", "pattern": "^(\\d+)?$" },
+    "waiting": { "type": "string", "pattern": "^(\\d+)?$" },
+    "which": { "type": "string" },
+    "note": { "type": "string" }
+  }
+}

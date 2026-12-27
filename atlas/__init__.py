@@ -1,0 +1,34 @@
+"""Access Lag Atlas core engine (pure Python standard library).
+
+Provides unified deterministic builds, multi-modality QC checks, schema validation,
+and PR impact diffs across vaccines, medicines, and future modalities.
+"""
+from __future__ import annotations
+
+import pathlib
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+MED = DATA / "medicines"
+DX = DATA / "diagnostics"
+BIO = DATA / "biologics"
+UNIFIED = DATA / "unified"
+OVERRIDES = DATA / "overrides"
+REGISTRY = REPO / "registry"
+SCHEMAS = REPO / "schemas"
+SOURCES = REPO / "sources"
+CHECKS = DATA / "checks"
+DIST = REPO / "dist"
+
+__version__ = "1.2.0"
+DATASET_VERSION = "1.2.0"
+DATA_LICENSE = "CC-BY-4.0"
+CODE_LICENSE = "MIT"
+CANONICAL_URL = "https://accesslagatlas.org"
+REPO_URL = "https://github.com/Akinloluwinc/access-lag-atlas"
+
+# The archived source files belong to their publishers and are kept in a separate archive.
+# This repository only lists them (address, date, SHA-256) in sources/manifest.csv.
+ARCHIVE_INCLUDED = False
+
+from atlas.query import AtlasClient  # noqa: E402, F401

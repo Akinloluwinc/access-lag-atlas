@@ -1,0 +1,28 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0) — Data License
+
+Copyright (c) 2026 Access Lag Atlas Contributors
+
+Per DEC-2026-12-22-01, all curated and compiled data artifacts in Access Lag
+Atlas — including `registry/`, `data/`, `sources/manifest.csv`, `dist/`
+(SQLite, DuckDB, Parquet, CSV, JSONL, Frictionless, Croissant), and `reports/`
+— are licensed under the Creative Commons Attribution 4.0 International License
+(CC-BY-4.0).
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format for any
+  purpose, even commercially.
+- Adapt — remix, transform, and build upon the material for any purpose, even
+  commercially.
+
+Under the following terms:
+- Attribution — You must give appropriate credit (see `CITATION.cff`), provide
+  a link to the license, and indicate if changes were made.
+- Primary source files listed in `sources/manifest.csv` remain the property of
+  their respective original public publishers (WHO, UNICEF, Gavi, Global Fund,
+  World Bank, FDA, EMA, national regulatory authorities, ministries of health,
+  and journal publishers). They are archived separately, strictly for scholarly
+  verification and provenance auditing, and are not in this repository.
+- Software code in this repository is licensed separately under the MIT License
+  (see `LICENSE`).

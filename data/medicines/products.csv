@@ -1,0 +1,11 @@
+product_id,name,area,formulation,definition
+dtg50,Dolutegravir 50 mg,HIV,"Tablet, 50 mg","Dolutegravir as the only active ingredient, 50 mg tablet. Dispersible, 5 mg, 10 mg and 25 mg tablets are not counted."
+tld,Tenofovir + lamivudine + dolutegravir,HIV,"Fixed-dose tablet, 300 mg + 300 mg + 50 mg","Dolutegravir with lamivudine and tenofovir disoproxil in one tablet. Combinations with tenofovir alafenamide, abacavir or emtricitabine are not counted."
+dtg_ped,Dolutegravir dispersible for children,HIV,"Dispersible tablet, 5 mg or 10 mg","Dolutegravir as the only active ingredient in a dispersible tablet (tablet for oral suspension) of 5 mg or 10 mg."
+cab_la,Long-acting cabotegravir,HIV,"Injection, 600 mg in 3 mL","Cabotegravir as the only active ingredient, as a suspension for injection. Tablets and the co-pack with rilpivirine are not counted. The clock starts at the first approval for prevention."
+len_inj,Lenacapavir injection,HIV,"Injection, 463.5 mg in 1.5 mL","Lenacapavir as the only active ingredient, as a solution for injection. Tablets are not counted. The clock starts at the first approval for prevention."
+bdq,Bedaquiline,TB,"Tablet, 100 mg","Bedaquiline as the only active ingredient, 100 mg tablet. The 20 mg tablet is not counted."
+dlm,Delamanid,TB,"Tablet, 50 mg","Delamanid as the only active ingredient, 50 mg tablet. The 25 mg dispersible tablet is not counted."
+pa,Pretomanid,TB,"Tablet, 200 mg",Pretomanid as the only active ingredient.
+as_inj,Injectable artesunate,Malaria,"Powder for injection, 30 mg, 60 mg, 120 mg or 180 mg","Artesunate as the only antimalarial ingredient, for injection, with or without its solvents. Tablets, suppositories and rectal capsules are not counted."
+pyras,Pyronaridine + artesunate,Malaria,Tablet 180 mg + 60 mg or granules 60 mg + 20 mg,Pyronaridine with artesunate as tablets or granules.

@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use Access Lag Atlas data, code, MCP server, or findings in scholarly research, policy briefs, or investment memos, please cite this release."
+type: dataset
+title: "Access Lag Atlas: Provenance-Verified Global Health Access Lags and Unit Price Trajectories"
+version: "1.2.0"
+date-released: "2026-12-23"
+license: "CC-BY-4.0"
+url: "https://accesslagatlas.org"
+repository-code: "https://github.com/Akinloluwinc/access-lag-atlas"
+abstract: >-
+  Access Lag Atlas is an open, AI-native, byte-provenance-verified database
+  measuring regulatory, financing, procurement, and country-rollout access lags
+  (M1-M6) and nominal unit price trajectories across 30 essential vaccines,
+  HIV/TB/malaria medicines, WHO-prequalified in vitro diagnostics, and biologics
+  in 28 countries across Africa, Asia, and Latin America (840 product-country pairs).
+  Every milestone preserves exact date precision (day/month/year), formal bound
+  propagation (clean, upper_bound, lower_bound, unknown_bound, excluded),
+  explicit rollout scope (m6_scope), regulatory pathway, and SHA-256 archived
+  primary source evidence.
+authors:
+  - family-names: "Akinloluwa"
+    given-names: "Olaoluwa"
+    affiliation: "Access Lag Atlas"
+  - name: "Access Lag Atlas Contributors"
+keywords:
+  - global-health
+  - access-lag
+  - vaccines
+  - essential-medicines
+  - diagnostics
+  - biologics
+  - who-prequalification
+  - regulatory-science
+  - health-economics
+  - global-south
+  - mcp-server
+  - duckdb
+  - provenance
+preferred-citation:
+  type: dataset
+  title: "Access Lag Atlas (Version 1.2.0)"
+  authors:
+    - family-names: "Akinloluwa"
+      given-names: "Olaoluwa"
+    - name: "Access Lag Atlas Contributors"
+  year: 2026
+  version: "1.2.0"
+  url: "https://accesslagatlas.org"
+  repository-code: "https://github.com/Akinloluwinc/access-lag-atlas"
+  license: "CC-BY-4.0"

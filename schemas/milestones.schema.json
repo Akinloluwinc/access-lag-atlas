@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/milestones.schema.json",
+  "title": "Unified Milestones Table Row",
+  "type": "object",
+  "required": [
+    "product_id",
+    "modality",
+    "iso3",
+    "milestone_code",
+    "date",
+    "date_precision",
+    "status",
+    "source_id",
+    "evidence",
+    "confidence",
+    "role",
+    "m6_scope",
+    "regulatory_pathway",
+    "source_sha256",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "product_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "modality": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"] },
+    "iso3": { "type": "string", "pattern": "^([A-Z]{3})?$" },
+    "milestone_code": { "type": "string", "enum": ["M1", "M2", "M3", "M4", "M5", "M6"] },
+    "date": { "type": "string", "pattern": "^(\\d{4}(-\\d{2}(-\\d{2})?)?)?$" },
+    "date_precision": { "type": "string", "enum": ["day", "month", "year", ""] },
+    "status": { "type": "string", "enum": ["found", "not_found", "not_applicable"] },
+    "source_id": { "type": "string" },
+    "evidence": { "type": "string" },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low", ""] },
+    "role": {
+      "type": "string",
+      "enum": ["first_introduction", "switch", "addition", "other_brand", "not_introduced", "medicine_country", "diagnostic_country", "biologic_country", ""]
+    },
+    "m6_scope": {
+      "type": "string",
+      "enum": ["national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample", ""]
+    },
+    "regulatory_pathway": {
+      "type": "string",
+      "enum": ["national_standard", "who_crp", "special_or_emergency_auth", "regional_joint_review", "secondary_unverified", ""]
+    },
+    "source_sha256": { "type": "string", "pattern": "^([a-f0-9]{64})?$" },
+    "notes": { "type": "string" }
+  }
+}

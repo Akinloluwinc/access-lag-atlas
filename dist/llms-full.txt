@@ -1,0 +1,234 @@
+# Access Lag Atlas — Complete Machine Reference (1.2.0)
+
+Canonical URL: https://accesslagatlas.org
+Repository: https://github.com/Akinloluwinc/access-lag-atlas
+License: CC-BY-4.0 (data) / MIT (code)
+Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == ''). Dates preserve source precision (day/month/year) as [low, high] month intervals; bounded, excluded, and open lags are counted separately and never silently pooled.
+
+## 1. Milestone Definitions & Vocabularies
+
+### milestones
+- **M1**: First stringent regulatory approval (FDA/EMA/FAMHP), WHO NRA of record (CDSCO India), or WHO global endorsement/PQ where no stringent approval existed at introduction; indication-specific for HIV PrEP injectables.
+- **M2**: Earliest WHO prequalification effective date (vaccines, IVD diagnostics, biotherapeutics) or earlier of WHO PQ and FDA tentative approval (medicines); not_applicable where adopted via WHO policy endorsement before PQ listing (xpert_mtb_rif).
+- **M3**: First national regulatory registration (or special/emergency authorisation) across national medicine/IVD registers or WHO CRP. Renewal dates are NEVER written as M3.
+- **M4**: Gavi funding decision paying for first doses (vaccines; not_applicable if donated) or first Global Fund purchase order (medicines & diagnostics, always upper_bound; not_applicable for biologics).
+- **M5**: First doses/units delivered in country (demo/pilot/campaign/programme; trials excluded). Global Fund medicine & diagnostic deliveries carry upper_bound; not_applicable for biologics.
+- **M6**: First country rollout/use (including WHO TB lab_xpert operational sites for diagnostics), explicitly tagged by m6_scope.
+
+### m6_scope_vocabulary
+- **national_programme**: Routine national rollout, national switch/addition, national TB programme patient starts, or WHO TB lab_xpert diagnostic rollout.
+- **ministry_pilot**: Sub-national pilot or early-adopter sites run with the Ministry of Health / national programme.
+- **policy_adoption**: National treatment guideline/policy adoption year (WHO WMR), where clinic use may follow later.
+- **clinic_network_sample**: Earliest use observed in research-network clinics (IeDEA), low confidence with upper_bound.
+
+### regulatory_pathway_vocabulary
+- **national_standard**: Routine marketing authorisation in national register or NRA announcement.
+- **who_crp**: WHO Collaborative Registration Procedure (upper_bound unless national register confirms no earlier registration).
+- **special_or_emergency_auth**: Conditional, pilot, or emergency authorisation (e.g., MVIP or Ghana R21 conditional approval).
+- **regional_joint_review**: Regional harmonization pathway (AMA, EAC, ZAZIBONA, ECOWAS).
+- **secondary_unverified**: Secondary literature without primary NRA record (low confidence, excluded from clean figures).
+
+### bound_algebra
+- **rule**: exclude -> excluded; upper_bound on both A and B -> unknown_bound; upper_bound on B only -> upper_bound (at most); upper_bound on A only -> lower_bound (at least); neither -> clean ('').
+- **interval_formula**: lag_low = round((b0 - a1).days / 30.4375, 1); lag_high = round((b1 - a0).days / 30.4375, 1).
+- **quoting_rule**: Headline medians MUST use only clean (bound == '') rows; always report intervals and bounded/excluded counts.
+
+### price_rules
+- **medicines_and_diagnostics**: Global Fund PQR unit price = pack_price_usd / units_per_pack (per tablet/vial/cartridge/test), grouped by delivery year; >4x or <0.25x yearly worldwide median (n>=5) flagged far_from_typical and excluded from stats.
+- **vaccines**: UNICEF Supply Division Gavi FCA price per dose in original currency (USD/EUR, unconverted); forecast years excluded; donated first doses unpriced.
+- **biologics**: No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+
+## 2. Ratified Decisions Ledger (DECISIONS.jsonl)
+
+- `DEC-2026-12-10-01` (2026-12-10, Tier 2, ratified, scope=vaccines:M2): **Earliest prequalified presentation sets M2** — When WHO raw files list multiple presentations for a vaccine brand, M2 uses the earliest prequalification effective date (e.g., Rotarix FVP-P-62 plastic tube 2007-01-29; Gardasil 2009-05-20 where two of three WHO files agree).
+- `DEC-2026-12-10-02` (2026-12-10, Tier 2, ratified, scope=vaccines:countries): **Archive countries lacking dated public registers in vaccine pilot** — Countries removed from a slice are moved to data/archive/, never deleted. KEN, ETH, and SEN left the vaccine pilot on 2026-12-10 pending dated register access and re-entered the medicines slice on 2026-12-19.
+- `DEC-2026-12-11-01` (2026-12-11, Tier 2, ratified, scope=vaccines:M4,M5): **M5 counts first doses of any kind; M4 is the funding decision for those doses** — M5 records first doses delivered for a demonstration, pilot, mass campaign, or national programme (excluding clinical trials/research studies). M4 records the Gavi decision paying for those doses, or not_applicable if manufacturer-donated.
+- `DEC-2026-12-12-01` (2026-12-12, Tier 2, ratified, scope=medicines:M2,lags): **Medicines headline lags start from first approval (M1); M2 records earlier of WHO PQ or FDA tentative approval** — M2 stays recorded as the earlier of first WHO prequalification and first FDA tentative approval. Because donors purchase medicines on stringent approvals years before PQ, headline medicine lags are approval_to_registration (M1->M3), approval_to_delivery (M1->M5), registration_to_delivery (M3->M5), and Total (M1->M6), while Segments A-E remain computed beside them.
+- `DEC-2026-12-12-02` (2026-12-12, Tier 2, ratified, scope=all:M1): **M1 clock start for products without stringent approval at introduction** — For products without FDA/EMA/stringent approval when adopted in LMICs, M1 is earliest approval by the WHO NRA of record (CDSCO India for Indian-manufactured vaccines) or WHO prequalification (injectable artesunate).
+- `DEC-2026-12-12-03` (2026-12-12, Tier 2, ratified, scope=medicines:M1): **Indication-specific M1 for dual-use HIV prevention injectables** — For cab_la and len_inj, M1 is the first stringent approval for HIV prevention (the indication being rolled out in tracked countries), while earlier HIV treatment approval dates are preserved in notes.
+- `DEC-2026-12-12-04` (2026-12-12, Tier 2, ratified, scope=vaccines:M4): **UNICEF allocation years are upper bounds for M4** — When M4 comes from the Gavi approval year printed on a UNICEF shipment line rather than a decision letter, it receives an upper_bound caveat so Segments C and D do not enter clean medians.
+- `DEC-2026-12-19-01` (2026-12-19, Tier 2, ratified, scope=medicines:M6): **Ministry-run pilots count as M6 first use for medicines** — Where the first recorded public-programme use of a medicine is a pilot run with the Ministry of Health or national programme, the pilot start is recorded as M6 with explicit documentation in notes (and m6_scope=ministry_pilot in the unified layer).
+- `DEC-2026-12-22-01` (2026-12-22, Tier 2, ratified, scope=governance:licensing): **Open licensing standard for public Atlas releases** — Public data releases are licensed under CC-BY-4.0 (attribution required) and repository code/scripts under MIT.
+- `DEC-2026-12-22-02` (2026-12-22, Tier 2, ratified, scope=all:prices): **Ratify the four price-layer methodological calls from PRICES.md** — Ratifies: (1) medicine outlier rule (>4x or <0.25x yearly worldwide median for groups n>=5, flagged far_from_typical and excluded from stats, never edited); (2) standard adult fixed course lengths in price_units.csv; (3) grouping medicine prices by delivery year to align with M5; (4) older UNICEF price editions backfill only years absent from the current edition.
+- `DEC-2026-12-22-03` (2026-12-22, Tier 2, ratified, scope=unified:M6): **Harmonize cross-modality M6 semantics via explicit m6_scope** — Every found M6 row in data/unified/milestones.csv carries m6_scope in {national_programme, ministry_pilot, policy_adoption, clinic_network_sample} so vaccine national rollouts, medicine pilots, malaria policy years, and research-clinic observations remain filterable and never silently conflated.
+- `DEC-2026-12-22-04` (2026-12-22, Tier 2, ratified, scope=release:v1.0): **Lock v1.0 launch corpus at 22 existing products across 13 African countries** — v1.0 focuses on completing provenance, pricing, regulatory-pathway tags, and full 13-country coverage across the 22 existing products (12 vaccines, 10 medicines) before scaling horizontally to 100+ products via autonomous agent playbooks in Phase 2.
+- `DEC-2026-12-22-05` (2026-12-22, Tier 2, ratified, scope=governance:autonomy): **Tiered agent autonomy ramp** — Tier 0 (bulk feed re-snapshots with 0 QC errors and no historical regressions) auto-merges; Tier 1 (dual-agent verified additions to not_found cells with archived verbatim quotes) uses explicit weekly 1-click batch approval for Months 1-3 before transitioning to a 72-hour veto auto-merge window; Tier 2 (new rules, products, countries, or source conflicts) always requires human PR approval and a DECISIONS.jsonl entry.
+- `DEC-2026-12-22-06` (2026-12-22, Tier 2, ratified, scope=vaccines:countries): **Expand vaccine slice from 6 to all 13 African countries for v1.0 corpus lock** — Adds COD, BFA, ZMB, MOZ, KEN, ETH, and SEN to the vaccine slice (22 products x 13 countries = 286 total pairs) using WHO introduction records, UNICEF Gavi shipment reports, archived WHO/Gavi launch sources, and Ethiopia EFDA register dates, while keeping missing M3 registers explicitly not_found and ROTAVAC 5D excluded from rotavac.
+- `DEC-2026-12-22-07` (2026-12-22, Tier 2, ratified, scope=release:v1.1): **Phase 2 Wave 1 expansion from 13 to 20 African countries (ZAF, MWI, CIV, CMR, BWA, NAM, SWZ)** — Adds ZAF, MWI, CIV, CMR, BWA, NAM, and SWZ to both vaccine and medicine slices (22 products x 20 countries = 440 pairs). Integrates live-verified archived national regulatory registers for ZAF (SAHPRA, first_registration_day), BWA (BOMRA BRIMS, first_registration_year_in_number), and CMR (DPML Repertoire des AMM, first_registration_year_in_number), alongside WHO CRP, Global Fund PQR, WHO TB, WHO WMR, UNICEF Gavi shipments, WHO Vaccine Introductions, and World Bank/Gavi context. Keeps ROTAVAC 5 DROPS / ROTAVAC 5D excluded from rotavac in ZAF and BWA.
+- `DEC-2026-12-23-01` (2026-12-23, Tier 2, ratified, scope=release:v1.2): **Phase 2 Wave 2 global expansion (28 countries across 3 continents) and launch of diagnostic and biologic modalities (30 products)** — Adds 8 Asian and Latin American anchor countries (IND, IDN, PHL, BGD, PAK, VNM, BRA, PER -> 28 countries across AFRO, SEARO, WPRO, EMRO, PAHO) and activates the diagnostic (xpert_mtb_rif, xpert_mtb_ultra, xpert_mtb_xdr, oraquick_hiv_st) and biologic (trastuzumab, rituximab, insulin_glargine, tocilizumab) modalities across all 28 countries (30 products x 28 countries = 840 pairs). Integrates Brazil ANVISA Open Data (DADOS_ABERTOS_MEDICAMENTOS.csv and TA_PRODUTO_SAUDE_SITE.csv, first_registration_day, lapsed_dropped=false), WHO PQ IVDs CSV, WHO Global TB Laboratories (lab_xpert), Global Fund PQR diagnostic deliveries and nominal USD prices, and archived FDA/EMA/WHO PQ biotherapeutic records. Diagnostics and biologics use headline M1->M3, M1->M5, M3->M5, and Total M1->M6 segments alongside core A-E segments; Xpert MTB/RIF carries M2=not_applicable (WHO policy endorsement Dec 2010 preceded WHO PQ IVD listing).
+- `DEC-2026-12-25-01` (2026-12-25, Tier 2, ratified, scope=headline_figures): **Headline lags: one rollout scope, open waits shown, and bounded start and end dates** — (1) Diagnostics: xpert_mtb_rif M1 (WHO endorsement, December 2010) carries upper_bound because European CE-IVD marking came earlier, and M6 dates equal to the first year with Xpert figures in the WHO laboratory file (2011) carry upper_bound. No diagnostics median is quoted while no clean pair remains, and diagnostics are not compared with other modalities. (2) Medicines: the headline uses m6_scope=national_programme only; policy_adoption and ministry_pilot are reported separately. as_inj M1 (WHO prequalification, November 2010) carries upper_bound, amending DEC-2026-12-12-02. (3) Vaccines: the clean median of completed first introductions is always quoted with the number of waits still open and a Kaplan-Meier median that counts them. The unit is one country and one vaccine type; an open wait is censored at its longest open lag and a lower_bound introduction at its bound. The estimate is given with and without meningococcal A, because MenAfriVac was made for the African meningitis belt and the Atlas does not yet record which countries each product is meant for. (4) Biologics: the headline states how many countries it covers.
+
+## 3. Compiled Database Schema (12 Tables & 6 Epistemic Views)
+
+- **`products`**: Canonical catalog of tracked health products across 4 modalities (vaccines, medicines, diagnostics, biologics).
+  - Columns: `product_id` (TEXT), `display_name` (TEXT), `modality` (TEXT), `entity_granularity` (TEXT), `therapeutic_area` (TEXT), `specification` (TEXT), `manufacturer` (TEXT), `who_product_ids` (TEXT), `nra_of_record` (TEXT), `approval_route` (TEXT), `definition` (TEXT)
+- **`countries`**: Tracked countries with national regulatory authority metadata and register forensic semantics.
+  - Columns: `iso3` (TEXT), `name` (TEXT), `in_vaccine_slice` (TEXT), `in_medicine_slice` (TEXT), `in_diagnostic_slice` (TEXT), `in_biologic_slice` (TEXT), `regulator` (TEXT), `register_url` (TEXT), `register_date_meaning` (TEXT), `register_lapsed_dropped` (TEXT), `who_name` (TEXT), `global_fund_name` (TEXT), `unicef_name` (TEXT), `register_notes` (TEXT)
+- **`sources`**: Complete registry of primary public sources with archival status and SHA-256 byte digests.
+  - Columns: `source_id` (TEXT), `modality_origin` (TEXT), `publisher` (TEXT), `title` (TEXT), `url` (TEXT), `retrieved_on` (TEXT), `access_method` (TEXT), `archived_copy` (TEXT), `archive_status` (TEXT), `sha256` (TEXT)
+- **`milestones`**: Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.
+  - Columns: `product_id` (TEXT), `modality` (TEXT), `iso3` (TEXT), `milestone_code` (TEXT), `date` (TEXT), `date_precision` (TEXT), `status` (TEXT), `source_id` (TEXT), `evidence` (TEXT), `confidence` (TEXT), `role` (TEXT), `m6_scope` (TEXT), `regulatory_pathway` (TEXT), `source_sha256` (TEXT), `notes` (TEXT)
+- **`caveats`**: Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.
+  - Columns: `product_id` (TEXT), `modality` (TEXT), `iso3` (TEXT), `milestone_code` (TEXT), `caveat` (TEXT), `segments` (TEXT), `reason` (TEXT)
+- **`lags`**: Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.
+  - Columns: `product_id` (TEXT), `modality` (TEXT), `iso3` (TEXT), `role` (TEXT), `m6_scope` (TEXT), `segment` (TEXT), `kind` (TEXT), `from_code` (TEXT), `to_code` (TEXT), `from_date` (TEXT), `from_precision` (TEXT), `to_date` (TEXT), `to_precision` (TEXT), `lag_low_months` (REAL), `lag_high_months` (REAL), `status` (TEXT), `bound` (TEXT), `flags` (TEXT), `min_confidence` (TEXT), `caveats` (TEXT)
+- **`lag_summary`**: Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.
+  - Columns: `modality` (TEXT), `segment` (TEXT), `role` (TEXT), `computed_pairs` (INTEGER), `clean_pairs` (INTEGER), `median_low_months` (REAL), `median_high_months` (REAL), `shortest_low_months` (REAL), `longest_high_months` (REAL), `negative_clean` (INTEGER), `upper_bound_pairs` (INTEGER), `lower_bound_pairs` (INTEGER), `unknown_bound_pairs` (INTEGER), `excluded_pairs` (INTEGER)
+- **`prices_annual`**: Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).
+  - Columns: `product_id` (TEXT), `modality` (TEXT), `scope` (TEXT), `iso3` (TEXT), `year` (INTEGER), `presentation` (TEXT), `unit` (TEXT), `currency` (TEXT), `price_low` (REAL), `price_high` (REAL), `median_price` (REAL), `volume_weighted_price` (REAL), `transactions` (INTEGER), `flagged` (INTEGER), `supplier_or_segment` (TEXT), `source` (TEXT), `basis` (TEXT)
+- **`lag_prices`**: Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.
+  - Columns: `product_id` (TEXT), `modality` (TEXT), `iso3` (TEXT), `role` (TEXT), `headline_lag_segment` (TEXT), `headline_lag_low_months` (REAL), `headline_lag_high_months` (REAL), `headline_lag_status` (TEXT), `headline_lag_bound` (TEXT), `first_delivery_date` (TEXT), `first_delivery_currency` (TEXT), `first_delivery_price_low` (REAL), `first_delivery_price_high` (REAL), `unit` (TEXT), `latest_year` (INTEGER), `latest_currency` (TEXT), `latest_price_low` (REAL), `latest_price_high` (REAL), `cost_per_person_first_usd` (REAL), `cost_per_person_latest_usd` (REAL), `cost_per_person_basis` (TEXT), `price_note` (TEXT)
+- **`findings`**: Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.
+  - Columns: `modality` (TEXT), `figure` (TEXT), `group` (TEXT), `pairs` (INTEGER), `median_low_months` (REAL), `median_high_months` (REAL), `shortest_months` (REAL), `longest_months` (REAL), `median_share_low` (REAL), `median_share_high` (REAL), `smallest_share` (REAL), `largest_share` (REAL), `bounded_or_excluded` (INTEGER), `waiting` (INTEGER), `which` (TEXT), `note` (TEXT)
+- **`context_country`**: Strictly separated World Bank income/population cohorts, Gavi transition phases, and Global Fund volume.
+  - Columns: `iso3` (TEXT), `country_name` (TEXT), `world_bank_income_group` (TEXT), `gni_per_capita_usd` (REAL), `gni_year` (INTEGER), `population_total` (INTEGER), `population_0_14` (INTEGER), `population_year` (INTEGER), `gavi_eligible` (TEXT), `gavi_transition_phase` (TEXT), `global_fund_tracked_deliveries` (INTEGER), `who_region` (TEXT), `context_sources` (TEXT)
+- **`decisions`**: Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.
+  - Columns: `decision_id` (TEXT), `date` (TEXT), `status` (TEXT), `tier` (INTEGER), `decided_by` (TEXT), `scope` (TEXT), `title` (TEXT), `rule` (TEXT), `rationale` (TEXT)
+
+### Pre-Built Epistemic Views (`atlas.sqlite` & `atlas.duckdb`)
+- `v_clean_lags`: Computed lags with `bound == ''` joined with product & country names. Safe for clean medians.
+- `v_bounded_or_excluded_lags`: Computed lags carrying `upper_bound`, `lower_bound`, `unknown_bound`, or `excluded`.
+- `v_open_lags`: Right-censored open lags (product type not yet introduced through latest WHO data).
+- `v_milestone_provenance`: Every milestone joined with `sources` (`source_url`, `archived_copy`, `source_sha256`).
+- `v_price_vs_lag`: `lag_prices` joined with product metadata and World Bank/Gavi `context_country`.
+- `v_regulatory_pathways`: Found M3 registrations tagged by `regulatory_pathway` with PQ-to-registration and Approval-to-registration lags.
+
+## 4. Tracked Product Catalog (30 Products Across 4 Modalities)
+
+- `insulin_glargine` (biologic, Diabetes): **Insulin glargine** [inn_formulation] — Long-acting basal insulin analogue solution for injection, 100 U/mL (vial, cartridge, or pen); NRA of record: US FDA.
+- `rituximab` (biologic, Oncology): **Rituximab** [inn_formulation] — Monoclonal antibody concentrate for solution for IV infusion, 100 mg/10 mL or 500 mg/50 mL (originator & biosimilars); NRA of record: US FDA.
+- `tocilizumab` (biologic, Immunology & COVID-19): **Tocilizumab** [inn_formulation] — Anti-IL-6R monoclonal antibody concentrate for infusion, 20 mg/mL (80 mg, 200 mg, or 400 mg vial); NRA of record: EMA.
+- `trastuzumab` (biologic, Oncology): **Trastuzumab** [inn_formulation] — Monoclonal antibody powder for concentrate for IV infusion, 150 mg / 420 mg / 440 mg (originator & biosimilars); NRA of record: US FDA.
+- `oraquick_hiv_st` (diagnostic, HIV): **OraQuick HIV Self-Test** [brand_presentation] — Oral-fluid rapid qualitative HIV-1/2 antibody self-test (OraSure Technologies); NRA of record: US FDA.
+- `xpert_mtb_rif` (diagnostic, TB): **Xpert MTB/RIF** [brand_presentation] — Automated cartridge-based real-time PCR assay for MTB and rifampicin resistance (Cepheid); NRA of record: CE-IVD / US FDA.
+- `xpert_mtb_ultra` (diagnostic, TB): **Xpert MTB/RIF Ultra** [brand_presentation] — Ultra-sensitive automated cartridge-based PCR assay for MTB and rifampicin resistance (Cepheid); NRA of record: CE-IVD.
+- `xpert_mtb_xdr` (diagnostic, TB): **Xpert MTB/XDR** [brand_presentation] — 10-color automated PCR assay for INH, fluoroquinolone, ethionamide, and SLID resistance (Cepheid); NRA of record: CE-IVD.
+- `as_inj` (medicine, Malaria): **Injectable artesunate** [inn_formulation] — Powder for injection, 30 mg, 60 mg, 120 mg or 180 mg; NRA of record: n/a.
+- `bdq` (medicine, TB): **Bedaquiline** [inn_formulation] — Tablet, 100 mg; NRA of record: n/a.
+- `cab_la` (medicine, HIV): **Long-acting cabotegravir** [inn_formulation] — Injection, 600 mg in 3 mL; NRA of record: n/a.
+- `dlm` (medicine, TB): **Delamanid** [inn_formulation] — Tablet, 50 mg; NRA of record: n/a.
+- `dtg50` (medicine, HIV): **Dolutegravir 50 mg** [inn_formulation] — Tablet, 50 mg; NRA of record: n/a.
+- `dtg_ped` (medicine, HIV): **Dolutegravir dispersible for children** [inn_formulation] — Dispersible tablet, 5 mg or 10 mg; NRA of record: n/a.
+- `len_inj` (medicine, HIV): **Lenacapavir injection** [inn_formulation] — Injection, 463.5 mg in 1.5 mL; NRA of record: n/a.
+- `pa` (medicine, TB): **Pretomanid** [inn_formulation] — Tablet, 200 mg; NRA of record: n/a.
+- `pyras` (medicine, Malaria): **Pyronaridine + artesunate** [inn_formulation] — Tablet 180 mg + 60 mg or granules 60 mg + 20 mg; NRA of record: n/a.
+- `tld` (medicine, HIV): **Tenofovir + lamivudine + dolutegravir** [inn_formulation] — Fixed-dose tablet, 300 mg + 300 mg + 50 mg; NRA of record: n/a.
+- `gardasil4` (vaccine, HPV): **Gardasil** [brand_presentation] — Human papillomavirus (4-valent); NRA of record: European Medicines Agency.
+- `gardasil9` (vaccine, HPV): **Gardasil 9** [brand_presentation] — Human papillomavirus (9-valent); NRA of record: European Medicines Agency.
+- `menafrivac` (vaccine, Meningococcal A): **MenAfriVac** [brand_presentation] — Meningococcal A conjugate; NRA of record: Central Drugs Standard Control Organization (India).
+- `mosquirix` (vaccine, Malaria): **Mosquirix** [brand_presentation] — Malaria (RTS S/AS01); NRA of record: European Medicines Agency.
+- `pneumosil` (vaccine, Pneumococcal): **Pneumosil** [brand_presentation] — Pneumococcal conjugate (10-valent); NRA of record: Central Drugs Standard Control Organization (India).
+- `prevenar13` (vaccine, Pneumococcal): **Prevenar 13** [brand_presentation] — Pneumococcal conjugate (13-valent); NRA of record: European Medicines Agency.
+- `r21` (vaccine, Malaria): **R21/Matrix-M** [brand_presentation] — Malaria (R21); NRA of record: Central Drugs Standard Control Organization (India).
+- `rotarix` (vaccine, Rotavirus): **Rotarix** [brand_presentation] — Rotavirus (live attenuated oral); NRA of record: Federal Agency for Medicines and Health Products (Belgium).
+- `rotateq` (vaccine, Rotavirus): **RotaTeq** [brand_presentation] — Rotavirus (live attenuated oral); NRA of record: CBER/FDA.
+- `rotavac` (vaccine, Rotavirus): **Rotavac** [brand_presentation] — Rotavirus (live attenuated oral); NRA of record: Central Drugs Standard Control Organization (India).
+- `synflorix` (vaccine, Pneumococcal): **Synflorix** [brand_presentation] — Pneumococcal conjugate (10-valent); NRA of record: European Medicines Agency.
+- `typbar_tcv` (vaccine, Typhoid): **Typbar-TCV** [brand_presentation] — Typhoid conjugate (Vi-TT); NRA of record: Central Drugs Standard Control Organization (India).
+
+## 5. Tracked Countries & Register Forensics (28 Countries Across Africa, Asia & Latin America)
+
+- `BFA` (**Burkina Faso**): Regulator=ANRP (Faso FDA); register_date_meaning=`current_licence_only`; lapsed_dropped=yes; WB=Low income; Gavi=initial_self_financing; Pop=23025776; Pop 0-14=9763217.
+- `BGD` (**Bangladesh**): Regulator=DGDA; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Lower middle income; Gavi=accelerated_transition; Pop=171466990; Pop 0-14=48629551.
+- `BRA` (**Brazil**): Regulator=ANVISA; register_date_meaning=`first_registration_day`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=211140729; Pop 0-14=42092915.
+- `BWA` (**Botswana**): Regulator=BOMRA (Botswana Medicines Regulatory Authority); register_date_meaning=`first_registration_year_in_number`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=2480244; Pop 0-14=800654.
+- `CIV` (**Côte d'Ivoire**): Regulator=AIRP (Autorité Ivoirienne de Régulation Pharmaceutique); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Lower middle income; Gavi=accelerated_transition; Pop=31165654; Pop 0-14=12864067.
+- `CMR` (**Cameroon**): Regulator=DPML (Direction de la Pharmacie, du Médicament et des Laboratoires); register_date_meaning=`first_registration_year_in_number`; lapsed_dropped=no; WB=Lower middle income; Gavi=preparatory_transition; Pop=28372687; Pop 0-14=11848591.
+- `COD` (**DR Congo**): Regulator=ACOREP (Autorité Congolaise de Réglementation Pharmaceutique); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Low income; Gavi=initial_self_financing; Pop=105789731; Pop 0-14=48756676.
+- `ETH` (**Ethiopia**): Regulator=Ethiopian Food and Drug Authority (EFDA); register_date_meaning=`mixed_new_and_renewal`; lapsed_dropped=yes; WB=Low income; Gavi=initial_self_financing; Pop=128691692; Pop 0-14=50660304.
+- `GHA` (**Ghana**): Regulator=Food and Drugs Authority; register_date_meaning=`current_licence_only`; lapsed_dropped=yes; WB=Lower middle income; Gavi=accelerated_transition; Pop=33787914; Pop 0-14=12224102.
+- `IDN` (**Indonesia**): Regulator=BPOM; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=281190067; Pop 0-14=70113728.
+- `IND` (**India**): Regulator=CDSCO; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Lower middle income; Gavi=not_eligible; Pop=1438069596; Pop 0-14=360337993.
+- `KEN` (**Kenya**): Regulator=Pharmacy and Poisons Board; register_date_meaning=`mixed_new_and_renewal`; lapsed_dropped=yes; WB=Lower middle income; Gavi=preparatory_transition; Pop=55339003; Pop 0-14=20722869.
+- `MOZ` (**Mozambique**): Regulator=ANARME (Autoridade Nacional Reguladora de Medicamento); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Low income; Gavi=initial_self_financing; Pop=33635160; Pop 0-14=15053370.
+- `MWI` (**Malawi**): Regulator=PMRA (Pharmacy and Medicines Regulatory Authority); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Low income; Gavi=initial_self_financing; Pop=21104482; Pop 0-14=8719545.
+- `NAM` (**Namibia**): Regulator=NMRC (Namibia Medicines Regulatory Council); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Lower middle income; Gavi=not_eligible; Pop=2963095; Pop 0-14=1105007.
+- `NGA` (**Nigeria**): Regulator=NAFDAC; register_date_meaning=`mixed_new_and_renewal`; lapsed_dropped=yes; WB=Lower middle income; Gavi=preparatory_transition; Pop=227882945; Pop 0-14=94553713.
+- `PAK` (**Pakistan**): Regulator=DRAP; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Lower middle income; Gavi=preparatory_transition; Pop=247504495; Pop 0-14=91670867.
+- `PER` (**Peru**): Regulator=DIGEMID; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=33845617; Pop 0-14=8244170.
+- `PHL` (**Philippines**): Regulator=FDA Philippines; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=114891199; Pop 0-14=32867555.
+- `RWA` (**Rwanda**): Regulator=Rwanda FDA; register_date_meaning=`first_registration_since_floor`; lapsed_dropped=no; WB=Low income; Gavi=initial_self_financing; Pop=13954471; Pop 0-14=5265212.
+- `SEN` (**Senegal**): Regulator=Agence sénégalaise de Réglementation pharmaceutique (ARP); register_date_meaning=`current_licence_only`; lapsed_dropped=yes; WB=Lower middle income; Gavi=preparatory_transition; Pop=18077573; Pop 0-14=6983294.
+- `SWZ` (**Eswatini**): Regulator=Ministry of Health (Eswatini); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Lower middle income; Gavi=not_eligible; Pop=1230506; Pop 0-14=414299.
+- `TZA` (**Tanzania**): Regulator=Tanzania Medicines and Medical Devices Authority; register_date_meaning=`first_registration_year_in_number`; lapsed_dropped=no; WB=Lower middle income; Gavi=preparatory_transition; Pop=66617606; Pop 0-14=28461636.
+- `UGA` (**Uganda**): Regulator=National Drug Authority; register_date_meaning=`first_registration_day`; lapsed_dropped=no; WB=Low income; Gavi=initial_self_financing; Pop=48656601; Pop 0-14=21378767.
+- `VNM` (**Viet Nam**): Regulator=DAV; register_date_meaning=`unavailable`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=100352192; Pop 0-14=23688985.
+- `ZAF` (**South Africa**): Regulator=SAHPRA (South African Health Products Regulatory Authority); register_date_meaning=`first_registration_day`; lapsed_dropped=no; WB=Upper middle income; Gavi=not_eligible; Pop=63212384; Pop 0-14=16488886.
+- `ZMB` (**Zambia**): Regulator=ZAMRA (Zambia Medicines Regulatory Authority); register_date_meaning=`unavailable`; lapsed_dropped=yes; WB=Lower middle income; Gavi=preparatory_transition; Pop=20723965; Pop 0-14=8694765.
+- `ZWE` (**Zimbabwe**): Regulator=Medicines Control Authority of Zimbabwe; register_date_meaning=`first_registration_day`; lapsed_dropped=no; WB=Lower middle income; Gavi=preparatory_transition; Pop=16340822; Pop 0-14=6752564.
+
+## 6. Live Bottleneck Benchmarks (Clean Unbounded Medians)
+
+### Vaccines (First Introductions)
+- Share of Total lag occurring AFTER WHO PQ (n=73): 78%..79%
+- Segment `A`: clean n=74, median=11.2..11.2 mo, bounded/excluded=7 ({'lower_bound': 7}), open=0
+- Segment `B`: clean n=25, median=3.6..8.2 mo, bounded/excluded=5 ({'excluded': 1, 'upper_bound': 4}), open=0
+- Segment `C`: clean n=2, median=31.6..32.6 mo, bounded/excluded=33 ({'upper_bound': 33}), open=0
+- Segment `D`: clean n=0, median=None..None mo, bounded/excluded=33 ({'lower_bound': 30, 'unknown_bound': 3}), open=0
+- Segment `E`: clean n=31, median=2.1..3.6 mo, bounded/excluded=9 ({'lower_bound': 9}), open=0
+- Segment `PQ_to_first_doses`: clean n=31, median=80.0..80.0 mo, bounded/excluded=9 ({'upper_bound': 9}), open=0
+- Segment `PQ_to_rollout`: clean n=81, median=62.9..65.2 mo, bounded/excluded=0 ({}), open=0
+- Segment `Total`: clean n=74, median=91.2..96.7 mo, bounded/excluded=7 ({'lower_bound': 7}), open=0
+- Segment `reg_to_rollout`: clean n=25, median=11.2..16.8 mo, bounded/excluded=5 ({'excluded': 1, 'lower_bound': 4}), open=0
+- Segment `to_first_doses`: clean n=24, median=134.7..139.8 mo, bounded/excluded=16 ({'lower_bound': 7, 'upper_bound': 9}), open=0
+
+### Medicines (28 Countries)
+- Share of Total lag occurring AFTER WHO PQ (n=51): 12%..34%
+- Segment `A`: clean n=224, median=14.8..14.8 mo, bounded/excluded=28 ({'lower_bound': 28})
+- Segment `B`: clean n=54, median=3.5..6.4 mo, bounded/excluded=50 ({'upper_bound': 50})
+- Segment `C`: clean n=0, median=None..None mo, bounded/excluded=140 ({'upper_bound': 140})
+- Segment `D`: clean n=0, median=None..None mo, bounded/excluded=146 ({'unknown_bound': 146})
+- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=98 ({'lower_bound': 52, 'unknown_bound': 45, 'upper_bound': 1})
+- Segment `Total`: clean n=56, median=33.9..36.4 mo, bounded/excluded=80 ({'lower_bound': 17, 'unknown_bound': 9, 'upper_bound': 54})
+- Segment `approval_to_delivery`: clean n=6, median=12.9..13.4 mo, bounded/excluded=155 ({'unknown_bound': 17, 'upper_bound': 138})
+- Segment `approval_to_registration`: clean n=51, median=20.5..21.8 mo, bounded/excluded=58 ({'lower_bound': 6, 'unknown_bound': 8, 'upper_bound': 44})
+- Segment `registration_to_delivery`: clean n=4, median=8.1..8.5 mo, bounded/excluded=73 ({'lower_bound': 1, 'unknown_bound': 39, 'upper_bound': 33})
+
+### Diagnostics (28 Countries)
+- Segment `A`: clean n=84, median=48.0..72.0 mo, bounded/excluded=0 ({})
+- Segment `B`: clean n=3, median=-45.6..-33.6 mo, bounded/excluded=0 ({})
+- Segment `C`: clean n=0, median=none (no clean pairs), bounded/excluded=56 ({'upper_bound': 56})
+- Segment `D`: clean n=0, median=none (no clean pairs), bounded/excluded=75 ({'unknown_bound': 75})
+- Segment `E`: clean n=0, median=none (no clean pairs), bounded/excluded=19 ({'lower_bound': 6, 'unknown_bound': 13})
+- Segment `Total`: clean n=0, median=none (no clean pairs), bounded/excluded=27 ({'lower_bound': 11, 'unknown_bound': 16})
+- Segment `approval_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=75 ({'unknown_bound': 19, 'upper_bound': 56})
+- Segment `approval_to_registration`: clean n=3, median=10.7..14.4 mo, bounded/excluded=0 ({})
+- Segment `registration_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+
+### Biologics (28 Countries)
+- Segment `A`: clean n=112, median=262.4..262.4 mo, bounded/excluded=0 ({})
+- Segment `B`: clean n=21, median=-129.2..-129.2 mo, bounded/excluded=11 ({'upper_bound': 11})
+- Segment `C`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- Segment `D`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- Segment `E`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- Segment `Total`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- Segment `approval_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- Segment `approval_to_registration`: clean n=21, median=115.3..115.3 mo, bounded/excluded=11 ({'upper_bound': 11})
+- Segment `registration_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+
+### Medicines Total Lag by `m6_scope`
+- `clinic_network_sample`: clean n=0, median=none (no clean pairs), bounded/excluded=7 ({'upper_bound': 7})
+- `ministry_pilot`: clean n=6, median=46.6..47.6 mo, bounded/excluded=1 ({'upper_bound': 1})
+- `national_programme`: clean n=46, median=24.2..36.1 mo, bounded/excluded=45 ({'upper_bound': 45})
+- `policy_adoption`: clean n=4, median=100.1..113.0 mo, bounded/excluded=27 ({'lower_bound': 17, 'unknown_bound': 9, 'upper_bound': 1})
+
+### Medicines Registration Lag by `regulatory_pathway`
+- `national_standard`: found=74, PQ->reg clean n=54 (med 3.5..6.4 mo), PQ->reg upper_bound n=15 (med <= 54.2 mo)
+- `who_crp`: found=35, PQ->reg clean n=0 (med None..None mo), PQ->reg upper_bound n=35 (med <= 43.0 mo)
+
+## 7. Canonical Query Examples
+
+```sql
+-- 1. Clean unbounded Total lags by modality
+SELECT modality, COUNT(*) AS clean_n,
+       ROUND(MIN(lag_low_months), 1) AS min_lo,
+       ROUND(MAX(lag_high_months), 1) AS max_hi
+FROM v_clean_lags
+WHERE segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')
+GROUP BY modality;
+
+-- 2. Trace exact byte provenance for Lenacapavir Kenya M6
+SELECT product_id, iso3, milestone_code, date, m6_scope, evidence, source_url, source_sha256
+FROM v_milestone_provenance
+WHERE product_id = 'len_inj' AND iso3 = 'KEN' AND milestone_code = 'M6';
+```

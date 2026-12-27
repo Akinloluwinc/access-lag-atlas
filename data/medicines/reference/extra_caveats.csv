@@ -1,0 +1,27 @@
+product_id,iso3,milestone_code,caveat,segments,reason
+tld,RWA,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
+tld,ZWE,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
+tld,TZA,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
+tld,COD,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
+tld,MOZ,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
+cab_la,ZMB,M5,upper_bound,,The first consignment had arrived by the launch month; its arrival date is not public.
+len_inj,ZMB,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,NGA,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,ZWE,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,UGA,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,MOZ,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,NGA,M6,upper_bound,,"Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
+len_inj,ZWE,M6,upper_bound,,"Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
+cab_la,NGA,M6,upper_bound,,The first injections were given between December 2024 and January 2025; the exact start is not stated.
+cab_la,UGA,M5,upper_bound,,"In stock by 18 September 2024, the date of the report; the delivery date is not given."
+tld,BFA,M6,upper_bound,,Earliest use seen at one research-network clinic; clinics outside it could have started earlier.
+dtg_ped,NGA,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
+dtg_ped,UGA,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
+dtg_ped,ZWE,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
+dtg_ped,ZWE,M6,upper_bound,,"In use by 4 October 2021, the date of the report; the start date (May 2021 or later) is not given."
+dtg_ped,KEN,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
+tld,SEN,M6,upper_bound,,"National ISAARV TLD switch in 2020; Senegalese guidelines and Global Fund deliveries began in mid-2019, so routine use may have started earlier."
+len_inj,SWZ,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
+dtg_ped,MWI,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
+tld,CIV,M6,upper_bound,,Earliest use seen at one research-network clinic; clinics outside it could have started earlier.
+as_inj,,M1,upper_bound,,"The clock starts at WHO prequalification (November 2010) because no stringent approval existed; India, Indonesia and Pakistan had already adopted it, so the first approval anywhere was earlier."

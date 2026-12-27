@@ -1,0 +1,87 @@
+name: Public Release — GitHub Release & Zenodo DOI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to package (e.g. v1.2.0)"
+        required: true
+        default: "v1.2.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12 & uv
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Full deterministic build, DuckDB/Parquet compile, and Launch Brief generation
+        run: |
+          python3 -m atlas build
+          uv run --no-project --with duckdb python3 -m atlas compile
+          python3 -m atlas brief
+
+      - name: Full QC gate, unit tests, 20Q AI Agent eval, Fire Drills & 8-Persona Red-Team Audit
+        run: |
+          python3 -m atlas check
+          python3 -m unittest discover -s tests -v
+          python3 benchmarks/agent_eval_20q.py
+          python3 benchmarks/fire_drills.py
+          python3 benchmarks/red_team_audit.py
+
+      - name: Package versioned release bundle & SHA256SUMS
+        id: pkg
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          mkdir -p release_assets
+          tar -czf "release_assets/access-lag-atlas-${TAG}-dist.tar.gz" dist/
+          cp reports/launch_investment_research_brief.md "release_assets/Launch_Investment_Research_Brief_${TAG}.md"
+          cp reports/launch_investment_research_brief.html "release_assets/Launch_Investment_Research_Brief_${TAG}.html"
+          cp benchmarks/eval_report.md "release_assets/AI_Agent_Eval_20Q_${TAG}.md"
+          cp audit/red_team_audit_report.md "release_assets/Red_Team_Audit_Report_${TAG}.md"
+          cp CITATION.cff codemeta.json .zenodo.json release_assets/
+          (cd release_assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release_assets/
+
+      - name: Publish GitHub Release (triggers Zenodo DOI mint via .zenodo.json)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.pkg.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists — uploading refreshed assets..."
+            gh release upload "$TAG" release_assets/* --clobber
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            gh release create "$TAG" \
+              release_assets/* \
+              --target "${GITHUB_SHA}" \
+              --title "Access Lag Atlas ${TAG}" \
+              --notes-file CHANGELOG.md
+          else
+            gh release create "$TAG" \
+              release_assets/* \
+              --title "Access Lag Atlas ${TAG}" \
+              --notes-file CHANGELOG.md \
+              --verify-tag
+          fi

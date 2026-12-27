@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/registry_watchers.schema.json",
+  "title": "Access Lag Atlas Autonomous Watcher Fleet Registry",
+  "type": "object",
+  "required": ["schema_version", "watchers"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "watchers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "watcher_id",
+          "name",
+          "group",
+          "schedule",
+          "modality",
+          "url",
+          "fetcher_script",
+          "archive_subdir",
+          "expected_tier",
+          "requires_js_renderer",
+          "tls_strict",
+          "never_bypass_bot_gate"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "watcher_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "group": {
+            "type": "string",
+            "enum": ["weekly_global_feeds", "monthly_nra_registers", "dedicated_js_nra_portals"]
+          },
+          "schedule": { "type": "string", "minLength": 1 },
+          "modality": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic", "both", "all", "context"] },
+          "iso3": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "fetcher_script": { "type": "string" },
+          "archive_subdir": { "type": "string", "minLength": 1 },
+          "expected_tier": { "type": "integer", "enum": [0, 1, 2] },
+          "requires_js_renderer": { "type": "boolean" },
+          "non_standard_port": { "type": "boolean" },
+          "tls_strict": { "type": "boolean", "const": true },
+          "never_bypass_bot_gate": { "type": "boolean", "const": true },
+          "notes": { "type": "string" },
+          "manual_check": { "type": "string", "minLength": 1 },
+          "tracks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["label", "compare", "urls"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "compare": {
+                  "type": "string",
+                  "enum": ["csv_lines", "zip_contents", "xlsx_rows", "json_value", "json_rows", "html_rows", "html_links", "html_text"]
+                },
+                "urls": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https?://" } },
+                "key": { "type": "string", "minLength": 1 },
+                "pattern": { "type": "string", "minLength": 1 },
+                "ignore": { "type": "string", "minLength": 1 },
+                "send_as": { "type": "string", "enum": ["ajax", "form"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+product_id,brand_name,vaccine_type,manufacturer,who_product_ids,nra_of_record,approval_route
+prevenar13,Prevenar 13,Pneumococcal conjugate (13-valent),Pfizer,FVP-P-221;FVP-P-317,European Medicines Agency,stringent_first
+synflorix,Synflorix,Pneumococcal conjugate (10-valent),GlaxoSmithKline Biologicals SA,FVP-P-191;FVP-P-198;FVP-P-341,European Medicines Agency,stringent_first
+rotarix,Rotarix,Rotavirus (live attenuated oral),GlaxoSmithKline Biologicals SA,FVP-P-62;FVP-P-173;FVP-P-363,Federal Agency for Medicines and Health Products (Belgium),stringent_first
+rotateq,RotaTeq,Rotavirus (live attenuated oral),Merck Sharp & Dohme LLC,FVP-P-166,CBER/FDA,stringent_first
+gardasil4,Gardasil,Human papillomavirus (4-valent),Merck Sharp & Dohme LLC,FVP-P-178,European Medicines Agency,stringent_first
+menafrivac,MenAfriVac,Meningococcal A conjugate,Serum Institute of India Pvt. Ltd.,FVP-P-196;FVP-P-286,Central Drugs Standard Control Organization (India),authority_of_record
+mosquirix,Mosquirix,Malaria (RTS S/AS01),GlaxoSmithKline Biologicals SA,FVP-P-424,European Medicines Agency,ema_opinion_non_eu
+r21,R21/Matrix-M,Malaria (R21),Serum Institute of India Pvt. Ltd.,FVP-P-446;FVP-P-447,Central Drugs Standard Control Organization (India),authority_of_record
+pneumosil,Pneumosil,Pneumococcal conjugate (10-valent),Serum Institute of India Pvt. Ltd.,FVP-P-384;FVP-P-385;FVP-P-463,Central Drugs Standard Control Organization (India),authority_of_record
+rotavac,Rotavac,Rotavirus (live attenuated oral),Bharat Biotech International Limited,FVP-P-314;FVP-P-343,Central Drugs Standard Control Organization (India),authority_of_record
+gardasil9,Gardasil 9,Human papillomavirus (9-valent),Merck Sharp & Dohme LLC,FVP-P-306,European Medicines Agency,stringent_first
+typbar_tcv,Typbar-TCV,Typhoid conjugate (Vi-TT),Bharat Biotech International Limited,FVP-P-318;FVP-P-347,Central Drugs Standard Control Organization (India),authority_of_record

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accesslagatlas.org/schemas/products.schema.json",
+  "title": "Unified Products Table Row",
+  "type": "object",
+  "required": [
+    "product_id",
+    "display_name",
+    "modality",
+    "entity_granularity",
+    "therapeutic_area",
+    "specification",
+    "manufacturer",
+    "who_product_ids",
+    "nra_of_record",
+    "approval_route",
+    "definition"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "product_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "display_name": { "type": "string", "minLength": 1 },
+    "modality": { "type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"] },
+    "entity_granularity": { "type": "string", "enum": ["brand_presentation", "inn_formulation"] },
+    "therapeutic_area": { "type": "string", "minLength": 1 },
+    "specification": { "type": "string", "minLength": 1 },
+    "manufacturer": { "type": "string" },
+    "who_product_ids": { "type": "string" },
+    "nra_of_record": { "type": "string" },
+    "approval_route": { "type": "string", "enum": ["stringent_first", "authority_of_record", "ema_opinion_non_eu", "who_pq_first", ""] },
+    "definition": { "type": "string" }
+  }
+}
