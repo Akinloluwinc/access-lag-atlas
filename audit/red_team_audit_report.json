@@ -1,7 +1,7 @@
 {
   "audit": "access-lag-atlas-v1-red-team-audit",
   "dataset_version": "1.2.1",
-  "audited_at_utc": "2026-12-28T10:04:22Z",
+  "audited_at_utc": "2026-12-28T10:10:28Z",
   "passed": 8,
   "total": 8,
   "all_passed": true,
@@ -88,10 +88,10 @@
       "id": "RT-07",
       "persona": "Cryptographic Byte-Provenance & Archival Auditor",
       "passed": true,
-      "summary": "Checked 171 active primary sources (170 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 51 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
+      "summary": "Checked 172 active primary sources (168 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 51 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
       "metrics": {
-        "active_sources_verified": 1,
-        "sources_listed_only": 170,
+        "active_sources_verified": 4,
+        "sources_listed_only": 168,
         "missing_disk": 0,
         "source_sha_mismatch": 0,
         "dist_artifacts_verified": 51,

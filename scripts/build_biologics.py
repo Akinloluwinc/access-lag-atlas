@@ -50,6 +50,7 @@ MS_FIELDS = [
     "product_id", "iso3", "milestone_code", "date", "date_precision",
     "status", "source_id", "evidence", "confidence", "notes",
 ]
+MEX_REFERENCE = "mex_cofepris_reference_biologics_2020_02"
 CAV_FIELDS = ["product_id", "iso3", "milestone_code", "caveat", "segments", "reason"]
 SRC_FIELDS = ["source_id", "publisher", "title", "url", "retrieved_on", "access_method", "archived_copy", "notes"]
 
@@ -268,6 +269,10 @@ def scan_registers() -> dict[tuple[str, str], list[dict[str, str]]]:
         for r in w3areg.load_mex():
             add("MEX", "mex_cofepris_register_2026_12_28", f"{r['ingredients']} {r['brand']}", r["form"], r["brand"],
                 r["registration_no"], r["holder"], r["date"], r["date_precision"], r["date_kind"], r["date_shown"])
+        # The yearly lists start in 2001. This one names the original brands, also those registered before.
+        for r in w3areg.load_mex_reference():
+            add("MEX", MEX_REFERENCE, f"{r['ingredients']} {r['brand']}", r["form"], r["brand"],
+                r["registration_no"], r["holder"], r["date"], r["date_precision"], r["date_kind"], r["date_shown"])
 
     return hits
 
@@ -315,8 +320,12 @@ def main() -> int:
             # M3
             entries = reg_hits.get((pid, iso), [])
             usable = [e for e in entries if e["date"] and e["date_kind"] in usable_kinds]
+            # COFEPRIS's yearly lists start in 2001. For an older product, its list of original brands is needed.
+            before_lists = iso == "MEX" and m1_map[pid]["date"][:4] < "2001"
+            if not before_lists:
+                usable = [e for e in usable if e["source_id"] != MEX_REFERENCE]
             if usable:
-                usable.sort(key=lambda e: (e["date"], 0 if e["date_precision"] == "day" else 1))
+                usable.sort(key=lambda e: (e["date"], 0 if e["date_precision"] == "day" else 1, e["source_id"] != MEX_REFERENCE))
                 best = usable[0]
                 ev = f"{best['brand']} | {best['reg_no']} | {best['holder']}" if iso == "KEN" and best["date_precision"] == "year" else f"{best['brand']} | {best['reg_no']} | {best['date_shown']} | {best['holder']}"
                 conf = "high" if best["date_precision"] == "day" and best["date_kind"] == "first_registration" else "medium"
@@ -330,7 +339,10 @@ def main() -> int:
                         "reason": f"{c['regulator']} register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.",
                     })
                     note += " Treated as upper_bound because register is active-only or floor-bounded."
-                elif iso == "MEX" and m1_map[pid]["date"][:4] < "2001":
+                elif before_lists and best["source_id"] == MEX_REFERENCE:
+                    note = (f"{best['brand']} is the original brand, and {best['reg_no']} is its first registration: a COFEPRIS number "
+                            f"keeps the year in which it was given ({best['date']}). COFEPRIS lists it among its reference biotech medicines.")
+                elif before_lists:
                     caveats.append({
                         "product_id": pid, "iso3": iso, "milestone_code": "M3",
                         "caveat": "upper_bound", "segments": "",
@@ -402,6 +414,25 @@ def main() -> int:
             "access_method": "scripted bulk PDF archive download (parsed via scripts/registers_wave3a.py)",
             "archived_copy": "sources/registers/MEX/2026-12-28/",
             "notes": "Annual PDFs of newly issued registrations (renewals/prórrogas separate); floor_year=2001; Vigencia - 5y day precision where diff==5 (99.8% of 4,415 dated rows).",
+        },
+        {
+            "source_id": MEX_REFERENCE,
+            "publisher": "COFEPRIS (Comisión Federal para la Protección contra Riesgos Sanitarios, Mexico)",
+            "title": "Listado de Medicamentos Biotecnológicos de Referencia, versión 9 (February 2020)",
+            "url": w3areg.REF_URL,
+            "retrieved_on": "2026-12-28",
+            "access_method": (
+                "copy of COFEPRIS's own file saved by the project owner in a browser from the Internet Archive's Wayback Machine "
+                f"(capture of 2022-07-08: https://web.archive.org/web/20220708232554/{w3areg.REF_URL}) and uploaded 2026-12-28, because "
+                "the original address answered 404 that day. The file's own properties give 12 March 2020 as its date. "
+                "Parsed via scripts/registers_wave3a.py."
+            ),
+            "archived_copy": f"sources/registers/MEX/2026-12-28/{w3areg.REF_PDF}",
+            "notes": (
+                "69 original biotech medicines with brand, registration number and holder. The number keeps the year in which it was first "
+                "given: of the 45 numbers from 2001 to 2016, 44 stand beside the same brand in COFEPRIS's yearly list of that year, and one "
+                "(225M2009) is missing from the list of 2009 (DEC-2026-12-28-03)."
+            ),
         },
     ]
     write_csv(BIO / "sources.csv", SRC_FIELDS, sources)

@@ -7,12 +7,12 @@ Every lag is deterministically computed from primary-source milestones (`M1–M6
 - **Live Web Atlas & Epistemic API:** https://accesslagatlas.org (Netlify origin: https://access-lag-atlas.netlify.app · REST `/v1/*`, Streamable HTTP MCP `/mcp`, `/llms.txt`, `/openapi.json`)
 - **Hugging Face Datasets:** https://huggingface.co/datasets/akinloluwa/lag-atlas (`12` Parquet + `12` CSV tables, Croissant 1.0, Frictionless DataPackage)
 - **Release:** `v1.2.1` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
-- **Corpus (`v1.2.1`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,181` found) · `225` primary sources · `9,306` lag rows (`2,793` computed) · `1,252` annual price observations.
+- **Corpus (`v1.2.1`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,181` found) · `226` primary sources · `9,306` lag rows (`2,793` computed) · `1,252` annual price observations.
 - **Headline Clean Unbounded Medians (`v1.2.1`):**
   - **Vaccines (`Total M1 → M6`, completed first introductions, `n=75` clean):** `91.7..96.7` months (range `-1.7..238.3` mo). Another `79` country and vaccine-type combinations are still waiting. Counting them gives an estimated median of `162.8..174.8` months, or `148.1..150.8` without meningococcal A.
   - **Medicines (`Total M1 → M6`, national programmes, `n=50` clean; `49` upper-bounded excluded):** `24.9..36.1` months (range `5.0..96.1` mo). Pilots and policy-adoption years are reported separately.
   - **Diagnostics (`Total M1 → M6`, GeneXpert TB labs):** no clean median. All `31` lags are bounded, because the start date is later than European approval and WHO's laboratory file has no Xpert figures before 2011.
-  - **Biologics (`Approval → Registration M1 → M3`, `n=22` clean, in only `7` countries; `14` upper-bounded excluded):** `98.2` months (`8.2` years; range `-0.5..255.2` mo; WHO PQ lagged `13–23` years).
+  - **Biologics (`Approval → Registration M1 → M3`, `n=25` clean, in only `7` countries; `11` upper-bounded excluded):** `56.4..68.4` months (`4.7..5.7` years; range `-0.5..255.2` mo; WHO PQ lagged `13–23` years).
 
 ---
 
@@ -164,7 +164,7 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 
 - [`ROADMAP.md`](ROADMAP.md) — 6-week sprint to v1.0 (DuckDB/Parquet, MCP server, interactive web Atlas, autonomous agent loop, Zenodo DOI) and 12-month scaling plan.
 - [`METHODOLOGY.md`](METHODOLOGY.md) — Epistemic Constitution: M1–M6 rules, `m6_scope`, `regulatory_pathway`, interval/bound algebra, price rules, and QC invariants.
-- [`DECISIONS.jsonl`](DECISIONS.jsonl) — Append-only machine-readable ledger of ratified methodological and governance decisions (19 ADRs).
+- [`DECISIONS.jsonl`](DECISIONS.jsonl) — Append-only machine-readable ledger of ratified methodological and governance decisions (20 ADRs).
 - [`AGENTS.md`](AGENTS.md) — Operating contract and tiered autonomy matrix for AI agents maintaining and expanding the Atlas.
 
 ## Repository Layout

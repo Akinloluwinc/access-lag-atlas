@@ -1313,10 +1313,10 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             bio = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
             table = [r for r in read_csv(UNIFIED / "lags.csv") if r["status"] == "computed"]
             bio_bounds = [r["bound"] for r in table if r["modality"] == "biologic" and r["segment"] == "approval_to_registration"]
-            self.assertGreaterEqual(bio["clean_pairs"], 21)
+            self.assertGreaterEqual(bio["clean_pairs"], 25)
             self.assertEqual(bio["clean_pairs"], bio_bounds.count(""))
             self.assertEqual(bio["bounded_or_excluded_count"], len(bio_bounds) - bio_bounds.count(""))
-            self.assertGreater(bio["median_low_months"], 95.0)
+            self.assertGreater(bio["median_low_months"], 48.0)  # still more than four years
 
             # Every GeneXpert M1->M6 lag is bounded, because its M1 is (DEC-2026-12-25-01) & Global Fund USD prices
             dx = client.query_lags(product_id="xpert_mtb_rif", segment="Total", include_rows=False)["summary"]
@@ -1414,15 +1414,12 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             # VOCABRIA (182M2022, treatment) excluded from cab_la PrEP; APRETUDE (177M2025) kept
             self.assertEqual(client.trace_provenance("cab_la", "M3", "MEX")["milestone"]["date"], "2025-07-03")
             self.assertEqual(client.trace_provenance("len_inj", "M3", "MEX")["milestone"]["date"], "2026-09-14")
-            # Pre-2001 global M1 biologics carry upper_bound due to COFEPRIS PDF floor_year=2001; tocilizumab (2009) clean
-            self.assertEqual(client.trace_provenance("insulin_glargine", "M3", "MEX")["milestone"]["date"], "2001")
-            self.assertEqual(client.trace_provenance("rituximab", "M3", "MEX")["milestone"]["date"], "2010")
-            self.assertEqual(client.trace_provenance("trastuzumab", "M3", "MEX")["milestone"]["date"], "2019-11-11")
-            self.assertEqual(client.trace_provenance("tocilizumab", "M3", "MEX")["milestone"]["date"], "2009")
-            self.assertEqual(client.trace_provenance("tocilizumab", "M3", "MEX")["caveats"], [])
-            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("trastuzumab", "M3", "MEX")["caveats"]))
-            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("rituximab", "M3", "MEX")["caveats"]))
-            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("insulin_glargine", "M3", "MEX")["caveats"]))
+            # The yearly lists start in 2001; COFEPRIS's list of original biotech brands dates the older ones (DEC-2026-12-28-03)
+            for pid, date, number in (("trastuzumab", "2000", "202M2000"), ("rituximab", "1998", "248M98"),
+                                      ("insulin_glargine", "2001", "189M2001"), ("tocilizumab", "2009", "044M2009")):
+                trace = client.trace_provenance(pid, "M3", "MEX")
+                self.assertEqual((trace["milestone"]["date"], trace["caveats"]), (date, []), pid)
+                self.assertIn(number, trace["milestone"]["evidence"])
             # Wave 3A WHO region tags & blocked/undated registers remain honestly not_found
             self.assertEqual(client.get_country_dossier("COL")["investment_context"]["who_region"], "PAHO")
             self.assertEqual(client.get_country_dossier("MEX")["investment_context"]["who_region"], "PAHO")
@@ -1433,6 +1430,21 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(client.trace_provenance("dtg50", "M3", "COL")["milestone"]["status"], "not_found")
             self.assertEqual(client.trace_provenance("dtg50", "M3", "MAR")["milestone"]["status"], "not_found")
             self.assertEqual(client.trace_provenance("dtg50", "M3", "ARG")["milestone"]["status"], "not_found")
+
+    def test_mexican_numbers_keep_the_year_of_first_registration(self) -> None:
+        """DEC-2026-12-28-03: the year in a number of COFEPRIS's reference list is the year of the yearly list it first stood in."""
+        scripts_dir = str(REPO / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import registers_wave3a
+
+        numbers = ("202M2000", "248M98", "189M2001", "without a year")
+        self.assertEqual([registers_wave3a.year_in_number(n) for n in numbers], ["2000", "1998", "2001", ""])
+        first_listed = {r["registration_no"]: (r["brand"], r["date"][:4]) for r in registers_wave3a.load_mex()}
+        reference = {r["registration_no"]: (r["brand"], r["date"]) for r in registers_wave3a.load_mex_reference()}
+        since_2001 = {number: row for number, row in reference.items() if row[1] >= "2001"}
+        self.assertEqual({row[0] for row in since_2001.values()}, {"LANTUS", "ROACTEMRA", "KADCYLA"})
+        self.assertEqual(since_2001, {number: first_listed.get(number) for number in since_2001})
 
     def test_vaccine_roles_are_not_guessed(self) -> None:
         """DEC-2026-12-28-02: "other brand" needs a source that names it, and a wait needs a need for the vaccine."""

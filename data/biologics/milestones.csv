@@ -123,7 +123,7 @@ trastuzumab,COL,M3,,,not_found,,,low,No machine-readable dated register archived
 trastuzumab,COL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 trastuzumab,COL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 trastuzumab,COL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
-trastuzumab,MEX,M3,2019-11-11,day,found,mex_cofepris_register_2026_12_28,"TRAZIMERA | 225M2019 | Vigencia 11-nov-2024 (5-yr term -> issued 2019-11-11) [Alop_ticos_2019.pdf p.5] | Pfizer, S.A. de C.V.",high,Earliest of 6 dated single-agent registration(s) in COFEPRIS. Treated as upper_bound because COFEPRIS PDF archive starts in 2001 while global M1 preceded 2001.
+trastuzumab,MEX,M3,2000,year,found,mex_cofepris_reference_biologics_2020_02,"HERCEPTIN | 202M2000 | year 2000 in reg_no 202M2000 [COFEPRIS reference list, version 9, p.10] | F. Hoffmann-La Roche Ltd.",medium,"HERCEPTIN is the original brand, and 202M2000 is its first registration: a COFEPRIS number keeps the year in which it was given (2000). COFEPRIS lists it among its reference biotech medicines."
 trastuzumab,MEX,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 trastuzumab,MEX,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 trastuzumab,MEX,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
@@ -255,7 +255,7 @@ rituximab,COL,M3,,,not_found,,,low,No machine-readable dated register archived f
 rituximab,COL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 rituximab,COL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 rituximab,COL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
-rituximab,MEX,M3,2010,year,found,mex_cofepris_register_2026_12_28,"KIKUZUBAM | 123M2010 | year 2010 in reg_no 123M2010 [Alop_ticos2010.pdf p.4] | Probiomed, S.A. de C.V.",medium,Earliest of 7 dated single-agent registration(s) in COFEPRIS. Treated as upper_bound because COFEPRIS PDF archive starts in 2001 while global M1 preceded 2001.
+rituximab,MEX,M3,1998,year,found,mex_cofepris_reference_biologics_2020_02,"MABTHERA | 248M98 | year 1998 in reg_no 248M98 [COFEPRIS reference list, version 9, p.10] | F. Hoffmann-La Roche Ltd.",medium,"MABTHERA is the original brand, and 248M98 is its first registration: a COFEPRIS number keeps the year in which it was given (1998). COFEPRIS lists it among its reference biotech medicines."
 rituximab,MEX,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 rituximab,MEX,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 rituximab,MEX,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
@@ -387,7 +387,7 @@ insulin_glargine,COL,M3,,,not_found,,,low,No machine-readable dated register arc
 insulin_glargine,COL,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 insulin_glargine,COL,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 insulin_glargine,COL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
-insulin_glargine,MEX,M3,2001,year,found,mex_cofepris_register_2026_12_28,"LANTUS | 189M2001 | year 2001 in reg_no 189M2001 [regalopa2001.pdf p.6] | AVENTIS PHARMA, S.A. de C.V.",medium,Earliest of 10 dated single-agent registration(s) in COFEPRIS. Treated as upper_bound because COFEPRIS PDF archive starts in 2001 while global M1 preceded 2001.
+insulin_glargine,MEX,M3,2001,year,found,mex_cofepris_reference_biologics_2020_02,"LANTUS | 189M2001 | year 2001 in reg_no 189M2001 [COFEPRIS reference list, version 9, p.5] | Sanofi-Aventis de México, S.A. de C.V.",medium,"LANTUS is the original brand, and 189M2001 is its first registration: a COFEPRIS number keeps the year in which it was given (2001). COFEPRIS lists it among its reference biotech medicines."
 insulin_glargine,MEX,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 insulin_glargine,MEX,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 insulin_glargine,MEX,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.

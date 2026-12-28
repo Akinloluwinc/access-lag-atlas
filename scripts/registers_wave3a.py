@@ -17,18 +17,27 @@ Forensic date semantics (verified 2026-12-28 against archived raw PDFs under
        - Otherwise (2001-2013 PDFs without `Vigencia` column, or the 0.2% of rows
          where `vig_year - reg_year != 5`), ONLY the year from `M<YYYY>` is emitted
          (`date_precision="year"`).
-       - Because the annual PDF archive begins in **2001** (`floor_year=2001`), any
-         product whose global M1 approval preceded 2001 (`trastuzumab`, `rituximab`,
-         `insulin_glargine`) MUST carry an `upper_bound` caveat on M3.
+       - Because the annual PDF archive begins in **2001** (`floor_year=2001`), a product
+         whose global M1 approval preceded 2001 (`trastuzumab`, `rituximab`,
+         `insulin_glargine`) MUST carry an `upper_bound` caveat on M3, unless COFEPRIS's
+         list of reference biotech medicines names the original brand (next point).
+       - `Listado de Medicamentos Biotecnológicos de Referencia` (version 9, February 2020)
+         names the original brand of each biotech medicine with its registration number.
+         The number keeps the year in which it was first given, also after renewals:
+         `202M2000` (Herceptin) is 2000 and `248M98` (MabThera) is 1998. Of its 45 numbers
+         from 2001 to 2016, 44 stand beside the same brand in the yearly PDF of that year,
+         and `225M2009` is missing from the PDF of 2009. The original is the first product
+         with its ingredient, so this year is the first registration (`DEC-2026-12-28-03`).
        - Indication/formulation exclusions:
          * `VOCABRIA` (182M2022) is HIV treatment cabotegravir, excluded from `cab_la`
            PrEP matching (`DEC-2026-12-12-03`); `APRETUDE` (177M2025, Suspensión) is kept.
          * `HERCEPTIN SC 600` (514M2015) is excluded as subcutaneous hyaluronidase combo.
          * `KADCYLA`, `ENHERTU`, `PHESGO`, `SOLIQUA` are excluded by biologic rules.
 
-Running this module directly (with `pdfplumber`) writes the deterministic extracted cache
-`data/extracted/mex_cofepris_2001_2026.csv`. `load_mex()` reads that cache using pure stdlib
-so `atlas build`, `build_medicines.py`, and `build_biologics.py` stay fast and dependency-free.
+Running this module directly (with `pdfplumber`) writes the deterministic extracted caches
+`data/extracted/mex_cofepris_2001_2026.csv` and `data/extracted/mex_cofepris_reference_biologics_2020_02.csv`.
+`load_mex()` and `load_mex_reference()` read them using pure stdlib so `atlas build`,
+`build_medicines.py`, and `build_biologics.py` stay fast and dependency-free.
 
 Usage:
   uv run --no-project --with pdfplumber python3 scripts/registers_wave3a.py
@@ -43,6 +52,14 @@ import re
 REPO = pathlib.Path(__file__).resolve().parent.parent
 MEX_CACHE = REPO / "data" / "extracted" / "mex_cofepris_2001_2026.csv"
 MEX_SNAP = REPO / "sources" / "registers" / "MEX" / "2026-12-28"
+REF_CACHE = REPO / "data" / "extracted" / "mex_cofepris_reference_biologics_2020_02.csv"
+REF_PDF = "Listado_de_Medicamentos_Biotecnol_gicos_de_Referencia__versi_n_9__02-2020.pdf"
+REF_URL = f"https://www.gob.mx/cms/uploads/attachment/file/552155/{REF_PDF}"
+FIELDS = [
+    "registration_no", "brand", "ingredients", "ingredients_raw",
+    "strength", "form", "form_raw", "holder", "date", "date_precision",
+    "date_kind", "date_shown", "source_file", "page",
+]
 
 ES_MONTHS = {
     "ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
@@ -248,30 +265,73 @@ def extract_cofepris_pdfs(snap: pathlib.Path = MEX_SNAP, out_csv: pathlib.Path =
                 "page": "1",
             })
 
+    return _write(rows, out_csv)
+
+
+def _write(rows: list[dict[str, str]], out_csv: pathlib.Path) -> list[dict[str, str]]:
     rows.sort(key=lambda r: (r["date"] if len(r["date"]) > 4 else r["date"] + "-01-01", r["registration_no"]))
     out_csv.parent.mkdir(parents=True, exist_ok=True)
-    fields = [
-        "registration_no", "brand", "ingredients", "ingredients_raw",
-        "strength", "form", "form_raw", "holder", "date", "date_precision",
-        "date_kind", "date_shown", "source_file", "page",
-    ]
     with out_csv.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+        w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     return rows
 
 
-def load_mex(snap: pathlib.Path | None = None) -> list[dict[str, str]]:
-    """Pure-stdlib loader reading the pre-extracted COFEPRIS cache CSV."""
-    if not MEX_CACHE.exists():
+def year_in_number(reg_no: str) -> str:
+    """The year that a COFEPRIS number carries: 202M2000 is 2000, and 248M98 is 1998."""
+    m = re.match(r"^\d+[A-Z](\d{4}|\d{2})$", reg_no.upper())
+    return "" if not m else m.group(1) if len(m.group(1)) == 4 else f"19{m.group(1)}"
+
+
+def extract_reference_biologics(snap: pathlib.Path = MEX_SNAP, out_csv: pathlib.Path = REF_CACHE) -> list[dict[str, str]]:
+    """The original brands that COFEPRIS lists as reference biotech medicines, for the products we track."""
+    import pdfplumber
+
+    rows: list[dict[str, str]] = []
+    with pdfplumber.open(snap / REF_PDF) as pdf:
+        for number, page in enumerate(pdf.pages, 1):
+            for table in page.extract_tables() or []:
+                for cells in ([_clean(c) for c in r] for r in table):
+                    # No. | generic name | form | route | strength | fraction | brand | registration no. | holder | status | indication
+                    if len(cells) != 11 or not cells[0].isdigit():
+                        continue
+                    generic, form, strength, brand, reg_no, holder = (cells[i] for i in (1, 2, 4, 6, 7, 8))
+                    if not KEEP_RE.search(f"{generic} {brand}"):    # an indication can name another brand
+                        continue
+                    reg_no = re.sub(r"\s+SSA$", "", reg_no)
+                    year = year_in_number(reg_no)
+                    rows.append({
+                        "registration_no": reg_no, "brand": brand,
+                        "ingredients": _normalize_es(f"{generic} {brand}"), "ingredients_raw": generic,
+                        "strength": strength, "form": _normalize_es(form), "form_raw": form, "holder": holder,
+                        "date": year, "date_precision": "year" if year else "",
+                        "date_kind": "first_registration" if year else "none",
+                        "date_shown": f"year {year} in reg_no {reg_no} [COFEPRIS reference list, version 9, p.{number}]",
+                        "source_file": REF_PDF, "page": str(number),
+                    })
+    return _write(rows, out_csv)
+
+
+def _read(path: pathlib.Path) -> list[dict[str, str]]:
+    if not path.exists():
         return []
-    with MEX_CACHE.open(newline="", encoding="utf-8") as fh:
+    with path.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
 
 
+def load_mex(snap: pathlib.Path | None = None) -> list[dict[str, str]]:
+    """Pure-stdlib loader reading the pre-extracted COFEPRIS cache CSV."""
+    return _read(MEX_CACHE)
+
+
+def load_mex_reference() -> list[dict[str, str]]:
+    """The same for COFEPRIS's list of reference biotech medicines."""
+    return _read(REF_CACHE)
+
+
 if __name__ == "__main__":
-    extracted = extract_cofepris_pdfs()
-    print(f"Extracted {len(extracted)} COFEPRIS entries -> {MEX_CACHE.relative_to(REPO)}")
-    for r in extracted:
-        print(f"  {r['date']:<10} ({r['date_precision']:<4}) {r['registration_no']:<10} {r['brand']:<20} | {r['ingredients_raw'][:45]} | {r['form_raw']}")
+    for extracted, cache in ((extract_cofepris_pdfs(), MEX_CACHE), (extract_reference_biologics(), REF_CACHE)):
+        print(f"Extracted {len(extracted)} COFEPRIS entries -> {cache.relative_to(REPO)}")
+        for r in extracted:
+            print(f"  {r['date']:<10} ({r['date_precision']:<4}) {r['registration_no']:<10} {r['brand']:<20} | {r['ingredients_raw'][:45]} | {r['form_raw']}")

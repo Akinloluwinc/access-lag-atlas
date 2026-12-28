@@ -658,7 +658,7 @@
         "date_meaning": "first_registration_since_floor",
         "floor_year": 2001,
         "lapsed_dropped": false,
-        "notes": "Archived 2026-12-28: 26 annual COFEPRIS PDFs of newly ISSUED allopathic/biologic/vaccine registrations (EXPEDIDOS 2001-2026) plus Vacunas.pdf and product technical sheets (renewals/prórrogas live in separate PDFs, never loaded). Across 4,415 dated rows (2014-2026), Vigencia year minus M<YYYY> issue year equals 5 for 4,406 rows (99.8%, Art. 376 LGS); day precision (Vigencia - 5y) used only when diff==5, else year from M<YYYY>. Floor 2001: products with global M1 < 2001 (trastuzumab, rituximab, insulin_glargine) carry upper_bound. VOCABRIA (182M2022, treatment) excluded from cab_la PrEP matching; HERCEPTIN SC 600 (514M2015) excluded from trastuzumab."
+        "notes": "Archived 2026-12-28: 26 annual COFEPRIS PDFs of newly ISSUED allopathic/biologic/vaccine registrations (EXPEDIDOS 2001-2026) plus Vacunas.pdf and product technical sheets (renewals/prórrogas live in separate PDFs, never loaded). Across 4,415 dated rows (2014-2026), Vigencia year minus M<YYYY> issue year equals 5 for 4,406 rows (99.8%, Art. 376 LGS); day precision (Vigencia - 5y) used only when diff==5, else year from M<YYYY>. Floor 2001: a product with global M1 < 2001 carries upper_bound, unless COFEPRIS's list of reference biotech medicines (version 9, February 2020) gives the number of the original brand, which keeps the year it was first given (DEC-2026-12-28-03): trastuzumab 202M2000, rituximab 248M98, insulin_glargine 189M2001. VOCABRIA (182M2022, treatment) excluded from cab_la PrEP matching; HERCEPTIN SC 600 (514M2015) excluded from trastuzumab."
       }
     },
     {
