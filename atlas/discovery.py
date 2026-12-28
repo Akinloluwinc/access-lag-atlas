@@ -394,7 +394,7 @@ def generate_openapi_spec() -> dict[str, Any]:
                         qparam("iso3", "ISO3 country code (e.g., KEN, NGA, ZAF, IND, BRA)", {"type": "string"}),
                         qparam("modality", "Product modality", {"type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"]}),
                         qparam("segment", "Lag segment (e.g., Total, A, B, C, D, E, PQ_to_rollout, approval_to_registration, approval_to_delivery, registration_to_delivery)", {"type": "string"}),
-                        qparam("role", "Country product role", {"type": "string", "enum": ["first_introduction", "switch", "addition", "not_introduced", "other_brand", "medicine_country", "diagnostic_country", "biologic_country"]}),
+                        qparam("role", "Country product role", {"type": "string", "enum": ["first_introduction", "switch", "addition", "not_introduced", "not_needed", "other_brand", "brand_unknown", "medicine_country", "diagnostic_country", "biologic_country"]}),
                         qparam("m6_scope", "Explicit M6 rollout scope", {"type": "string", "enum": ["national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample"]}),
                         qparam("therapeutic_area", "Therapeutic area (e.g., Malaria, HIV, TB, HPV, Pneumococcal, Rotavirus, Typhoid, Oncology, Diabetes)", {"type": "string"}),
                         qparam("gavi_transition_phase", "Gavi transition phase", {"type": "string", "enum": ["initial_self_financing", "preparatory_transition", "accelerated_transition", "not_eligible"]}),
@@ -440,7 +440,7 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/countries": {
                 "get": {
                     "operationId": "listCountries",
-                    "summary": "List all 28 tracked countries with regulator metadata and World Bank/Gavi context",
+                    "summary": "List all 33 tracked countries with regulator metadata and World Bank/Gavi context",
                     "responses": {"200": json_resp["200"]},
                 }
             },

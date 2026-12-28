@@ -27,6 +27,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2015,2016,VNM,,,
 2015,2016,BRA,- - CQ+PQ(7d) // AS+MQ+PQ(1d) AL+PQ(1d); AM+CL; QN+CL AS+CL;,no,no
 2015,2016,PER,,,
+2015,2016,COL,- AL AS+AL - CQ+PQ(14d),no,no
+2015,2016,MEX,,,
+2015,2016,ARG,- AL+PQ - - CQ+PQ,no,no
+2015,2016,EGY,,,
+2015,2016,MAR,,,
 2016,2017,NGA,AL; AS+AQ AL; AS+AQ AS; AM; QN SP(IPT),yes,no
 2016,2017,GHA,AS+AQ AL; AS+AQ AS; AM; QN SP(IPT),yes,no
 2016,2017,RWA,AL AL AS; QN,yes,no
@@ -55,6 +60,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2016,2017,VNM,DHA-PPQ DHA-PPQ AS; QN CQ+PQ(14d) // AM=Artemether AT= DHA=Dihydroartemisinin Atovaquone AQ=Amodiaquine CL=Clindamycline MQ=Mefloquine ART=Artemisinin CQ=Chloroquine NQ=Naphroquine,yes,no
 2016,2017,BRA,- AL+PQ; AS+MQ+PQ // AS+CL: QN+CL AM+CL; CQ+PQ(14d) CQ+PQ(7d);,no,no
 2016,2017,PER,- AS+MQ+PQ AS+MQ - CQ+PQ(7d),no,no
+2016,2017,COL,- AL+PQ AS - CQ+PQ(14d),yes,no
+2016,2017,MEX,- CQ+PQ AM - CQ+PQ,no,no
+2016,2017,ARG,- AL+PQ CQ+PQ,no,no
+2016,2017,EGY,,,
+2016,2017,MAR,,,
 2017,2018,NGA,AL; AS+AQ AL; AS+AQ AS; AM; QN SP(IPT),yes,no
 2017,2018,GHA,// AS+AQ AL; AS+AQ AS; AM; QN SP(IPT),yes,no
 2017,2018,RWA,AL AL AS; QN,yes,no
@@ -83,6 +93,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2017,2018,VNM,DHA-PPQ DHA-PPQ AS; QN CQ+PQ(14d) // CL: clindamycin; combination CQ: chloroquine; therapy; AL: artemether-lumefantrine; D: doxycycline; DHA: dihydroartemisinin; AM: artemether; IPTp: AQ: intermittent amodiaquine; preventive ART: artemisinin; treatment in,yes,no
 2017,2018,BRA,- AL+PQ; AS+MQ+PQ - // AS+CL QN+CL ; AM+CL ; CQ+PQ(14d) CQ+PQ(7d);,no,no
 2017,2018,PER,- AS+MQ+PQ AS+MQ - CQ+PQ(7d),no,no
+2017,2018,COL,- AL+PQ AS - CQ+PQ(14d),yes,no
+2017,2018,MEX,- CQ+PQ AM - CQ+PQ,no,no
+2017,2018,ARG,- AL+PQ - CQ+PQ,no,no
+2017,2018,EGY,,,
+2017,2018,MAR,,,
 2018,2019,NGA,AL; AS+AQ AL; AS+AQ AS; AM; QN SP(IPT) -,yes,no
 2018,2019,GHA,// AS+AQ AL; AS+AQ AS; AM; QN SP(IPT) -,yes,no
 2018,2019,RWA,AL AL AS; QN - -,yes,no
@@ -111,6 +126,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2018,2019,VNM,DHA-PPQ DHA-PPQ AS; QN - CQ+PQ // combination therapy; AL: artemether-lumefantrine; AM: artemether; AQ: amodiaquine; Data as ART: of artemisinin; 26 November AS: 2019,yes,no
 2018,2019,BRA,- AL+PQ; AS+MQ+PQ AS - CQ+PQ,yes,no
 2018,2019,PER,- AS+MQ+PQ AS+MQ - CQ+PQ,no,no
+2018,2019,COL,- AL+PQ AS - CQ+PQ,yes,no
+2018,2019,MEX,- AL+PQ AM; AL - CQ+PQ,no,no
+2018,2019,ARG,- AL AS; AL - CQ + PQ,yes,no
+2018,2019,EGY,,,
+2018,2019,MAR,,,
 2019,2020,NGA,- - - - -,,
 2019,2020,GHA,- - - - -,,
 2019,2020,RWA,AL AL AS; QN - -,yes,no
@@ -139,6 +159,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2019,2020,VNM,DHA-PPQ; PQ DHA-PPQ; PQ AS - CQ+PQ // Data as of 17 November 2020,yes,no
 2019,2020,BRA,- AL+PQ; AS+MQ+PQ AS - CQ+PQ,yes,no
 2019,2020,PER,- AS+MQ+PQ AS - CQ+PQ,yes,no
+2019,2020,COL,- AL AS - CQ+PQ,yes,no
+2019,2020,MEX,- AL+PQ AM+AL - CQ+PQ,no,no
+2019,2020,ARG,,,
+2019,2020,EGY,,,
+2019,2020,MAR,,,
 2020,2021,NGA,AL; AS+AQ AS SP(IPT) - // AL; AS-PYR; DHA-PPQ AS+AQ;,yes,yes
 2020,2021,GHA,AL; AS+AQ; DHA-PPQ AL; AS+AQ AM; AS; QN SP(IPT) // AL+PQ; DHA-PPQ+PQ AS+AQ+PQ;,yes,no
 2020,2021,RWA,AL AL AS; QN NA ACT+PQ,yes,no
@@ -167,6 +192,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2020,2021,VNM,AS-PYR; DHA-PPQ DHA-PPQ AS NA CQ+PQ // Data as of 8 November 2021,yes,yes
 2020,2021,BRA,- AL+PQ; AS+MQ+PQ - - -,no,no
 2020,2021,PER,- AS+MQ+PQ AS - CQ+PQ,yes,no
+2020,2021,COL,AL+PQ AL+PQ AS CQ CQ+PQ,yes,no
+2020,2021,MEX,NA AL AS NA CQ+PQ,yes,no
+2020,2021,ARG,,,
+2020,2021,EGY,,,
+2020,2021,MAR,,,
 2021,2022,NGA,AL; AS+AQ AS SP(IPT) NA // AL; AS-PYR; DHA-PPQ AS+AQ;,yes,yes
 2021,2022,GHA,AL; AS+AQ; DHA-PPQ AL; AS+AQ AM; AS; QN SP(IPT) // AL+PQ; DHA-PPQ+PQ AS+AQ+PQ;,yes,no
 2021,2022,RWA,AL AL AS; QN NA ACT+PQ,yes,no
@@ -195,6 +225,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2021,2022,VNM,AS-PYR; DHA-PPQ DHA-PPQ AS NA CQ+PQ // Data as of 28 October 2022,yes,yes
 2021,2022,BRA,– AL+PQ; AS+MQ+PQ AS CQ CQ+PQ,yes,no
 2021,2022,PER,– AS+MQ+PQ AS NA CQ+PQ,yes,no
+2021,2022,COL,AL+PQ AL; AL-PQ AS CQ CQ+PQ,yes,no
+2021,2022,MEX,NA AL; AL-PQ AL; AL+PQ; AS NA CQ+PQ,yes,no
+2021,2022,ARG,,,
+2021,2022,EGY,,,
+2021,2022,MAR,,,
 2022,2023,NGA,AL; AS-AQ AS SP(IPT) NA // AL; AS-PYR; DHA-PPQ AS-AQ;,yes,yes
 2022,2023,GHA,AL; AS-AQ; DHA-PPQ AL; AS-AQ AM; AS; QN SP(IPT) // AL+PQ; DHA-PPQ+PQ AS-AQ+PQ;,yes,no
 2022,2023,RWA,AL AL AS; QN NA ACT+PQ,yes,no
@@ -223,6 +258,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2022,2023,VNM,AS-PYR; DHA-PPQ DHA-PPQ AS NA CQ+PQ // Data as of 24 October 2023,yes,yes
 2022,2023,BRA,– AL+PQ; AS+MQ+PQ AS CQ CQ+PQ,yes,no
 2022,2023,PER,AS+MQ+PQ AS+MQ+PQ AS+PQ NA CQ+PQ,no,no
+2022,2023,COL,AL+PQ AL; AL+PQ AS CQ CQ+PQ,yes,no
+2022,2023,MEX,NA AL; AL+PQ AL; AL+PQ; AS NA CQ+PQ,yes,no
+2022,2023,ARG,,,
+2022,2023,EGY,,,
+2022,2023,MAR,,,
 2023,2024,NGA,AL; AS+AQ AS SP(IPT) // AL; AS-PYR; DHA-PPQ AS+AQ; NA,yes,yes
 2023,2024,GHA,AL; AS+AQ; DHA-PPQ AL; AS+AQ AM; AS; QN SP(IPT) // DHA-PPQ+PQ AL+PQ;,yes,no
 2023,2024,RWA,AL AL AS; QN NA NA,yes,no
@@ -251,6 +291,11 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2023,2024,VNM,AS-PYR; DHA-PPQ+PQ DHA-PPQ+PQ AS NA CQ+PQ // Data as of 20 September 2024,yes,yes
 2023,2024,BRA,NA AL+PQ; AS+MQ+PQ AS CQ CQ+PQ,yes,no
 2023,2024,PER,AS+MQ+PQ AS+MQ+PQ AS+PQ+CL NA CQ+PQ,no,no
+2023,2024,COL,AL+PQ AL; AL-PQ AS CQ CQ+PQ,yes,no
+2023,2024,MEX,NA AL; AL-PQ AL; AL+PQ; AS NA CQ+PQ,yes,no
+2023,2024,ARG,,,
+2023,2024,EGY,,,
+2023,2024,MAR,,,
 2024,2025,NGA,AL; AS+AQ AS SP(IPT) NA // AS+AQ; AL; AS-PY; DHA-PPQ,yes,yes
 2024,2025,GHA,AL; AS+AQ AM; AS; QN SP(IPT) // AL; DHA-PPQ AS+AQ; AL+PQ; PPQ+PQ DHA-,yes,no
 2024,2025,RWA,AL AL AS; QN NA // NA,yes,no
@@ -279,3 +324,8 @@ policy_year,edition,iso3,row,artesunate_severe,pyronaridine_artesunate
 2024,2025,VNM,AS-PY; DHA-PPQ+PQ DHA-PPQ+PQ AS AL CQ+PQ // Data as of 29 September 2025,yes,yes
 2024,2025,BRA,NA AL+PQ; AS+MQ+PQ AS CQ CQ+PQ; CQ+TQ,yes,no
 2024,2025,PER,AS+MQ+PQ AS+MQ+PQ AS+PQ+CL NA CQ+PQ,no,no
+2024,2025,COL,AL+PQ AL; AL-PQ AS CQ CQ+PQ,yes,no
+2024,2025,MEX,NA AL; AL-PQ AL; AL+PQ; AS NA CQ+PQ,yes,no
+2024,2025,ARG,,,
+2024,2025,EGY,,,
+2024,2025,MAR,,,

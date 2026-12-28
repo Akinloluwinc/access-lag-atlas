@@ -13,18 +13,24 @@ joins three things to get a date per product and country:
   data/extracted/unicef_gavi_shipments.csv
                                         which brands each country received, 2016 on
 
-Every pair gets one of five roles:
+Every pair gets one of seven roles:
 
   first_introduction  the product the country introduced the vaccine type with
   switch              a later replacement of another brand (for example Rwanda's
                       PCV7 to PCV13 in 2011)
   addition            a second brand used alongside the first (Ghana's R21 next to
                       Mosquirix)
-  other_brand         the country introduced the vaccine type with a different brand and
-                      never received this one (status not_applicable)
+  other_brand         the country uses another brand of the type, which m6_events.csv or the
+                      shipment reports name (status not_applicable)
+  brand_unknown       the country introduced the vaccine type, but no brand is recorded there:
+                      m6_events.csv has none, and the shipment reports, which cover only
+                      supplies through Gavi, list none (status not_found)
   not_introduced      no introduction of the vaccine type, neither reported to WHO through
                       the last year of WHO data nor listed in m6_events.csv (status
                       not_applicable; the lag is still open)
+  not_needed          not introduced either, but the country does not need the vaccine, for a
+                      reason given in data/reference/vaccine_not_needed.csv, so it is not
+                      waiting for it (status not_applicable)
 
 Outputs
   data/extracted/m6_from_intro.csv      one row per pair in the milestones.csv layout
@@ -49,6 +55,7 @@ from build_m4_m5 import (EXTRACTED, MILESTONE_FIELDS, REPO, WHO_INTRO_NAME, appe
                          read_csv, write_csv)
 
 EVENTS = REPO / "data" / "reference" / "m6_events.csv"
+NOT_NEEDED = REPO / "data" / "reference" / "vaccine_not_needed.csv"
 ROLES_FOUND = {"first_introduction", "switch", "addition"}
 TYPE_LABEL = {
     "PCV (Pneumococcal conjugate vaccine)": "pneumococcal conjugate vaccine",
@@ -88,6 +95,9 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
     sources = {r["source_id"] for r in read_csv(REPO / "data" / "sources.csv")}
     intro = {(r["iso3"], r["who_vaccine"]): r for r in read_csv(EXTRACTED / "who_intro_pilot.csv")}
     received = brands_received(countries, brand)
+    approved = {r["product_id"]: r["date"][:4] for r in read_csv(REPO / "data" / "milestones.csv")
+                if r["milestone_code"] == "M1" and r["status"] == "found"}
+    not_needed = {(r["iso3"], r["who_vaccine"]): r for r in read_csv(NOT_NEEDED)}
 
     events, problems = {}, []
     for e in read_csv(EVENTS):
@@ -105,6 +115,15 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
         events[key] = e
     if problems:
         raise SystemExit("m6_events.csv problems:\n  " + "\n  ".join(problems))
+    with_event = {(iso3, WHO_INTRO_NAME[pid]) for pid, iso3 in events}
+    for key, r in not_needed.items():
+        w = intro.get(key, {})
+        if key[0] not in countries or key[1] not in TYPE_LABEL or r["source_id"] not in sources:
+            problems.append(f"{key}: unknown country, vaccine or source")
+        if key in with_event or w.get("first_year_partial") or w.get("first_year_national"):
+            problems.append(f"{key}: the country has introduced this vaccine, so remove the row")
+    if problems:
+        raise SystemExit("vaccine_not_needed.csv problems:\n  " + "\n  ".join(problems))
 
     rows, roles, warnings = [], [], []
     for pid in products:
@@ -137,6 +156,13 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
                     warnings.append(f"{pid} {iso3}: event year {year}, WHO first year {first_year}")
                 if role == "first_introduction" and not first_year:
                     warnings.append(f"{pid} {iso3}: first introduction but WHO reports none")
+            elif (iso3, who_name) in not_needed:
+                role = "not_needed"
+                why = not_needed[(iso3, who_name)]
+                row.update(date="", date_precision="", status="not_applicable", source_id=why["source_id"],
+                           evidence=why["evidence"], confidence="medium",
+                           notes=f"Not needed: {why['reason']} So {country['name']} does not count as waiting "
+                                 f"for a {label}.")
             elif first_year is None and not firsts:
                 role = "not_introduced"
                 extra = ""
@@ -157,6 +183,16 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
                                notes=f"{brand[pid]} was delivered (first {got[brand[pid]]}) but no introduction "
                                      f"record has been found. Shipments: {got_text}.")
                     warnings.append(f"{pid} {iso3}: delivered but no event; add one to m6_events.csv")
+                elif not got and (iso3, who_name) not in with_event:
+                    role = "brand_unknown"
+                    late = (f" {brand[pid]} was first approved in {approved[pid]}, so it was not the first brand "
+                            "there, but the country may use it now." if approved.get(pid, "") > str(intro_year) else "")
+                    row.update(date="", date_precision="", status="not_found", source_id="who_intro_raw",
+                               evidence=f"{who_text} Brands in the 2016-2026 shipment reports: none.",
+                               confidence="low",
+                               notes=f"Brand not known: {country['name']} introduced {label} in {intro_year}, but the "
+                                     "Atlas has no record of the brand yet. The shipment reports cover only supplies "
+                                     f"through Gavi, and list no {label} for {country['name']}.{late}")
                 else:
                     role = "other_brand"
                     with_brand = (" with " + " and ".join(intro_brands) if intro_brands else

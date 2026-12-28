@@ -195,10 +195,10 @@
           "label": "World Bank country indicators",
           "compare": "json_rows",
           "urls": [
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER?format=json&per_page=100",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=200",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=200",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=200"
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR?format=json&per_page=100",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=200",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=200",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=200"
           ],
           "key": "1"
         },
@@ -915,6 +915,105 @@
       "never_bypass_bot_gate": true,
       "notes": "Returns HTTP 403 to non-browser clients (never bypassed).",
       "manual_check": "Nothing to compare with: no register pages are archived for this source."
+    },
+    {
+      "watcher_id": "nra_col_invima",
+      "name": "Colombia INVIMA Open Data (Socrata i7cb-raxc / vwwf-4ftk / y4qt-w6tk)",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "COL",
+      "url": "https://www.datos.gov.co/Salud-y-Protecci-n-Social/C-DIGO-NICO-DE-MEDICAMENTOS-VIGENTES/i7cb-raxc",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/COL",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "datos.gov.co Socrata API returns HTTP 403 Forbidden (nginx WAF) to non-browser clients; consultaregistro.invima.gov.co/ConsultasCapcha/ is CAPTCHA-gated (never bypassed).",
+      "manual_check": "Download i7cb-raxc (Vigentes), vwwf-4ftk (Vencidos), and y4qt-w6tk (Dispositivos/IVD) in a human browser and archive under sources/registers/COL/."
+    },
+    {
+      "watcher_id": "nra_mex_cofepris",
+      "name": "Mexico COFEPRIS Annual Issued Registrations (Alopáticos PDFs & Vacunas)",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "MEX",
+      "url": "https://www.gob.mx/cofepris/documentos/registros-sanitarios-medicamentos",
+      "fetcher_script": "scripts/registers_wave3a.py",
+      "archive_subdir": "sources/registers/MEX",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Annual PDFs of newly ISSUED registrations (EXPEDIDOS 2001-2026) separated from renewals/prórrogas. Re-run registers_wave3a.py when new year PDFs appear.",
+      "tracks": [
+        {
+          "label": "COFEPRIS document listing (PDF links)",
+          "compare": "html_links",
+          "urls": [
+            "https://www.gob.mx/cofepris/documentos/registros-sanitarios-medicamentos"
+          ],
+          "pattern": "/cms/uploads/attachment/file/\\d+/(?:Alop|alop|Vacunas)[^\"']*\\.pdf"
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_arg_anmat",
+      "name": "Argentina ANMAT Vademécum Nacional de Medicamentos (datos.salud.gob.ar)",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "ARG",
+      "url": "https://datos.salud.gob.ar/dataset/vademecun-nacional-de-medicamentos-vnm",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/ARG",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Published 2018 VNM CSV snapshots lack registration dates; monitor CKAN dataset for newer dated VNM releases.",
+      "manual_check": "Current archived CSVs (vnm_2018_jun.csv, vnm_2018_dec.csv) omit registration dates; check for newer ANMAT VNM exports with grant dates."
+    },
+    {
+      "watcher_id": "nra_egy_eda",
+      "name": "Egypt EDA Registered Drugs Search Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "EGY",
+      "url": "http://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/EGY",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Protected by image CAPTCHA (CImage.aspx / txtimgcode), never bypassed.",
+      "manual_check": "Nothing to compare with: portal is CAPTCHA-gated; requires human-browser lookup."
+    },
+    {
+      "watcher_id": "nra_mar_ammps",
+      "name": "Morocco AMMPS Liste Marocaine des Médicaments",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "MAR",
+      "url": "https://www.ammps.gov.ma/basesdedonnes/liste_marocaine_des_medicaments",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/MAR",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Public active list omits AMM numbers and registration dates; monitor for addition of AMM grant dates.",
+      "manual_check": "Current archived HTML pages omit AMM numbers and registration dates; check periodically for dated AMM exports."
     }
   ]
 }

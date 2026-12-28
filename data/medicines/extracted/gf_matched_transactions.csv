@@ -432,6 +432,14 @@ COD,tld,full,138238,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+30
 COD,tld,full,139673,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,COD-C-UNDP,2024-10-17,,2026-01-06,Published
 COD,tld,full,139560,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,COD-C-UNDP,2024-10-17,,2026-02-11,Published
 COD,tld,full,139829,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,COD-C-UNDP,2024-10-18,,2026-06-22,Published
+COL,tld,full,138279,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo/APL Healthcare,COL-H-ENTerritorio,2024-10-18,,2025-02-11,Published
+EGY,bdq,full,100168,Bedaquiline,100mg | tab,Janssen,EGY-C-UNDP,2020-09-21,,2020-11-15,Published
+EGY,bdq,full,133230,Bedaquiline,100mg | tab,Janssen,EGY-C-UNDP,2024-05-30,,2024-07-18,Published
+EGY,bdq,full,133287,Bedaquiline,100mg | tab,Janssen,EGY-C-UNDP,2024-10-30,,2025-01-01,Published
+EGY,bdq,full,137484,Bedaquiline,100mg | tab,Janssen,EGY-C-UNDP,2025-06-24,,2025-09-10,Published
+EGY,dtg50,full,133268,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,EGY-C-UNDP,2024-04-09,,2024-06-28,Published
+EGY,pa,full,133291,Pretomanid,200mg | tab,Mylan Laboratories,EGY-C-UNDP,2024-10-30,,2025-01-01,Published
+EGY,pa,full,137489,Pretomanid,200mg | tab,Mylan Laboratories,EGY-C-UNDP,2025-06-24,,2025-09-10,Published
 ETH,bdq,full,84190,Bedaquiline,100mg | tab,Janssen,ETH-T-FMOH,2018-05-22,,2018-09-26,Published
 ETH,bdq,full,85103,Bedaquiline,100mg | tab,Janssen,ETH-T-FMOH,2016-11-27,,2018-11-25,Published
 ETH,bdq,full,85091,Bedaquiline,100mg | tab,Janssen,ETH-T-FMOH,2018-11-27,,2019-04-15,Admin-Publish
@@ -733,6 +741,38 @@ KEN,tld,full,133966,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+30
 KEN,tld,full,139915,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,KEN-H-TNT,2024-03-04,,2024-10-03,Published
 KEN,tld,full,139914,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,KEN-H-TNT,2026-01-26,,2026-03-18,Published
 KEN,tld,full,140079,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,KEN-H-TNT,2026-01-26,,2026-04-16,Published
+MAR,bdq,full,87235,Bedaquiline,100mg | tab,Janssen,MAR-T-MOH,2019-02-26,,2019-04-15,Admin-Publish
+MAR,bdq,full,87236,Bedaquiline,100mg | tab,Janssen,MAR-T-MOH,2019-02-26,,2019-04-15,Admin-Publish
+MAR,bdq,full,87794,Bedaquiline,100mg | tab,Janssen,MAR-T-MOH,2019-09-11,,2019-10-28,Admin-Publish
+MAR,bdq,full,103950,Bedaquiline,100mg | tab,Janssen,MAR-T-MOH,2021-02-17,,2021-04-14,Admin-Publish
+MAR,bdq,full,121944,Bedaquiline,100mg | tab,Janssen,MAR-C-MOH,2023-02-21,,2023-02-22,Published
+MAR,bdq,full,121948,Bedaquiline,100mg | tab,Janssen,MAR-C-MOH,2023-01-21,,2023-12-26,Published
+MAR,bdq,full,137065,Bedaquiline,100mg | tab,Janssen,MAR-C-MOH,2025-10-21,,2025-12-17,Published
+MAR,dlm,full,73947,Delamanid,50mg | tab,Otsuka Novel Products GmbH,MOR-011-G04-H,2017-05-24,,2017-07-11,Admin-Publish
+MAR,dlm,full,82734,Delamanid,50mg | tab,Otsuka Novel Products GmbH,MOR-011-G05-T,2018-01-23,,2018-05-09,Published
+MAR,dlm,full,87239,Delamanid,50mg | tab,Otsuka Novel Products GmbH,MAR-T-MOH,2019-02-26,,2019-04-15,Published
+MAR,dlm,full,87784,Delamanid,50mg | tab,Otsuka Novel Products GmbH,MAR-T-MOH,2019-07-23,,2019-10-03,Published
+MAR,dlm,full,135679,Delamanid,50mg | tab,Otsuka Novel Products GmbH,MAR-C-MOH,2025-01-17,,2025-02-05,Published
+MAR,dtg50,full,81722,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,MAR-H-MOH,2018-03-30,,2018-05-13,Admin-Publish
+MAR,dtg50,full,81732,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,MAR-H-MOH,2018-03-30,,2018-07-07,Admin-Publish
+MAR,dtg50,full,87171,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,MAR-H-MOH,2019-04-04,,2019-06-29,Admin-Publish
+MAR,dtg50,full,89001,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,MAR-H-MOH,2019-01-08,,2019-12-14,Admin-Publish
+MAR,dtg50,full,95346,Dolutegravir (as sodium salt),50mg | tab,Cipla Ltd,MAR-H-MOH,2020-11-12,,2020-12-11,Published
+MAR,dtg50,full,106096,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,MAR-H-MOH,2021-12-09,,2022-02-14,Admin-Publish
+MAR,dtg50,full,112636,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,MAR-C-MOH,2022-07-07,,2022-10-12,Published
+MAR,dtg50,full,121972,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,MAR-C-MOH,2023-03-24,,2023-06-23,Published
+MAR,dtg50,full,121993,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,MAR-C-MOH,2023-10-31,,2024-02-27,Published
+MAR,dtg_ped,full,121970,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,MAR-C-MOH,2023-03-24,,2023-06-27,Published
+MAR,dtg_ped,full,121994,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,MAR-C-MOH,2023-10-31,,2024-02-27,Published
+MAR,dtg_ped,full,130479,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,MAR-C-MOH,2024-05-23,,2024-08-06,Published
+MAR,pa,full,128628,Pretomanid,200mg | tab,Mylan Laboratories,MAR-C-MOH,2024-08-01,,2024-09-13,Published
+MAR,pa,full,128629,Pretomanid,200mg | tab,Mylan Laboratories,MAR-C-MOH,2024-08-01,,2024-09-13,Published
+MAR,pa,full,137066,Pretomanid,200mg | tab,Mylan Laboratories,MAR-C-MOH,2025-10-21,,2025-12-17,Published
+MAR,tld,full,95516,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Sun Pharmaceuticals (formerly: Ranbaxy),MAR-H-MOH,2020-04-30,,2020-11-29,Published
+MAR,tld,full,112635,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MAR-C-MOH,2022-07-07,,2022-10-11,Published
+MAR,tld,full,121975,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MAR-C-MOH,2023-03-24,,2023-06-27,Published
+MAR,tld,full,121977,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MAR-C-MOH,2023-03-24,,2023-12-18,Published
+MAR,tld,full,121995,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MAR-C-MOH,2023-10-31,,2024-02-27,Published
 MOZ,as_inj,full,60779,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MOZ-911-G11-M,2015-06-11,,2016-01-08,Published
 MOZ,as_inj,full,67123,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MOZ-M-MOH,2016-04-05,,2016-12-30,Published
 MOZ,as_inj,full,87530,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MOZ-M-MOH,2019-05-16,,2019-08-19,Published

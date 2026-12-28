@@ -41,6 +41,7 @@ import check_registers
 import registers_ken_eth_sen as newreg
 import registers_wave1 as w1reg
 import registers_wave2 as w2reg
+import registers_wave3a as w3areg
 from atlas.registry import load_countries, load_products
 from med_products import RAW as MED_RAW, REGISTERS, latest_snapshot, read_csv, write_csv
 
@@ -262,6 +263,12 @@ def scan_registers() -> dict[tuple[str, str], list[dict[str, str]]]:
         add("BRA", "bra_anvisa_meds_2026_12_23", f"{r['ingredients']} {r['brand']}", r["form"], r["brand"],
             r["registration_no"], r["holder"], r["date"], r["date_precision"], r["date_kind"], r["date_shown"])
 
+    # Wave 3A: MEX COFEPRIS (2001-2026 newly issued registrations)
+    if (REGISTERS / "MEX").exists():
+        for r in w3areg.load_mex():
+            add("MEX", "mex_cofepris_register_2026_12_28", f"{r['ingredients']} {r['brand']}", r["form"], r["brand"],
+                r["registration_no"], r["holder"], r["date"], r["date_precision"], r["date_kind"], r["date_shown"])
+
     return hits
 
 
@@ -298,6 +305,7 @@ def main() -> int:
         "ZAF": "sahpra_zaf_register_2026_12_22",
         "BWA": "bomra_bwa_register_2026_12_22",
         "BRA": "bra_anvisa_meds_2026_12_23",
+        "MEX": "mex_cofepris_register_2026_12_28",
     }
 
     for p in prods:
@@ -322,6 +330,13 @@ def main() -> int:
                         "reason": f"{c['regulator']} register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.",
                     })
                     note += " Treated as upper_bound because register is active-only or floor-bounded."
+                elif iso == "MEX" and m1_map[pid]["date"][:4] < "2001":
+                    caveats.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M3",
+                        "caveat": "upper_bound", "segments": "",
+                        "reason": "COFEPRIS annual Alopáticos issued-registration PDFs start in 2001 (floor_year=2001); this biologic received global M1 approval before 2001, so an earlier registration in Mexico cannot be ruled out.",
+                    })
+                    note += " Treated as upper_bound because COFEPRIS PDF archive starts in 2001 while global M1 preceded 2001."
                 rows.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M3",
                     "date": best["date"], "date_precision": best["date_precision"], "status": "found",
@@ -377,6 +392,16 @@ def main() -> int:
             "access_method": "scripted bulk open-data CSV download (gzipped)",
             "archived_copy": "sources/registers/BRA/2026-12-23/anvisa_medicamentos.csv.gz",
             "notes": "230,420 active and inactive entries; DATA_FINALIZACAO_PROCESSO preserves first registration day.",
+        },
+        {
+            "source_id": "mex_cofepris_register_2026_12_28",
+            "publisher": "COFEPRIS (Comisión Federal para la Protección contra Riesgos Sanitarios, Mexico)",
+            "title": "Registros Sanitarios de Medicamentos Alopáticos Expedidos (2001-2026 PDFs) & Vacunas.pdf",
+            "url": "https://www.gob.mx/cofepris/documentos/registros-sanitarios-medicamentos",
+            "retrieved_on": "2026-12-28",
+            "access_method": "scripted bulk PDF archive download (parsed via scripts/registers_wave3a.py)",
+            "archived_copy": "sources/registers/MEX/2026-12-28/",
+            "notes": "Annual PDFs of newly issued registrations (renewals/prórrogas separate); floor_year=2001; Vigencia - 5y day precision where diff==5 (99.8% of 4,415 dated rows).",
         },
     ]
     write_csv(BIO / "sources.csv", SRC_FIELDS, sources)

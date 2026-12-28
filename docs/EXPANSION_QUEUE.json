@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "owner": "Akinloluwinc",
+  "governance_rule": "Every scheduled wave run works strictly on a new branch `wave/<wave_id>` (never directly on main), archives raw primary bytes under sources/ + sources/manifest.csv first, obeys METHODOLOGY.md and DECISIONS.jsonl (including DEC-2026-12-25-01 and renewal-trap forensics), adds a proposed Tier-2 ADR when adding countries/products, and must pass atlas build, atlas compile (DuckDB+Parquet), atlas check (0 errors), unittest, and atlas verify.",
+  "waves": [
+    {
+      "wave_id": "wave-2b-gaps",
+      "day": 1,
+      "tier": 1,
+      "title": "Wave 2 Register & Modality Gap Deepening (Existing 28 Countries)",
+      "target_countries": ["IND", "IDN", "PHL", "BGD", "PAK", "VNM", "PER"],
+      "objectives": [
+        "Investigate public primary regulatory portals / open datasets for IND (CDSCO), IDN (BPOM), PHL (FDA), BGD (DGDA), PAK (DRAP), VNM (DAV), and PER (DIGEMID) without bypassing CAPTCHAs or bot challenges; run renewal-trap forensic checks before recording any M3 date.",
+        "Research archived primary-source CE-IVD marking date for xpert_mtb_rif (Cepheid/WHO/FIND primary document) to determine whether a non-upper-bounded M1 exists.",
+        "Research primary-source public-sector national formulary/programme rollout dates (M6) for tracked biologics (trastuzumab, rituximab, insulin_glargine, tocilizumab) in countries with public MOH/CONITEC/NHA announcements.",
+        "Record all verified findings via declarative overrides/extra_milestones with verbatim quotes and SHA-256 archived raw bytes; document any CAPTCHA/bot-blocked portals honestly."
+      ]
+    },
+    {
+      "wave_id": "wave-3a-latam-mena",
+      "day": 2,
+      "tier": 2,
+      "title": "Wave 3A Expansion: Latin America & MENA Anchor Markets (28 -> 33 Countries)",
+      "target_countries": ["COL", "MEX", "ARG", "EGY", "MAR"],
+      "objectives": [
+        "Add Colombia (COL, INVIMA), Mexico (MEX, COFEPRIS), Argentina (ARG, ANMAT), Egypt (EGY, EDA), and Morocco (MAR, DMP) to registry/countries.json, data/countries.csv, data/medicines/countries.csv, and World Bank/Gavi context.",
+        "Extract bulk-feed milestones (WHO Vaccine Introductions, WHO TB, WHO WMR, WHO CRP, Global Fund PQR, WHO Global TB Laboratories) across all 30 tracked products.",
+        "Inspect and forensically test public open-data drug/IVD registers for INVIMA, COFEPRIS, ANMAT, EDA, and DMP (recording register_date_meaning honestly; never writing renewal dates as M3).",
+        "Add watcher targets to registry/watchers.json and append a proposed Tier-2 ADR (status='proposed') to DECISIONS.jsonl."
+      ]
+    },
+    {
+      "wave_id": "wave-3b-asia",
+      "day": 3,
+      "tier": 2,
+      "title": "Wave 3B Expansion: South & Southeast Asia Markets (33 -> 37 Countries)",
+      "target_countries": ["THA", "NPL", "KHM", "LKA"],
+      "objectives": [
+        "Add Thailand (THA, Thai FDA), Nepal (NPL, DDA), Cambodia (KHM, DDF), and Sri Lanka (LKA, NMRA) to registries, slice country tables, and World Bank/Gavi context.",
+        "Extract bulk-feed milestones across all 30 products from archived WHO, UNICEF, and Global Fund feeds.",
+        "Forensically inspect public NRA registers for Thai FDA, DDA, DDF, and NMRA; document unavailable/blocked registers honestly.",
+        "Add watcher targets to registry/watchers.json and append a proposed Tier-2 ADR (status='proposed') to DECISIONS.jsonl."
+      ]
+    },
+    {
+      "wave_id": "wave-3c-africa",
+      "day": 4,
+      "tier": 2,
+      "title": "Wave 3C Expansion: West & Central Africa Markets (37 -> 42 Countries)",
+      "target_countries": ["AGO", "BEN", "MLI", "NER", "SLE"],
+      "objectives": [
+        "Add Angola (AGO, ARMED), Benin (BEN, ABMed), Mali (MLI, DPM), Niger (NER, DPH/MT), and Sierra Leone (SLE, PBSL) to registries, slice country tables, and World Bank/Gavi context.",
+        "Extract bulk-feed milestones across all 30 products from archived WHO, UNICEF Gavi shipments, WHO CRP, and Global Fund PQR feeds.",
+        "Forensically inspect public NRA portals/lists for ARMED, ABMed, DPM, DPH/MT, and PBSL; document unavailable/blocked portals honestly.",
+        "Add watcher targets to registry/watchers.json and append a proposed Tier-2 ADR (status='proposed') to DECISIONS.jsonl."
+      ]
+    },
+    {
+      "wave_id": "wave-4-products-audit",
+      "day": 5,
+      "tier": 2,
+      "title": "Wave 4 Expansion: Priority NCD / Maternal / AMR Medicines & Cross-Wave Audit",
+      "target_countries": [],
+      "objectives": [
+        "Select 4-6 high-impact priority products from ROADMAP.md Phase 2 with verifiable FDA/EMA/WHO PQ and Global Fund/UNICEF bulk-feed coverage (e.g., heat-stable carbetocin or tranexamic acid for maternal health, cefiderocol/meropenem-vaborbactam or pretomanid for AMR/MDR-TB, semaglutide/pembrolizumab/adalimumab or WHO PQ IVD hepatitis/HPV rapid tests).",
+        "Archive primary M1/M2/M3/M4/M5/M6 sources, add declarative entries to registry/products.json, and append a proposed Tier-2 ADR (status='proposed') to DECISIONS.jsonl.",
+        "Run full end-to-end verification (atlas build, compile, brief, check, unittest, agent_eval_20q, fire_drills, red_team_audit, publish_hf --dry-run) and write a consolidated 5-wave readiness report under reports/wave_runs/."
+      ]
+    }
+  ]
+}

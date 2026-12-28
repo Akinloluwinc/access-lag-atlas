@@ -12,8 +12,9 @@ Checks
   sources     every source_id is in data/sources.csv; an archived copy that is named
               exists or, where the archive is not included, is in sources/manifest.csv;
               found rows whose source has no archived copy yet are listed
-  roles       M6 is found for pairs the country introduced with this product and
-              not_applicable for the rest; the M6 date equals the curated event
+  roles       M6 is found for pairs the country introduced with this product,
+              not_found where the brand is not known and not_applicable for the
+              rest; the M6 date equals the curated event
   caveats     every row of milestone_caveats.csv points at a found date
   order       where two milestones of a pair are both found, the earlier one should
               not come after the later one; year and month dates are read as ranges
@@ -151,7 +152,7 @@ def main() -> int:
                 elif (ev["date"], ev["date_precision"], ev["event"]) != (m6["date"], m6["date_precision"], role):
                     add("roles", "error", f"M6 {m6['date']} ({role}) differs from the curated event "
                                           f"{ev['date']} ({ev['event']})", p, c, "M6")
-            elif m6["status"] != "not_applicable":
+            elif m6["status"] != ("not_found" if role == "brand_unknown" else "not_applicable"):
                 add("roles", "error", f"role {role} but M6 is {m6['status']}", p, c, "M6")
 
     # caveats

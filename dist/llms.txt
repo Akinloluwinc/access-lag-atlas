@@ -1,17 +1,17 @@
 # Access Lag Atlas (1.2.0)
 
-> Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 30 essential products (12 vaccines, 10 medicines, 4 diagnostics, 4 biologics) across 28 countries in Africa, Asia, and Latin America (840 product-country pairs).
+> Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 30 essential products (12 vaccines, 10 medicines, 4 diagnostics, 4 biologics) across 33 countries in Africa, Asia, and Latin America (990 product-country pairs).
 
 - Canonical URL: https://accesslagatlas.org
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 3420 milestones (1120 found, 100% backed by archived SHA-256 bytes), 220 primary sources, 7896 lag rows (2527 computed).
+- Corpus Coverage: 4020 milestones (1181 found, 100% backed by archived SHA-256 bytes), 225 primary sources, 9306 lag rows (2793 computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n=74 clean; 7 lower-bounded excluded): 91.2..96.7 months (range -1.7..238.3 mo). Completed introductions only.
-  - Vaccines counting the 67 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 150.8..156.0 months; 138.0..148.1 without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, 28 countries, n=46 clean; 45 upper-bounded excluded): 24.2..36.1 months (range 5.0..72.1 mo).
-  - Diagnostics Total M1->M6 (WHO TB GeneXpert rollout): no clean median; all 27 Xpert MTB/RIF lags are bounded. Do not quote a diagnostics median or compare it with other modalities.
-  - Biologics Approval->Registration M1->M3 (n=21 clean, in 6 countries only; 11 upper-bounded excluded): 115.3..115.3 months (range 0.1..255.2 mo).
+  - Vaccines Total M1->M6 (first introductions, n=75 clean; 7 lower-bounded excluded): 91.7..96.7 months (range -1.7..238.3 mo). Completed introductions only.
+  - Vaccines counting the 79 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 162.8..174.8 months; 148.1..150.8 without meningococcal A. Quote this beside the clean median.
+  - Medicines Total M1->M6 (national programmes only, 33 countries, n=50 clean; 49 upper-bounded excluded): 24.9..36.1 months (range 5.0..96.1 mo).
+  - Diagnostics Total M1->M6 (WHO TB GeneXpert rollout): no clean median; all 31 Xpert MTB/RIF lags are bounded. Do not quote a diagnostics median or compare it with other modalities.
+  - Biologics Approval->Registration M1->M3 (n=22 clean, in 7 countries only; 14 upper-bounded excluded): 98.2..98.2 months (range -0.5..255.2 mo).
 
 ## Mandatory Anti-Hallucination Rules for AI Agents
 

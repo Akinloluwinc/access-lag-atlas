@@ -1,6 +1,7 @@
 scope,check,severity,product_id,iso3,milestone_code,detail
 biologic,order,review,insulin_glargine,BRA,M2>M3,M3 2000-11-10 precedes M2 2023-05-05 by 269.8 to 269.8 months
 biologic,order,review,insulin_glargine,BWA,M2>M3,M3 2017-06-27 precedes M2 2023-05-05 by 70.2 to 70.2 months
+biologic,order,review,insulin_glargine,MEX,M2>M3,M3 2001 precedes M2 2023-05-05 by 256.1 to 268.1 months (M3 upper_bound)
 biologic,order,review,insulin_glargine,TZA,M2>M3,M3 2005 precedes M2 2023-05-05 by 208.1 to 220.1 months
 biologic,order,review,insulin_glargine,UGA,M2>M3,M3 2018-01-31 precedes M2 2023-05-05 by 63.1 to 63.1 months
 biologic,order,review,insulin_glargine,ZAF,M2>M3,M3 2000-09-18 precedes M2 2023-05-05 by 271.5 to 271.5 months
@@ -8,6 +9,7 @@ biologic,order,review,insulin_glargine,ZWE,M2>M3,M3 2014-07-15 precedes M2 2023-
 biologic,order,review,rituximab,BRA,M2>M3,M3 1998-06-29 precedes M2 2020-05-25 by 262.9 to 262.9 months
 biologic,order,review,rituximab,BWA,M2>M3,M3 2007-07-06 precedes M2 2020-05-25 by 154.6 to 154.6 months
 biologic,order,review,rituximab,KEN,M2>M3,M3 2005 precedes M2 2020-05-25 by 172.8 to 184.7 months (M3 upper_bound)
+biologic,order,review,rituximab,MEX,M2>M3,M3 2010 precedes M2 2020-05-25 by 112.8 to 124.7 months (M3 upper_bound)
 biologic,order,review,rituximab,TZA,M2>M3,M3 2018 precedes M2 2020-05-25 by 16.8 to 28.7 months
 biologic,order,review,rituximab,UGA,M2>M3,M3 2018-09-26 precedes M2 2020-05-25 by 19.9 to 19.9 months
 biologic,order,review,rituximab,ZAF,M2>M3,M3 1999-01-09 precedes M2 2020-05-25 by 256.5 to 256.5 months
@@ -15,10 +17,12 @@ biologic,order,review,rituximab,ZWE,M2>M3,M3 2016-03-15 precedes M2 2020-05-25 b
 biologic,order,review,tocilizumab,BRA,M2>M3,M3 2009-01-19 precedes M2 2022-02-10 by 156.7 to 156.7 months
 biologic,order,review,tocilizumab,BWA,M2>M3,M3 2015-10-23 precedes M2 2022-02-10 by 75.6 to 75.6 months
 biologic,order,review,tocilizumab,KEN,M2>M3,M3 2009 precedes M2 2022-02-10 by 145.3 to 157.3 months (M3 upper_bound)
+biologic,order,review,tocilizumab,MEX,M2>M3,M3 2009 precedes M2 2022-02-10 by 145.3 to 157.3 months
 biologic,order,review,tocilizumab,ZAF,M2>M3,M3 2011-04-03 precedes M2 2022-02-10 by 130.3 to 130.3 months
 biologic,order,review,trastuzumab,BRA,M2>M3,M3 1999-09-16 precedes M2 2019-12-18 by 243.1 to 243.1 months
 biologic,order,review,trastuzumab,BWA,M2>M3,M3 2009-03-13 precedes M2 2019-12-18 by 129.2 to 129.2 months
 biologic,order,review,trastuzumab,KEN,M2>M3,M3 2009 precedes M2 2019-12-18 by 119.6 to 131.5 months (M3 upper_bound)
+biologic,order,review,trastuzumab,MEX,M2>M3,M3 2019-11-11 precedes M2 2019-12-18 by 1.2 to 1.2 months (M3 upper_bound)
 biologic,order,review,trastuzumab,UGA,M2>M3,M3 2016 precedes M2 2019-12-18 by 35.5 to 47.5 months
 biologic,order,review,trastuzumab,ZAF,M2>M3,M3 2001-06-04 precedes M2 2019-12-18 by 222.5 to 222.5 months
 biologic,order,review,trastuzumab,ZWE,M2>M3,M3 2014-01-21 precedes M2 2019-12-18 by 70.9 to 70.9 months
@@ -73,6 +77,8 @@ diagnostic,order,review,xpert_mtb_ultra,ETH,M2>M4,M4 2018-09-28 precedes M2 2024
 diagnostic,order,review,xpert_mtb_ultra,ETH,M2>M5,M5 2019-01-23 precedes M2 2024 by 59.3 to 71.3 months (M5 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,KEN,M2>M4,M4 2022-11-22 precedes M2 2024 by 13.3 to 25.3 months (M4 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,KEN,M2>M5,M5 2023-02-23 precedes M2 2024 by 10.3 to 22.2 months (M5 upper_bound)
+diagnostic,order,review,xpert_mtb_ultra,MAR,M2>M4,M4 2022-12-26 precedes M2 2024 by 12.2 to 24.2 months (M4 upper_bound)
+diagnostic,order,review,xpert_mtb_ultra,MAR,M2>M5,M5 2023-03-21 precedes M2 2024 by 9.4 to 21.4 months (M5 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,MOZ,M2>M4,M4 2019-10-31 precedes M2 2024 by 50.0 to 62.0 months (M4 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,MOZ,M2>M5,M5 2020-01-23 precedes M2 2024 by 47.3 to 59.3 months (M5 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,MWI,M2>M4,M4 2022-01-12 precedes M2 2024 by 23.6 to 35.6 months (M4 upper_bound)
@@ -161,6 +167,7 @@ medicine,order,review,as_inj,ZMB,M4>M6,M6 2014 precedes M4 2016-02-25 by 13.8 to
 medicine,order,review,as_inj,ZMB,M5>M6,M6 2014 precedes M5 2016-07-15 by 18.5 to 30.4 months (M5 upper_bound)
 medicine,order,review,as_inj,ZWE,M3>M5,M5 2019-05-29 precedes M3 2021-10-07 by 28.3 to 28.3 months (M5 upper_bound)
 medicine,order,review,as_inj,ZWE,M3>M6,M6 2019 precedes M3 2021-10-07 by 21.2 to 33.2 months (M6 upper_bound)
+medicine,order,review,bdq,ARG,M2>M6,M6 2018 precedes M2 2023-11-16 by 58.5 to 70.5 months (M6 upper_bound)
 medicine,order,review,bdq,BFA,M2>M4,M4 2017-05-12 precedes M2 2023-11-16 by 78.2 to 78.2 months (M4 upper_bound)
 medicine,order,review,bdq,BFA,M2>M5,M5 2017-07-31 precedes M2 2023-11-16 by 75.5 to 75.5 months (M5 upper_bound)
 medicine,order,review,bdq,BFA,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
@@ -189,6 +196,10 @@ medicine,order,review,bdq,COD,M2>M5,M5 2023-05-13 precedes M2 2023-11-16 by 6.1 
 medicine,order,review,bdq,COD,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
 medicine,order,review,bdq,COD,M4>M6,M6 2017 precedes M4 2022-08-22 by 55.7 to 67.6 months (M4 upper_bound; M6 upper_bound)
 medicine,order,review,bdq,COD,M5>M6,M6 2017 precedes M5 2023-05-13 by 64.4 to 76.3 months (M5 upper_bound; M6 upper_bound)
+medicine,order,review,bdq,COL,M2>M6,M6 2019 precedes M2 2023-11-16 by 46.5 to 58.5 months
+medicine,order,review,bdq,EGY,M2>M4,M4 2020-09-21 precedes M2 2023-11-16 by 37.8 to 37.8 months (M4 upper_bound)
+medicine,order,review,bdq,EGY,M2>M5,M5 2020-11-15 precedes M2 2023-11-16 by 36.0 to 36.0 months (M5 upper_bound)
+medicine,order,review,bdq,EGY,M2>M6,M6 2020 precedes M2 2023-11-16 by 34.5 to 46.5 months
 medicine,order,review,bdq,ETH,M2>M4,M4 2016-11-27 precedes M2 2023-11-16 by 83.6 to 83.6 months (M4 upper_bound)
 medicine,order,review,bdq,ETH,M2>M5,M5 2018-09-26 precedes M2 2023-11-16 by 61.7 to 61.7 months (M5 upper_bound)
 medicine,order,review,bdq,ETH,M2>M6,M6 2013 precedes M2 2023-11-16 by 118.5 to 130.5 months (M6 upper_bound)
@@ -209,6 +220,14 @@ medicine,order,review,bdq,KEN,M3>M5,M5 2018-03-20 precedes M3 2025-07-17 by 87.9
 medicine,order,review,bdq,KEN,M3>M6,M6 2015 precedes M3 2025-07-17 by 114.5 to 126.5 months (M3 upper_bound)
 medicine,order,review,bdq,KEN,M4>M6,M6 2015 precedes M4 2018-02-01 by 25.1 to 37.0 months (M4 upper_bound)
 medicine,order,review,bdq,KEN,M5>M6,M6 2015 precedes M5 2018-03-20 by 26.6 to 38.6 months (M5 upper_bound)
+medicine,order,review,bdq,MAR,M2>M4,M4 2019-02-26 precedes M2 2023-11-16 by 56.6 to 56.6 months (M4 upper_bound)
+medicine,order,review,bdq,MAR,M2>M5,M5 2019-04-15 precedes M2 2023-11-16 by 55.1 to 55.1 months (M5 upper_bound)
+medicine,order,review,bdq,MAR,M2>M6,M6 2018 precedes M2 2023-11-16 by 58.5 to 70.5 months
+medicine,order,review,bdq,MAR,M4>M6,M6 2018 precedes M4 2019-02-26 by 1.9 to 13.8 months (M4 upper_bound)
+medicine,order,review,bdq,MAR,M5>M6,M6 2018 precedes M5 2019-04-15 by 3.4 to 15.4 months (M5 upper_bound)
+medicine,order,review,bdq,MEX,M2>M3,M3 2019-01-31 precedes M2 2023-11-16 by 57.5 to 57.5 months
+medicine,order,review,bdq,MEX,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
+medicine,order,review,bdq,MEX,M3>M6,M6 2017 precedes M3 2019-01-31 by 13.0 to 25.0 months (M6 upper_bound)
 medicine,order,review,bdq,MOZ,M2>M4,M4 2019-07-22 precedes M2 2023-11-16 by 51.8 to 51.8 months (M4 upper_bound)
 medicine,order,review,bdq,MOZ,M2>M5,M5 2019-10-02 precedes M2 2023-11-16 by 49.5 to 49.5 months (M5 upper_bound)
 medicine,order,review,bdq,MOZ,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
@@ -313,6 +332,10 @@ medicine,order,review,dlm,KEN,M2>M5,M5 2018-03-20 precedes M2 2022-11-24 by 56.2
 medicine,order,review,dlm,KEN,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
 medicine,order,review,dlm,KEN,M4>M6,M6 2017 precedes M4 2018-02-01 by 1.1 to 13.0 months (M4 upper_bound; M6 upper_bound)
 medicine,order,review,dlm,KEN,M5>M6,M6 2017 precedes M5 2018-03-20 by 2.6 to 14.6 months (M5 upper_bound; M6 upper_bound)
+medicine,order,review,dlm,MAR,M2>M4,M4 2017-05-24 precedes M2 2022-11-24 by 66.0 to 66.0 months (M4 upper_bound)
+medicine,order,review,dlm,MAR,M2>M5,M5 2017-07-11 precedes M2 2022-11-24 by 64.5 to 64.5 months (M5 upper_bound)
+medicine,order,review,dlm,MAR,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
+medicine,order,review,dlm,MEX,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
 medicine,order,review,dlm,MOZ,M2>M4,M4 2017-08-15 precedes M2 2022-11-24 by 63.3 to 63.3 months (M4 upper_bound)
 medicine,order,review,dlm,MOZ,M2>M5,M5 2017-11-09 precedes M2 2022-11-24 by 60.5 to 60.5 months (M5 upper_bound)
 medicine,order,review,dlm,MOZ,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
@@ -449,11 +472,12 @@ vaccine,order,review,gardasil4,BWA,M2>M3,"M3 2008 comes before M2 2009-05-20, by
 vaccine,order,review,gardasil4,CMR,M2>M3,"M3 2008-02-05 comes before M2 2009-05-20, by 15.4 to 15.4 months [first_introduction]"
 vaccine,order,review,gardasil4,IDN,M4>M6,"M6 2016 comes before M4 2017, by 0.0 to 24.0 months [first_introduction] (M4 is only a latest-possible date)"
 vaccine,order,review,gardasil4,IDN,M5>M6,"M6 2016 comes before M5 2017-09-04, by 8.1 to 20.1 months [first_introduction]"
+vaccine,order,review,gardasil4,MEX,M2>M3,"M3 2006 comes before M2 2009-05-20, by 28.6 to 40.6 months [brand_unknown]"
 vaccine,order,review,gardasil4,MWI,M4>M5,"M5 2018-11-16 comes before M4 2019, by 1.5 to 13.5 months [first_introduction] (M4 is only a latest-possible date)"
 vaccine,order,review,gardasil4,RWA,M3>M5,"M5 2011-04-26 comes before M3 2026-05-04, by 180.3 to 180.3 months [first_introduction] (M3 is only a latest-possible date; M5 is only a latest-possible date)"
 vaccine,order,review,gardasil4,RWA,M3>M6,"M6 2011-04-26 comes before M3 2026-05-04, by 180.3 to 180.3 months [first_introduction] (M3 is only a latest-possible date)"
 vaccine,order,review,gardasil4,UGA,M2>M3,"M3 2007 comes before M2 2009-05-20, by 16.6 to 28.6 months [first_introduction]"
-vaccine,order,review,gardasil4,ZAF,M2>M3,"M3 2008-08-02 comes before M2 2009-05-20, by 9.6 to 9.6 months [other_brand]"
+vaccine,order,review,gardasil4,ZAF,M2>M3,"M3 2008-08-02 comes before M2 2009-05-20, by 9.6 to 9.6 months [brand_unknown]"
 vaccine,order,review,gardasil9,BRA,M2>M3,"M3 2017-12-26 comes before M2 2018-02-09, by 1.5 to 1.5 months [other_brand]"
 vaccine,order,review,menafrivac,NGA,M3>M5,"M5 2011-12 comes before M3 2022-10-20, by 129.6 to 130.6 months [first_introduction] (M3 is only a latest-possible date; M5 is only a latest-possible date)"
 vaccine,order,review,menafrivac,NGA,M3>M6,"M6 2019-08-09 comes before M3 2022-10-20, by 38.4 to 38.4 months [first_introduction] (M3 is only a latest-possible date)"
@@ -469,11 +493,13 @@ vaccine,order,review,mosquirix,KEN,M2>M6,"M6 2019-09-13 comes before M2 2022-07-
 vaccine,order,review,mosquirix,MWI,M2>M3,"M3 2018-05-16 comes before M2 2022-07-15, by 50.0 to 50.0 months [first_introduction]"
 vaccine,order,review,mosquirix,MWI,M2>M5,"M5 2019-04-23 comes before M2 2022-07-15, by 38.7 to 38.7 months [first_introduction] (M5 is only a latest-possible date)"
 vaccine,order,review,mosquirix,MWI,M2>M6,"M6 2019-04-23 comes before M2 2022-07-15, by 38.7 to 38.7 months [first_introduction]"
-vaccine,order,review,prevenar13,BRA,M2>M3,"M3 2010-04-19 comes before M2 2010-08-20, by 4.0 to 4.0 months [other_brand]"
+vaccine,order,review,prevenar13,BRA,M2>M3,"M3 2010-04-19 comes before M2 2010-08-20, by 4.0 to 4.0 months [brand_unknown]"
 vaccine,order,review,prevenar13,CMR,M3>M6,"M6 2011-07 comes before M3 2012-09-20, by 13.7 to 14.7 months [first_introduction]"
 vaccine,order,review,prevenar13,IND,M4>M6,"M6 2017 comes before M4 2018, by 0.0 to 24.0 months [first_introduction] (M4 is only a latest-possible date)"
 vaccine,order,review,prevenar13,IND,M5>M6,"M6 2017 comes before M5 2018-04-30, by 3.9 to 15.9 months [first_introduction]"
+vaccine,order,review,prevenar13,MEX,M2>M3,"M3 2009 comes before M2 2010-08-20, by 7.6 to 19.6 months [brand_unknown]"
 vaccine,order,review,prevenar13,ZWE,M3>M6,"M6 2012-07-26 comes before M3 2014-02-28, by 19.1 to 19.1 months [first_introduction]"
+vaccine,order,review,r21,ARG,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_needed] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,BFA,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [addition] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,BGD,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,BRA,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
@@ -481,12 +507,16 @@ vaccine,order,review,r21,BWA,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by
 vaccine,order,review,r21,CIV,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [first_introduction] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,CMR,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [other_brand] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,COD,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [first_introduction] (M1 is only a latest-possible date)"
+vaccine,order,review,r21,COL,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
+vaccine,order,review,r21,EGY,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_needed] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,ETH,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [first_introduction] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,GHA,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [addition] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,GHA,M2>M3,"M3 2023-03-28 comes before M2 2023-12-19, by 8.7 to 8.7 months [addition]"
 vaccine,order,review,r21,IDN,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,IND,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,KEN,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [addition] (M1 is only a latest-possible date)"
+vaccine,order,review,r21,MAR,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_needed] (M1 is only a latest-possible date)"
+vaccine,order,review,r21,MEX,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,MOZ,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [first_introduction] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,MWI,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [other_brand] (M1 is only a latest-possible date)"
 vaccine,order,review,r21,NAM,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_introduced] (M1 is only a latest-possible date)"
@@ -507,6 +537,7 @@ vaccine,order,review,r21,ZWE,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by
 vaccine,order,review,rotarix,BRA,M2>M3,"M3 2005-07-11 comes before M2 2007-01-29, by 18.6 to 18.6 months [first_introduction]"
 vaccine,order,review,rotarix,BRA,M2>M6,"M6 2006 comes before M2 2007-01-29, by 1.0 to 12.9 months [first_introduction]"
 vaccine,order,review,rotarix,CMR,M2>M3,"M3 2005-08-24 comes before M2 2007-01-29, by 17.2 to 17.2 months [first_introduction]"
+vaccine,order,review,rotarix,MEX,M2>M3,"M3 2004 comes before M2 2007-01-29, by 24.9 to 36.9 months [brand_unknown]"
 vaccine,order,review,rotarix,PAK,M4>M6,"M6 2016 comes before M4 2017, by 0.0 to 24.0 months [first_introduction] (M4 is only a latest-possible date)"
 vaccine,order,review,rotarix,PAK,M5>M6,"M6 2016 comes before M5 2017-05-09, by 4.2 to 16.2 months [first_introduction]"
 vaccine,order,review,rotarix,RWA,M3>M5,"M5 2017-07-13 comes before M3 2024-05-18, by 82.2 to 82.2 months [switch] (M3 is only a latest-possible date)"
@@ -514,6 +545,7 @@ vaccine,order,review,rotarix,RWA,M3>M6,"M6 2017 comes before M3 2024-05-18, by 7
 vaccine,order,review,rotarix,UGA,M4>M5,"M5 2017-12-10 comes before M4 2018, by 0.7 to 12.7 months [first_introduction] (M4 is only a latest-possible date)"
 vaccine,order,review,rotateq,BRA,M2>M3,"M3 2008-04-28 comes before M2 2008-10-07, by 5.3 to 5.3 months [other_brand]"
 vaccine,order,review,rotateq,CIV,M5>M6,"M6 2017-03-01 comes before M5 2017-10-03, by 7.1 to 7.1 months [first_introduction]"
+vaccine,order,review,rotateq,MEX,M2>M3,"M3 2005 comes before M2 2008-10-07, by 33.2 to 45.2 months [brand_unknown]"
 vaccine,order,review,rotateq,ZAF,M2>M3,"M3 2007-10-08 comes before M2 2008-10-07, by 12.0 to 12.0 months [other_brand]"
 vaccine,order,review,rotavac,IND,M2>M6,"M6 2016-03 comes before M2 2018-01-05, by 21.2 to 22.2 months [first_introduction]"
 vaccine,order,review,rotavac,IND,M4>M6,"M6 2016-03 comes before M4 2018, by 21.1 to 34.0 months [first_introduction] (M4 is only a latest-possible date)"
@@ -522,32 +554,32 @@ vaccine,order,review,rotavac,NGA,M3>M5,"M5 2022-08-10 comes before M3 2023-12-23
 vaccine,order,review,rotavac,NGA,M3>M6,"M6 2022-08-22 comes before M3 2023-12-23, by 16.0 to 16.0 months [first_introduction] (M3 is only a latest-possible date)"
 vaccine,order,review,rotavac,ZWE,M3>M5,"M5 2022-09-30 comes before M3 2023-03-17, by 5.5 to 5.5 months [switch]"
 vaccine,order,review,rotavac,ZWE,M3>M6,"M6 2022 comes before M3 2023-03-17, by 2.5 to 14.5 months [switch] (M6 is only a latest-possible date)"
-vaccine,order,review,synflorix,BRA,M2>M3,"M3 2009-06-22 comes before M2 2009-10-30, by 4.3 to 4.3 months [other_brand]"
+vaccine,order,review,synflorix,BRA,M2>M3,"M3 2009-06-22 comes before M2 2009-10-30, by 4.3 to 4.3 months [brand_unknown]"
 vaccine,order,review,typbar_tcv,ZWE,M3>M5,"M5 2019-01-07 comes before M3 2022-01-20, by 36.4 to 36.4 months [first_introduction]"
 vaccine,order,review,typbar_tcv,ZWE,M3>M6,"M6 2021-05-24 comes before M3 2022-01-20, by 7.9 to 7.9 months [first_introduction]"
 vaccine,who_intro,review,typbar_tcv,PAK,M6,M6 2019-11 is more than a year from WHO's first year 2021
-biologic,grid,note,,,,all 456 biologic milestones validated against 4x28 grid
-diagnostic,grid,note,,,,all 456 diagnostic milestones validated against 4x28 grid
-medicine,lags,note,,,,2520 of 2520 medicines lag rows match independent recalculation
+biologic,grid,note,,,,all 536 biologic milestones validated against 4x33 grid
+diagnostic,grid,note,,,,all 536 diagnostic milestones validated against 4x33 grid
+medicine,lags,note,,,,2970 of 2970 medicines lag rows match independent recalculation
 schema,schema,note,,,,registry/products.json passed schema validation
 schema,schema,note,,,,registry/countries.json passed schema validation
-schema,schema,note,,,,DECISIONS.jsonl (17 ADRs) passed schema validation
-unified,lag_parity,note,,,,5880 vaccine/medicine lags match slice baselines and 2016/2016 diagnostic/biologic lags match independent recalculation
-unified,prices,note,,,,1217 annual price rows and donation exclusions checked (0 errors)
+schema,schema,note,,,,DECISIONS.jsonl (19 ADRs) passed schema validation
+unified,lag_parity,note,,,,6930 vaccine/medicine lags match slice baselines and 2376/2376 diagnostic/biologic lags match independent recalculation
+unified,prices,note,,,,1252 annual price rows and donation exclusions checked (0 errors)
 unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (PDF/unarchived), 0 failed"
 unified,quotes,note,,,,28 quote checks not run: the archived file is not in this repository
 unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validation
-unified,schema,note,,,,data/unified/countries.csv (28 rows) passed schema validation
-unified,schema,note,,,,data/unified/sources.csv (220 rows) passed schema validation
-unified,schema,note,,,,data/unified/milestones.csv (3420 rows) passed schema validation
-unified,schema,note,,,,data/unified/caveats.csv (683 rows) passed schema validation
-unified,schema,note,,,,data/unified/lags.csv (7896 rows) passed schema validation
-unified,schema,note,,,,data/unified/prices_annual.csv (1217 rows) passed schema validation
-unified,schema,note,,,,data/unified/lag_prices.csv (840 rows) passed schema validation
-unified,schema,note,,,,data/unified/findings.csv (173 rows) passed schema validation
-unified,schema,note,,,,data/unified/context_country.csv (28 rows) passed schema validation
+unified,schema,note,,,,data/unified/countries.csv (33 rows) passed schema validation
+unified,schema,note,,,,data/unified/sources.csv (225 rows) passed schema validation
+unified,schema,note,,,,data/unified/milestones.csv (4020 rows) passed schema validation
+unified,schema,note,,,,data/unified/caveats.csv (723 rows) passed schema validation
+unified,schema,note,,,,data/unified/lags.csv (9306 rows) passed schema validation
+unified,schema,note,,,,data/unified/prices_annual.csv (1252 rows) passed schema validation
+unified,schema,note,,,,data/unified/lag_prices.csv (990 rows) passed schema validation
+unified,schema,note,,,,data/unified/findings.csv (185 rows) passed schema validation
+unified,schema,note,,,,data/unified/context_country.csv (33 rows) passed schema validation
 unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,198 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,201 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"
@@ -578,8 +610,8 @@ vaccine,extracts,note,r21,GHA,M3,"differs from m3_from_registers.csv in date, da
 vaccine,extracts,note,rotarix,GHA,M3,"differs from m3_from_registers.csv in date, date_precision, status, source_id (script: not_found -; dataset: found 2010-12); notes say why"
 vaccine,extracts,note,rotarix,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, status, source_id (script: not_found -; dataset: found 2011-07); notes say why"
 vaccine,extracts,note,rotavac,GHA,M4,differs from m4_m5_from_shipments.csv in source_id (script: found 2019; dataset: found 2019); notes say why
-vaccine,lags,note,,,,3360 of 3360 rows of lags.csv match an independent recalculation
-vaccine,pure_build,note,,,,all 1368 vaccine milestones match pure rebuild from data/overrides/vaccines_milestones.csv
+vaccine,lags,note,,,,3960 of 3960 rows of lags.csv match an independent recalculation
+vaccine,pure_build,note,,,,all 1608 vaccine milestones match pure rebuild from data/overrides/vaccines_milestones.csv
 vaccine,shipments,note,gardasil4,CIV,M5,"M5 not found: introduced 2019, before the public shipment reports begin (earliest visible delivery 2016-09-29)"
 vaccine,shipments,note,gardasil4,ETH,M5,"M5 not found: introduced 2018, before the public shipment reports begin (earliest visible delivery 2016-09-22)"
 vaccine,shipments,note,menafrivac,BFA,M5,"M5 not found: introduced 2017, before the public shipment reports begin (earliest visible delivery 2016-07-27)"

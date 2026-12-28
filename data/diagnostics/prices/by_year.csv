@@ -30,6 +30,7 @@ oraquick_hiv_st,IDN,2023,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.000
 oraquick_hiv_st,IDN,2024,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,1.00
 oraquick_hiv_st,IDN,2025,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,0.61
 oraquick_hiv_st,IDN,2026,OraQuick HIV Self-Test oral-fluid kit,test,2.0800,2.0800,2.0800,2.0800,2,0,1.00
+oraquick_hiv_st,MAR,2025,OraQuick HIV Self-Test oral-fluid kit,test,2.4694,2.4694,2.4694,2.4694,1,0,0.75
 oraquick_hiv_st,MOZ,2021,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,3,0,1.00
 oraquick_hiv_st,MOZ,2023,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,4,0,1.00
 oraquick_hiv_st,MOZ,2024,OraQuick HIV Self-Test oral-fluid kit,test,3.3900,3.5000,3.5800,3.5162,10,0,1.75
@@ -81,6 +82,8 @@ xpert_mtb_rif,BGD,2020,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.
 xpert_mtb_rif,BGD,2021,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
 xpert_mtb_rif,COD,2017,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,3,0,1.00
 xpert_mtb_rif,COD,2020,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,EGY,2015,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,EGY,2016,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
 xpert_mtb_rif,ETH,2018,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
 xpert_mtb_rif,ETH,2019,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
 xpert_mtb_rif,ETH,2021,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,3,0,1.00
@@ -144,12 +147,15 @@ xpert_mtb_ultra,CIV,2026,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7
 xpert_mtb_ultra,CMR,2019,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
 xpert_mtb_ultra,COD,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,3,0,1.00
 xpert_mtb_ultra,COD,2026,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
+xpert_mtb_ultra,EGY,2024,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
+xpert_mtb_ultra,EGY,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
 xpert_mtb_ultra,ETH,2019,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
 xpert_mtb_ultra,ETH,2020,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
 xpert_mtb_ultra,ETH,2024,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,2,0,1.00
 xpert_mtb_ultra,KEN,2023,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,10.5129,10.1279,3,0,1.00
 xpert_mtb_ultra,KEN,2024,Xpert MTB/RIF Ultra cartridge,cartridge,9.1700,9.1700,9.1700,9.1700,1,0,1.15
 xpert_mtb_ultra,KEN,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
+xpert_mtb_ultra,MAR,2023,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,3,0,1.00
 xpert_mtb_ultra,MOZ,2020,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
 xpert_mtb_ultra,MOZ,2021,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
 xpert_mtb_ultra,MOZ,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,3,0,1.00
@@ -201,6 +207,7 @@ xpert_mtb_xdr,CIV,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000
 xpert_mtb_xdr,CIV,2026,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
 xpert_mtb_xdr,COD,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,2,0,1.00
 xpert_mtb_xdr,COD,2026,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
+xpert_mtb_xdr,EGY,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,2,0,1.00
 xpert_mtb_xdr,ETH,2024,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
 xpert_mtb_xdr,KEN,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
 xpert_mtb_xdr,KEN,2026,Xpert MTB/XDR cartridge,cartridge,14.9072,14.9072,14.9072,14.9072,1,0,1.00

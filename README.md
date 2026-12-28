@@ -1,18 +1,18 @@
 # Access Lag Atlas
 
-An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **30 essential vaccines, medicines, diagnostics, and biologics across 28 countries in Africa, Asia, and Latin America** (`840` product-country pairs).
+An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **30 essential vaccines, medicines, diagnostics, and biologics across 33 countries in Africa, Asia, and Latin America** (`990` product-country pairs).
 
 Every lag is deterministically computed from primary-source milestones (`M1–M6`) with exact precision intervals (`day`/`month`/`year`), formal bound propagation (`upper_bound`, `lower_bound`, `unknown_bound`, `excluded`), explicit rollout scopes (`m6_scope`), regulatory pathways (`regulatory_pathway`), and SHA-256-archived source files. The archived files belong to their publishers and are not in this repository; [`sources/manifest.csv`](sources/manifest.csv) lists each one with its address, retrieval time and SHA-256.
 
 - **Live Web Atlas & Epistemic API:** https://accesslagatlas.org (Netlify origin: https://access-lag-atlas.netlify.app · REST `/v1/*`, Streamable HTTP MCP `/mcp`, `/llms.txt`, `/openapi.json`)
 - **Hugging Face Datasets:** https://huggingface.co/datasets/akinloluwa/lag-atlas (`12` Parquet + `12` CSV tables, Croissant 1.0, Frictionless DataPackage)
 - **Release:** `v1.2.0` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
-- **Corpus (`v1.2.0`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `28` countries (`20` AFRO, `3` SEARO, `2` WPRO, `1` EMRO, `2` PAHO = `840` pairs) · `3,420` milestones (`1,120` found) · `220` primary sources · `7,896` lag rows (`2,527` computed) · `1,217` annual price observations.
+- **Corpus (`v1.2.0`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,181` found) · `225` primary sources · `9,306` lag rows (`2,793` computed) · `1,252` annual price observations.
 - **Headline Clean Unbounded Medians (`v1.2.0`):**
-  - **Vaccines (`Total M1 → M6`, completed first introductions, `n=74` clean):** `91.2..96.7` months (range `-1.7..238.3` mo). Another `67` country and vaccine-type combinations are still waiting. Counting them gives an estimated median of `150.8..156.0` months, or `138.0..148.1` without meningococcal A.
-  - **Medicines (`Total M1 → M6`, national programmes, `n=46` clean; `45` upper-bounded excluded):** `24.2..36.1` months (range `5.0..72.1` mo). Pilots and policy-adoption years are reported separately.
-  - **Diagnostics (`Total M1 → M6`, GeneXpert TB labs):** no clean median. All `27` lags are bounded, because the start date is later than European approval and WHO's laboratory file has no Xpert figures before 2011.
-  - **Biologics (`Approval → Registration M1 → M3`, `n=21` clean, in only `6` countries; `11` upper-bounded excluded):** `115.3` months (`9.6` years; range `0.1..255.2` mo; WHO PQ lagged `13–23` years).
+  - **Vaccines (`Total M1 → M6`, completed first introductions, `n=75` clean):** `91.7..96.7` months (range `-1.7..238.3` mo). Another `79` country and vaccine-type combinations are still waiting. Counting them gives an estimated median of `162.8..174.8` months, or `148.1..150.8` without meningococcal A.
+  - **Medicines (`Total M1 → M6`, national programmes, `n=50` clean; `49` upper-bounded excluded):** `24.9..36.1` months (range `5.0..96.1` mo). Pilots and policy-adoption years are reported separately.
+  - **Diagnostics (`Total M1 → M6`, GeneXpert TB labs):** no clean median. All `31` lags are bounded, because the start date is later than European approval and WHO's laboratory file has no Xpert figures before 2011.
+  - **Biologics (`Approval → Registration M1 → M3`, `n=22` clean, in only `7` countries; `14` upper-bounded excluded):** `98.2` months (`8.2` years; range `-0.5..255.2` mo; WHO PQ lagged `13–23` years).
 
 ---
 
@@ -56,10 +56,10 @@ python3 -m atlas serve --host 127.0.0.1 --port 8787
 # Open http://127.0.0.1:8787
 ```
 
-- **Overview & Investor Waterfall (`/`, `/waterfall`)** — Live KPI strip, interactive M1→M6 bottleneck waterfall across all 4 modalities with date-precision interval caps, segment drilldown, and a clickable 30 × 28 Access Lag Heatmap.
+- **Overview & Investor Waterfall (`/`, `/waterfall`)** — Live KPI strip, interactive M1→M6 bottleneck waterfall across all 4 modalities with date-precision interval caps, segment drilldown, and a clickable 30 × 33 Access Lag Heatmap.
 - **Cohorts & Regulatory Pathways (`/cohorts`)** — Cohort Acceleration curves (M1 approval year vs. Total lag), `national_standard` vs. `who_crp` pathway breakdown, and `m6_scope` harmonization panel.
 - **Price vs. Lag Explorer (`/prices`)** — Nominal annual unit price trajectories (original USD/EUR, never FX-converted) and price-vs-lag scatter colored by Gavi transition tier.
-- **Canonical Dossiers (`/products/{id}`, `/countries/{iso3}`)** — 28-country M1→M6 swimlane timelines, anti-hallucination bounded-lag banners (e.g., `r21`), national register forensics, and World Bank/Gavi investment context.
+- **Canonical Dossiers (`/products/{id}`, `/countries/{iso3}`)** — 33-country M1→M6 swimlane timelines, anti-hallucination bounded-lag banners (e.g., `r21`), national register forensics, and World Bank/Gavi investment context.
 - **Click-to-Verify Provenance Drawer** — Opens from any date, bar, heatmap cell, or scatter point with the verbatim quote, 64-char SHA-256 digest, formal caveat explanation, and 1-click BibTeX / APA / Lancet-Nature / Investment Memo citations.
 - **Browser DuckDB-WASM SQL Lab (`/sql`)** — Executes real SQL against all 12 compiled Parquet tables + 6 epistemic SQL views directly in the browser (with automatic read-only `/mcp` fallback and CSV/JSON export).
 - **1-Click "Connect AI Agent" Bar** — Ready-to-copy Streamable HTTP MCP, Local Stdio MCP, DuckDB Parquet CLI, REST, and Python SDK snippets.
@@ -169,7 +169,7 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 
 ## Repository Layout
 
-- `registry/` — Single declarative source of truth: [`registry/products.json`](registry/products.json) (30 products across 4 modalities) and [`registry/countries.json`](registry/countries.json) (28 countries across 3 continents).
+- `registry/` — Single declarative source of truth: [`registry/products.json`](registry/products.json) (30 products across 4 modalities) and [`registry/countries.json`](registry/countries.json) (33 countries across Africa, Asia, and Latin America).
 - `schemas/` — JSON Schema Draft 2020-12 contracts for registries, `DECISIONS.jsonl`, and all unified tables.
 - `data/unified/` — **Compiled multi-modality tables** generated by `python3 -m atlas build`: `products.csv`, `countries.csv`, `sources.csv`, `milestones.csv`, `caveats.csv`, `lags.csv`, `lag_summary.csv`, `prices_annual.csv`, `lag_prices.csv`, `findings.csv`, `context_country.csv`, and `build_manifest.json`.
 - `web/` — Source files for the Interactive Web Atlas (`index.html`, `styles.css`, `js/epistemic.js`, `js/charts.js`, `js/sql_lab.js`, `js/app.js`), automatically synced into `dist/` during `python3 -m atlas compile`.
@@ -177,7 +177,7 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 - `atlas/` — Pure-stdlib core build, QC, compiler, epistemic query SDK (`AtlasClient`), discovery generator, and MCP/REST server.
 - `deploy/cloudflare-worker/` — Edge REST + Streamable HTTP MCP Worker serving directly from `dist/`.
 - `notebooks/` & `benchmarks/` — Reproducible Jupyter notebooks and 20-question AI Agent epistemic evaluation suite.
-- `data/`, `data/medicines/`, `data/diagnostics/`, & `data/biologics/` — Underlying 4-modality slices across 28 countries (`12` vaccines, `10` medicines, `4` diagnostics, `4` biologics; see [`data/medicines/README.md`](data/medicines/README.md) and [`PRICES.md`](PRICES.md)).
+- `data/`, `data/medicines/`, `data/diagnostics/`, & `data/biologics/` — Underlying 4-modality slices across 33 countries (`12` vaccines, `10` medicines, `4` diagnostics, `4` biologics; see [`data/medicines/README.md`](data/medicines/README.md) and [`PRICES.md`](PRICES.md)).
 - `sources/manifest.csv` — Every archived source file with its address, retrieval time and SHA-256. The files themselves are not in this repository (see [`sources/README.md`](sources/README.md)).
 - `scripts/` — Upstream fetchers and raw-file parsers (see [`scripts/README.md`](scripts/README.md)).
 - `data/checks/` — Generated QC outputs: `atlas_qc.csv`, `atlas_qc_summary.json`, `medicines_qc.csv`, `pilot_qc.csv`.

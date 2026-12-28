@@ -62,6 +62,11 @@
     "PAK": ["Pakistan"],
     "VNM": ["Viet Nam", "Vietnam"],
     "BRA": ["Brazil", "Brasil"],
-    "PER": ["Peru"]
+    "PER": ["Peru"],
+    "COL": ["Colombia", "Colombie"],
+    "MEX": ["Mexico", "Mexique"],
+    "ARG": ["Argentina", "Argentine"],
+    "EGY": ["Egypt", "Egypte", "Egipto"],
+    "MAR": ["Morocco", "Maroc", "Marruecos"]
   }
 }

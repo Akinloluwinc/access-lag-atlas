@@ -48,11 +48,11 @@ class TestSchemasAndRegistries(unittest.TestCase):
     def test_countries_registry_schema_and_counts(self) -> None:
         doc = load_countries_doc()
         self.assertEqual(validate_instance(doc, load_schema("registry_countries")), [])
-        self.assertEqual(len(load_countries("vaccine")), 28)
-        self.assertEqual(len(load_countries("medicine")), 28)
-        self.assertEqual(len(load_countries("diagnostic")), 28)
-        self.assertEqual(len(load_countries("biologic")), 28)
-        self.assertEqual(len(load_countries()), 28)
+        self.assertEqual(len(load_countries("vaccine")), 33)
+        self.assertEqual(len(load_countries("medicine")), 33)
+        self.assertEqual(len(load_countries("diagnostic")), 33)
+        self.assertEqual(len(load_countries("biologic")), 33)
+        self.assertEqual(len(load_countries()), 33)
 
     def test_every_table_has_as_many_values_in_a_row_as_columns(self) -> None:
         """A comma outside quotes cuts a note short, and moves the rest of the row into the wrong columns."""
@@ -161,8 +161,8 @@ class TestUnifiedBuildCheckAndDiff(unittest.TestCase):
                 for f in ("lag_low_months", "lag_high_months", "status", "bound"):
                     self.assertEqual(uni[f], r[f], f"Lag parity mismatch on {(mod, r['product_id'], r['iso3'], r['segment'], f)}")
         # Verify diagnostic and biologic grids exist directly in unified lags
-        self.assertEqual(len([k for k in u_lags if k[0] == "diagnostic"]), 4 * 28 * 9)
-        self.assertEqual(len([k for k in u_lags if k[0] == "biologic"]), 4 * 28 * 9)
+        self.assertEqual(len([k for k in u_lags if k[0] == "diagnostic"]), 4 * 33 * 9)
+        self.assertEqual(len([k for k in u_lags if k[0] == "biologic"]), 4 * 33 * 9)
 
     def test_atlas_check_passes_zero_errors(self) -> None:
         code = run_check()
@@ -250,7 +250,7 @@ class TestWeek3QueryEngineMcpAndRest(unittest.TestCase):
     def test_atlas_client_epistemic_invariants_and_sql_guard(self) -> None:
         with AtlasClient() as client:
             self.assertEqual(client.list_products()["count"], 30)
-            self.assertEqual(client.list_countries()["count"], 28)
+            self.assertEqual(client.list_countries()["count"], 33)
             self.assertGreaterEqual(client.list_findings()["count"], 150)
 
             r21 = client.get_product_dossier("r21")
@@ -587,12 +587,12 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
         doc = load_watchers_doc()
         self.assertEqual(validate_instance(doc, load_schema("registry_watchers")), [])
         self.assertEqual(len(load_watchers("weekly_global_feeds")), 8)
-        self.assertEqual(len(load_watchers("monthly_nra_registers")), 13)
-        self.assertEqual(len(load_watchers("dedicated_js_nra_portals")), 16)
+        self.assertEqual(len(load_watchers("monthly_nra_registers")), 16)
+        self.assertEqual(len(load_watchers("dedicated_js_nra_portals")), 18)
         self.assertTrue(all(w["tls_strict"] and w["never_bypass_bot_gate"] for w in load_watchers("all")))
 
         rep = run_watch(group="all", mode="dry-run")
-        self.assertEqual(rep["watcher_count"], 37)
+        self.assertEqual(rep["watcher_count"], 42)
         self.assertEqual(rep["error_count"], 0)
 
     def test_github_workflows_and_issue_template_present(self) -> None:
@@ -1231,7 +1231,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         md = md_path.read_text(encoding="utf-8")
         self.assertGreater(len(md), 18_000)
-        for expected_tok in ("v1.2.0", "28 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
+        for expected_tok in ("v1.2.0", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
             self.assertIn(expected_tok, md)
 
         bench_dir = str(REPO / "benchmarks")
@@ -1292,7 +1292,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertGreaterEqual(bio["clean_pairs"], 21)
             self.assertEqual(bio["clean_pairs"], bio_bounds.count(""))
             self.assertEqual(bio["bounded_or_excluded_count"], len(bio_bounds) - bio_bounds.count(""))
-            self.assertGreater(bio["median_low_months"], 100.0)
+            self.assertGreater(bio["median_low_months"], 95.0)
 
             # Every GeneXpert M1->M6 lag is bounded, because its M1 is (DEC-2026-12-25-01) & Global Fund USD prices
             dx = client.query_lags(product_id="xpert_mtb_rif", segment="Total", include_rows=False)["summary"]
@@ -1349,13 +1349,13 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual(q_tool["inputSchema"]["properties"]["modality"]["enum"], ["vaccine", "medicine", "diagnostic", "biologic"])
         self.assertIn("not_eligible", q_tool["inputSchema"]["properties"]["gavi_transition_phase"]["enum"])
 
-        # 3. lag_prices covers all 30 x 28 = 840 pairs including priced diagnostic pairs
+        # 3. lag_prices covers all 30 x 33 = 990 pairs including priced diagnostic pairs
         with AtlasClient() as client:
             dx_pvl = client.get_price_vs_lag(modality="diagnostic")
-            self.assertEqual(dx_pvl["total_pairs"], 112)
+            self.assertEqual(dx_pvl["total_pairs"], 132)
             self.assertGreater(dx_pvl["priced_pairs"], 50)
             all_pvl = client.get_price_vs_lag()
-            self.assertEqual(all_pvl["total_pairs"], 840)
+            self.assertEqual(all_pvl["total_pairs"], 990)
 
         # 4. Segment C is M2 -> M4 (never M3 -> M4) in Web charts and Launch Brief
         charts_js = (REPO / "web" / "js" / "charts.js").read_text(encoding="utf-8")
@@ -1374,6 +1374,87 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(summary["file_count"], 29)
             cr = json.loads((pathlib.Path(tmp) / "croissant.json").read_text(encoding="utf-8"))
             self.assertEqual(cr["recordSet"][0]["field"][0]["source"]["fileObject"]["@id"], "products-parquet")
+
+    def test_wave3a_latam_mena_and_mexico_cofepris(self) -> None:
+        with AtlasClient() as client:
+            # Mexico COFEPRIS annual issued-registration PDFs (2001-2026) across vaccines, medicines, and biologics
+            self.assertEqual(client.trace_provenance("rotarix", "M3", "MEX")["milestone"]["date"], "2004")
+            self.assertEqual(client.trace_provenance("rotateq", "M3", "MEX")["milestone"]["date"], "2005")
+            self.assertEqual(client.trace_provenance("gardasil4", "M3", "MEX")["milestone"]["date"], "2006")
+            self.assertEqual(client.trace_provenance("prevenar13", "M3", "MEX")["milestone"]["date"], "2009")
+            self.assertEqual(client.trace_provenance("synflorix", "M3", "MEX")["milestone"]["date"], "2009")
+            self.assertEqual(client.trace_provenance("gardasil9", "M3", "MEX")["milestone"]["date"], "2022-02-15")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "MEX")["milestone"]["date"], "2014-10-21")
+            self.assertEqual(client.trace_provenance("bdq", "M3", "MEX")["milestone"]["date"], "2019-01-31")
+            self.assertEqual(client.trace_provenance("dtg_ped", "M3", "MEX")["milestone"]["date"], "2022-07-11")
+            # VOCABRIA (182M2022, treatment) excluded from cab_la PrEP; APRETUDE (177M2025) kept
+            self.assertEqual(client.trace_provenance("cab_la", "M3", "MEX")["milestone"]["date"], "2025-07-03")
+            self.assertEqual(client.trace_provenance("len_inj", "M3", "MEX")["milestone"]["date"], "2026-09-14")
+            # Pre-2001 global M1 biologics carry upper_bound due to COFEPRIS PDF floor_year=2001; tocilizumab (2009) clean
+            self.assertEqual(client.trace_provenance("insulin_glargine", "M3", "MEX")["milestone"]["date"], "2001")
+            self.assertEqual(client.trace_provenance("rituximab", "M3", "MEX")["milestone"]["date"], "2010")
+            self.assertEqual(client.trace_provenance("trastuzumab", "M3", "MEX")["milestone"]["date"], "2019-11-11")
+            self.assertEqual(client.trace_provenance("tocilizumab", "M3", "MEX")["milestone"]["date"], "2009")
+            self.assertEqual(client.trace_provenance("tocilizumab", "M3", "MEX")["caveats"], [])
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("trastuzumab", "M3", "MEX")["caveats"]))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("rituximab", "M3", "MEX")["caveats"]))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("insulin_glargine", "M3", "MEX")["caveats"]))
+            # Wave 3A WHO region tags & blocked/undated registers remain honestly not_found
+            self.assertEqual(client.get_country_dossier("COL")["investment_context"]["who_region"], "PAHO")
+            self.assertEqual(client.get_country_dossier("MEX")["investment_context"]["who_region"], "PAHO")
+            self.assertEqual(client.get_country_dossier("ARG")["investment_context"]["who_region"], "PAHO")
+            self.assertEqual(client.get_country_dossier("EGY")["investment_context"]["who_region"], "EMRO")
+            self.assertEqual(client.get_country_dossier("MAR")["investment_context"]["who_region"], "EMRO")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "EGY")["milestone"]["status"], "not_found")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "COL")["milestone"]["status"], "not_found")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "MAR")["milestone"]["status"], "not_found")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "ARG")["milestone"]["status"], "not_found")
+
+    def test_vaccine_roles_are_not_guessed(self) -> None:
+        """DEC-2026-12-28-02: "other brand" needs a source that names it, and a wait needs a need for the vaccine."""
+        roles = {(r["product_id"], r["iso3"]): r for r in read_csv(DATA / "extracted" / "m6_roles.csv")}
+        type_of = {pid: r["vaccine_type"] for (pid, _), r in roles.items()}
+        with_event = {(e["iso3"], type_of[e["product_id"]]) for e in read_csv(DATA / "reference" / "m6_events.csv")}
+        m6 = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
+              if r["modality"] == "vaccine" and r["milestone_code"] == "M6"}
+        total = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "lags.csv") if r["segment"] == "Total"}
+        for (pid, iso3), r in roles.items():
+            named = r["brands_received_2016_2026"] != "none" or (iso3, r["vaccine_type"]) in with_event
+            if r["role"] == "other_brand":
+                self.assertTrue(named, (pid, iso3))
+            elif r["role"] == "brand_unknown":
+                self.assertFalse(named, (pid, iso3))
+                self.assertEqual((m6[(pid, iso3)]["status"], total[(pid, iso3)]["status"]), ("not_found", "missing_M6"), (pid, iso3))
+        # Articles name these brands in these countries (PMC6783135, PMC12390058), so "other brand" was wrong.
+        self.assertEqual([roles[k]["role"] for k in (("rotarix", "MEX"), ("prevenar13", "MAR"))], ["brand_unknown"] * 2)
+
+    def test_countries_without_malaria_do_not_wait_for_a_malaria_vaccine(self) -> None:
+        listed = read_csv(DATA / "reference" / "vaccine_not_needed.csv")
+        self.assertEqual({r["iso3"] for r in listed}, {"ARG", "EGY", "MAR"})
+        sources = {r["source_id"]: r["archived_copy"] for r in read_csv(DATA / "sources.csv")}
+        saved = {r["path"] for r in read_csv(REPO / "sources" / "manifest.csv")}
+        names = {c["iso3"]: c["name"] for c in load_countries()}
+        total = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "lags.csv") if r["segment"] == "Total"}
+        for r in listed:
+            self.assertIn(sources[r["source_id"]], saved)
+            year = re.search(r"\d{4}", r["reason"]).group()
+            self.assertTrue(names[r["iso3"]] in r["evidence"] and year in r["evidence"], r["iso3"])
+            for pid in ("mosquirix", "r21"):
+                self.assertEqual((total[(pid, r["iso3"])]["role"], total[(pid, r["iso3"])]["status"]), ("not_needed", "missing_M6"))
+        waiting = {(r["iso3"], r["product_id"]) for r in total.values() if r["modality"] == "vaccine" and r["status"] == "open"}
+        self.assertFalse({iso3 for iso3, pid in waiting if pid in ("mosquirix", "r21")} & {"ARG", "EGY", "MAR"})
+        for f in read_csv(UNIFIED / "findings.csv"):  # the earlier end of an estimate comes first
+            if f["median_low_months"] and f["median_high_months"]:
+                self.assertLessEqual(float(f["median_low_months"]), float(f["median_high_months"]), f["group"])
+
+    def test_no_patient_started_is_not_a_first_use(self) -> None:
+        rows = {(r["product_id"], r["iso3"]): r for r in read_csv(MED / "milestones.csv")
+                if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
+        for key, r in rows.items():
+            self.assertNotIn(f"{r['date']}:yes(0 started)", r["evidence"], key)
+        self.assertEqual(rows[("bdq", "ARG")]["date"], "2018")
+        self.assertIn(("bdq", "ARG", "M6", "upper_bound"),
+                      {(c["product_id"], c["iso3"], c["milestone_code"], c["caveat"]) for c in read_csv(UNIFIED / "caveats.csv")})
 
 
 if __name__ == "__main__":

@@ -616,6 +616,116 @@
         "lapsed_dropped": false,
         "notes": "DIGEMID portal returned HTTP 403 to non-browser clients on 2026-12-23 (never bypassed); monitored by dedicated JS watcher."
       }
+    },
+    {
+      "iso3": "COL",
+      "name": "Colombia",
+      "active_modalities": [
+        "vaccine",
+        "medicine",
+        "diagnostic",
+        "biologic"
+      ],
+      "who_name": "Colombia",
+      "global_fund_name": "Colombia",
+      "unicef_name": "Colombia",
+      "regulator": "INVIMA",
+      "register": {
+        "url": "https://www.datos.gov.co/Salud-y-Protecci-n-Social/C-DIGO-NICO-DE-MEDICAMENTOS-VIGENTES/i7cb-raxc",
+        "fetchable_by_script": false,
+        "date_meaning": "unavailable",
+        "floor_year": null,
+        "lapsed_dropped": false,
+        "notes": "Colombia Open Data Socrata API (datos.gov.co datasets i7cb-raxc Vigentes, vwwf-4ftk Vencidos, y4qt-w6tk Dispositivos/IVD) returned HTTP 403 Forbidden (nginx WAF) to non-browser clients on 2026-12-28 (never bypassed). INVIMA's own query portal (consultaregistro.invima.gov.co/ConsultasCapcha/) is CAPTCHA-gated and timed out; invima.gov.co/datos-abiertos returned 404. Human browser export recommended as Tier-2 follow-up."
+      }
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "active_modalities": [
+        "vaccine",
+        "medicine",
+        "diagnostic",
+        "biologic"
+      ],
+      "who_name": "Mexico",
+      "global_fund_name": "Mexico",
+      "unicef_name": "Mexico",
+      "regulator": "COFEPRIS",
+      "register": {
+        "url": "https://www.gob.mx/cofepris/documentos/registros-sanitarios-medicamentos",
+        "fetchable_by_script": true,
+        "date_meaning": "first_registration_since_floor",
+        "floor_year": 2001,
+        "lapsed_dropped": false,
+        "notes": "Archived 2026-12-28: 26 annual COFEPRIS PDFs of newly ISSUED allopathic/biologic/vaccine registrations (EXPEDIDOS 2001-2026) plus Vacunas.pdf and product technical sheets (renewals/prórrogas live in separate PDFs, never loaded). Across 4,415 dated rows (2014-2026), Vigencia year minus M<YYYY> issue year equals 5 for 4,406 rows (99.8%, Art. 376 LGS); day precision (Vigencia - 5y) used only when diff==5, else year from M<YYYY>. Floor 2001: products with global M1 < 2001 (trastuzumab, rituximab, insulin_glargine) carry upper_bound. VOCABRIA (182M2022, treatment) excluded from cab_la PrEP matching; HERCEPTIN SC 600 (514M2015) excluded from trastuzumab."
+      }
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "active_modalities": [
+        "vaccine",
+        "medicine",
+        "diagnostic",
+        "biologic"
+      ],
+      "who_name": "Argentina",
+      "global_fund_name": "Argentina",
+      "unicef_name": "Argentina",
+      "regulator": "ANMAT",
+      "register": {
+        "url": "https://datos.salud.gob.ar/dataset/vademecun-nacional-de-medicamentos-vnm",
+        "fetchable_by_script": false,
+        "date_meaning": "unavailable",
+        "floor_year": null,
+        "lapsed_dropped": true,
+        "notes": "Checked 2026-12-28: datos.salud.gob.ar CKAN API works (HTTP 200), but published VNM CSVs (archived: vnm_2018_jun.csv, vnm_2018_dec.csv) are small 2018 update lists with certificate numbers only and no registration-date column. Interactive VNM portal (argentina.gob.ar/anmat/.../vademecum-nacional-de-medicamentos) and PAMI Vademécum timed out to scripted probes."
+      }
+    },
+    {
+      "iso3": "EGY",
+      "name": "Egypt",
+      "active_modalities": [
+        "vaccine",
+        "medicine",
+        "diagnostic",
+        "biologic"
+      ],
+      "who_name": "Egypt",
+      "global_fund_name": "Egypt",
+      "unicef_name": "Egypt",
+      "regulator": "EDA (Egyptian Drug Authority)",
+      "register": {
+        "url": "http://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx",
+        "fetchable_by_script": false,
+        "date_meaning": "unavailable",
+        "floor_year": null,
+        "lapsed_dropped": true,
+        "notes": "Checked 2026-12-28: EDA SearchRegDrugs.aspx returns HTTP 200 but requires an image CAPTCHA (CImage.aspx / ContentPlaceHolder1_txtimgcode), never bypassed. No bulk open-data export found."
+      }
+    },
+    {
+      "iso3": "MAR",
+      "name": "Morocco",
+      "active_modalities": [
+        "vaccine",
+        "medicine",
+        "diagnostic",
+        "biologic"
+      ],
+      "who_name": "Morocco",
+      "global_fund_name": "Morocco",
+      "unicef_name": "Morocco",
+      "regulator": "AMMPS (Agence Marocaine du Médicament et des Produits de Santé)",
+      "register": {
+        "url": "https://www.ammps.gov.ma/basesdedonnes/liste_marocaine_des_medicaments",
+        "fetchable_by_script": false,
+        "date_meaning": "unavailable",
+        "floor_year": null,
+        "lapsed_dropped": true,
+        "notes": "AMMPS succeeded DMP. Checked and archived sample 2026-12-28: live public searchable list (HTTP 200, no CAPTCHA) shows active products (e.g. TIVICAY, ACRIPTEGA), Statut AMM, and PPV/PH prices, but omits both AMM numbers and registration dates. dispositivos-medicaux shows Year/NP/RV but zero hits for Cepheid/OraQuick. vaccins-liberes shows lot-release dates only (not M3)."
+      }
     }
   ]
 }

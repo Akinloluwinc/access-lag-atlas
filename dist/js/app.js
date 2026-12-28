@@ -2,12 +2,12 @@
  * Access Lag Atlas — Single-Page Application Controller (`app.js`)
  *
  * Canonical routes:
- *   /                     Overview, KPI strip, M1–M6 Investor Waterfall, 30×28 Heatmap
+ *   /                     Overview, KPI strip, M1–M6 Investor Waterfall, 30×33 Heatmap
  *   /cohorts              Cohort Acceleration Curves, Regulatory Pathways, m6_scope splits
  *   /prices               Annual Unit Price Trajectories & Price-vs-Lag Scatter
  *   /products             30-Product Directory (4 Modalities)
- *   /products/:productId  Canonical Product Dossier (28-country swimlane + pricing + citations)
- *   /countries            28-Country Directory (Africa, Asia & Latin America)
+ *   /products/:productId  Canonical Product Dossier (33-country swimlane + pricing + citations)
+ *   /countries            33-Country Directory (Africa, Asia & Latin America)
  *   /countries/:iso3      Canonical Country Dossier (Register forensics + WB/Gavi context)
  *   /sql                  Browser DuckDB-WASM SQL Explorer (with read-only fallback)
  *   /methodology          Epistemic Constitution & Ratified ADRs (DECISIONS.jsonl)
@@ -151,7 +151,10 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
           </div>`
           )
           .join("")
-      : `<div class="notice-bar ok"><strong>No bound or exclusion caveats.</strong> Eligible for clean unbounded median calculations.</div>`;
+      : m.status === "found"
+        ? `<div class="notice-bar ok"><strong>No bound or exclusion caveats.</strong> Eligible for clean unbounded median calculations.</div>`
+        : "";
+    const noDateHtml = m.status === "found" ? "" : `<div class="notice-bar warn"><div><strong>No date.</strong> ${esc(m.notes)}</div></div>`;
 
     const relatedHtml = relatedLags
       .filter((l) => l.status === "computed" || l.status === "open")
@@ -176,7 +179,7 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
         ${m.regulatory_pathway ? `<span class="badge badge-ai">pathway: ${esc(m.regulatory_pathway)}</span>` : ""}
       </div>
 
-      ${caveatsHtml}
+      ${noDateHtml}${caveatsHtml}
 
       <div>
         <div class="kpi-label" style="margin-bottom:6px">Verbatim Evidence Quote</div>
@@ -432,13 +435,15 @@ function renderOverview(root) {
     store.enrichedLags.filter((l) => l.segment === "Total").map((l) => [`${l.product_id}|${l.iso3}`, l])
   );
 
+  const NO_M6 = { brand_unknown: ["brand ?", "brand used is not known"], not_needed: ["n/a", "vaccine not needed"] };
   const heatmapRowsHtml = productsSorted
     .map((p) => {
       const cells = countriesSorted
         .map((c) => {
           const l = totalLagMap.get(`${p.product_id}|${c.iso3}`);
           if (!l || l.status.startsWith("missing_")) {
-            return `<td class="matrix-cell muted-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: M6 not found">—</td>`;
+            const [mark, why] = NO_M6[l?.role] ?? ["—", "M6 not found"];
+            return `<td class="matrix-cell muted-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${why}">${mark}</td>`;
           }
           if (l.status === "excluded_other_brand") {
             return `<td class="matrix-cell muted-cell" title="${esc(p.display_name)} in ${esc(c.name)}: other brand used">other</td>`;
@@ -621,7 +626,7 @@ function renderOverview(root) {
       <div class="panel-header">
         <div>
           <h2 class="panel-title">Complete ${counts.products} × ${counts.countries} Access Lag Heatmap (Total M1 → M6, Months)</h2>
-          <p class="panel-subtitle">Click any cell to open its M6 Click-to-Verify Provenance Drawer. Striped cells indicate bounded lags (<code>≤</code> upper bound, <code>≥</code> lower bound); <code>+</code> indicates an open lag.</p>
+          <p class="panel-subtitle">Click any cell to open its M6 Click-to-Verify Provenance Drawer. Striped cells indicate bounded lags (<code>≤</code> upper bound, <code>≥</code> lower bound); <code>+</code> indicates an open lag. <code>—</code> no date found, <code>other</code> another brand is used, <code>brand ?</code> brand not known, <code>n/a</code> vaccine not needed.</p>
         </div>
       </div>
       <div class="matrix-wrap">

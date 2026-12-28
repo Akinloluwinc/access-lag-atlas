@@ -425,16 +425,22 @@ def rows_expanded(iso: str, products: list[dict], kes_rows: list[dict]) -> list[
         "VNM": "vax_register_unavailable_2026_12_22",
         "BRA": "bra_anvisa_meds_2026_12_23",
         "PER": "vax_register_unavailable_2026_12_22",
+        "COL": "vax_register_unavailable_2026_12_22",
+        "MEX": "mex_cofepris_register_2026_12_28",
+        "ARG": "vax_register_unavailable_2026_12_22",
+        "EGY": "vax_register_unavailable_2026_12_22",
+        "MAR": "vax_register_unavailable_2026_12_22",
     }
     sid = source_map[iso]
 
-    # Wave 1 & Wave 2 live-archived national registers (ZAF SAHPRA, BWA BOMRA, CMR DPML, BRA ANVISA)
-    if iso in ("ZAF", "BWA", "CMR", "BRA"):
+    # Wave 1, 2 & 3A live-archived national registers (ZAF SAHPRA, BWA BOMRA, CMR DPML, BRA ANVISA, MEX COFEPRIS)
+    if iso in ("ZAF", "BWA", "CMR", "BRA", "MEX"):
         import registers_wave1 as w1reg
         import registers_wave2 as w2reg
+        import registers_wave3a as w3areg
         from check_registers import BRANDS
         snaps = sorted(p for p in (REGISTERS / iso).iterdir() if p.is_dir())
-        loader = {"ZAF": w1reg.load_zaf, "BWA": w1reg.load_bwa, "CMR": w1reg.load_cmr, "BRA": w2reg.load_bra}[iso]
+        loader = {"ZAF": w1reg.load_zaf, "BWA": w1reg.load_bwa, "CMR": w1reg.load_cmr, "BRA": w2reg.load_bra, "MEX": w3areg.load_mex}[iso]
         entries = loader(snaps[-1])
         for p in products:
             pid = p["product_id"]
@@ -473,7 +479,10 @@ def rows_expanded(iso: str, products: list[dict], kes_rows: list[dict]) -> list[
                 ev = f"{h['brand']} | {h['registration_no']} | {h['date_shown']} | {h['holder']}"
                 note = f"Earliest of {len(dated)} dated register entr{'y' if len(dated) == 1 else 'ies'} in {iso} national register."
                 if prec == "year":
-                    note += " Year read from registration/AMM number because displayed date is a renewal."
+                    if iso == "MEX":
+                        note += " Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day)."
+                    else:
+                        note += " Year read from registration/AMM number because displayed date is a renewal."
                 row.update(date=h["date"], date_precision=prec, status="found", evidence=ev, confidence=conf, notes=note)
             elif excluded_5d:
                 h = excluded_5d[0]
