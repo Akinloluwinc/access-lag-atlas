@@ -119,6 +119,8 @@ GROUP BY modality;
 
 ## Citation
 
+By Olaoluwa Akinloluwa ([ORCID iD 0000-0002-8825-2629](https://orcid.org/0000-0002-8825-2629)) and the Access Lag Atlas Contributors.
+
 ```bibtex
 @dataset{access_lag_atlas_1_3_0,
   title     = {Access Lag Atlas},

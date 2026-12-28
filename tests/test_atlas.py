@@ -1281,6 +1281,12 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual(zen["version"], "1.3.0")
         self.assertEqual(zen["license"], "cc-by-4.0")
 
+        orcid = f"https://orcid.org/{zen['creators'][0]['orcid']}"
+        self.assertEqual(cff.count(f'orcid: "{orcid}"'), 2, "the dataset and its preferred citation")
+        self.assertEqual(cm["author"][0]["@id"], orcid)
+        for rel in ("README.md", "distribution/huggingface/README.md", "web/index.html"):
+            self.assertIn(orcid, (REPO / rel).read_text(encoding="utf-8"), rel)
+
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
         self.assertEqual(mcp_reg["version"], "1.3.0")
         self.assertEqual(mcp_reg["name"], "io.github.Akinloluwinc/access-lag-atlas")

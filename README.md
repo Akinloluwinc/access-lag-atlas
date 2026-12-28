@@ -9,6 +9,7 @@ Every lag is deterministically computed from primary-source milestones (`M1–M6
 - **Live Web Atlas & Epistemic API:** https://accesslagatlas.org (Netlify origin: https://access-lag-atlas.netlify.app · REST `/v1/*`, Streamable HTTP MCP `/mcp`, `/llms.txt`, `/openapi.json`)
 - **PyPI (`lag-atlas`):** https://pypi.org/project/lag-atlas/ (`pip install lag-atlas` · `uvx lag-atlas mcp` · `uvx --from lag-atlas lag-atlas-mcp`)
 - **Hugging Face Datasets:** https://huggingface.co/datasets/akinloluwa/lag-atlas (`12` Parquet + `12` CSV tables, Croissant 1.0, Frictionless DataPackage)
+- **Author:** Olaoluwa Akinloluwa ([ORCID iD 0000-0002-8825-2629](https://orcid.org/0000-0002-8825-2629)), with the Access Lag Atlas Contributors.
 - **DOI:** [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537) for all versions. [Zenodo](https://zenodo.org/records/25713537) keeps a copy of each release since `v1.2.1` and gives it its own DOI.
 - **Release:** `v1.3.0` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
 - **Corpus (`v1.3.0`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,237` found) · `267` primary sources · `9,306` lag rows (`2,860` computed) · `1,252` annual price observations.
