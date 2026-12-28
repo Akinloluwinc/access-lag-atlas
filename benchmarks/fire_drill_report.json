@@ -1,7 +1,7 @@
 {
   "suite": "access-lag-atlas-week5-fire-drills",
   "dataset_version": "1.2.0",
-  "executed_at_utc": "2026-12-27T21:57:35Z",
+  "executed_at_utc": "2026-12-28T06:28:45Z",
   "passed": 2,
   "total": 2,
   "all_passed": true,
@@ -15,7 +15,7 @@
         "watcher_sha256_change_detected": true,
         "tier0_automerge_verified": true,
         "intake_issue_parsed_and_archived": true,
-        "sha256_archived": "aba3fa229138f990...",
+        "sha256_archived": "290f2fd43d96c000...",
         "atlas_check_errors": 0,
         "verifier_gates": {
           "quote_fidelity": "PASS",
