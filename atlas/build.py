@@ -931,6 +931,8 @@ def compile_findings(lags: list[dict[str, Any]]) -> list[dict[str, str]]:
         computed = [r for r in subset if r["status"] == "computed"]
         clean = [r for r in computed if not r["bound"]]
         bounded_n = len(computed) - len(clean)
+        if not group.startswith("m6_scope") and any(r["m6_scope"] not in ("", "national_programme") for r in clean):
+            note = "; ".join(filter(None, [note, "includes pilots or policy years, so it is not the headline (DEC-2026-12-25-01)"]))
         row = {f: "" for f in fields}
         row.update(
             modality="medicine",

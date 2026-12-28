@@ -190,6 +190,20 @@ function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warning
   };
 }
 
+/** Medicine medians count national programmes only (DEC-2026-12-25-01). Pairs with no rollout date carry no m6_scope and stay. */
+function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
+  const counts = (r: Row): boolean => r.modality !== "medicine" || !r.m6_scope || r.m6_scope === "national_programme";
+  const leftOut: Record<string, number> = {};
+  for (const r of rows) if (!counts(r)) leftOut[String(r.m6_scope)] = (leftOut[String(r.m6_scope)] || 0) + 1;
+  if (Object.keys(leftOut).length === 0) return { rows, warnings: [] };
+  return {
+    rows: rows.filter(counts),
+    warnings: [
+      `Medicine rollouts count national programmes only (DEC-2026-12-25-01); lags with another m6_scope are left out (${JSON.stringify(leftOut)}).`,
+    ],
+  };
+}
+
 function formatCitation(bundle: AtlasBundle, style = "all", context?: string): Record<string, unknown> {
   const today = new Date().toISOString().slice(0, 10);
   const year = today.slice(0, 4);
@@ -443,12 +457,17 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
     }
   }
 
-  const target =
+  let target =
     groupBy === "segment"
       ? rows
       : groupBy === "m6_scope"
       ? rows.filter((r) => r.segment === "Total" && Boolean(r.m6_scope))
       : rows.filter((r) => r.segment === "Total");
+  if (["segment", "country", "cohort"].includes(groupBy) && !m6Scope && !productId) {
+    const scoped = headlineScope(target);
+    target = scoped.rows;
+    warnings.push(...scoped.warnings);
+  }
 
   const grouped = new Map<string, Row[]>();
   for (const r of target) {
@@ -644,7 +663,8 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
   const priceByPid = new Map(bundle.tables.lag_prices.filter((p) => p.iso3 === iso).map((p) => [String(p.product_id), p]));
 
   const vax = summarizeLags(totalLags.filter((l) => l.modality === "vaccine" && l.role === "first_introduction"));
-  const med = summarizeLags(totalLags.filter((l) => l.modality === "medicine"));
+  const medLags = headlineScope(totalLags.filter((l) => l.modality === "medicine"));
+  const med = summarizeLags(medLags.rows);
   const dx = summarizeLags(totalLags.filter((l) => l.modality === "diagnostic"));
   const bioReg = summarizeLags(
     bundle.tables.lags.filter((l) => l.iso3 === iso && l.modality === "biologic" && l.segment === "approval_to_registration")
@@ -687,7 +707,7 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
     },
     [
       ...vax.warnings.map((w) => `[vaccine] ${w}`),
-      ...med.warnings.map((w) => `[medicine] ${w}`),
+      ...[...medLags.warnings, ...med.warnings].map((w) => `[medicine] ${w}`),
       ...dx.warnings.map((w) => `[diagnostic] ${w}`),
       ...bioReg.warnings.map((w) => `[biologic] ${w}`),
     ],
@@ -1028,7 +1048,7 @@ const MCP_TOOLS = [
   },
   {
     name: "get_bottleneck_breakdown",
-    description: "Bottleneck attribution by segment, product, country, cohort, m6_scope, or regulatory_pathway.",
+    description: "Bottleneck attribution by segment, product, country, cohort, m6_scope, or regulatory_pathway. Medicine medians by segment, country or cohort count national programmes only unless m6_scope or product_id is given.",
     inputSchema: { type: "object", properties: { modality: { type: "string", enum: MODALITY_ENUM }, group_by: { type: "string" }, product_id: { type: "string" }, iso3: { type: "string" }, role: { type: "string" }, m6_scope: { type: "string" } } },
   },
   { name: "get_product_dossier", description: "Full M1-M6 dossier, lag summary, and pricing for one product.", inputSchema: { type: "object", required: ["product_id"], properties: { product_id: { type: "string" } } } },

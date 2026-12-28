@@ -118,7 +118,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "name": "get_bottleneck_breakdown",
         "description": (
             "Decompose access lags to identify bottlenecks by segment, product, country, M1 approval cohort, "
-            "m6_scope, or regulatory_pathway (national_standard vs who_crp), including share of Total lag after WHO PQ."
+            "m6_scope, or regulatory_pathway (national_standard vs who_crp), including share of Total lag after WHO PQ. "
+            "Medicine medians by segment, country or cohort count national programmes only unless m6_scope or product_id is given."
         ),
         "annotations": READ_ONLY_ANNOTATIONS,
         "inputSchema": {

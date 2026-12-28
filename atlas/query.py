@@ -32,6 +32,23 @@ def _median_round(vals: list[float]) -> float | None:
     return round(statistics.median(vals), 1) if vals else None
 
 
+def _headline_scope(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Leave out medicine pilots, policy years and clinic samples, and say so.
+
+    Medicine medians count national programmes only (DEC-2026-12-25-01). Pairs with no
+    rollout date carry no m6_scope and stay, so they are still counted as missing.
+    """
+    def counts(r: dict[str, Any]) -> bool:
+        return r["modality"] != "medicine" or (r["m6_scope"] or "national_programme") == "national_programme"
+
+    left_out = dict(collections.Counter(r["m6_scope"] for r in rows if not counts(r)))
+    if not left_out:
+        return rows, []
+    return [r for r in rows if counts(r)], [
+        f"Medicine rollouts count national programmes only (DEC-2026-12-25-01); lags with another m6_scope are left out ({left_out})."
+    ]
+
+
 def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
     computed = [r for r in rows if r["status"] == "computed"]
     clean = [r for r in computed if not (r.get("bound") or "")]
@@ -543,6 +560,9 @@ class AtlasClient:
             target_rows = [r for r in rows if r["segment"] == "Total" and (r.get("m6_scope") or "")]
         else:
             target_rows = [r for r in rows if r["segment"] == "Total"]
+        if group_by in ("segment", "country", "cohort") and not (m6_scope or product_id):
+            target_rows, scope_w = _headline_scope(target_rows)
+            warnings.extend(scope_w)
         grouped: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
         for r in target_rows:
             grouped[key_fn(r)].append(r)
@@ -744,12 +764,13 @@ class AtlasClient:
             (iso,),
         )
         vax_summary, vax_w = _summarize_lags([r for r in total_lags if r["modality"] == "vaccine" and r["role"] == "first_introduction"])
-        med_summary, med_w = _summarize_lags([r for r in total_lags if r["modality"] == "medicine"])
+        med_lags, scope_w = _headline_scope([r for r in total_lags if r["modality"] == "medicine"])
+        med_summary, med_w = _summarize_lags(med_lags)
         dx_summary, dx_w = _summarize_lags([r for r in total_lags if r["modality"] == "diagnostic"])
         bio_summary, bio_w = _summarize_lags(bio_reg_lags)
         warnings = (
             [f"[vaccine] {w}" for w in vax_w]
-            + [f"[medicine] {w}" for w in med_w]
+            + [f"[medicine] {w}" for w in scope_w + med_w]
             + [f"[diagnostic] {w}" for w in dx_w]
             + [f"[biologic] {w}" for w in bio_w]
         )

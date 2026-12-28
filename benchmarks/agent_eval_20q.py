@@ -248,7 +248,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         assert not err
         by_yr = {b["group"]: b for b in data["breakdown"]}
         assert "2025" in by_yr and by_yr["2025"]["clean_pairs"] >= 6 and by_yr["2025"]["median_high_months"] <= 11.0, by_yr["2025"]
-        assert by_yr["2012"]["median_low_months"] >= 50.0 and by_yr["2019"]["small_n_warning"] is True
+        assert by_yr["2012"]["median_low_months"] > 2 * by_yr["2025"]["median_high_months"] and by_yr["2019"]["small_n_warning"] is True
         return f"2025 cohort clean n={by_yr['2025']['clean_pairs']} med={by_yr['2025']['median_low_months']}..{by_yr['2025']['median_high_months']} mo vs 2012 med={by_yr['2012']['median_low_months']}..{by_yr['2012']['median_high_months']} mo (2019 small_n_warning=True)"
 
     def q19(mcp: MCPHttpClient) -> str:

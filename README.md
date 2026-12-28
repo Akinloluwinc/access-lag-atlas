@@ -120,11 +120,12 @@ Query `dist/parquet/*.parquet` or `dist/atlas.duckdb` directly with 6 built-in e
 
 ```sql
 SELECT modality, COUNT(*) AS clean_n,
-       ROUND(MEDIAN(lag_low_months), 1) AS med_lo,
-       ROUND(MEDIAN(lag_high_months), 1) AS med_hi
+       ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo,
+       ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi
 FROM 'dist/parquet/lags.parquet'
 WHERE status = 'computed' AND (bound IS NULL OR bound = '')
   AND segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')
+  AND (modality != 'medicine' OR m6_scope = 'national_programme')
 GROUP BY modality;
 ```
 

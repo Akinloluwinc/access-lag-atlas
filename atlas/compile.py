@@ -237,7 +237,7 @@ TABLE_DESCRIPTIONS: dict[str, str] = {
     "milestones": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
     "caveats": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
     "lags": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
-    "lag_summary": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.",
+    "lag_summary": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
     "prices_annual": "Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).",
     "lag_prices": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
     "findings": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",

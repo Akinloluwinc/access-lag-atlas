@@ -293,9 +293,9 @@ function openAgentModal() {
     null,
     2
   );
-  const duckdbSql = `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND(MEDIAN(lag_low_months),1) AS med_lo, ROUND(MEDIAN(lag_high_months),1) AS med_hi FROM '${origin}/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role='first_introduction') GROUP BY modality;"`;
+  const duckdbSql = `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months),1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months),1) AS med_hi FROM '${origin}/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role='first_introduction') AND (modality != 'medicine' OR m6_scope='national_programme') GROUP BY modality;"`;
   const curlCmd = `curl -s "${origin}/v1/lags?modality=vaccine&segment=Total&role=first_introduction&include_rows=false" | jq .summary`;
-  const pyCode = `from atlas import AtlasClient\nwith AtlasClient() as client:\n    print(client.query_lags(modality="medicine", segment="Total")["summary"])\n    print(client.trace_provenance("len_inj", "M6", "KEN")["milestone"]["source_sha256"])`;
+  const pyCode = `from atlas import AtlasClient\nwith AtlasClient() as client:\n    print(client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme")["summary"])\n    print(client.trace_provenance("len_inj", "M6", "KEN")["milestone"]["source_sha256"])`;
 
   body.innerHTML = `
     <div class="notice-bar ok">
@@ -356,6 +356,11 @@ function closeAgentModal() {
 /* =========================================================================
  * View 1: Overview, KPI Strip, Investor Waterfall & 22×13 Heatmap
  * ========================================================================= */
+// The medicines headline counts national programmes only (DEC-2026-12-25-01), so the waterfall opens on that scope.
+function defaultWfScope() {
+  return state.wfModality === "medicine" ? "national_programme" : "";
+}
+
 function renderOverview(root) {
   const counts = store.getCorpusCounts();
   const vaxTotal = summarizeLags(store.filterLags({ modality: "vaccine", segment: "Total", role: "first_introduction" }));
@@ -374,15 +379,16 @@ function renderOverview(root) {
     .sort((a, b) => Number(a.lag_low_months) - Number(b.lag_low_months));
   const fastestRecent = recentClean[0];
 
-  // Filter rows for Investor Waterfall
+  // Filter rows for Investor Waterfall. Segments that do not end at rollout have no m6_scope, so a scope choice keeps them.
   const wfRole = state.wfModality === "vaccine" ? "first_introduction" : "";
-  const wfBase = store.filterLags({
-    modality: state.wfModality,
-    role: wfRole,
-    m6_scope: state.wfScope,
-    gavi_transition_phase: state.wfGavi,
-    therapeutic_area: state.wfArea,
-  });
+  const wfBase = store
+    .filterLags({
+      modality: state.wfModality,
+      role: wfRole,
+      gavi_transition_phase: state.wfGavi,
+      therapeutic_area: state.wfArea,
+    })
+    .filter((r) => !state.wfScope || !r.m6_scope || r.m6_scope === state.wfScope);
 
   const segOrder =
     state.wfModality === "vaccine"
@@ -636,6 +642,7 @@ function renderOverview(root) {
   root.querySelectorAll("[data-wf-mod]").forEach((btn) =>
     btn.addEventListener("click", () => {
       state.wfModality = btn.dataset.wfMod;
+      state.wfScope = defaultWfScope();
       state.wfArea = "";
       renderCurrentRoute();
     })
@@ -653,7 +660,7 @@ function renderOverview(root) {
     renderCurrentRoute();
   });
   root.querySelector("#wf-reset")?.addEventListener("click", () => {
-    state.wfScope = "";
+    state.wfScope = defaultWfScope();
     state.wfGavi = "";
     state.wfArea = "";
     state.wfSelectedSeg = "Total";
@@ -674,6 +681,7 @@ function renderCohorts(root) {
   const totalRows = store.filterLags({ segment: "Total" }).filter((r) => {
     if (state.cohortModality !== "all" && r.modality !== state.cohortModality) return false;
     if (r.modality === "vaccine" && r.role !== "first_introduction") return false;
+    if (r.modality === "medicine" && r.m6_scope !== "national_programme") return false;
     return true;
   });
 
@@ -715,7 +723,7 @@ function renderCohorts(root) {
 
       <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;border-radius:99px"></span>Vaccine clean pair (whisker = precision interval)</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#B45309;border-radius:99px"></span>Medicine clean pair</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#B45309;border-radius:99px"></span>Medicine clean pair (national programmes)</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#4F46E5;border-radius:99px"></span>Diagnostic clean pair</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#BE123C;border-radius:99px"></span>Biologic clean pair</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#FFFFFF;border:2px solid var(--ink-muted);transform:rotate(45deg)"></span>Bounded pair (excluded from clean trend line)</span>
