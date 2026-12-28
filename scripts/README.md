@@ -2,6 +2,8 @@
 
 Run from the repository root with Python 3.10+. The download and WHO-check scripts use the standard library only; the two shipment scripts need `pip install -r requirements.txt` (pdfplumber, openpyxl).
 
+After a change to a curated file, `python3 -m atlas build` is enough: it runs `build_m6.py`, `compute_lags.py`, `build_findings.py`, `compute_med_lags.py` and the price joins. The scripts below are for new downloads.
+
 | Order | Script | What it does |
 | --- | --- | --- |
 | 1 | `fetch_who_pq.py` | Downloads the two raw WHO prequalified-vaccine CSV exports and the WHO product page of every pilot presentation into `sources/who_pq/<date>/`. |

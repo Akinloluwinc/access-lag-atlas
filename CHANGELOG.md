@@ -18,6 +18,13 @@ Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Afric
 - **Published queries round as the headline does.** `ROUND_EVEN` gives `91.2` and `24.2` where `ROUND` gave `91.3` and `24.3`.
 - **Limits on `run_sql`.** A query is stopped after 5 seconds, or at 256 MB of memory on the public API, and returns at most 500 rows and 2 MB. A batch may hold 20 messages, and one address may send 100 requests a minute. `run_sql` now has `MEDIAN` and `ROUND_EVEN`.
 
+### Evidence form, 28 December 2026
+- **Accepted dates now reach the tables.** A submitted medicine date was lost at the next build, and a first vaccine rollout did not change the status of the country. `atlas build` now makes these tables from the curated files each time. A rollout type or pathway stays as it was submitted (`data/reference/submitted_scopes.csv`).
+- **Only what was compared is called verified.** Every PDF goes to a person, and so does a passage that does not name the product, the country or the date. A passage about another product is refused (`atlas/evidence.py`, `registry/names.json`).
+- **The form works from the public repository.** The check no longer needs labels. A maintainer starts it for one issue at a time, as [`docs/EVIDENCE_INTAKE.md`](docs/EVIDENCE_INTAKE.md) describes.
+- **Corrected labels in `lag_prices.csv`.** The `26` rows for injectable artesunate still had the bounds from before `DEC-2026-12-25-01`: `17` said the lag was clean where it is a `lower_bound`, and `9` said `upper_bound` where it is an `unknown_bound`. `atlas check` now compares this table with `lags.csv`. No date or lag changed.
+- **Three notes repaired.** A missing quotation mark had cut or mixed up the notes of Rotarix in Brazil (`M6`), Prevenar 13 in Malawi (`M6`) and lenacapavir in Kenya (`M5`).
+
 ### Cross-Continental Expansion (Asia & Latin America)
 - Added 8 global anchor countries across 4 WHO regions: **India (`IND`)**, **Indonesia (`IDN`)**, **Philippines (`PHL`)**, **Bangladesh (`BGD`)**, **Pakistan (`PAK`)**, **Viet Nam (`VNM`)**, **Brazil (`BRA`)**, and **Peru (`PER`)** (`20` AFRO, `3` SEARO, `2` WPRO, `1` EMRO, `2` PAHO).
 - Archived and parsed **Brazil ANVISA** open regulatory registers (`scripts/registers_wave2.py`):

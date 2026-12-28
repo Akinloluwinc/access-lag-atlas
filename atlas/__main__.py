@@ -11,7 +11,7 @@ from atlas.build import run_build
 from atlas.check import run_check
 from atlas.compile import run_compile
 from atlas.diff import run_diff
-from atlas.intake import parse_issue_markdown, process_intake
+from atlas.intake import VACCINE_EVENTS, intake_summary, parse_issue_markdown, process_intake
 from atlas.mcp_server import run_http, run_stdio
 from atlas.vaccines import read_csv
 from atlas.verifier import run_verify
@@ -108,7 +108,9 @@ def main(argv: list[str] | None = None) -> int:
     p_intake.add_argument("--local-source", type=pathlib.Path, default=None, help="Local raw file to archive (offline/tests)")
     p_intake.add_argument("--fetch-live", action="store_true", help="Politely fetch and archive primary source URL")
     p_intake.add_argument("--apply", action="store_true", help="Stage verified evidence into declarative overrides + manifest")
+    p_intake.add_argument("--vaccine-event", choices=VACCINE_EVENTS, default=None, help="Vaccine M6: what happened, in place of the form's answer")
     p_intake.add_argument("--report", type=pathlib.Path, default=None, help="Write JSON intake result to path")
+    p_intake.add_argument("--summary", type=pathlib.Path, default=None, help="Write a Markdown summary, with a reply for the submitter, to path")
 
     p_brief = sub.add_parser("brief", help="Generate reproducible Launch Investment & Research Brief (Markdown + print HTML)")
     p_brief.add_argument("--out-dir", type=pathlib.Path, default=None, help="Output directory (default: reports/)")
@@ -161,6 +163,8 @@ def main(argv: list[str] | None = None) -> int:
             sub_data = json.loads(args.json_file.read_text(encoding="utf-8"))
         else:
             raise SystemExit("Pass --issue-body-file or --json-file to `atlas intake`.")
+        if args.vaccine_event:
+            sub_data["vaccine_event"] = args.vaccine_event
         res = process_intake(
             sub_data,
             local_source=args.local_source,
@@ -170,6 +174,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.report:
             args.report.parent.mkdir(parents=True, exist_ok=True)
             args.report.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        if args.summary:
+            args.summary.write_text(intake_summary(sub_data, res), encoding="utf-8")
         print(json.dumps(res, indent=2))
         return 0 if res["accepted"] else 1
     if args.cmd == "brief":
