@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""20-Question AI Agent Epistemic Evaluation Benchmark for Access Lag Atlas.
+"""20-question scripted query check of the Atlas's MCP interface.
 
-Exercises 20 realistic global-health investor, scholar, and policy questions
+Sends 20 fixed investor, scholar, and policy questions as tool calls
 directly through the MCP JSON-RPC 2.0 protocol (over both in-process JSON-RPC
-and a live local Streamable HTTP POST /mcp server).
+and a live local Streamable HTTP POST /mcp server) and grades the answers with
+deterministic assertions. No AI model is run: this tests what the interface
+returns to an agent, not how any agent uses it.
 
 Evaluates:
   1. 100% provenance traceability (archived file + 64-hex SHA-256 + verbatim quote)
@@ -352,11 +354,12 @@ def run_benchmark(write_reports: bool = True) -> dict[str, Any]:
         (out_dir / "eval_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
         md_lines = [
-            f"# Access Lag Atlas — 20-Question AI Agent Evaluation Report (`{DATASET_VERSION}`)",
+            f"# Access Lag Atlas — 20-Question Scripted Query Check of the MCP Interface (`{DATASET_VERSION}`)",
             "",
+            "- **What this is:** 20 fixed tool calls graded by assertions. No AI model is run and no outside party takes part.",
             f"- **Score:** **{passed}/{total} ({report['pass_rate']*100:.1f}%)**",
-            f"- **Zero misquoted bounded/excluded lags:** {'PASS' if report['zero_misquoted_bounds'] else 'FAIL'}",
-            f"- **100% SHA-256 byte-provenance traceability:** {'PASS' if report['provenance_100pct'] else 'FAIL'}",
+            f"- **Bounded and excluded lags kept out of clean medians:** {'PASS' if report['zero_misquoted_bounds'] else 'FAIL'}",
+            f"- **Every sampled date traced to a recorded source file and SHA-256:** {'PASS' if report['provenance_100pct'] else 'FAIL'}",
             f"- **Evaluated UTC:** `{report['evaluated_at_utc']}`",
             "",
             "| ID | Category | Status | Question | Verified Outcome |",
@@ -374,7 +377,7 @@ def run_benchmark(write_reports: bool = True) -> dict[str, Any]:
 def main() -> int:
     report = run_benchmark(write_reports=True)
     print(
-        f"AI Agent Evaluation Benchmark ({report['dataset_version']}): "
+        f"Scripted MCP query check ({report['dataset_version']}): "
         f"{report['passed']}/{report['total']} passed "
         f"(zero_misquoted_bounds={report['zero_misquoted_bounds']}, provenance_100pct={report['provenance_100pct']})"
     )

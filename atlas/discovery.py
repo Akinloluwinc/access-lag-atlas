@@ -69,7 +69,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - Repository: {REPO_URL}
 - DOI (all versions): https://doi.org/{DOI}
 - Data License: {DATA_LICENSE} (Code: MIT)
-- Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found, 100% backed by archived SHA-256 bytes), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
+- Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found, each tied to a source file recorded with its SHA-256), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} lower-bounded excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.

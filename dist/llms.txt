@@ -1,4 +1,4 @@
-# Access Lag Atlas (1.3.0)
+# Access Lag Atlas (1.3.1)
 
 > Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 30 essential products (12 vaccines, 10 medicines, 4 diagnostics, 4 biologics) across 33 countries in Africa, Asia, and Latin America (990 product-country pairs).
 
@@ -6,7 +6,7 @@
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 4020 milestones (1237 found, 100% backed by archived SHA-256 bytes), 267 primary sources, 9306 lag rows (2860 computed).
+- Corpus Coverage: 4020 milestones (1237 found, each tied to a source file recorded with its SHA-256), 267 primary sources, 9306 lag rows (2860 computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n=88 clean; 7 lower-bounded excluded): 84.2..92.7 months (range -1.7..238.3 mo). Completed introductions only.
   - Vaccines counting the 79 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 150.8..156.0 months; 138.0..142.1 without meningococcal A. Quote this beside the clean median.

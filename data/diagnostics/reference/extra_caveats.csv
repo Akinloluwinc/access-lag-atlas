@@ -5,3 +5,4 @@ xpert_mtb_ultra,RWA,M6,upper_bound,,Nationwide peripheral health facility RR-TB 
 oraquick_hiv_st,SWZ,M6,upper_bound,,"OraQuick HIV-1/2 distribution is explicitly documented from April 2019 to March 2020, while PSI/STAR HIVST distribution in Eswatini began in 2017; OraQuick rollout may have started earlier."
 oraquick_hiv_st,KEN,M6,upper_bound,,"Kisumu County / NASCOP public clinic OraQuick HIVST distribution began November 2017, while Kenya launched national HIVST guidelines in May 2017; earlier OraQuick public distribution cannot be excluded."
 oraquick_hiv_st,ZAF,M6,upper_bound,,"STAR Initiative clinic distribution of OraQuick in South Africa is explicitly dated from April 2018, while STAR Phase 2 began in 2017; earlier public distribution cannot be excluded."
+xpert_mtb_ultra,BGD,M4,upper_bound,,"Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist."

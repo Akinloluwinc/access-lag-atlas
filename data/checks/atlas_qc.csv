@@ -96,7 +96,7 @@ diagnostic,order,review,xpert_mtb_rif,ZWE,M4>M6,M6 2011 precedes M4 2015-06-22 b
 diagnostic,order,review,xpert_mtb_rif,ZWE,M5>M6,M6 2011 precedes M5 2015-12-03 by 47.1 to 59.0 months (M5 upper_bound; M6 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,BFA,M2>M4,M4 2022-10-16 precedes M2 2024 by 14.5 to 26.5 months (M4 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,BFA,M2>M5,M5 2023-03-09 precedes M2 2024 by 9.8 to 21.8 months (M5 upper_bound)
-diagnostic,order,review,xpert_mtb_ultra,BGD,M2>M4,M4 2014-06-27 precedes M2 2024 by 114.2 to 126.2 months (M4 upper_bound)
+diagnostic,order,review,xpert_mtb_ultra,BGD,M2>M4,M4 2022-10-03 precedes M2 2024 by 14.9 to 26.9 months (M4 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,BGD,M2>M5,M5 2023-08-03 precedes M2 2024 by 5.0 to 17.0 months (M5 upper_bound)
 diagnostic,order,review,xpert_mtb_ultra,BRA,M2>M3,M3 2018-02-19 precedes M2 2024 by 70.4 to 82.4 months
 diagnostic,order,review,xpert_mtb_ultra,BRA,M2>M6,M6 2019 precedes M2 2024 by 48.0 to 72.0 months

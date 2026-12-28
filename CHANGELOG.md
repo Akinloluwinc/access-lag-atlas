@@ -2,6 +2,30 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
+## [1.3.1] — 2026-12-28
+
+A corrective release. It fixes figures and claims in `v1.3.0` that did not match the data or the sources, and one wrong date. No headline median changes. No rule in [`METHODOLOGY.md`](METHODOLOGY.md) changes.
+
+### The Atlas in this release
+- **Coverage:** unchanged: `30` products in `33` countries (`990` product-country pairs), `4,020` milestones (`1,237` found, from `267` sources), `9,306` lag rows (`2,860` computed), `1,252` annual prices, and `23` ratified ADRs.
+- **Headline medians:** unchanged from `v1.3.0`.
+
+### Corrected
+- **Launch brief, diagnostics.** The brief said diagnostics had no clean median while its own table gave `36.0..53.0` months over `23` pairs. That table pooled `4` HIV self-testing pilots with national programmes, against `DEC-2026-12-28-05`. The brief now gives the national-programme figure the data and the README already gave, `32.1..45.0` months (`n=19` clean; `19` upper-bounded excluded), and reports the pilots separately.
+- **Citation in `DEC-2026-12-28-06`.** The paper behind the April 2009 CE-IVD date for `Xpert MTB/RIF` (PMID `25373876`, PMC `PMC5875728`) is Shinnick TM, Starks AM, Alexander HL, Castro KG. *Expert Rev Mol Diagn* 2015 ([doi:10.1586/14737159.2015.976556](https://doi.org/10.1586/14737159.2015.976556)). The decision named other authors. The quoted sentence and the date are unchanged. The ledger entry was corrected in place because the error was in the citation, not in the decision.
+- **`xpert_mtb_ultra` / Bangladesh / `M4`: `2014-06-27` → `2022-10-03`.** The Global Fund file dates two orders (`BGD/IH/24/25158`, `BGD/IH/24/25163`) 27 June 2014, three years before `Xpert MTB/RIF Ultra` existed; their order numbers and their deliveries in November 2024 and March 2025 point to 2024. The first order with a plausible date is `BGD/IH/22/12994` of 3 October 2022. The date is an upper bound, so no clean median used it. Two bounded lag rows change (`C`: `-126.2..-114.2` → `-26.9..-14.9` months; `D`: `109.2` → `10.0` months). The correction is a curated row in `data/diagnostics/reference/extra_milestones.csv`. A scan of all `99,347` transactions in the file found no other implausible order date behind a date in the Atlas.
+
+### Claims brought into line with what was done
+- **Self-checks are called self-checks.** `benchmarks/red_team_audit.py` and `benchmarks/agent_eval_20q.py` are scripted assertions the project runs on its own data. Their reports and the README described them as an "External Domain Reviewer Red-Team Audit" by "8 personas" and an "AI Agent Evaluation Benchmark". No outside reviewer and no AI model takes part in either. They are now labelled as an automated consistency audit and a scripted query check of the MCP interface, and the README, the brief and [`audit/red_team_protocol.md`](audit/red_team_protocol.md) say that no reviewer outside the project has audited the Atlas yet. File names and JSON keys are unchanged.
+- **Coverage is stated.** The README and the brief now say how much of the `990`-pair grid has dates: `544` pairs have at least one dated country milestone, `120` have both registration (`M3`) and rollout (`M6`), and `468` of the `1,179` dated country milestones (`40%`) are Global Fund order and delivery records, which are upper bounds.
+- **Provenance wording.** "100% backed by archived SHA-256 bytes" becomes "tied to a source file recorded with its SHA-256". `atlas check` compares recorded hashes and re-reads quotes for `28` registration findings; it does not re-read every quote.
+- **Launch brief, countries.** The brief no longer lists the five "fastest" and five "longest" introductions by named country, and no longer gives a median per country, which rested on `1` to `6` pairs each. It gives the spread of clean lags and the number of clean pairs per country, and says countries are not ranked. The negative lower ends (`Rotarix` in Mexico and Brazil, registered before the European approval that starts its clock) are explained where they appear.
+- **Launch brief, regulators.** Registers are no longer called "opaque". The brief says what each register's date means, and that the time from WHO prequalification to national registration includes the time before a company applies, so it does not measure how fast a regulator works. The policy suggestions are marked as the authors' reading; the Atlas measures intervals, not causes.
+- **Launch brief, cohorts.** The section is no longer headed "Cohort Acceleration": the vaccine cohort table does not show a steady shortening, and recent cohorts hold only the countries that have already introduced.
+
+### Not changed, and open
+- The dated questions raised in review are left for a decision: register dates in Uganda, Zimbabwe and Tanzania treated as first registrations, the one-patient rule for a medicine's first use, the WHO prequalification date for paediatric dolutegravir, the clock start for `Rotarix` where a country registered it before the European approval, and CE-IVD marking as a stringent approval.
+
 ## [1.3.0] — 2026-12-28
 
 Deepens multi-modality rollout coverage (`+44` `not_found` → `found` milestones and `1` M1 upgrade across `34` newly archived open-access PubMed/PMC primary sources), ratifies `DEC-2026-12-28-05` separating diagnostic pilots/policy adoption from national programme headlines, and ratifies `DEC-2026-12-28-06` anchoring `Xpert MTB/RIF` M1 to its April 2009 European CE-IVD marking.

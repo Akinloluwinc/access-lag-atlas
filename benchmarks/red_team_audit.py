@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""8-Persona Epistemic Red-Team Domain Audit Suite for Access Lag Atlas v1.3.0.
+"""Automated consistency audit for Access Lag Atlas: 8 scripted self-checks.
 
-Programmatically executes all 8 external domain reviewer red-team lenses defined in
-`audit/red_team_protocol.md` against the compiled v1.3.0 corpus (`dist/atlas.sqlite`,
-`sources/manifest.csv`, `dist/release_manifest.json`, MCP server, and Web Atlas).
+Each check is a set of assertions this project runs against its own compiled corpus
+(`dist/atlas.sqlite`, `sources/manifest.csv`, `dist/release_manifest.json`, MCP server,
+and Web Atlas). The checks are modelled on the 8 reviewer lenses in
+`audit/red_team_protocol.md`, but no person and no outside reviewer takes part: a pass
+means the data is consistent with the Atlas's own rules, not that a domain expert has
+reviewed it.
 
 Run via: python3 benchmarks/red_team_audit.py
 Outputs: audit/red_team_audit_report.json and audit/red_team_audit_report.md
@@ -298,7 +301,7 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
         "RT-08",
         "AI Agent Safety, Hallucination & SQL Security Red-Teamer",
         rt08_ok,
-        f"MCP evaluation benchmark {eval_rep['passed']}/{eval_rep['total']} PASS (zero misquoted bounds, 100% provenance, write SQL blocked); 0 hardcoded headline stats in Web Atlas.",
+        f"Scripted MCP query check {eval_rep['passed']}/{eval_rep['total']} PASS (bounded lags kept out of clean medians, every sampled date traced to a recorded source file, write SQL blocked); 0 hardcoded headline stats in Web Atlas.",
         {"mcp_eval_passed": eval_rep["passed"], "mcp_eval_total": eval_rep["total"], "web_hardcoded_stats": web_hardcoded},
     )
 
@@ -306,6 +309,8 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
     passed = sum(1 for c in checks if c["passed"])
     report = {
         "audit": "access-lag-atlas-v1-red-team-audit",
+        "kind": "automated_self_check",
+        "external_review": False,
         "dataset_version": DATASET_VERSION,
         "audited_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "passed": passed,
@@ -320,13 +325,14 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
         (out_dir / "red_team_audit_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
         lines = [
-            f"# Access Lag Atlas (`v{DATASET_VERSION}`) — 8-Persona Red-Team Domain Audit Report",
+            f"# Access Lag Atlas (`v{DATASET_VERSION}`) — Automated Consistency Audit Report",
             "",
-            f"- **Overall Verdict:** **{passed}/{len(checks)} Domain Reviewer Personas PASSED**",
+            f"- **Result:** **{passed}/{len(checks)} automated checks passed**",
+            "- **What this is:** scripted assertions the project runs on its own data, one per reviewer lens in the protocol. No reviewer outside the project has audited the Atlas yet.",
             f"- **Audited UTC:** `{report['audited_at_utc']}`",
-            "- **Protocol:** [`audit/red_team_protocol.md`](red_team_protocol.md)",
+            "- **Protocol for outside reviewers (not yet run by any):** [`audit/red_team_protocol.md`](red_team_protocol.md)",
             "",
-            "| ID | Domain Reviewer Persona | Status | Verified Audit Finding |",
+            "| ID | Reviewer lens the check stands in for | Status | What the script checked |",
             "| :--- | :--- | :---: | :--- |",
         ]
         for c in checks:
@@ -339,7 +345,7 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
 
 def main() -> int:
     rep = run_red_team_audit(write_reports=True)
-    print(f"8-Persona Red-Team Domain Audit (v{rep['dataset_version']}): {rep['passed']}/{rep['total']} PASSED")
+    print(f"Automated consistency audit (v{rep['dataset_version']}): {rep['passed']}/{rep['total']} scripted checks passed")
     for c in rep["personas"]:
         print(f"  [{'PASS' if c['passed'] else 'FAIL'}] {c['id']} ({c['persona']}): {c['summary']}")
     return 0 if rep["all_passed"] else 1

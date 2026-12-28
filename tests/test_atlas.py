@@ -1239,8 +1239,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
     def test_v1_academic_metadata_licenses_and_distribution_manifests(self) -> None:
         from atlas import DATASET_VERSION, __version__
 
-        self.assertEqual(__version__, "1.3.0")
-        self.assertEqual(DATASET_VERSION, "1.3.0")
+        self.assertEqual(__version__, "1.3.1")
+        self.assertEqual(DATASET_VERSION, "1.3.1")
 
         for rel in (
             "LICENSE",
@@ -1259,11 +1259,11 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertGreater(len(p.read_text(encoding="utf-8")), 200)
 
         cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertIn('version: "1.3.0"', cff)
+        self.assertIn('version: "1.3.1"', cff)
         self.assertIn('license: "CC-BY-4.0"', cff)
 
         cm = json.loads((REPO / "codemeta.json").read_text(encoding="utf-8"))
-        self.assertEqual(cm["version"], "1.3.0")
+        self.assertEqual(cm["version"], "1.3.1")
 
         changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
         newest, released = re.search(r"^## \[(.+?)\] — (\S+)$", changelog, re.M).groups()
@@ -1278,19 +1278,19 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertIn(f"https://doi.org/{DOI}", (REPO / rel).read_text(encoding="utf-8"), rel)
 
         zen = json.loads((REPO / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(zen["version"], "1.3.0")
+        self.assertEqual(zen["version"], "1.3.1")
         self.assertEqual(zen["license"], "cc-by-4.0")
 
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp_reg["version"], "1.3.0")
+        self.assertEqual(mcp_reg["version"], "1.3.1")
         self.assertEqual(mcp_reg["name"], "io.github.Akinloluwinc/access-lag-atlas")
         self.assertLessEqual(len(mcp_reg["description"]), 100)
         self.assertEqual(len(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["tools"]), 9)
 
         manifest = json.loads((DIST / "release_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["dataset_version"], "1.3.0")
+        self.assertEqual(manifest["dataset_version"], "1.3.1")
         openapi = json.loads((DIST / "openapi.json").read_text(encoding="utf-8"))
-        self.assertEqual(openapi["info"]["version"], "1.3.0")
+        self.assertEqual(openapi["info"]["version"], "1.3.1")
 
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
@@ -1299,7 +1299,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         md = md_path.read_text(encoding="utf-8")
         self.assertGreater(len(md), 18_000)
-        for expected_tok in ("v1.3.0", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
+        for expected_tok in ("v1.3.1", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
             self.assertIn(expected_tok, md)
 
         bench_dir = str(REPO / "benchmarks")
@@ -1641,10 +1641,10 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         # 2. Standalone PyPI cache resolution & packaging/registry parity
         self.assertEqual(resolve_db_path(), DIST / "atlas.sqlite")
         pyproj = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('version = "1.3.0"', pyproj)
+        self.assertIn('version = "1.3.1"', pyproj)
         self.assertIn("10.5281/zenodo.25713537", pyproj)
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp_reg["version"], "1.3.0")
+        self.assertEqual(mcp_reg["version"], "1.3.1")
         self.assertEqual(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["doi"], "10.5281/zenodo.25713537")
         self.assertIn("mcp-name: io.github.Akinloluwinc/access-lag-atlas", (REPO / "README.md").read_text(encoding="utf-8"))
         self.assertTrue((REPO / ".github" / "workflows" / "publish-pypi.yml").is_file())

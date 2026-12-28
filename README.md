@@ -10,9 +10,10 @@ Every lag is deterministically computed from primary-source milestones (`M1–M6
 - **PyPI (`lag-atlas`):** https://pypi.org/project/lag-atlas/ (`pip install lag-atlas` · `uvx lag-atlas mcp` · `uvx --from lag-atlas lag-atlas-mcp`)
 - **Hugging Face Datasets:** https://huggingface.co/datasets/akinloluwa/lag-atlas (`12` Parquet + `12` CSV tables, Croissant 1.0, Frictionless DataPackage)
 - **DOI:** [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537) for all versions. [Zenodo](https://zenodo.org/records/25713537) keeps a copy of each release since `v1.2.1` and gives it its own DOI.
-- **Release:** `v1.3.0` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
-- **Corpus (`v1.3.0`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,237` found) · `267` primary sources · `9,306` lag rows (`2,860` computed) · `1,252` annual price observations.
-- **Headline Clean Unbounded Medians (`v1.3.0`):**
+- **Release:** `v1.3.1` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
+- **Corpus (`v1.3.1`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,237` found) · `267` primary sources · `9,306` lag rows (`2,860` computed) · `1,252` annual price observations.
+- **Coverage (`v1.3.1`):** the grid is `990` product-country pairs, and most of it is still empty. `544` pairs have at least one dated country milestone (`M3`–`M6`), and `120` have both a registration date (`M3`) and a rollout date (`M6`). `468` of the `1,179` dated country milestones (`40%`) are Global Fund order and delivery records, which are latest-possible dates and stay out of the clean medians. Every median below is over the pairs that have the dates it needs, and says how many.
+- **Headline Clean Unbounded Medians (`v1.3.1`):**
   - **Vaccines (`Total M1 → M6`, completed first introductions, `n=88` clean):** `84.2..92.7` months (range `-1.7..238.3` mo). Another `79` country and vaccine-type combinations are still waiting. Counting them gives an estimated median of `150.8..156.0` months, or `138.0..142.1` without meningococcal A.
   - **Medicines (`Total M1 → M6`, national programmes, `n=50` clean; `49` upper-bounded excluded):** `24.9..36.1` months (range `5.0..96.1` mo). Pilots and policy-adoption years are reported separately.
   - **Diagnostics (`Total M1 → M6`, national TB lab programmes, `n=19` clean; `19` upper-bounded excluded):** `32.1..45.0` months (`Xpert MTB/RIF` `n=15` clean `44.1..57.0` mo anchored to `2009-04` CE-IVD M1 under `DEC-2026-12-28-06`; `Xpert MTB/RIF Ultra` `n=4` clean `18.1..25.5` mo). HIV self-testing `ministry_pilot` rollouts (`OraQuick`, `n=4` clean `36.0..60.0` mo + `3` bounded) are reported separately (`DEC-2026-12-28-05`).
@@ -42,7 +43,8 @@ python3 -m atlas diff --markdown
 # 5. Generate reproducible 8–10 page Launch Investment & Research Brief (Markdown + print HTML)
 python3 -m atlas brief
 
-# 6. Run automated tests, 20Q AI Agent eval, Autonomous Fire Drills & 8-Persona Red-Team Audit
+# 6. Run the automated tests and the project's scripted self-checks
+#    (20-question MCP query check, fire drills, 8-check consistency audit)
 python3 -m unittest discover -s tests -v
 python3 benchmarks/agent_eval_20q.py
 python3 benchmarks/fire_drills.py
@@ -135,9 +137,9 @@ GROUP BY modality;
 
 Zero-ops Cloudflare Edge Worker scaffold in [`deploy/cloudflare-worker/`](deploy/cloudflare-worker/README.md) serves `/v1/*`, `POST /mcp`, `/llms.txt`, `/openapi.json`, and direct static Parquet/DuckDB/SQLite downloads from `dist/`.
 
-### 4. AI Agent Evaluation Benchmark
+### 4. Scripted Query Check of the MCP Interface
 
-[`benchmarks/agent_eval_20q.py`](benchmarks/agent_eval_20q.py) runs **20 investor, scholar, and policy questions** over Streamable HTTP MCP, grading clean-vs-bounded separation (`R21` lower-bound trap, `gardasil4/NGA` & `rotarix/RWA` exclusions, `Global Fund M5` upper-bounds), `m6_scope` & `regulatory_pathway` splits, original-currency price fidelity, SQL injection guards, and 100% SHA-256 provenance traceability (see [`benchmarks/eval_report.md`](benchmarks/eval_report.md)).
+[`benchmarks/agent_eval_20q.py`](benchmarks/agent_eval_20q.py) sends **20 fixed investor, scholar, and policy questions** as tool calls over Streamable HTTP MCP and grades the answers with assertions. No AI model is run: it tests what the interface returns to an agent, not how an agent uses it. It checks clean-vs-bounded separation (`R21` lower-bound trap, `gardasil4/NGA` & `rotarix/RWA` exclusions, `Global Fund M5` upper-bounds), `m6_scope` & `regulatory_pathway` splits, original-currency price fidelity, SQL injection guards, and that every sampled date traces to a recorded source file and SHA-256 (see [`benchmarks/eval_report.md`](benchmarks/eval_report.md)).
 
 ---
 
@@ -148,14 +150,14 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 - **Watcher Fleet (`python3 -m atlas watch`)** — Compares the sources in [`registry/watchers.json`](registry/watchers.json) with their archived copies and reports what changed. It needs the archived files, so it runs where they are kept and not in this repository. Each source is compared only with the file downloaded from the same address, and an archived copy that does not match its page is flagged. It covers 19 of the 37 declared sources; the report lists the other 18 to look at by hand. It never edits the archive or the dataset, strictly verifies TLS and never bypasses CAPTCHAs or bot gates.
 - **5-Gate Adversarial Verifier & Tiered Autonomy CI (`python3 -m atlas verify`)** — Runs on every PR via [`.github/workflows/pr-verify.yml`](.github/workflows/pr-verify.yml), auditing Quote Fidelity (SHA-256 + verbatim substring match), Renewal-Date Traps, Ceremony/Future-Pledge Traps, Bound Honesty, and Median Regressions, leaving to a person what it cannot check (every PDF, for example), posting an `atlas diff` impact scorecard and the autonomy tier of the change. Every pull request in this repository is merged by a person. A new date always goes to a person here, because the quote check needs the archived file: send new evidence through the form below.
 - **Public "Submit Primary Evidence" Intake Agent (`python3 -m atlas intake`)** — Structured GitHub Issue Form ([`.github/ISSUE_TEMPLATE/submit_primary_evidence.yml`](.github/ISSUE_TEMPLATE/submit_primary_evidence.yml), linked from every Provenance Drawer in the Web Atlas). A maintainer archives the source, compares the passage with it using `atlas intake`, and adds the date to the Atlas. [`docs/EVIDENCE_INTAKE.md`](docs/EVIDENCE_INTAKE.md) says what is checked.
-- **Autonomous Fire Drills** — [`benchmarks/fire_drills.py`](benchmarks/fire_drills.py) validates both the happy-path Tier 0/Tier 1 pipeline and red-team trap defense / Tier 2 escalation in isolated sandboxes (see [`benchmarks/fire_drill_report.md`](benchmarks/fire_drill_report.md)).
+- **Autonomous Fire Drills** — [`benchmarks/fire_drills.py`](benchmarks/fire_drills.py) is a scripted test of both the happy-path Tier 0/Tier 1 pipeline and the trap defences / Tier 2 escalation in isolated sandboxes (see [`benchmarks/fire_drill_report.md`](benchmarks/fire_drill_report.md)).
 
 ---
 
-## Launch Brief, Red-Team Audit & Public Distribution (`v1.3.0`)
+## Launch Brief, Self-Checks & Public Distribution (`v1.3.1`)
 
-- **Reproducible Launch Investment & Research Brief (`python3 -m atlas brief`):** [`reports/launch_investment_research_brief.md`](reports/launch_investment_research_brief.md) and print-ready [`reports/launch_investment_research_brief.html`](reports/launch_investment_research_brief.html) — 100% programmatically generated from `dist/atlas.sqlite` with zero manually typed statistics.
-- **External Domain Reviewer Red-Team Audit:** Protocol in [`audit/red_team_protocol.md`](audit/red_team_protocol.md) and automated 8-persona audit report in [`audit/red_team_audit_report.md`](audit/red_team_audit_report.md) (`8/8 PASS`) alongside the 20-question AI Agent Evaluation Report ([`benchmarks/eval_report.md`](benchmarks/eval_report.md), `20/20 PASS`).
+- **Reproducible Launch Investment & Research Brief (`python3 -m atlas brief`):** [`reports/launch_investment_research_brief.md`](reports/launch_investment_research_brief.md) and print-ready [`reports/launch_investment_research_brief.html`](reports/launch_investment_research_brief.html) — every figure is computed from `dist/atlas.sqlite` when the brief is generated; none is typed by hand.
+- **Automated self-checks, and no outside review yet:** [`audit/red_team_audit_report.md`](audit/red_team_audit_report.md) (`8/8` scripted consistency checks) and [`benchmarks/eval_report.md`](benchmarks/eval_report.md) (`20/20` scripted MCP queries) are tests the project runs on its own data. They show the release is consistent with its own rules. No reviewer outside the project has audited the Atlas yet; [`audit/red_team_protocol.md`](audit/red_team_protocol.md) is the protocol for reviewers who want to.
 - **Academic Archival & Multi-Registry Distribution:**
   - **GitHub + Zenodo DOI:** [`.github/workflows/release-v1.yml`](.github/workflows/release-v1.yml) + [`.zenodo.json`](.zenodo.json) + [`CITATION.cff`](CITATION.cff) + [`codemeta.json`](codemeta.json).
   - **Hugging Face Datasets:** [`distribution/huggingface/README.md`](distribution/huggingface/README.md) + [`scripts/publish_hf.py`](scripts/publish_hf.py) + [`.github/workflows/sync-huggingface.yml`](.github/workflows/sync-huggingface.yml) (12 Parquet configs + Croissant 1.0).

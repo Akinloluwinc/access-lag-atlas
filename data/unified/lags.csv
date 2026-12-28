@@ -7435,8 +7435,8 @@ xpert_mtb_ultra,diagnostic,PHL,diagnostic_country,,approval_to_delivery,headline
 xpert_mtb_ultra,diagnostic,PHL,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2019-07-02,day,,,missing_M3,,,,
 xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,A,core,M1,M2,2017-03,month,2024,year,81.1,94.0,computed,,coarse_precision,high,
 xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,B,core,M2,M3,2024,year,,,,,missing_M3,,,,
-xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,C,core,M2,M4,2024,year,2014-06-27,day,-126.2,-114.2,computed,upper_bound,negative;coarse_precision,medium,"M4: Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
-xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,D,core,M4,M5,2014-06-27,day,2023-08-03,day,109.2,109.2,computed,unknown_bound,,medium,"M4: Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist. M5: Global Fund PQR records Global Fund-financed deliveries only; earlier PEPFAR, Unitaid, or domestic deliveries may exist."
+xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,C,core,M2,M4,2024,year,2022-10-03,day,-26.9,-14.9,computed,upper_bound,negative;coarse_precision,medium,"M4: Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
+xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,D,core,M4,M5,2022-10-03,day,2023-08-03,day,10.0,10.0,computed,unknown_bound,,medium,"M4: Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist. M5: Global Fund PQR records Global Fund-financed deliveries only; earlier PEPFAR, Unitaid, or domestic deliveries may exist."
 xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,E,core,M5,M6,2023-08-03,day,,,,,missing_M6,,,,
 xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,Total,core,M1,M6,2017-03,month,,,,,missing_M6,,,,
 xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,,approval_to_registration,headline,M1,M3,2017-03,month,,,,,missing_M3,,,,
