@@ -24,7 +24,7 @@ Made so that Zenodo can archive the Atlas and give it a DOI. The notes of `1.2.0
 - **Diagnostics.** The citation file and the Zenodo description called all four diagnostics WHO-prequalified. WHO endorsed the first GeneXpert test (`xpert_mtb_rif`) and did not prequalify it.
 - **Ranges in the brief.** Its table of registration pathways gave only the lower end of each median from approval to registration. It now gives both ends, and so does the breakdown by pathway in the API and the MCP server (`approval_to_reg_clean_median_high`).
 - **Source files.** The Zenodo description says that the archived source files are not included, and where they are listed.
-- **Decisions.** The README counted `17` decisions, and there are `20`. The header of `METHODOLOGY.md` names the rules ratified on 28 December (`DEC-2026-12-28-02`).
+- **Decisions.** The README counted `17` decisions, and there are `20`. The header of `METHODOLOGY.md` names the rules ratified on 28 December (`DEC-2026-12-28-02`, `DEC-2026-12-28-03`).
 
 ## [1.2.0] — 2026-12-27
 

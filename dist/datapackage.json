@@ -3,7 +3,7 @@
   "name": "access-lag-atlas",
   "title": "Access Lag Atlas",
   "version": "1.2.1",
-  "created": "2026-12-28T10:10:24Z",
+  "created": "2026-12-28T10:14:46Z",
   "homepage": "https://accesslagatlas.org",
   "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 33 countries across Africa, Asia, and Latin America.",
   "licenses": [
@@ -845,8 +845,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 15313,
-      "hash": "sha256:18803844f897d1a881229bdcdc89176d48498f11d594341d101c81c6dafccdc8",
+      "bytes": 15306,
+      "hash": "sha256:5c2c1c348fbb4f9383960ac710547b8744ff22719ecc9e7e36829346d4f5488f",
       "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
       "schema": {
         "fields": [
