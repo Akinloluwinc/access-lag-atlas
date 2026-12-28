@@ -1,6 +1,6 @@
 {
   "name": "access-lag-atlas-worker",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Zero-ops Cloudflare Worker serving Access Lag Atlas read-only REST API (/v1/*), Streamable HTTP MCP (/mcp), and static Parquet/DuckDB/SQLite/Croissant assets.",
   "scripts": {

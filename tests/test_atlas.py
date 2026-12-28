@@ -1186,8 +1186,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
     def test_v1_academic_metadata_licenses_and_distribution_manifests(self) -> None:
         from atlas import DATASET_VERSION, __version__
 
-        self.assertEqual(__version__, "1.2.0")
-        self.assertEqual(DATASET_VERSION, "1.2.0")
+        self.assertEqual(__version__, "1.2.1")
+        self.assertEqual(DATASET_VERSION, "1.2.1")
 
         for rel in (
             "LICENSE",
@@ -1206,23 +1206,30 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertGreater(len(p.read_text(encoding="utf-8")), 200)
 
         cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertIn('version: "1.2.0"', cff)
+        self.assertIn('version: "1.2.1"', cff)
         self.assertIn('license: "CC-BY-4.0"', cff)
 
         cm = json.loads((REPO / "codemeta.json").read_text(encoding="utf-8"))
-        self.assertEqual(cm["version"], "1.2.0")
+        self.assertEqual(cm["version"], "1.2.1")
+
+        changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
+        newest, released = re.search(r"^## \[(.+?)\] — (\S+)$", changelog, re.M).groups()
+        self.assertEqual(newest, DATASET_VERSION)
+        self.assertIn(f'date-released: "{released}"', cff)
+        self.assertEqual(cm["dateModified"], released)
+
         zen = json.loads((REPO / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(zen["version"], "1.2.0")
+        self.assertEqual(zen["version"], "1.2.1")
         self.assertEqual(zen["license"], "cc-by-4.0")
 
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp_reg["version"], "1.2.0")
+        self.assertEqual(mcp_reg["version"], "1.2.1")
         self.assertEqual(len(mcp_reg["capabilities"]["tools"]), 9)
 
         manifest = json.loads((DIST / "release_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["dataset_version"], "1.2.0")
+        self.assertEqual(manifest["dataset_version"], "1.2.1")
         openapi = json.loads((DIST / "openapi.json").read_text(encoding="utf-8"))
-        self.assertEqual(openapi["info"]["version"], "1.2.0")
+        self.assertEqual(openapi["info"]["version"], "1.2.1")
 
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
@@ -1231,7 +1238,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         md = md_path.read_text(encoding="utf-8")
         self.assertGreater(len(md), 18_000)
-        for expected_tok in ("v1.2.0", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
+        for expected_tok in ("v1.2.1", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
             self.assertIn(expected_tok, md)
 
         bench_dir = str(REPO / "benchmarks")
