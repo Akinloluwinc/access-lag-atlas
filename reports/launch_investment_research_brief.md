@@ -280,16 +280,18 @@ Access Lag Atlas `v1.2.1` is built to be **maintained autonomously by AI agents 
 
 ### 8.2 How to Cite Access Lag Atlas `v1.2.1`
 
-- **Lancet / Nature:** Access Lag Atlas, version 1.2.1 (2026; https://accesslagatlas.org; accessed 2026-12-28).
-- **APA:** Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.2.1) [Data set]. https://accesslagatlas.org (Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0).
-- **Investment Memo Footnote:** Source: Access Lag Atlas 1.2.1 (CC-BY-4.0, https://github.com/Akinloluwinc/access-lag-atlas) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
+- **Lancet / Nature:** Access Lag Atlas, version 1.2.1 (2026; https://doi.org/10.5281/zenodo.25713537; accessed 2026-12-28).
+- **APA:** Akinloluwa, O., & Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.2.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25713537 (Website: https://accesslagatlas.org; Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0).
+- **Investment Memo Footnote:** Source: Access Lag Atlas 1.2.1 (CC-BY-4.0, https://doi.org/10.5281/zenodo.25713537) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
 
 ```bibtex
 @dataset{access_lag_atlas_1_2_1,
   title     = {Access Lag Atlas},
-  author    = {Access Lag Atlas Contributors},
+  author    = {Akinloluwa, Olaoluwa and {Access Lag Atlas Contributors}},
   version   = {1.2.1},
   year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25713537},
   url       = {https://accesslagatlas.org},
   note      = {Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0}
 }

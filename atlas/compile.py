@@ -22,9 +22,12 @@ from typing import Any
 
 from atlas import (
     CANONICAL_URL,
+    CITATION_AUTHORS,
     DATA_LICENSE,
     DATASET_VERSION,
     DIST,
+    DOI,
+    RELEASE_DATE,
     REPO,
     REPO_URL,
     UNIFIED,
@@ -482,6 +485,7 @@ def _write_datapackage(tables: dict[str, list[dict[str, Any]]], built_at: str) -
     pkg = {
         "profile": "tabular-data-package",
         "name": "access-lag-atlas",
+        "id": f"https://doi.org/{DOI}",
         "title": "Access Lag Atlas",
         "version": DATASET_VERSION,
         "created": built_at,
@@ -594,9 +598,9 @@ def _write_croissant(tables: dict[str, list[dict[str, Any]]], built_at: str, has
         "url": CANONICAL_URL,
         "sameAs": REPO_URL,
         "version": DATASET_VERSION,
-        "datePublished": built_at[:10],
+        "datePublished": RELEASE_DATE,
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "citeAs": f"Access Lag Atlas ({DATASET_VERSION}, {built_at[:10]}). {REPO_URL}",
+        "citeAs": f"Access Lag Atlas ({DATASET_VERSION}, {RELEASE_DATE}). https://doi.org/{DOI}",
         "isLiveDataset": True,
         "distribution": distribution,
         "recordSet": record_sets,
@@ -612,6 +616,9 @@ def _write_bundle(tables: dict[str, list[dict[str, Any]]], built_at: str) -> Non
         "license": DATA_LICENSE,
         "canonical_url": CANONICAL_URL,
         "repo_url": REPO_URL,
+        "release_date": RELEASE_DATE,
+        "doi": DOI,
+        "citation_authors": CITATION_AUTHORS,
         "tables": tables,
     }
     (DIST / "atlas_bundle.json").write_text(

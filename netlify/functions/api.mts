@@ -20,6 +20,9 @@ interface AtlasBundle {
   license: string;
   canonical_url: string;
   repo_url: string;
+  release_date: string;
+  doi: string;
+  citation_authors: { apa: string; bibtex: string };
   tables: {
     products: Row[];
     countries: Row[];
@@ -209,23 +212,27 @@ function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
 
 function formatCitation(bundle: AtlasBundle, style = "all", context?: string): Record<string, unknown> {
   const today = new Date().toISOString().slice(0, 10);
-  const year = today.slice(0, 4);
+  const year = bundle.release_date.slice(0, 4);
+  const doiUrl = `https://doi.org/${bundle.doi}`;
   const suffix = context ? ` [Query: ${context}]` : "";
   const v = bundle.dataset_version;
   const cites: Record<string, string> = {
     dataset_version: v,
     license: bundle.license,
     accessed: today,
+    doi: bundle.doi,
     inline: `Access Lag Atlas (${v})${suffix}`,
-    apa: `Access Lag Atlas Contributors. (${year}). Access Lag Atlas (Version ${v}) [Data set]. ${bundle.canonical_url} (Repository: ${bundle.repo_url}; License: ${bundle.license}).`,
-    lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${bundle.canonical_url}; accessed ${today}).`,
-    investment_memo_footnote: `Source: Access Lag Atlas ${v} (${bundle.license}, ${bundle.repo_url})${suffix}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
+    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set]. Zenodo. ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).`,
+    lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).`,
+    investment_memo_footnote: `Source: Access Lag Atlas ${v} (${bundle.license}, ${doiUrl})${suffix}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
     bibtex:
       `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n` +
       `  title     = {Access Lag Atlas},\n` +
-      `  author    = {Access Lag Atlas Contributors},\n` +
+      `  author    = {${bundle.citation_authors.bibtex}},\n` +
       `  version   = {${v}},\n` +
       `  year      = {${year}},\n` +
+      `  publisher = {Zenodo},\n` +
+      `  doi       = {${bundle.doi}},\n` +
       `  url       = {${bundle.canonical_url}},\n` +
       `  note      = {Repository: ${bundle.repo_url}; License: ${bundle.license}}\n}`,
   };

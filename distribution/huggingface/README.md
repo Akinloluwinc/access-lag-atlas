@@ -79,6 +79,7 @@ An open, AI-native, byte-provenance-verified global health database measuring **
 
 - **Website & Explorer:** https://accesslagatlas.org
 - **GitHub Repository:** https://github.com/Akinloluwinc/access-lag-atlas
+- **DOI (all versions):** https://doi.org/10.5281/zenodo.25713537
 - **Data License:** CC-BY-4.0 (Code License: MIT)
 - **MLCommons Croissant 1.0:** `croissant.json` | **Frictionless:** `datapackage.json`
 
@@ -121,9 +122,11 @@ GROUP BY modality;
 ```bibtex
 @dataset{access_lag_atlas_1_2_1,
   title     = {Access Lag Atlas},
-  author    = {Akinloluwa, Olaoluwa and Access Lag Atlas Contributors},
+  author    = {Akinloluwa, Olaoluwa and {Access Lag Atlas Contributors}},
   version   = {1.2.1},
   year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25713537},
   url       = {https://accesslagatlas.org},
   note      = {Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0}
 }

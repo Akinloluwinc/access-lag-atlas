@@ -60,3 +60,5 @@ In your GitHub repository (**Settings → Secrets and variables → Actions**):
 2. *(Optional)* Add Repository Variable **`HF_DATASET_REPO`** = `akinloluwa/lag-atlas` (if omitted, `publish_hf.py` automatically publishes under `<authenticated-hf-username>/lag-atlas`).
 
 Every future `git tag v1.x.y && git push --tags` will automatically rebuild Parquet + Croissant 1.0 and sync to Hugging Face Datasets via [`.github/workflows/sync-huggingface.yml`](../.github/workflows/sync-huggingface.yml) and mint a Zenodo DOI via [`.github/workflows/release-v1.yml`](../.github/workflows/release-v1.yml).
+
+Zenodo copies every GitHub release within a minute, as a new version with its own DOI, and a published version stays on record. So make a release only when it is meant for citation, never as a test. The DOI in the citations (`10.5281/zenodo.25713537`) stands for all versions and does not change.

@@ -290,13 +290,16 @@ export class AtlasStore {
     const url = this.bundle.canonical_url;
     const repo = this.bundle.repo_url;
     const today = new Date().toISOString().slice(0, 10);
-    const year = today.slice(0, 4);
+    const year = this.bundle.release_date.slice(0, 4);
+    const doi = this.bundle.doi;
+    const doiUrl = `https://doi.org/${doi}`;
+    const authors = this.bundle.citation_authors;
     const ctx = context ? ` [${context}]` : "";
     return {
-      investment_memo_footnote: `Source: Access Lag Atlas ${v} (${lic}, ${repo})${ctx}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
-      lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${url}; accessed ${today}).${ctx}`,
-      apa: `Access Lag Atlas Contributors. (${year}). Access Lag Atlas (Version ${v}) [Data set]. ${url} (Repository: ${repo}; License: ${lic}).`,
-      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {Access Lag Atlas Contributors},\n  version   = {${v}},\n  year      = {${year}},\n  url       = {${url}},\n  note      = {Repository: ${repo}; License: ${lic}${ctx}}\n}`,
+      investment_memo_footnote: `Source: Access Lag Atlas ${v} (${lic}, ${doiUrl})${ctx}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
+      lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
+      apa: `${authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set]. Zenodo. ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).`,
+      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}},\n  year      = {${year}},\n  publisher = {Zenodo},\n  doi       = {${doi}},\n  url       = {${url}},\n  note      = {Repository: ${repo}; License: ${lic}${ctx}}\n}`,
       inline: `Access Lag Atlas (${v})${ctx}`,
     };
   }

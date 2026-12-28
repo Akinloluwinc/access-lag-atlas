@@ -1,9 +1,10 @@
 {
   "profile": "tabular-data-package",
   "name": "access-lag-atlas",
+  "id": "https://doi.org/10.5281/zenodo.25713537",
   "title": "Access Lag Atlas",
   "version": "1.2.1",
-  "created": "2026-12-28T10:14:46Z",
+  "created": "2026-12-28T10:27:44Z",
   "homepage": "https://accesslagatlas.org",
   "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 33 countries across Africa, Asia, and Latin America.",
   "licenses": [

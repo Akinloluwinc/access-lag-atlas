@@ -6,6 +6,7 @@ Every lag is deterministically computed from primary-source milestones (`M1–M6
 
 - **Live Web Atlas & Epistemic API:** https://accesslagatlas.org (Netlify origin: https://access-lag-atlas.netlify.app · REST `/v1/*`, Streamable HTTP MCP `/mcp`, `/llms.txt`, `/openapi.json`)
 - **Hugging Face Datasets:** https://huggingface.co/datasets/akinloluwa/lag-atlas (`12` Parquet + `12` CSV tables, Croissant 1.0, Frictionless DataPackage)
+- **DOI:** [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537) for all versions. [Zenodo](https://zenodo.org/records/25713537) keeps a copy of each release since `v1.2.1` and gives it its own DOI.
 - **Release:** `v1.2.1` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
 - **Corpus (`v1.2.1`):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `33` countries (`20` AFRO, `3` SEARO, `2` WPRO, `3` EMRO, `5` PAHO = `990` pairs) · `4,020` milestones (`1,181` found) · `226` primary sources · `9,306` lag rows (`2,793` computed) · `1,252` annual price observations.
 - **Headline Clean Unbounded Medians (`v1.2.1`):**

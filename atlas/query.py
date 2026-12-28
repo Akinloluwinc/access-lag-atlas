@@ -20,7 +20,16 @@ import statistics
 import threading
 from typing import Any
 
-from atlas import CANONICAL_URL, DATA_LICENSE, DATASET_VERSION, DIST, REPO_URL
+from atlas import (
+    CANONICAL_URL,
+    CITATION_AUTHORS,
+    DATA_LICENSE,
+    DATASET_VERSION,
+    DIST,
+    DOI,
+    RELEASE_DATE,
+    REPO_URL,
+)
 
 EPISTEMIC_NOTICE = (
     "Clean medians use ONLY computed lags with no bound (bound == ''). "
@@ -237,30 +246,34 @@ class AtlasClient:
 
     def format_citation(self, style: str = "all", context: str | None = None) -> dict[str, Any]:
         today_str = dt.date.today().isoformat()
-        year = today_str[:4]
+        year = RELEASE_DATE[:4]
+        doi_url = f"https://doi.org/{DOI}"
         ctx_suffix = f" [Query: {context}]" if context else ""
         cites = {
             "dataset_version": DATASET_VERSION,
             "license": DATA_LICENSE,
             "accessed": today_str,
+            "doi": DOI,
             "inline": f"Access Lag Atlas ({DATASET_VERSION}){ctx_suffix}",
             "apa": (
-                f"Access Lag Atlas Contributors. ({year}). Access Lag Atlas (Version {DATASET_VERSION}) "
-                f"[Data set]. {CANONICAL_URL} (Repository: {REPO_URL}; License: {DATA_LICENSE})."
+                f"{CITATION_AUTHORS['apa']}. ({year}). Access Lag Atlas (Version {DATASET_VERSION}) "
+                f"[Data set]. Zenodo. {doi_url} (Website: {CANONICAL_URL}; Repository: {REPO_URL}; License: {DATA_LICENSE})."
             ),
             "lancet_nature": (
-                f"Access Lag Atlas, version {DATASET_VERSION} ({year}; {CANONICAL_URL}; accessed {today_str})."
+                f"Access Lag Atlas, version {DATASET_VERSION} ({year}; {doi_url}; accessed {today_str})."
             ),
             "investment_memo_footnote": (
-                f"Source: Access Lag Atlas {DATASET_VERSION} ({DATA_LICENSE}, {REPO_URL}){ctx_suffix}. "
+                f"Source: Access Lag Atlas {DATASET_VERSION} ({DATA_LICENSE}, {doi_url}){ctx_suffix}. "
                 f"Clean medians exclude bounded/excluded milestones; intervals preserve source precision."
             ),
             "bibtex": (
                 f"@dataset{{access_lag_atlas_{DATASET_VERSION.replace('.', '_').replace('-', '_')},\n"
                 f"  title     = {{Access Lag Atlas}},\n"
-                f"  author    = {{Access Lag Atlas Contributors}},\n"
+                f"  author    = {{{CITATION_AUTHORS['bibtex']}}},\n"
                 f"  version   = {{{DATASET_VERSION}}},\n"
                 f"  year      = {{{year}}},\n"
+                f"  publisher = {{Zenodo}},\n"
+                f"  doi       = {{{DOI}}},\n"
                 f"  url       = {{{CANONICAL_URL}}},\n"
                 f"  note      = {{Repository: {REPO_URL}; License: {DATA_LICENSE}}}\n"
                 f"}}"
