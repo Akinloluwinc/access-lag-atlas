@@ -95,7 +95,7 @@
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "contentUrl": "csv/milestones.csv",
       "encodingFormat": "text/csv",
-      "sha256": "10bfa0be4d527b97fbe96a33e87e1263e54f9fb5f36b574aec8f15af2de4e901"
+      "sha256": "213c404b23108bcedceba67f23dbc91dd139509d3198df9d59bb279fde3b4cfc"
     },
     {
       "@type": "cr:FileObject",
@@ -104,7 +104,7 @@
       "description": "Parquet columnar export of milestones.",
       "contentUrl": "parquet/milestones.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "79171a6477350b35a4b47f4d5de201c94f54cb67efc3d6083c577e028feba22f"
+      "sha256": "98306765ebc42b6bf3eadaa3c8f2eef4c772800d375fd7a3bcb56e1d7a5fbbcd"
     },
     {
       "@type": "cr:FileObject",

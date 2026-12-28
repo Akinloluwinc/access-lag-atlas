@@ -1,7 +1,7 @@
 {
   "dataset_version": "1.3.1",
   "engine_version": "1.3.1",
-  "built_at_utc": "2026-12-28T16:43:19Z",
+  "built_at_utc": "2026-12-28T16:54:23Z",
   "license": "CC-BY-4.0",
   "duckdb_and_parquet_compiled": true,
   "table_row_counts": {
@@ -22,19 +22,19 @@
   "artifacts": {
     "atlas.duckdb": {
       "bytes": 3682304,
-      "sha256": "6da1cdd79cfead2df51b06c6576f3c2c819efdcfb72468861fdd7e46121b2c28"
+      "sha256": "afb287ea039dcd4f6985da7d52e6d8b2130fa5529e97e4dc966ebd4df9933b60"
     },
     "atlas.sqlite": {
       "bytes": 5197824,
-      "sha256": "80e695f8a37a8c5b5c0d184c569245420e54c6fae3d725d444660e7e307fadf5"
+      "sha256": "51c727544dc4b2a768ee6b19ad4aab7d5116e3f6bc2df15cacd1c4f774f8840f"
     },
     "atlas_bundle.json": {
-      "bytes": 8038323,
-      "sha256": "741ac61ee93b57c5330f72e7fa32183a0dce4fcd93a66cf6bf49b012311cad27"
+      "bytes": 8038344,
+      "sha256": "5cb075c9e113b4570be8b7bd3e69a4c996cea4966947ed67ff881825ef24639d"
     },
     "croissant.json": {
       "bytes": 73833,
-      "sha256": "fc2dc89eab08dd28435f3335bf72516536d3b9dfb1872d7c862eadd31eb3967d"
+      "sha256": "00bd41485292c8c60fb35723522fa4a2354f71a6a406b4f189948f372ff0f4b6"
     },
     "csv/caveats.csv": {
       "bytes": 154070,
@@ -69,8 +69,8 @@
       "sha256": "5d22a268e72c153aa554f20d1b3729bdf04b5ab275f70da296a27a880a0ea70a"
     },
     "csv/milestones.csv": {
-      "bytes": 1524422,
-      "sha256": "10bfa0be4d527b97fbe96a33e87e1263e54f9fb5f36b574aec8f15af2de4e901"
+      "bytes": 1524443,
+      "sha256": "213c404b23108bcedceba67f23dbc91dd139509d3198df9d59bb279fde3b4cfc"
     },
     "csv/prices_annual.csv": {
       "bytes": 319587,
@@ -86,7 +86,7 @@
     },
     "datapackage.json": {
       "bytes": 22339,
-      "sha256": "40d950d0667efd460a10e5c15be0266573ae015d2835e0cabede644bd09b6fd8"
+      "sha256": "3d7b31cd0ca7416cb993a92af80538beb9d79abd8fe2a677340bde6b3086af2d"
     },
     "index.html": {
       "bytes": 7100,
@@ -141,8 +141,8 @@
       "sha256": "443cfe889f17e4d9031833b47b9becfa755886e4c07df462707eb4d210ce3af0"
     },
     "jsonl/milestones.jsonl": {
-      "bytes": 2488124,
-      "sha256": "fe6039ebecaa38d9d2cb591e114d004fbb2e3e88953a448ca6cf5819254255ab"
+      "bytes": 2488145,
+      "sha256": "b4ea242da07af4da78acf05440b7f1cbb3cdf39c5ee814ff9df4e8adffa6d115"
     },
     "jsonl/prices_annual.jsonl": {
       "bytes": 647029,
@@ -201,8 +201,8 @@
       "sha256": "f325c2f4e1810cd645ac665286d521274dda0361e3ecc30d444611d8dd15c9c1"
     },
     "parquet/milestones.parquet": {
-      "bytes": 124972,
-      "sha256": "79171a6477350b35a4b47f4d5de201c94f54cb67efc3d6083c577e028feba22f"
+      "bytes": 124964,
+      "sha256": "98306765ebc42b6bf3eadaa3c8f2eef4c772800d375fd7a3bcb56e1d7a5fbbcd"
     },
     "parquet/prices_annual.parquet": {
       "bytes": 24898,
