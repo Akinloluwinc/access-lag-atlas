@@ -25,6 +25,15 @@ Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Afric
 - **Corrected labels in `lag_prices.csv`.** The `26` rows for injectable artesunate still had the bounds from before `DEC-2026-12-25-01`: `17` said the lag was clean where it is a `lower_bound`, and `9` said `upper_bound` where it is an `unknown_bound`. `atlas check` now compares this table with `lags.csv`. No date or lag changed.
 - **Three notes repaired.** A missing quotation mark had cut or mixed up the notes of Rotarix in Brazil (`M6`), Prevenar 13 in Malawi (`M6`) and lenacapavir in Kenya (`M5`).
 
+### Five more countries, 28 December 2026 (`DEC-2026-12-28-01`)
+- **Added Colombia (`COL`), Mexico (`MEX`), Argentina (`ARG`), Egypt (`EGY`) and Morocco (`MAR`).** The Atlas now covers `33` countries and `990` product-country pairs, with `4,020` milestones (`1,181` found) and `9,306` lag rows (`2,715` computed). The new countries bring `600` milestone rows, of which `61` are found. No earlier date changed.
+- **Mexico's registration dates** come from the yearly COFEPRIS lists of newly issued registrations, 2001 to 2026 (`scripts/registers_wave3a.py`). No registration dates could be read for the other four countries: their registers are blocked, need a CAPTCHA, or print no registration date.
+- **Headline figures move because more countries are counted:**
+  - Vaccines, completed first introductions: `91.2..96.7` → `91.7..96.7` months (`n=74` → `75`). Combinations still waiting: `67` → `82`. The estimate that counts them: `150.8..156.0` → `174.8` months, and without meningococcal A `138.0..148.1` → `148.8..150.8`.
+  - Medicines, national programmes: `24.2..36.1` → `24.4..36.1` months (`n=46` → `51`).
+  - Biologics, approval to registration: `115.3` → `98.2` months (`n=21` → `22`, in `7` countries).
+  - GeneXpert: `27` → `31` lags, all still bounded, so there is still no median.
+
 ### Cross-Continental Expansion (Asia & Latin America)
 - Added 8 global anchor countries across 4 WHO regions: **India (`IND`)**, **Indonesia (`IDN`)**, **Philippines (`PHL`)**, **Bangladesh (`BGD`)**, **Pakistan (`PAK`)**, **Viet Nam (`VNM`)**, **Brazil (`BRA`)**, and **Peru (`PER`)** (`20` AFRO, `3` SEARO, `2` WPRO, `1` EMRO, `2` PAHO).
 - Archived and parsed **Brazil ANVISA** open regulatory registers (`scripts/registers_wave2.py`):

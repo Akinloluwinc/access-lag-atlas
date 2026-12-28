@@ -12,7 +12,7 @@ abstract: >-
   measuring regulatory, financing, procurement, and country-rollout access lags
   (M1-M6) and nominal unit price trajectories across 30 essential vaccines,
   HIV/TB/malaria medicines, WHO-prequalified in vitro diagnostics, and biologics
-  in 28 countries across Africa, Asia, and Latin America (840 product-country pairs).
+  in 33 countries across Africa, Asia, and Latin America (990 product-country pairs).
   Every milestone preserves exact date precision (day/month/year), formal bound
   propagation (clean, upper_bound, lower_bound, unknown_bound, excluded),
   explicit rollout scope (m6_scope), regulatory pathway, and SHA-256 archived

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "org.accesslagatlas/access-lag-atlas",
   "title": "Access Lag Atlas MCP Server",
-  "description": "Anti-hallucination epistemic MCP server over a byte-provenance-verified global health database measuring M1-M6 regulatory, financing, procurement, and rollout access lags and unit price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 28 countries across Africa, Asia, and Latin America.",
+  "description": "Anti-hallucination epistemic MCP server over a byte-provenance-verified global health database measuring M1-M6 regulatory, financing, procurement, and rollout access lags and unit price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 33 countries across Africa, Asia, and Latin America.",
   "version": "1.2.0",
   "websiteUrl": "https://accesslagatlas.org",
   "repository": {

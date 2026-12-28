@@ -5,7 +5,7 @@
   "version": "1.2.0",
   "datePublished": "2026-12-22",
   "dateModified": "2026-12-23",
-  "description": "AI-native, byte-provenance-verified global health database, pure-build epistemic engine, DuckDB/Parquet distribution compiler, anti-hallucination MCP/REST server, and interactive Web Atlas measuring access lags (M1-M6) and unit prices across 30 essential vaccines, medicines, diagnostics, and biologics in 28 countries across Africa, Asia, and Latin America.",
+  "description": "AI-native, byte-provenance-verified global health database, pure-build epistemic engine, DuckDB/Parquet distribution compiler, anti-hallucination MCP/REST server, and interactive Web Atlas measuring access lags (M1-M6) and unit prices across 30 essential vaccines, medicines, diagnostics, and biologics in 33 countries across Africa, Asia, and Latin America.",
   "license": [
     "https://spdx.org/licenses/MIT",
     "https://spdx.org/licenses/CC-BY-4.0"

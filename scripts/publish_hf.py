@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--commit-message",
-        default=f"Release Access Lag Atlas v{DATASET_VERSION} (30 products x 28 countries, 4 modalities)",
+        default=f"Release Access Lag Atlas v{DATASET_VERSION} (30 products x 33 countries, 4 modalities)",
         help="Commit message for the Hugging Face Hub upload.",
     )
     args = parser.parse_args(argv)
