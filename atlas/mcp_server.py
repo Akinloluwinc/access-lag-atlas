@@ -118,7 +118,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "name": "get_bottleneck_breakdown",
         "description": (
             "Decompose access lags to identify bottlenecks by segment, product, country, M1 approval cohort, "
-            "m6_scope, or regulatory_pathway (national_standard vs who_crp), including share of Total lag after WHO PQ."
+            "m6_scope, or regulatory_pathway (national_standard vs who_crp), including share of Total lag after WHO PQ. "
+            "Medicine medians by segment, country or cohort count national programmes only unless m6_scope or product_id is given."
         ),
         "annotations": READ_ONLY_ANNOTATIONS,
         "inputSchema": {
@@ -227,7 +228,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "description": (
             "Execute a read-only SELECT/WITH SQL query against the compiled SQLite database "
             "(12 tables + 6 epistemic views: v_clean_lags, v_bounded_or_excluded_lags, v_open_lags, "
-            "v_milestone_provenance, v_price_vs_lag, v_regulatory_pathways)."
+            "v_milestone_provenance, v_price_vs_lag, v_regulatory_pathways). "
+            "A query may run for 5 seconds and return 500 rows. MEDIAN(x) and ROUND_EVEN(x, digits) are available."
         ),
         "annotations": READ_ONLY_ANNOTATIONS,
         "inputSchema": {

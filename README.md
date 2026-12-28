@@ -94,7 +94,7 @@ Example MCP client configuration:
 }
 ```
 
-**9 Epistemic MCP Tools:** `get_methodology`, `query_lags`, `get_bottleneck_breakdown`, `get_product_dossier`, `get_country_dossier`, `get_price_vs_lag`, `trace_provenance`, `format_citation`, `run_sql` (read-only `SELECT`/`WITH`).  
+**9 Epistemic MCP Tools:** `get_methodology`, `query_lags`, `get_bottleneck_breakdown`, `get_product_dossier`, `get_country_dossier`, `get_price_vs_lag`, `trace_provenance`, `format_citation`, `run_sql` (read-only `SELECT`/`WITH`, up to 5 seconds and 500 rows).  
 **6 MCP Resources:** `atlas://methodology`, `atlas://decisions`, `atlas://manifest`, `atlas://llms.txt`, `atlas://llms-full.txt`, `atlas://openapi.json`.
 
 ### 2. Python SDK (`AtlasClient`) & Research Notebooks
@@ -120,11 +120,12 @@ Query `dist/parquet/*.parquet` or `dist/atlas.duckdb` directly with 6 built-in e
 
 ```sql
 SELECT modality, COUNT(*) AS clean_n,
-       ROUND(MEDIAN(lag_low_months), 1) AS med_lo,
-       ROUND(MEDIAN(lag_high_months), 1) AS med_hi
+       ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo,
+       ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi
 FROM 'dist/parquet/lags.parquet'
 WHERE status = 'computed' AND (bound IS NULL OR bound = '')
   AND segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')
+  AND (modality != 'medicine' OR m6_scope = 'national_programme')
 GROUP BY modality;
 ```
 

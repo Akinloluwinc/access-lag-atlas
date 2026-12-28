@@ -2,7 +2,7 @@
 
 ## Measuring Where Time Disappears Between Global Approval and Patient Access Across Africa, Asia & Latin America
 
-**Release:** `v1.2.0` · **Generated:** `2026-12-27` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
+**Release:** `v1.2.0` · **Generated:** `2026-12-28` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
 **Canonical Portal:** https://accesslagatlas.org · **Repository:** https://github.com/Akinloluwinc/access-lag-atlas  
 **Reproducibility:** *The tables and headline lag figures in this brief are computed from `dist/atlas.sqlite` by `python3 -m atlas brief`. Interpretation and recommendations are written by hand.*
 
@@ -15,7 +15,7 @@ Global health capital allocation often optimizes for regulatory approval (`M1`) 
 Five core findings stand out for global health investors, multilateral procurers, manufacturers, and researchers:
 
 1. **Most of the measured vaccine lag falls after WHO prequalification.** Completed vaccine introductions (`n=74` clean; `7` lower-bounded excluded) took a median of **91.2..96.7 mo** from first approval (`M1 → M6`), **78%–79%** of it after WHO PQ. Counting the `67` country and vaccine-type combinations still waiting raises the estimated median to **150.8..156.0 mo** (**138.0..148.1 mo** without meningococcal A). National medicine rollouts (`n=46` clean; `45` bounded excluded) took **24.2..36.1 mo**; for medicines the share after WHO PQ is smaller, **12%–34%** across all rollout scopes (`n=51`). WHO-prequalified biologics took **115.3 mo** from approval to national registration (`n=21` clean, in only 6 countries with usable registers). Diagnostics have no clean median, because every Xpert MTB/RIF date is bounded.
-2. **Recent launches have been faster, but unevenly.** Clean 2025-approved medicine rollouts (`Lenacapavir injection` for HIV PrEP, `n=6` clean) reached national programme launch in **8.9..9.4 mo** (fastest: **5.5 months** in Eswatini), compared with **60.1..72.1 mo** for the 2012 medicine cohort (`n=17`). The lenacapavir figure counts only countries that have already launched. `R21/Matrix-M` has no clean median: all `10` computed country pairs carry `lower_bound` caveats (due to an `upper_bound` on CDSCO India `M1`) and `16` remain `open`.
+2. **Recent launches have been faster, but unevenly.** Clean 2025-approved medicine rollouts (`Lenacapavir injection` for HIV PrEP, `n=6` clean) reached national programme launch in **8.9..9.4 mo** (fastest: **5.5 months** in Eswatini), compared with **24.1..36.1 mo** for national rollouts of the 2012 medicine cohort (`n=12`). The lenacapavir figure counts only countries that have already launched. `R21/Matrix-M` has no clean median: all `10` computed country pairs carry `lower_bound` caveats (due to an `upper_bound` on CDSCO India `M1`) and `16` remain `open`.
 3. **Rollout definitions (`m6_scope`) materially shift observed lags.** Under ratified rule `DEC-2026-12-22-03`, national programme rollouts, ministry pilots, guideline policy adoption years, and clinic research networks are strictly separated. Mixing medicine `national_programme` (`24.2..36.1 mo`, `n=46`) with `policy_adoption` (`100.1..113.0 mo`, `n=4`) or `ministry_pilot` (`46.6..47.6 mo`, `n=6`) distorts cross-disease comparisons.
 4. **National registration forensics expose major data traps.** Across `217` found `M3` registrations across all 4 modalities, `national_standard` medicine registrations show a clean `PQ → M3` median of `3.5..6.4 mo` (`n=54`), whereas all `35` `who_crp` registrations carry mandatory `upper_bound` caveats (`≤ 43.0 mo`) because an earlier non-CRP national filing cannot be excluded. Renewal-cycle registers (e.g., NAFDAC Greenbook, Ghana 3-year cycles, Botswana BOMRA renewals) must never be read as initial approval dates.
 5. **Generic entry and market shaping drive 50%–99% nominal price collapses.** Global Fund nominal USD median prices fell sharply for Dolutegravir 50 mg and Bedaquiline while UNICEF Gavi awarded vaccine prices show competitive entry across PCV (`Pneumosil` vs `Prevenar 13`), rotavirus (`Rotavac` vs `Rotarix`), malaria (`R21` vs `Mosquirix`), typhoid (`Typbar-TCV`), and Global Fund diagnostic procurement (`Xpert` cartridges & `OraQuick HIV Self-Test`).
@@ -90,11 +90,13 @@ Decomposing total access lag into sequential pipeline segments reveals where tar
 | `B` | M2 → M3 (National Reg) | `54` | **3.5..6.4 mo** | `-117.2..157.2 mo` | `50` |
 | `C` | M2 → M4 (WHO PQ→Funding/PO) | `0` | **—** | — | `140` |
 | `D` | M4 → M5 (Delivery) | `0` | **—** | — | `146` |
-| `E` | M5 → M6 (Rollout) | `3` | **0.9 mo** | `0.3..13.9 mo` | `98` |
-| `Total` | M1 → M6 (End-to-End) | `56` | **33.9..36.4 mo** | `5.0..131.0 mo` | `80` |
+| `E` | M5 → M6 (Rollout) | `3` | **0.9 mo** | `0.3..13.9 mo` | `67` |
+| `Total` | M1 → M6 (End-to-End) | `46` | **24.2..36.1 mo** | `5.0..72.1 mo` | `45` |
 | `approval_to_delivery` | M1 → M5 (Approval→Deliv) | `6` | **12.9..13.4 mo** | `8.0..36.4 mo` | `155` |
 | `approval_to_registration` | M1 → M3 (Approval→Reg) | `51` | **20.5..21.8 mo** | `2.3..143.7 mo` | `58` |
 | `registration_to_delivery` | M3 → M5 (Reg→Deliv) | `4` | **8.1..8.5 mo** | `1.0..32.8 mo` | `73` |
+
+`E` and `Total` count national programmes only (`DEC-2026-12-25-01`); section 1.2 shows the other scopes.
 
 > **Analytical Takeaway:** For completed vaccine introductions, first approval to WHO prequalification (`Segment A`) has a median of `11.2 mo`; **78%–79%** of the total falls after WHO PQ (`PQ_to_rollout` median `62.9..65.2 mo`, `n=81`). For medicines, Global Fund deliveries sometimes come before national registration, which gives negative `registration_to_delivery` lags. `approval_to_delivery` has `155` bounded rows and only `6` clean first deliveries.
 
@@ -102,7 +104,7 @@ Decomposing total access lag into sequential pipeline segments reveals where tar
 
 ## 3. Cohort Acceleration (`2006 → 2025`), Extremes & Flagship Case Studies
 
-Grouping products by `M1` first-approval year tests whether global health architecture has accelerated over the past two decades.
+Grouping products by `M1` first-approval year tests whether global health architecture has accelerated over the past two decades. Medicine cohorts count national programmes only (`DEC-2026-12-25-01`).
 
 ### 3.1 Clean Total Lag by `M1` Approval Year Cohort
 
@@ -114,14 +116,14 @@ Grouping products by `M1` first-approval year tests whether global health archit
 | `vaccine` | `2014` | `2` *(small-n)* | **52.9..65.3 mo** | `14.0..103.7 mo` | `0` | `0` |
 | `vaccine` | `2015` | `5` | **49.7 mo** | `45.0..102.5 mo` | `0` | `0` |
 | `vaccine` | `2023` | `0` | **—** | — | `7` | `0` |
-| `medicine` | `2010` | `0` | **—** | — | `26` | `0` |
-| `medicine` | `2012` | `17` | **60.1..72.1 mo** | `12.1..131.0 mo` | `17` | `0` |
-| `medicine` | `2013` | `3` *(small-n)* | **46.6..47.6 mo** | `46.6..50.6 mo` | `0` | `0` |
+| `medicine` | `2010` | `0` | **—** | — | `0` | `0` |
+| `medicine` | `2012` | `12` | **24.1..36.1 mo** | `12.1..72.1 mo` | `16` | `0` |
+| `medicine` | `2013` | `0` | **—** | — | `0` | `0` |
 | `medicine` | `2014` | `8` | **44.2..56.1 mo** | `44.2..56.1 mo` | `12` | `0` |
-| `medicine` | `2017` | `6` | **14.0..16.4 mo** | `5.0..23.9 mo` | `8` | `0` |
+| `medicine` | `2017` | `6` | **14.0..16.4 mo** | `5.0..23.9 mo` | `1` | `0` |
 | `medicine` | `2019` | `4` *(small-n)* | **40.6..52.6 mo** | `40.6..64.6 mo` | `13` | `0` |
-| `medicine` | `2020` | `4` *(small-n)* | **12.7..19.6 mo** | `6.7..30.6 mo` | `1` | `0` |
-| `medicine` | `2021` | `8` | **29.9..36.4 mo** | `24.4..38.3 mo` | `1` | `0` |
+| `medicine` | `2020` | `4` *(small-n)* | **12.7..19.6 mo** | `6.7..30.6 mo` | `0` | `0` |
+| `medicine` | `2021` | `6` | **26.4..34.8 mo** | `24.4..38.3 mo` | `1` | `0` |
 | `medicine` | `2025` | `6` | **8.9..9.4 mo** | `5.5..17.4 mo` | `2` | `0` |
 
 ### 3.2 Fastest vs. Longest Clean Unbounded Introductions (`M1 → M6`)
@@ -273,7 +275,7 @@ Access Lag Atlas `v1.2.0` is built to be **maintained autonomously by AI agents 
 
 ### 8.2 How to Cite Access Lag Atlas `v1.2.0`
 
-- **Lancet / Nature:** Access Lag Atlas, version 1.2.0 (2026; https://accesslagatlas.org; accessed 2026-12-27).
+- **Lancet / Nature:** Access Lag Atlas, version 1.2.0 (2026; https://accesslagatlas.org; accessed 2026-12-28).
 - **APA:** Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.2.0) [Data set]. https://accesslagatlas.org (Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0).
 - **Investment Memo Footnote:** Source: Access Lag Atlas 1.2.0 (CC-BY-4.0, https://github.com/Akinloluwinc/access-lag-atlas) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
 

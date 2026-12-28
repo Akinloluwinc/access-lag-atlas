@@ -17,6 +17,7 @@ import pathlib
 import re
 import sqlite3
 import statistics
+import threading
 from typing import Any
 
 from atlas import CANONICAL_URL, DATA_LICENSE, DATASET_VERSION, DIST, REPO_URL
@@ -28,8 +29,58 @@ EPISTEMIC_NOTICE = (
 )
 
 
+# Limits on one run_sql query. The tool can be public, so no query may hold the server.
+# SQLite can only be stopped between two rows, so the length limits keep the work on one row short.
+SQL_TIME_LIMIT_S = 5.0
+SQL_MAX_VALUE_BYTES = 100_000
+SQL_MAX_LIKE_PATTERN = 1_000
+SQL_MAX_RESULT_BYTES = 2_000_000
+SQL_MAX_MEDIAN_VALUES = 1_000_000
+
+
+class _SqlMedian:
+    """MEDIAN for SQLite, which has none, so a published query gives the same answer here as in DuckDB."""
+
+    def __init__(self) -> None:
+        self.values: list[float] = []
+
+    def step(self, value: float | None) -> None:
+        if len(self.values) >= SQL_MAX_MEDIAN_VALUES:
+            raise ValueError("Too many values for MEDIAN")
+        if value is not None:
+            self.values.append(value)
+
+    def finalize(self) -> float | None:
+        return statistics.median(self.values) if self.values else None
+
+
+def _sql_round_even(value: float | None, digits: int) -> float | None:
+    """ROUND_EVEN as DuckDB has it: 91.25 becomes 91.2, as in the published headline, where ROUND gives 91.3."""
+    if value is None:
+        return None
+    scale = 10.0 ** int(digits)
+    return round(value * scale) / scale
+
+
 def _median_round(vals: list[float]) -> float | None:
     return round(statistics.median(vals), 1) if vals else None
+
+
+def _headline_scope(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Leave out medicine pilots, policy years and clinic samples, and say so.
+
+    Medicine medians count national programmes only (DEC-2026-12-25-01). Pairs with no
+    rollout date carry no m6_scope and stay, so they are still counted as missing.
+    """
+    def counts(r: dict[str, Any]) -> bool:
+        return r["modality"] != "medicine" or (r["m6_scope"] or "national_programme") == "national_programme"
+
+    left_out = dict(collections.Counter(r["m6_scope"] for r in rows if not counts(r)))
+    if not left_out:
+        return rows, []
+    return [r for r in rows if counts(r)], [
+        f"Medicine rollouts count national programmes only (DEC-2026-12-25-01); lags with another m6_scope are left out ({left_out})."
+    ]
 
 
 def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
@@ -67,6 +118,8 @@ def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[st
         warnings.append(
             f"Results span multiple m6_scope categories ({scope_counts}); filter by m6_scope for strict apples-to-apples comparison."
         )
+    elif scope_counts and "national_programme" not in scope_counts:
+        warnings.append(f"Every rollout here is {next(iter(scope_counts))}, not a national programme.")
     if neg_clean:
         warnings.append(
             f"{len(neg_clean)} clean lag(s) are negative (real system findings such as pre-PQ rollout or pre-registration delivery)."
@@ -543,6 +596,13 @@ class AtlasClient:
             target_rows = [r for r in rows if r["segment"] == "Total" and (r.get("m6_scope") or "")]
         else:
             target_rows = [r for r in rows if r["segment"] == "Total"]
+        if group_by in ("segment", "country", "cohort") and not (m6_scope or product_id):
+            target_rows, scope_w = _headline_scope(target_rows)
+            warnings.extend(scope_w)
+        elif not m6_scope and group_by != "m6_scope" and _headline_scope(target_rows)[1]:
+            warnings.append(
+                "Medicine medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01); filter by m6_scope to compare with the headline."
+            )
         grouped: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
         for r in target_rows:
             grouped[key_fn(r)].append(r)
@@ -744,12 +804,13 @@ class AtlasClient:
             (iso,),
         )
         vax_summary, vax_w = _summarize_lags([r for r in total_lags if r["modality"] == "vaccine" and r["role"] == "first_introduction"])
-        med_summary, med_w = _summarize_lags([r for r in total_lags if r["modality"] == "medicine"])
+        med_lags, scope_w = _headline_scope([r for r in total_lags if r["modality"] == "medicine"])
+        med_summary, med_w = _summarize_lags(med_lags)
         dx_summary, dx_w = _summarize_lags([r for r in total_lags if r["modality"] == "diagnostic"])
         bio_summary, bio_w = _summarize_lags(bio_reg_lags)
         warnings = (
             [f"[vaccine] {w}" for w in vax_w]
-            + [f"[medicine] {w}" for w in med_w]
+            + [f"[medicine] {w}" for w in scope_w + med_w]
             + [f"[diagnostic] {w}" for w in dx_w]
             + [f"[biologic] {w}" for w in bio_w]
         )
@@ -905,12 +966,39 @@ class AtlasClient:
             raise ValueError("Only read-only SELECT / WITH queries are permitted.")
         if re.search(r"\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|ATTACH|PRAGMA|CREATE|REPLACE)\b", cleaned, re.I):
             raise ValueError("Write or administrative SQL keywords are not permitted.")
-        rows = self._fetchall(cleaned)
-        truncated = len(rows) > limit
-        warnings = [f"Returned {limit} of {len(rows)} rows."] if truncated else []
+        rows: list[dict[str, Any]] = []
+        truncated = False
+        size = 0
+        conn = self._connect()
+        timer = threading.Timer(SQL_TIME_LIMIT_S, conn.interrupt)
+        timer.start()
+        try:
+            conn.create_aggregate("median", 1, _SqlMedian)
+            conn.create_function("round_even", 2, _sql_round_even, deterministic=True)
+            if hasattr(conn, "setlimit"):  # Python 3.11 and later
+                conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, SQL_MAX_VALUE_BYTES)
+                conn.setlimit(sqlite3.SQLITE_LIMIT_LIKE_PATTERN_LENGTH, SQL_MAX_LIKE_PATTERN)
+            for row in conn.execute(cleaned):
+                if len(rows) >= limit:
+                    truncated = True
+                    break
+                size += sum(len(v) for v in row if isinstance(v, (str, bytes)))
+                if size > SQL_MAX_RESULT_BYTES:
+                    raise ValueError(f"The result is larger than {SQL_MAX_RESULT_BYTES // 1_000_000} MB. Select fewer rows or columns.")
+                rows.append(dict(row))
+        except sqlite3.Error as exc:
+            if str(exc) == "interrupted":
+                raise ValueError(
+                    f"The query was stopped after {SQL_TIME_LIMIT_S:g} seconds. Filter the rows or join fewer tables."
+                ) from exc
+            raise ValueError(f"SQL error: {exc}") from exc
+        finally:
+            timer.cancel()
+            conn.close()
+        warnings = [f"Result set truncated to limit={limit} rows."] if truncated else []
         return self._envelope(
             {"tool": "run_sql", "sql": cleaned, "limit": limit},
-            {"row_count": len(rows), "truncated": truncated, "results": rows[:limit]},
+            {"row_count": len(rows), "truncated": truncated, "results": rows},
             warnings=warnings,
             cite_context="custom SQL query",
         )

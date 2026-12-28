@@ -33,8 +33,12 @@ npm run deploy
 ## Example Zero-Download DuckDB Query (Once Deployed)
 
 ```sql
-SELECT modality, COUNT(*) AS clean_n, MEDIAN(lag_low_months) AS med_lo, MEDIAN(lag_high_months) AS med_hi
+SELECT modality, COUNT(*) AS clean_n,
+       ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo,
+       ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi
 FROM 'https://accesslagatlas.org/parquet/lags.parquet'
 WHERE status = 'computed' AND (bound IS NULL OR bound = '') AND segment = 'Total'
+  AND (modality != 'vaccine' OR role = 'first_introduction')
+  AND (modality != 'medicine' OR m6_scope = 'national_programme')
 GROUP BY modality;
 ```

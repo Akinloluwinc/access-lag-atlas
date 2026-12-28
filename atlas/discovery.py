@@ -95,7 +95,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - **Local HTTP + REST + MCP Server:** `python3 -m atlas serve --port 8787`
 - **Python SDK:** `from atlas import AtlasClient; client = AtlasClient(); client.query_lags(modality="vaccine", segment="Total", role="first_introduction")`
 - **DuckDB Zero-Download Query:**
-  `duckdb -c "SELECT modality, COUNT(*) AS n, MEDIAN(lag_low_months) AS med_lo, MEDIAN(lag_high_months) AS med_hi FROM 'dist/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role = 'first_introduction') GROUP BY modality;"`
+  `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi FROM 'dist/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role = 'first_introduction') AND (modality != 'medicine' OR m6_scope = 'national_programme') GROUP BY modality;"`
 
 ## Core MCP Tools
 
@@ -107,7 +107,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
 - `format_citation`: Pinned APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
-- `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views.
+- `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
 """
 
 
@@ -216,6 +216,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
             f"median={b['median_low_months']}..{b['median_high_months']} mo, "
             f"bounded/excluded={b['bounded_or_excluded_count']} ({b['bound_breakdown']})"
         )
+    lines.append("- `E` and `Total` count national programmes only (DEC-2026-12-25-01); the other scopes are listed by `m6_scope` below.")
     lines.append("")
 
     def _fmt_med(row: dict[str, Any]) -> str:
@@ -261,13 +262,17 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
 
     lines.append("## 7. Canonical Query Examples")
     lines.append("")
+    lines.append("`MEDIAN` and `ROUND_EVEN` work in DuckDB and in the `run_sql` tool; plain SQLite has neither.")
+    lines.append("")
     lines.append("```sql")
-    lines.append("-- 1. Clean unbounded Total lags by modality")
+    lines.append("-- 1. Headline clean Total lags by modality")
     lines.append("SELECT modality, COUNT(*) AS clean_n,")
-    lines.append("       ROUND(MIN(lag_low_months), 1) AS min_lo,")
-    lines.append("       ROUND(MAX(lag_high_months), 1) AS max_hi")
+    lines.append("       ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo,")
+    lines.append("       ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi,")
+    lines.append("       MIN(lag_low_months) AS min_lo, MAX(lag_high_months) AS max_hi")
     lines.append("FROM v_clean_lags")
     lines.append("WHERE segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')")
+    lines.append("  AND (modality != 'medicine' OR m6_scope = 'national_programme')")
     lines.append("GROUP BY modality;")
     lines.append("")
     lines.append("-- 2. Trace exact byte provenance for Lenacapavir Kenya M6")
@@ -286,6 +291,7 @@ def generate_openapi_spec() -> dict[str, Any]:
     def pparam(name: str, desc: str) -> dict[str, Any]:
         return {"name": name, "in": "path", "required": True, "description": desc, "schema": {"type": "string"}}
 
+    too_many = {"description": "More than 100 requests in a minute from one address (production API only)."}
     json_resp = {
         "200": {
             "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
@@ -293,6 +299,7 @@ def generate_openapi_spec() -> dict[str, Any]:
         },
         "400": {"description": "Invalid query parameter.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
         "404": {"description": "Requested product, country, or milestone not found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+        "429": too_many,
     }
 
     return {
@@ -342,7 +349,10 @@ def generate_openapi_spec() -> dict[str, Any]:
                 "post": {
                     "operationId": "postMcp",
                     "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
-                    "description": "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read.",
+                    "description": (
+                        "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read. "
+                        "On the production API, SQL in one request may run for 5 seconds in all and a batch may hold 20 messages."
+                    ),
                     "requestBody": {
                         "required": True,
                         "content": {
@@ -363,6 +373,7 @@ def generate_openapi_spec() -> dict[str, Any]:
                     "responses": {
                         "200": {"description": "JSON-RPC 2.0 response payload", "content": {"application/json": {"schema": {"type": "object"}}}},
                         "202": {"description": "Notification accepted"},
+                        "429": too_many,
                     },
                 }
             },
@@ -405,7 +416,7 @@ def generate_openapi_spec() -> dict[str, Any]:
                         qparam("product_id", "Optional product filter", {"type": "string"}),
                         qparam("iso3", "Optional ISO3 country filter", {"type": "string"}),
                         qparam("role", "Optional role filter", {"type": "string"}),
-                        qparam("m6_scope", "Optional M6 scope filter", {"type": "string"}),
+                        qparam("m6_scope", "Optional M6 scope filter. Without it, medicine medians by segment, country or cohort count national_programme only.", {"type": "string"}),
                     ],
                     "responses": json_resp,
                 }

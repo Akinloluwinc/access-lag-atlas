@@ -1,7 +1,7 @@
 {
   "benchmark": "access-lag-atlas-agent-eval-20q",
   "dataset_version": "1.2.0",
-  "evaluated_at_utc": "2026-12-27T21:57:30Z",
+  "evaluated_at_utc": "2026-12-28T03:57:56Z",
   "passed": 20,
   "total": 20,
   "pass_rate": 1.0,
@@ -132,7 +132,7 @@
       "category": "cohort_analysis",
       "question": "Verify 2025 medicine M1 approval cohort speed-up and small-n warning flag.",
       "passed": true,
-      "detail": "2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=60.1..72.1 mo (2019 small_n_warning=True)"
+      "detail": "2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=24.1..36.1 mo (2019 small_n_warning=True)"
     },
     {
       "id": "Q19",

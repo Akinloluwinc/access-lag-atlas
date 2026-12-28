@@ -165,6 +165,8 @@ function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warning
     warnings.push(
       `Results span multiple m6_scope categories (${JSON.stringify(scopeCounts)}); filter by m6_scope for strict apples-to-apples comparison.`
     );
+  } else if (Object.keys(scopeCounts).length === 1 && !scopeCounts.national_programme) {
+    warnings.push(`Every rollout here is ${Object.keys(scopeCounts)[0]}, not a national programme.`);
   }
   if (negClean.length > 0) {
     warnings.push(
@@ -190,6 +192,20 @@ function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warning
       m6_scope_breakdown: scopeCounts,
     },
     warnings,
+  };
+}
+
+/** Medicine medians count national programmes only (DEC-2026-12-25-01). Pairs with no rollout date carry no m6_scope and stay. */
+function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
+  const counts = (r: Row): boolean => r.modality !== "medicine" || !r.m6_scope || r.m6_scope === "national_programme";
+  const leftOut: Record<string, number> = {};
+  for (const r of rows) if (!counts(r)) leftOut[String(r.m6_scope)] = (leftOut[String(r.m6_scope)] || 0) + 1;
+  if (Object.keys(leftOut).length === 0) return { rows, warnings: [] };
+  return {
+    rows: rows.filter(counts),
+    warnings: [
+      `Medicine rollouts count national programmes only (DEC-2026-12-25-01); lags with another m6_scope are left out (${JSON.stringify(leftOut)}).`,
+    ],
   };
 }
 
@@ -491,7 +507,8 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
   const priceByPid = new Map(bundle.tables.lag_prices.filter((p) => p.iso3 === iso).map((p) => [String(p.product_id), p]));
 
   const vax = summarizeLags(totalLags.filter((l) => l.modality === "vaccine" && l.role === "first_introduction"));
-  const med = summarizeLags(totalLags.filter((l) => l.modality === "medicine"));
+  const medLags = headlineScope(totalLags.filter((l) => l.modality === "medicine"));
+  const med = summarizeLags(medLags.rows);
   const dx = summarizeLags(totalLags.filter((l) => l.modality === "diagnostic"));
   const bioReg = summarizeLags(
     bundle.tables.lags.filter((l) => l.iso3 === iso && l.modality === "biologic" && l.segment === "approval_to_registration")
@@ -534,7 +551,7 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
     },
     [
       ...vax.warnings.map((w) => `[vaccine] ${w}`),
-      ...med.warnings.map((w) => `[medicine] ${w}`),
+      ...[...medLags.warnings, ...med.warnings].map((w) => `[medicine] ${w}`),
       ...dx.warnings.map((w) => `[diagnostic] ${w}`),
       ...bioReg.warnings.map((w) => `[biologic] ${w}`),
     ],
@@ -709,12 +726,21 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
     }
   }
 
-  const target =
+  let target =
     groupBy === "segment"
       ? rows
       : groupBy === "m6_scope"
       ? rows.filter((r) => r.segment === "Total" && Boolean(r.m6_scope))
       : rows.filter((r) => r.segment === "Total");
+  if (["segment", "country", "cohort"].includes(groupBy) && !m6Scope && !productId) {
+    const scoped = headlineScope(target);
+    target = scoped.rows;
+    warnings.push(...scoped.warnings);
+  } else if (!m6Scope && groupBy !== "m6_scope" && headlineScope(target).warnings.length > 0) {
+    warnings.push(
+      "Medicine medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01); filter by m6_scope to compare with the headline."
+    );
+  }
 
   const grouped = new Map<string, Row[]>();
   for (const r of target) {
@@ -878,23 +904,32 @@ function materializeViewOrTable(bundle: AtlasBundle, name: string): Row[] {
   throw new Error(`Unknown table or epistemic view: '${name}'`);
 }
 
+const UNSUPPORTED_SQL = "Complex SQL joins/aggregations are supported in browser DuckDB-WASM (/sql) or local `python3 -m atlas mcp`.";
+
+/** Refuse a column that the table does not have: a blank in its place would look like an answer. */
+function requireColumn(rows: Row[], column: string): string {
+  if (rows.length && !Object.hasOwn(rows[0], column)) throw new Error(UNSUPPORTED_SQL);
+  return column;
+}
+
+/** Filter on simple conditions joined by AND. All of them are read first, so none is silently ignored. */
 function evalSimpleWhere(rows: Row[], whereClause: string): Row[] {
   if (!whereClause.trim()) return rows;
-  const parts = whereClause.split(/\s+AND\s+/i);
-  return rows.filter((row) =>
-    parts.every((cond) => {
-      const c = cond.trim().replace(/^\(+|\)+$/g, "");
-      const eq = c.match(/^([a-zA-Z0-9_]+)\s*=\s*'([^']*)'$/);
-      if (eq) return String(row[eq[1]] ?? "") === eq[2];
-      const neq = c.match(/^([a-zA-Z0-9_]+)\s*!=\s*'([^']*)'$/);
-      if (neq) return String(row[neq[1]] ?? "") !== neq[2];
-      const isNull = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+NULL$/i);
-      if (isNull) return row[isNull[1]] === null || row[isNull[1]] === "";
-      const notNull = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+NOT\s+NULL$/i);
-      if (notNull) return row[notNull[1]] !== null && row[notNull[1]] !== "";
-      return true;
-    })
-  );
+  const tests = whereClause.split(/\s+AND\s+/i).map((cond): ((row: Row) => boolean) => {
+    const c = cond.trim().replace(/^\(+|\)+$/g, "");
+    const compare = c.match(/^([a-zA-Z0-9_]+)\s*(!?=)\s*'([^']*)'$/);
+    if (compare) {
+      const column = requireColumn(rows, compare[1]);
+      return (row) => (String(row[column] ?? "") === compare[3]) === (compare[2] === "=");
+    }
+    const blank = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+(NOT\s+)?NULL$/i);
+    if (blank) {
+      const column = requireColumn(rows, blank[1]);
+      return (row) => (row[column] === null || row[column] === "") === !blank[2];
+    }
+    throw new Error(UNSUPPORTED_SQL);
+  });
+  return rows.filter((row) => tests.every((test) => test(row)));
 }
 
 function runReadOnlySqlEdge(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200): Record<string, unknown> {
@@ -907,7 +942,7 @@ function runReadOnlySqlEdge(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200)
   if (/\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|ATTACH|DETACH|PRAGMA|VACUUM|REINDEX)\b/i.test(cleaned)) {
     throw new Error("Disallowed SQL keyword in read-only query.");
   }
-  const limit = Math.max(1, Math.min(Number(limitRaw || 200), 500));
+  const limit = Math.max(1, Math.min(Math.floor(limitRaw) || 200, 500));
 
   if (/^SELECT\s+1(?:\s+AS\s+([a-zA-Z0-9_]+))?$/i.test(cleaned)) {
     const alias = cleaned.match(/AS\s+([a-zA-Z0-9_]+)$/i)?.[1] ?? "1";
@@ -924,17 +959,18 @@ function runReadOnlySqlEdge(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200)
     const colsRaw = selMatch[1].trim();
     const effLim = selMatch[4] ? Math.min(limit, Number(selMatch[4])) : limit;
     const rows = evalSimpleWhere(materializeViewOrTable(bundle, selMatch[2]), selMatch[3] || "");
+    const columns = colsRaw === "*" ? [] : colsRaw.split(",").map((x) => requireColumn(rows, x.trim()));
     const projected =
       colsRaw === "*"
         ? rows.slice(0, effLim)
         : rows.slice(0, effLim).map((r) => {
             const out: Row = {};
-            for (const c of colsRaw.split(",").map((x) => x.trim())) out[c] = r[c] ?? null;
+            for (const c of columns) out[c] = r[c] ?? null;
             return out;
           });
     return envelope(bundle, { tool: "run_sql", sql: cleaned, limit }, { row_count: projected.length, truncated: rows.length > effLim, results: projected }, [], "custom_sql_query");
   }
-  throw new Error("Complex SQL joins/aggregations are supported in browser DuckDB-WASM (/sql) or local `python3 -m atlas mcp`.");
+  throw new Error(UNSUPPORTED_SQL);
 }
 
 const EDGE_MCP_RESOURCES = [
@@ -1002,7 +1038,7 @@ const EDGE_MCP_TOOLS = [
       },
     },
   },
-  { name: "get_bottleneck_breakdown", description: "Bottleneck attribution by segment, product, country, cohort, m6_scope, or regulatory_pathway.", inputSchema: { type: "object", properties: { modality: { type: "string", enum: MODALITY_ENUM }, group_by: { type: "string" }, product_id: { type: "string" }, iso3: { type: "string" }, role: { type: "string" }, m6_scope: { type: "string" } } } },
+  { name: "get_bottleneck_breakdown", description: "Bottleneck attribution by segment, product, country, cohort, m6_scope, or regulatory_pathway. Medicine medians by segment, country or cohort count national programmes only unless m6_scope or product_id is given.", inputSchema: { type: "object", properties: { modality: { type: "string", enum: MODALITY_ENUM }, group_by: { type: "string" }, product_id: { type: "string" }, iso3: { type: "string" }, role: { type: "string" }, m6_scope: { type: "string" } } } },
   { name: "get_product_dossier", description: "Full M1-M6 dossier, lag summary, and pricing for one product.", inputSchema: { type: "object", required: ["product_id"], properties: { product_id: { type: "string" } } } },
   { name: "get_country_dossier", description: "Country regulator profile, World Bank/Gavi context, and all 30 product lags across 4 modalities.", inputSchema: { type: "object", required: ["iso3"], properties: { iso3: { type: "string" } } } },
   { name: "get_price_vs_lag", description: "Annual UNICEF/Global Fund unit prices paired with access lags.", inputSchema: { type: "object", properties: { product_id: { type: "string" }, iso3: { type: "string" }, modality: { type: "string", enum: MODALITY_ENUM } } } },

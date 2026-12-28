@@ -1,7 +1,7 @@
 {
   "audit": "access-lag-atlas-v1-red-team-audit",
   "dataset_version": "1.2.0",
-  "audited_at_utc": "2026-12-27T21:57:35Z",
+  "audited_at_utc": "2026-12-28T03:57:57Z",
   "passed": 8,
   "total": 8,
   "all_passed": true,
