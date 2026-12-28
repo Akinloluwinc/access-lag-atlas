@@ -86,7 +86,7 @@ export const PRESET_QUERIES = [
 FROM v_clean_lags
 WHERE segment = 'Total'
   AND (modality != 'vaccine' OR role = 'first_introduction')
-  AND (modality != 'medicine' OR m6_scope = 'national_programme')
+  AND (modality NOT IN ('medicine', 'biologic') OR m6_scope = 'national_programme')
 GROUP BY modality
 ORDER BY modality;`,
   },

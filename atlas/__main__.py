@@ -8,6 +8,7 @@ import pathlib
 from atlas import UNIFIED
 from atlas.brief import run_brief
 from atlas.build import run_build
+from atlas.cache import sync_cache
 from atlas.check import run_check
 from atlas.compile import run_compile
 from atlas.diff import run_diff
@@ -115,6 +116,11 @@ def main(argv: list[str] | None = None) -> int:
     p_brief = sub.add_parser("brief", help="Generate reproducible Launch Investment & Research Brief (Markdown + print HTML)")
     p_brief.add_argument("--out-dir", type=pathlib.Path, default=None, help="Output directory (default: reports/)")
 
+    p_cache = sub.add_parser("cache", help="Download and SHA-256-verify compiled Atlas SQLite + discovery files locally")
+    p_cache.add_argument("--refresh", action="store_true", help="Force re-download even if cached files already match SHA-256")
+    p_cache.add_argument("--base-url", default=None, help="Override mirror base URL (default: https://accesslagatlas.org)")
+    p_cache.add_argument("--cache-dir", type=pathlib.Path, default=None, help="Override target local cache directory")
+
     args = parser.parse_args(argv)
     if args.cmd == "build":
         run_build(rebuild_slice_files=not args.no_slices)
@@ -180,6 +186,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if res["accepted"] else 1
     if args.cmd == "brief":
         run_brief(out_dir=args.out_dir)
+        return 0
+    if args.cmd == "cache":
+        import json
+
+        res = sync_cache(cache_dir=args.cache_dir, base_url=args.base_url, force=args.refresh)
+        print(json.dumps(res, indent=2))
         return 0
     return 1
 

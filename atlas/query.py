@@ -30,6 +30,7 @@ from atlas import (
     RELEASE_DATE,
     REPO_URL,
 )
+from atlas.cache import resolve_db_path
 
 EPISTEMIC_NOTICE = (
     "Clean medians use ONLY computed lags with no bound (bound == ''). "
@@ -76,19 +77,23 @@ def _median_round(vals: list[float]) -> float | None:
 
 
 def _headline_scope(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
-    """Leave out medicine pilots, policy years and clinic samples, and say so.
+    """Leave out medicine and biologic pilots, policy years, and clinic samples, and say so.
 
-    Medicine medians count national programmes only (DEC-2026-12-25-01). Pairs with no
-    rollout date carry no m6_scope and stay, so they are still counted as missing.
+    Medicine (DEC-2026-12-25-01) and biologic (DEC-2026-12-28-04) medians count national
+    programmes only. Pairs with no rollout date carry no m6_scope and stay, so they are
+    still counted as missing.
     """
     def counts(r: dict[str, Any]) -> bool:
-        return r["modality"] != "medicine" or (r["m6_scope"] or "national_programme") == "national_programme"
+        return r["modality"] not in ("medicine", "biologic") or (r["m6_scope"] or "national_programme") == "national_programme"
 
     left_out = dict(collections.Counter(r["m6_scope"] for r in rows if not counts(r)))
     if not left_out:
         return rows, []
+    mods = sorted({r["modality"] for r in rows if not counts(r)})
+    label = "Biologic" if mods == ["biologic"] else ("Medicine" if mods == ["medicine"] else "Medicine/biologic")
+    adr = "DEC-2026-12-28-04" if mods == ["biologic"] else "DEC-2026-12-25-01"
     return [r for r in rows if counts(r)], [
-        f"Medicine rollouts count national programmes only (DEC-2026-12-25-01); lags with another m6_scope are left out ({left_out})."
+        f"{label} rollouts count national programmes only ({adr}); lags with another m6_scope are left out ({left_out})."
     ]
 
 
@@ -156,8 +161,8 @@ def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[st
 class AtlasClient:
     """Read-only epistemic client for querying Access Lag Atlas."""
 
-    def __init__(self, db_path: pathlib.Path | str | None = None) -> None:
-        self.db_path = pathlib.Path(db_path) if db_path else (DIST / "atlas.sqlite")
+    def __init__(self, db_path: pathlib.Path | str | None = None, auto_download: bool = True) -> None:
+        self.db_path = resolve_db_path(db_path, auto_download=auto_download)
         if not self.db_path.exists():
             raise FileNotFoundError(
                 f"Compiled database not found at {self.db_path}. Run `python3 -m atlas compile` first."
@@ -615,7 +620,7 @@ class AtlasClient:
             warnings.extend(scope_w)
         elif not m6_scope and group_by != "m6_scope" and _headline_scope(target_rows)[1]:
             warnings.append(
-                "Medicine medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01); filter by m6_scope to compare with the headline."
+                "Medicine/biologic medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01, DEC-2026-12-28-04); filter by m6_scope to compare with the headline."
             )
         grouped: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
         for r in target_rows:

@@ -1,0 +1,99 @@
+name: Publish Python Package (lag-atlas) to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      test_pypi:
+        description: "Publish to TestPyPI instead of production PyPI"
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: "Build and smoke-test wheel in an isolated venv without uploading"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Verify pyproject.toml version matches atlas.__version__
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          from atlas import __version__, DATASET_VERSION
+          with open("pyproject.toml", "rb") as fh:
+              meta = tomllib.load(fh)
+          pkg_ver = meta["project"]["version"]
+          assert pkg_ver == __version__ == DATASET_VERSION, (pkg_ver, __version__, DATASET_VERSION)
+          print(f"Version parity verified: {pkg_ver}")
+          PY
+
+      - name: Build sdist and wheel into build_dist/
+        run: uv build --out-dir build_dist
+
+      - name: Smoke-test installed wheel from /tmp outside repo checkout
+        run: |
+          python3 -m venv /tmp/atlas-wheel-test
+          /tmp/atlas-wheel-test/bin/pip install --quiet build_dist/lag_atlas-*.whl
+          (
+            cd /tmp
+            printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"query_lags","arguments":{"modality":"biologic","segment":"approval_to_registration","include_rows":false}}}\n' \
+              | /tmp/atlas-wheel-test/bin/lag-atlas-mcp --db "${GITHUB_WORKSPACE}/dist/atlas.sqlite" \
+              | python3 -c '
+          import json, sys
+          lines = [json.loads(ln) for ln in sys.stdin if ln.strip()]
+          assert len(lines) == 3, len(lines)
+          assert lines[0]["result"]["serverInfo"]["name"] == "access-lag-atlas-mcp"
+          assert len(lines[1]["result"]["tools"]) == 9
+          sc = lines[2]["result"]["structuredContent"]
+          assert sc["summary"]["clean_pairs"] >= 20, sc["summary"]
+          print("Isolated wheel lag-atlas-mcp smoke test PASSED:", sc["summary"]["clean_pairs"], "clean biologic lags")
+          '
+          )
+
+      - name: Upload built distributions as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypi-dist
+          path: build_dist/
+
+  publish:
+    needs: build-and-smoke-test
+    if: ${{ inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.test_pypi == true && 'testpypi' || 'pypi' }}
+    permissions:
+      id-token: write
+    steps:
+      - name: Download built distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: pypi-dist
+          path: build_dist/
+
+      - name: Publish to PyPI via OIDC Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: build_dist/
+          repository-url: ${{ inputs.test_pypi == true && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}

@@ -421,7 +421,7 @@ dtg50,medicine,PHL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global F
 dtg50,medicine,BGD,medicine_country,Total,,,missing_M6,,2025-07-21,USD,0.03,0.03,tablet,2025,USD,0.03,0.03,10.95,10.95,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 dtg50,medicine,PAK,medicine_country,Total,,,missing_M6,,2018-03-29,USD,0.12233,0.12233,tablet,2026,USD,0.02767,0.02767,44.65,10.1,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 dtg50,medicine,VNM,medicine_country,Total,,,missing_M6,,2023-01-16,USD,0.06785,0.06785,tablet,2023,USD,0.066,0.066,24.77,24.09,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
-dtg50,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,medicine,BRA,medicine_country,Total,26.5,26.5,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg50,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg50,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg50,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -619,7 +619,7 @@ dlm,medicine,PHL,medicine_country,Total,44.2,56.1,computed,,2019-05-15,USD,2.529
 dlm,medicine,BGD,medicine_country,Total,32.2,44.2,computed,upper_bound,2018-07-16,USD,2.52976,2.52976,tablet,2026,USD,1.19042,1.19042,1700.0,799.96,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
 dlm,medicine,PAK,medicine_country,Total,32.2,44.2,computed,upper_bound,2017-10-18,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
 dlm,medicine,VNM,medicine_country,Total,,,missing_M6,,2020-03-28,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
-dlm,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,medicine,BRA,medicine_country,Total,76.0,76.0,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,medicine,PER,medicine_country,Total,32.2,44.2,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,medicine,MEX,medicine_country,Total,32.2,44.2,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -652,7 +652,7 @@ pa,medicine,PHL,medicine_country,Total,28.6,40.6,computed,upper_bound,2022-08-05
 pa,medicine,BGD,medicine_country,Total,28.6,40.6,computed,upper_bound,2023-06-25,USD,1.31885,1.31885,tablet,2026,USD,4.73385,4.73385,240.03,861.56,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,medicine,PAK,medicine_country,Total,28.6,40.6,computed,upper_bound,2022-06-23,USD,2.0,2.0,tablet,2026,USD,1.25935,1.25935,364.0,229.2,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,medicine,VNM,medicine_country,Total,28.6,40.6,computed,upper_bound,2022-06-03,USD,2.0,2.0,tablet,2025,USD,1.31885,1.31885,364.0,240.03,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
-pa,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,medicine,BRA,medicine_country,Total,49.3,49.3,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pa,medicine,PER,medicine_country,Total,,,missing_M6,,2024-03-19,USD,1.31885,1.31885,tablet,2025,USD,1.3057,1.3057,240.03,237.64,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,medicine,COL,medicine_country,Total,40.6,52.6,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pa,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -771,7 +771,7 @@ xpert_mtb_ultra,diagnostic,MOZ,diagnostic_country,Total,,,missing_M6,,2020-01-23
 xpert_mtb_ultra,diagnostic,KEN,diagnostic_country,Total,,,missing_M6,,2023-02-23,USD,9.9800,9.9800,cartridge,2025,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,ETH,diagnostic_country,Total,,,missing_M6,,2019-01-23,USD,9.9800,9.9800,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,SEN,diagnostic_country,Total,,,missing_M6,,2020-09-09,USD,9.9800,9.9800,cartridge,2023,USD,8.9750,8.9750,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_ultra,diagnostic,ZAF,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_ultra,diagnostic,ZAF,diagnostic_country,Total,-2.9,10.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,MWI,diagnostic_country,Total,,,missing_M6,,2022-07-14,USD,9.9800,9.9800,cartridge,2024,USD,9.4700,9.4700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,CIV,diagnostic_country,Total,,,missing_M6,,2022-09-22,USD,10.6057,10.6057,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,CMR,diagnostic_country,Total,,,missing_M6,,2019-01-11,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
@@ -784,7 +784,7 @@ xpert_mtb_ultra,diagnostic,PHL,diagnostic_country,Total,,,missing_M6,,2019-07-02
 xpert_mtb_ultra,diagnostic,BGD,diagnostic_country,Total,,,missing_M6,,2023-08-03,USD,9.9800,9.9800,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,PAK,diagnostic_country,Total,,,missing_M6,,2019-02-02,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,VNM,diagnostic_country,Total,,,missing_M6,,2020-02-03,USD,9.9800,9.9800,cartridge,2023,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_ultra,diagnostic,BRA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_ultra,diagnostic,BRA,diagnostic_country,Total,21.1,34.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,2021-02-18,USD,14.1826,14.1826,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,COL,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,MEX,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country

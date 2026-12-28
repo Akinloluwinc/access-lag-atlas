@@ -1,13 +1,15 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "lag-atlas"
-version = "1.2.1"
+version = "1.2.2"
 description = "AI-native, byte-provenance-verified global health Access Lag Atlas engine, SDK, and anti-hallucination MCP/REST server."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-DATA"]
+authors = [{ name = "Olaoluwa Akinloluwa" }, { name = "Access Lag Atlas Contributors" }]
 requires-python = ">=3.9"
 keywords = [
     "global-health",
@@ -23,7 +25,6 @@ keywords = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
@@ -43,6 +44,10 @@ notebooks = ["duckdb>=1.0.0", "jupyter>=1.0.0"]
 Homepage = "https://accesslagatlas.org"
 Repository = "https://github.com/Akinloluwinc/access-lag-atlas"
 Documentation = "https://github.com/Akinloluwinc/access-lag-atlas/blob/main/METHODOLOGY.md"
+Changelog = "https://github.com/Akinloluwinc/access-lag-atlas/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Akinloluwinc/access-lag-atlas/issues"
+DOI = "https://doi.org/10.5281/zenodo.25713537"
+Dataset = "https://huggingface.co/datasets/akinloluwa/lag-atlas"
 
 [project.scripts]
 lag-atlas = "atlas.__main__:main"

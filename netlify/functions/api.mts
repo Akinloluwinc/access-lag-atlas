@@ -196,16 +196,25 @@ function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warning
   };
 }
 
-/** Medicine medians count national programmes only (DEC-2026-12-25-01). Pairs with no rollout date carry no m6_scope and stay. */
+/** Medicine (DEC-2026-12-25-01) and biologic (DEC-2026-12-28-04) medians count national programmes only. Pairs with no rollout date carry no m6_scope and stay. */
 function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
-  const counts = (r: Row): boolean => r.modality !== "medicine" || !r.m6_scope || r.m6_scope === "national_programme";
+  const counts = (r: Row): boolean =>
+    !["medicine", "biologic"].includes(String(r.modality)) || !r.m6_scope || r.m6_scope === "national_programme";
   const leftOut: Record<string, number> = {};
-  for (const r of rows) if (!counts(r)) leftOut[String(r.m6_scope)] = (leftOut[String(r.m6_scope)] || 0) + 1;
+  const mods = new Set<string>();
+  for (const r of rows) {
+    if (!counts(r)) {
+      leftOut[String(r.m6_scope)] = (leftOut[String(r.m6_scope)] || 0) + 1;
+      mods.add(String(r.modality));
+    }
+  }
   if (Object.keys(leftOut).length === 0) return { rows, warnings: [] };
+  const label = mods.size === 1 && mods.has("biologic") ? "Biologic" : mods.size === 1 && mods.has("medicine") ? "Medicine" : "Medicine/biologic";
+  const adr = mods.size === 1 && mods.has("biologic") ? "DEC-2026-12-28-04" : "DEC-2026-12-25-01";
   return {
     rows: rows.filter(counts),
     warnings: [
-      `Medicine rollouts count national programmes only (DEC-2026-12-25-01); lags with another m6_scope are left out (${JSON.stringify(leftOut)}).`,
+      `${label} rollouts count national programmes only (${adr}); lags with another m6_scope are left out (${JSON.stringify(leftOut)}).`,
     ],
   };
 }
@@ -480,7 +489,7 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
     warnings.push(...scoped.warnings);
   } else if (!m6Scope && groupBy !== "m6_scope" && headlineScope(target).warnings.length > 0) {
     warnings.push(
-      "Medicine medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01); filter by m6_scope to compare with the headline."
+      "Medicine/biologic medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01, DEC-2026-12-28-04); filter by m6_scope to compare with the headline."
     );
   }
 

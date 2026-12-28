@@ -114,7 +114,7 @@ trastuzumab,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursem
 trastuzumab,BRA,M3,1999-09-16,day,found,bra_anvisa_meds_2026_12_23,"HERCEPTIN | 101000552 | DATA_FINALIZACAO_PROCESSO 1999-09-16 (Novo, Inativo) | PRODUTOS ROCHE QUÍMICOS E FARMACÊUTICOS S.A.",high,Earliest of 11 dated single-agent registration(s) in ANVISA.
 trastuzumab,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 trastuzumab,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
-trastuzumab,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,BRA,M6,2012-07-26,day,found,bra_conitec_2026_12_27,Brazil (CONITEC SUS) Row 1251/1252: 2012 | Trastuzumabe | Nº 07/08 | Incorporar | Nº 19/2012 & Nº 18/2012 | 2012-07-26 | Câncer de mama inicial e avançado,high,"Official Brazilian Ministry of Health / CONITEC SUS incorporation ordinances (Portaria SCTIE/MS nº 18/2012 & nº 19/2012, published in DOU 2012-07-26; Brazilian Decree 7.646/2011 sets up to 180 days from DOU publication for SUS supply; m6_scope=policy_adoption)."
 trastuzumab,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
 trastuzumab,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 trastuzumab,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
@@ -246,7 +246,7 @@ rituximab,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursemen
 rituximab,BRA,M3,1998-06-29,day,found,bra_anvisa_meds_2026_12_23,"MABTHERA | 101000548 | DATA_FINALIZACAO_PROCESSO 1998-06-29 (Biológico, Inativo) | PRODUTOS ROCHE QUÍMICOS E FARMACÊUTICOS S.A.",high,Earliest of 8 dated single-agent registration(s) in ANVISA.
 rituximab,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 rituximab,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
-rituximab,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+rituximab,BRA,M6,2012-09-11,day,found,bra_conitec_2026_12_27,Brazil (CONITEC SUS) Row 1243: 2012 | Rituximabe | Nº 12 | Incorporar | Nº 24/2012 | 2012-09-11 | Artrite reumatoide,high,"Official Brazilian Ministry of Health / CONITEC SUS incorporation ordinance (Portaria SCTIE/MS nº 24/2012, published in DOU 2012-09-11 for rheumatoid arthritis; subsequently expanded to follicular lymphoma via Nº 63/2013 on 2013-12-30; m6_scope=policy_adoption)."
 rituximab,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
 rituximab,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 rituximab,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
@@ -510,7 +510,7 @@ tocilizumab,VNM,M6,,,not_found,,,low,Public-sector national formulary/reimbursem
 tocilizumab,BRA,M3,2009-01-19,day,found,bra_anvisa_meds_2026_12_23,"ACTEMRA | 101000655 | DATA_FINALIZACAO_PROCESSO 2009-01-19 (Biológico, Ativo) | PRODUTOS ROCHE QUÍMICOS E FARMACÊUTICOS S.A.",high,Earliest of 3 dated single-agent registration(s) in ANVISA.
 tocilizumab,BRA,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,BRA,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
-tocilizumab,BRA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+tocilizumab,BRA,M6,2012-09-11,day,found,bra_conitec_2026_12_27,Brazil (CONITEC SUS) Row 1245: 2012 | Tocilizumabe | Nº 12 | Incorporar | Nº 24/2012 | 2012-09-11 | Artrite reumatoide,high,"Official Brazilian Ministry of Health / CONITEC SUS incorporation ordinance (Portaria SCTIE/MS nº 24/2012, published in DOU 2012-09-11 for rheumatoid arthritis; m6_scope=policy_adoption)."
 tocilizumab,PER,M3,,,not_found,,,low,No machine-readable dated register archived for Peru (DIGEMID).
 tocilizumab,PER,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,PER,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.

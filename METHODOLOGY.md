@@ -1,6 +1,6 @@
 # Access Lag Atlas — Methodology & Epistemic Constitution
 
-**Version:** `1.2.1` (ratified 2026-12-23; headline counting rules ratified 2026-12-25; rules for vaccine roles, first use and Mexican registration numbers ratified 2026-12-28; `DEC-2026-12-23-01`, `DEC-2026-12-25-01`, `DEC-2026-12-28-02`, `DEC-2026-12-28-03`)  
+**Version:** `1.2.2` (ratified 2026-12-23; headline counting rules ratified 2026-12-25; rules for vaccine roles, first use, Mexican registration numbers, and biologic `policy_adoption` separation ratified 2026-12-28; `DEC-2026-12-23-01`, `DEC-2026-12-25-01`, `DEC-2026-12-28-02`, `DEC-2026-12-28-03`, `DEC-2026-12-28-04`)  
 **Scope:** Canonical rules governing milestone dating, precision intervals, caveat/bound algebra, pricing, quality checks, and citation across all modalities in the Access Lag Atlas.  
 **Normative Ledger:** Every rule exception or policy decision is logged as an append-only JSON record in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 

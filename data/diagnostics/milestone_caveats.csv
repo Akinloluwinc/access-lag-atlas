@@ -178,3 +178,5 @@ oraquick_hiv_st,PER,M4,upper_bound,,"Global Fund PQR records Global Fund-finance
 oraquick_hiv_st,PER,M5,upper_bound,,"Global Fund PQR records Global Fund-financed deliveries only; earlier PEPFAR, Unitaid, or domestic deliveries may exist."
 oraquick_hiv_st,MAR,M4,upper_bound,,"Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
 oraquick_hiv_st,MAR,M5,upper_bound,,"Global Fund PQR records Global Fund-financed deliveries only; earlier PEPFAR, Unitaid, or domestic deliveries may exist."
+oraquick_hiv_st,NGA,M3,upper_bound,,Registration via WHO Collaborative Registration Procedure for IVDs (who_crp); an earlier non-CRP national registration cannot be excluded.
+oraquick_hiv_st,RWA,M3,upper_bound,,Registration listed via WHO Collaborative Registration Procedure for IVDs (who_crp; year 2020 taken from 0541/Rwanda FDA/2020-R1); an earlier non-CRP registration cannot be excluded.

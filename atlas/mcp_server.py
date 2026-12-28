@@ -40,6 +40,7 @@ from atlas import (
     REPO_URL,
     __version__,
 )
+from atlas.cache import resolve_db_path, resolve_dist_dir, sync_cache
 from atlas.query import AtlasClient
 
 PROTOCOL_VERSION = "2025-03-26"
@@ -251,8 +252,9 @@ class AtlasMCPServer:
     """Protocol-compliant JSON-RPC 2.0 MCP handler over AtlasClient."""
 
     def __init__(self, db_path: pathlib.Path | str | None = None, dist_dir: pathlib.Path | None = None) -> None:
-        self.dist_dir = dist_dir or DIST
-        self.client = AtlasClient(db_path or (self.dist_dir / "atlas.sqlite"))
+        resolved_db = resolve_db_path(db_path if db_path is not None else (dist_dir / "atlas.sqlite" if dist_dir is not None else None))
+        self.client = AtlasClient(resolved_db)
+        self.dist_dir = resolve_dist_dir(dist_dir or (resolved_db.parent if (resolved_db.parent / "release_manifest.json").is_file() else None))
 
     def list_resources(self) -> list[dict[str, Any]]:
         return [
@@ -295,9 +297,13 @@ class AtlasMCPServer:
         ]
 
     def read_resource(self, uri: str) -> dict[str, Any]:
+        meth_path = REPO / "METHODOLOGY.md"
+        if not meth_path.is_file() and (self.dist_dir / "METHODOLOGY.md").is_file():
+            meth_path = self.dist_dir / "METHODOLOGY.md"
+        decisions_path = REPO / "DECISIONS.jsonl"
         mapping: dict[str, tuple[pathlib.Path, str]] = {
-            "atlas://methodology": (REPO / "METHODOLOGY.md", "text/markdown"),
-            "atlas://decisions": (REPO / "DECISIONS.jsonl", "application/x-ndjson"),
+            "atlas://methodology": (meth_path, "text/markdown"),
+            "atlas://decisions": (decisions_path, "application/x-ndjson"),
             "atlas://manifest": (self.dist_dir / "release_manifest.json", "application/json"),
             "atlas://llms.txt": (self.dist_dir / "llms.txt", "text/plain"),
             "atlas://llms-full.txt": (self.dist_dir / "llms-full.txt", "text/plain"),
@@ -306,8 +312,12 @@ class AtlasMCPServer:
         if uri not in mapping:
             raise KeyError(f"Unknown resource URI: {uri!r}")
         path, mime = mapping[uri]
+        if uri == "atlas://decisions" and not path.exists():
+            rows = self.client.run_sql("SELECT * FROM decisions ORDER BY date, decision_id", limit=500)["results"]
+            text = "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n"
+            return {"contents": [{"uri": uri, "mimeType": mime, "text": text}]}
         if not path.exists():
-            raise FileNotFoundError(f"Resource file not built yet: {path}. Run `python3 -m atlas compile`.")
+            raise FileNotFoundError(f"Resource file not built yet: {path}. Run `python3 -m atlas compile` or `lag-atlas cache`.")
         return {
             "contents": [
                 {
@@ -495,8 +505,16 @@ def run_stdio(db_path: pathlib.Path | str | None = None) -> int:
     return 0
 
 
-def run_stdio_cli() -> None:
-    raise SystemExit(run_stdio())
+def run_stdio_cli(argv: list[str] | None = None) -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(prog="lag-atlas-mcp", description="Access Lag Atlas anti-hallucination stdio MCP server")
+    parser.add_argument("--db", type=pathlib.Path, default=None, help="Optional path to compiled atlas.sqlite")
+    parser.add_argument("--refresh-cache", action="store_true", help="Re-download and SHA-256-verify atlas.sqlite from accesslagatlas.org")
+    args = parser.parse_args(argv)
+    if args.refresh_cache:
+        sync_cache(force=True)
+    raise SystemExit(run_stdio(db_path=args.db))
 
 
 def _parse_bool(val: str | None, default: bool = False) -> bool:

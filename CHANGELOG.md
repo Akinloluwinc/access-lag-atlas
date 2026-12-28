@@ -2,11 +2,30 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
-## [Unreleased]
+## [1.2.2] — 2026-12-28
 
-- **DOI.** The Atlas has a DOI for all versions, [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537). It stands in the README, the citation files, the dataset descriptions and every citation that the website, the API and the MCP server give out.
-- **Authors.** These citations named only the contributors. They now name the authors that Zenodo has on record: Akinloluwa, Olaoluwa, and the Access Lag Atlas Contributors.
-- **Year.** They took the year from the day somebody asked, so from January version `1.2.1` would have been cited as a release of 2027. The year now comes from the release date.
+Adds `12` primary-source milestones across biologics, diagnostics, and WHO Collaborative Registration pathways, ratifies `DEC-2026-12-28-04` separating biologic `policy_adoption` from `national_programme` headlines, embeds the Zenodo concept DOI across all citations, and ships zero-dependency standalone PyPI packaging (`lag-atlas`) and Official MCP Registry metadata (`io.github.Akinloluwinc/access-lag-atlas`).
+
+### The Atlas in this release
+- **Coverage:** `30` products in `33` countries (`990` product-country pairs), with `4,020` milestones (`1,193` found, `+12`, from `231` sources), `9,306` lag rows (`2,812` computed, `+19`), `1,252` annual prices, and `21` ratified ADRs.
+- **Vaccines, first approval to first use (completed first introductions):** `91.7..96.7` months (`n=75`). Unchanged.
+- **Medicines, first approval to first use (national programmes only):** `24.9..36.1` months (`n=50`). Unchanged (`+3` Brazil CONITEC `policy_adoption` dates added and reported separately).
+- **Diagnostics, first approval to first use (national programmes):** `9.1..22.0` months (`n=2` clean `Xpert MTB/RIF Ultra` lags in South Africa `2017` and Brazil `2019`; small-`n` warning applies; all `31` `Xpert MTB/RIF` lags remain bounded and excluded).
+- **Biologics, approval to national registration:** `56.4..68.4` months (`n=25`, in `7` countries). **Biologics, first approval to first use:** `n=0` clean `national_programme` pairs; `policy_adoption` (`n=3`, Brazil CONITEC: `166.0` months) is reported separately under `DEC-2026-12-28-04`.
+
+### Track 1 — Primary-Source Data Depth (`+12` `not_found` → `found` milestones, `0` overwrites)
+- **Brazil CONITEC official incorporation ledger (`bra_conitec_2026_12_27`):** `6` `policy_adoption` M6 dates in Brazil — biologics (`trastuzumab` `2012-07-26`, `rituximab` `2012-09-11`, `tocilizumab` `2012-09-11`) and medicines (`dtg50` `2015-10-29`, `dlm` `2020-08-26`, `pa` `2023-09-22`).
+- **WHO WLA-CRP (`who_wla_crp_2026_12_28`):** `len_inj` M3 (`who_crp`, mandatory `upper_bound`) in Mozambique (`2026-01-13`) and Uganda (`2026-01-05`).
+- **WHO CRP IVD (`who_crp_ivd_2026_12_28`):** `oraquick_hiv_st` M3 (`who_crp`, mandatory `upper_bound`) in Nigeria (`2023-09-06`, Reg `03-7073`) and Rwanda (`2020` year from `0541/Rwanda FDA/2020-R1`; renewal date `2025-07-31` excluded).
+- **Xpert MTB/RIF Ultra national rollouts (machine-verified PMC XML):** South Africa NHLS (`2017`, `pmc10605857_zaf_nhls_ultra`) and Brazil SUS (`2019`, `pmc13456686_bra_ultra`).
+
+### Biologic Headline Rule (`DEC-2026-12-28-04`)
+- Pooled biologic `Total (M1 → M6)` headlines count `m6_scope == 'national_programme'` only across `atlas/build.py`, `atlas/query.py`, `netlify/functions/api.mts`, `web/js/app.js`, `web/js/sql_lab.js`, and `atlas/verifier.py`, keeping CONITEC `policy_adoption` dates separate so reimbursement recommendations are never pooled with confirmed patient-level national rollouts.
+
+### PyPI Packaging (`lag-atlas`), Official MCP Registry & Citation Fixes
+- **Standalone PyPI distribution (`atlas/cache.py`, `pyproject.toml`, `.github/workflows/publish-pypi.yml`):** Pure-Python-stdlib `lag-atlas` package with zero external dependencies, automatic SHA-256-verified cache hydration from `https://accesslagatlas.org`, `lag-atlas cache` / `lag-atlas mcp` / `lag-atlas-mcp` entrypoints, and OIDC Trusted Publishing workflow.
+- **Official MCP Registry (`distribution/mcp-registry/server.json`):** Aligned with schema `2025-12-11` under `io.github.Akinloluwinc/access-lag-atlas` (Streamable HTTP `https://accesslagatlas.org/mcp` + PyPI `uvx lag-atlas mcp`) with `<!-- mcp-name: io.github.Akinloluwinc/access-lag-atlas -->` ownership marker in `README.md`.
+- **DOI, Authors & Year:** The concept DOI [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537), Zenodo-aligned author strings (`Akinloluwa, Olaoluwa` and `Access Lag Atlas Contributors`), and release-date year stand in the README, citation files, dataset descriptions, and every citation returned by the Web Atlas, REST API, and MCP server.
 
 ## [1.2.1] — 2026-12-28
 

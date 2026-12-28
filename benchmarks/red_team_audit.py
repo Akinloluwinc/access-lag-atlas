@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""8-Persona Epistemic Red-Team Domain Audit Suite for Access Lag Atlas v1.2.1.
+"""8-Persona Epistemic Red-Team Domain Audit Suite for Access Lag Atlas v1.2.2.
 
 Programmatically executes all 8 external domain reviewer red-team lenses defined in
-`audit/red_team_protocol.md` against the compiled v1.2.1 corpus (`dist/atlas.sqlite`,
+`audit/red_team_protocol.md` against the compiled v1.2.2 corpus (`dist/atlas.sqlite`,
 `sources/manifest.csv`, `dist/release_manifest.json`, MCP server, and Web Atlas).
 
 Run via: python3 benchmarks/red_team_audit.py

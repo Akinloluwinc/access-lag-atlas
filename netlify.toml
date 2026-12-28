@@ -24,7 +24,7 @@
   for = "/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
-    X-Atlas-Dataset-Version = "1.2.1"
+    X-Atlas-Dataset-Version = "1.2.2"
 
 [[headers]]
   for = "/parquet/*"

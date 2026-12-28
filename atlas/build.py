@@ -130,11 +130,13 @@ def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
             return "ministry_pilot"
         return "national_programme"
     if modality in ("diagnostic", "biologic"):
+        if sid.startswith("bra_conitec_"):
+            return "policy_adoption"
         return "national_programme"
     # Medicine M6 scopes (explicit taxonomy per DEC-2026-12-22-03)
     if sid in {"med_web_romo_2022", "med_web_bmjgh_2025_west_africa"}:
         return "clinic_network_sample"
-    if sid.startswith("med_who_wmr") or (pid, iso) in {("as_inj", "COD"), ("pyras", "GHA")}:
+    if sid.startswith(("med_who_wmr", "bra_conitec_")) or (pid, iso) in {("as_inj", "COD"), ("pyras", "GHA")}:
         return "policy_adoption"
     if (pid, iso) in {
         ("dtg50", "NGA"),
@@ -153,7 +155,7 @@ def classify_regulatory_pathway(modality: str, row: dict[str, str]) -> str:
     if row["milestone_code"] != "M3" or row["status"] != "found":
         return ""
     pid, iso, sid = row["product_id"], row["iso3"], row["source_id"]
-    if sid.startswith("med_who_crp"):
+    if sid.startswith(("med_who_crp", "who_wla_crp", "who_crp_ivd")):
         return "who_crp"
     if (pid, iso) in {("mosquirix", "GHA"), ("r21", "GHA"), ("mosquirix", "MWI")}:
         return "special_or_emergency_auth"
@@ -1043,7 +1045,22 @@ def compile_findings(lags: list[dict[str, Any]]) -> list[dict[str, str]]:
             ("approval_to_delivery", "approval_to_delivery_M1_to_M5"),
             ("A", "A_M1_to_M2"),
         ):
-            add_mod(label, f"all {plural} ({len(mod_ctrys)} countries)", [r for r in mod_lags if r["segment"] == seg], "Clean unbounded lags only; bounded pairs counted separately")
+            sub = [r for r in mod_lags if r["segment"] == seg]
+            note = "Clean unbounded lags only; bounded pairs counted separately"
+            if mod == "biologic" and seg == "Total":
+                # DEC-2026-12-28-04: biologic Total headline counts national_programme only
+                sub = [r for r in sub if (r["m6_scope"] or "national_programme") == "national_programme"]
+                note = "Clean unbounded national_programme lags only; policy_adoption reported separately (DEC-2026-12-28-04)"
+            add_mod(label, f"all {plural} ({len(mod_ctrys)} countries)", sub, note)
+        if mod == "biologic":
+            bio_total = [r for r in mod_lags if r["segment"] == "Total"]
+            for scope in ("national_programme", "policy_adoption", "ministry_pilot"):
+                add_mod(
+                    "total_M1_to_M6",
+                    f"m6_scope: {scope}",
+                    [r for r in bio_total if r["m6_scope"] == scope],
+                    "Grouped by explicit M6 scope (DEC-2026-12-28-04)",
+                )
         for pid, name in mod_prods.items():
             seg_focus = "approval_to_registration" if mod == "biologic" else "Total"
             fig_focus = "approval_to_registration_M1_to_M3" if mod == "biologic" else "total_M1_to_M6"

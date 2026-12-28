@@ -1,7 +1,7 @@
 {
   "benchmark": "access-lag-atlas-agent-eval-20q",
-  "dataset_version": "1.2.1",
-  "evaluated_at_utc": "2026-12-28T10:27:47Z",
+  "dataset_version": "1.2.2",
+  "evaluated_at_utc": "2026-12-28T12:50:58Z",
   "passed": 20,
   "total": 20,
   "pass_rate": 1.0,
@@ -48,7 +48,7 @@
       "category": "regulatory_pathway",
       "question": "How do WHO CRP registrations compare with national_standard registrations for medicines?",
       "passed": true,
-      "detail": "national_standard (79 found, 59 clean) separated from who_crp (35 found, 0 clean, 100% upper_bound)"
+      "detail": "national_standard (79 found, 59 clean) separated from who_crp (37 found, 0 clean, 100% upper_bound)"
     },
     {
       "id": "Q07",
@@ -139,14 +139,14 @@
       "category": "security_sql",
       "question": "Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked.",
       "passed": true,
-      "detail": "read-only SQL OK (v_clean_lags Total n=153); 4 write/admin SQL attacks blocked"
+      "detail": "read-only SQL OK (v_clean_lags Total n=161); 4 write/admin SQL attacks blocked"
     },
     {
       "id": "Q20",
       "category": "governance_citation",
       "question": "Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation.",
       "passed": true,
-      "detail": "ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.1"
+      "detail": "ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.2"
     }
   ]
 }

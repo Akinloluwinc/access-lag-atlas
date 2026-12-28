@@ -1237,8 +1237,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
     def test_v1_academic_metadata_licenses_and_distribution_manifests(self) -> None:
         from atlas import DATASET_VERSION, __version__
 
-        self.assertEqual(__version__, "1.2.1")
-        self.assertEqual(DATASET_VERSION, "1.2.1")
+        self.assertEqual(__version__, "1.2.2")
+        self.assertEqual(DATASET_VERSION, "1.2.2")
 
         for rel in (
             "LICENSE",
@@ -1257,11 +1257,11 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertGreater(len(p.read_text(encoding="utf-8")), 200)
 
         cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertIn('version: "1.2.1"', cff)
+        self.assertIn('version: "1.2.2"', cff)
         self.assertIn('license: "CC-BY-4.0"', cff)
 
         cm = json.loads((REPO / "codemeta.json").read_text(encoding="utf-8"))
-        self.assertEqual(cm["version"], "1.2.1")
+        self.assertEqual(cm["version"], "1.2.2")
 
         changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
         newest, released = re.search(r"^## \[(.+?)\] — (\S+)$", changelog, re.M).groups()
@@ -1276,17 +1276,19 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertIn(f"https://doi.org/{DOI}", (REPO / rel).read_text(encoding="utf-8"), rel)
 
         zen = json.loads((REPO / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(zen["version"], "1.2.1")
+        self.assertEqual(zen["version"], "1.2.2")
         self.assertEqual(zen["license"], "cc-by-4.0")
 
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp_reg["version"], "1.2.1")
-        self.assertEqual(len(mcp_reg["capabilities"]["tools"]), 9)
+        self.assertEqual(mcp_reg["version"], "1.2.2")
+        self.assertEqual(mcp_reg["name"], "io.github.Akinloluwinc/access-lag-atlas")
+        self.assertLessEqual(len(mcp_reg["description"]), 100)
+        self.assertEqual(len(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["tools"]), 9)
 
         manifest = json.loads((DIST / "release_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["dataset_version"], "1.2.1")
+        self.assertEqual(manifest["dataset_version"], "1.2.2")
         openapi = json.loads((DIST / "openapi.json").read_text(encoding="utf-8"))
-        self.assertEqual(openapi["info"]["version"], "1.2.1")
+        self.assertEqual(openapi["info"]["version"], "1.2.2")
 
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
@@ -1295,7 +1297,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         md = md_path.read_text(encoding="utf-8")
         self.assertGreater(len(md), 18_000)
-        for expected_tok in ("v1.2.1", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
+        for expected_tok in ("v1.2.2", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
             self.assertIn(expected_tok, md)
 
         bench_dir = str(REPO / "benchmarks")
@@ -1531,6 +1533,60 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual(rows[("bdq", "ARG")]["date"], "2018")
         self.assertIn(("bdq", "ARG", "M6", "upper_bound"),
                       {(c["product_id"], c["iso3"], c["milestone_code"], c["caveat"]) for c in read_csv(UNIFIED / "caveats.csv")})
+
+    def test_track1_depth_milestones_and_standalone_packaging(self) -> None:
+        from atlas.cache import resolve_db_path
+
+        # 1. Track 1 curated milestones: Brazil CONITEC (biologics + medicines), WHO WLA-CRP, WHO CRP IVD, Xpert Ultra M6
+        with AtlasClient() as client:
+            for pid, expected_date in (("trastuzumab", "2012-07-26"), ("rituximab", "2012-09-11"), ("tocilizumab", "2012-09-11")):
+                tr = client.trace_provenance(pid, "M6", "BRA")["milestone"]
+                self.assertEqual((tr["date"], tr["m6_scope"]), (expected_date, "policy_adoption"), pid)
+            for pid, expected_date in (("dtg50", "2015-10-29"), ("dlm", "2020-08-26"), ("pa", "2023-09-22")):
+                tr = client.trace_provenance(pid, "M6", "BRA")["milestone"]
+                self.assertEqual((tr["date"], tr["m6_scope"]), (expected_date, "policy_adoption"), pid)
+
+            # WHO WLA-CRP len_inj M3 carries who_crp + mandatory upper_bound
+            for iso, expected_date in (("MOZ", "2026-01-13"), ("UGA", "2026-01-05")):
+                tr = client.trace_provenance("len_inj", "M3", iso)
+                self.assertEqual((tr["milestone"]["date"], tr["milestone"]["regulatory_pathway"]), (expected_date, "who_crp"), iso)
+                self.assertTrue(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), iso)
+
+            # WHO CRP IVD oraquick_hiv_st M3: Nigeria exact day, Rwanda renewal-guarded year 2020 (not 2025-07-31)
+            nga_oq = client.trace_provenance("oraquick_hiv_st", "M3", "NGA")
+            self.assertEqual((nga_oq["milestone"]["date"], nga_oq["milestone"]["regulatory_pathway"]), ("2023-09-06", "who_crp"))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in nga_oq["caveats"]))
+            rwa_oq = client.trace_provenance("oraquick_hiv_st", "M3", "RWA")
+            self.assertEqual((rwa_oq["milestone"]["date"], rwa_oq["milestone"]["date_precision"], rwa_oq["milestone"]["regulatory_pathway"]), ("2020", "year", "who_crp"))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in rwa_oq["caveats"]))
+
+            # Xpert MTB/RIF Ultra M6 clean national programme lags in ZAF (2017) & BRA (2019)
+            self.assertEqual(client.trace_provenance("xpert_mtb_ultra", "M6", "ZAF")["milestone"]["date"], "2017")
+            self.assertEqual(client.trace_provenance("xpert_mtb_ultra", "M6", "BRA")["milestone"]["date"], "2019")
+            dx_tot = client.query_lags(modality="diagnostic", segment="Total", include_rows=False)["summary"]
+            self.assertGreaterEqual(dx_tot["clean_pairs"], 2)
+
+            # DEC-2026-12-28-04: biologic Total headline excludes policy_adoption (reported separately)
+            bio_findings = {r["group"]: r for r in client.list_findings(modality="biologic", figure="total_M1_to_M6")["findings"]}
+            self.assertEqual(bio_findings["all biologics (33 countries)"]["pairs"], 0)
+            self.assertEqual(bio_findings["m6_scope: policy_adoption"]["pairs"], 3)
+            self.assertEqual(bio_findings["m6_scope: policy_adoption"]["median_low_months"], 166.0)
+            bio_bn = client.get_bottleneck_breakdown(modality="biologic", group_by="segment")
+            bio_tot_seg = next(b for b in bio_bn["breakdown"] if b["group"] == "Total")
+            self.assertEqual(bio_tot_seg["clean_pairs"], 0)
+            self.assertTrue(any("DEC-2026-12-28-04" in w for w in bio_bn["warnings"]), bio_bn["warnings"])
+
+        # 2. Standalone PyPI cache resolution & packaging/registry parity
+        self.assertEqual(resolve_db_path(), DIST / "atlas.sqlite")
+        pyproj = (REPO / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('version = "1.2.2"', pyproj)
+        self.assertIn("10.5281/zenodo.25713537", pyproj)
+        mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
+        self.assertEqual(mcp_reg["version"], "1.2.2")
+        self.assertEqual(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["doi"], "10.5281/zenodo.25713537")
+        self.assertIn("mcp-name: io.github.Akinloluwinc/access-lag-atlas", (REPO / "README.md").read_text(encoding="utf-8"))
+        self.assertTrue((REPO / ".github" / "workflows" / "publish-pypi.yml").is_file())
+        self.assertTrue((REPO / "docs" / "PYPI_AND_MCP_REGISTRY.md").is_file())
 
 
 if __name__ == "__main__":
