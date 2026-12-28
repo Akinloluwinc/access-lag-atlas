@@ -1,7 +1,7 @@
 {
-  "dataset_version": "1.2.0",
-  "engine_version": "1.2.0",
-  "built_at_utc": "2026-12-28T09:12:14Z",
+  "dataset_version": "1.2.1",
+  "engine_version": "1.2.1",
+  "built_at_utc": "2026-12-28T10:04:07Z",
   "license": "CC-BY-4.0",
   "duckdb_and_parquet_compiled": true,
   "table_row_counts": {
@@ -22,19 +22,19 @@
   "artifacts": {
     "atlas.duckdb": {
       "bytes": 3682304,
-      "sha256": "a95e0bfd2974a9ee144bef58b3523f638e5bc7b533e76320e1080c4449981024"
+      "sha256": "eee4578825e2b3dbc5cc0c1584650e540cacf51cdee57bb265f2793f43659505"
     },
     "atlas.sqlite": {
       "bytes": 5058560,
-      "sha256": "a041fd8cd2d4bb655f41343be916e037b93fe62356cb82c9684c011d60a918ac"
+      "sha256": "781bf1b96b5e334f5e569450183200a863ddadef0c44126e047687c30f86af9f"
     },
     "atlas_bundle.json": {
       "bytes": 7905422,
-      "sha256": "a912175138016827aca55613d46c984d57db7c7c3d13559649535bff6fa4576c"
+      "sha256": "afc4863822d3c6b4059034e044502692e4c151d1d1e75004a6aaee66cc017efa"
     },
     "croissant.json": {
       "bytes": 73842,
-      "sha256": "74bd3351a61a688a30b57a4ce5d0416f5aafc1364027e54f9e677550ca301ac5"
+      "sha256": "eee218d090fc4f871b67627e484be048bca1e504b75b91fd97627077146d729c"
     },
     "csv/caveats.csv": {
       "bytes": 133079,
@@ -86,11 +86,11 @@
     },
     "datapackage.json": {
       "bytes": 22287,
-      "sha256": "b6b59bf647ab89ded16023ca7ac0f9638a54ec242b2b6c6722714ab32aa12330"
+      "sha256": "56842b46643399d09798ffb07b73e5140eca7a27cf870c72b788285273f4635f"
     },
     "index.html": {
       "bytes": 6804,
-      "sha256": "32999cd1ef72992824506064d16f5e186fec18d52abceb2077b86e83df9dedb4"
+      "sha256": "fca742b2c4d6fa00d9f3e4f3febd02e1a69738243c61d3f9cb71985c60e6d446"
     },
     "js/app.js": {
       "bytes": 88869,
@@ -158,15 +158,15 @@
     },
     "llms-full.txt": {
       "bytes": 39349,
-      "sha256": "a136247bf77bceee008560889014479e2b7042ea3128647587d51f9b6acae308"
+      "sha256": "ea74072525d56f0c1fbfea500c0714bc029c90bd9cbec94bbcf20d067f6eb646"
     },
     "llms.txt": {
       "bytes": 5836,
-      "sha256": "62b2517c1a67b7e755b16140d50139b9ef4c842960fa6aaacad2bf3cb407bde7"
+      "sha256": "a8b300690e969448127f57580da2ca9f9d4dd9eed76cae4c739b34ee79ae9dad"
     },
     "openapi.json": {
       "bytes": 27209,
-      "sha256": "a88772959fa68af5adfeac69cd464dd871a9ef6594b078ddd28e4f9a892be914"
+      "sha256": "09c269dc3bf1cbec9ff8c779c743328f3b223f78ba1062b4033b935b34133205"
     },
     "parquet/caveats.parquet": {
       "bytes": 7213,

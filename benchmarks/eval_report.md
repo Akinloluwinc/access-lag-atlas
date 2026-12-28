@@ -1,9 +1,9 @@
-# Access Lag Atlas — 20-Question AI Agent Evaluation Report (`1.2.0`)
+# Access Lag Atlas — 20-Question AI Agent Evaluation Report (`1.2.1`)
 
 - **Score:** **20/20 (100.0%)**
 - **Zero misquoted bounded/excluded lags:** PASS
 - **100% SHA-256 byte-provenance traceability:** PASS
-- **Evaluated UTC:** `2026-12-28T09:12:16Z`
+- **Evaluated UTC:** `2026-12-28T10:04:10Z`
 
 | ID | Category | Status | Question | Verified Outcome |
 | :--- | :--- | :---: | :--- | :--- |
@@ -26,4 +26,4 @@
 | Q17 | `cross_modality` | PASS | Query Malaria Total lags across both vaccines and medicines while flagging mixed m6_scope. | Malaria cross-modality Total query covers ['medicine', 'vaccine'] with mixed-m6_scope warning |
 | Q18 | `cohort_analysis` | PASS | Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold. | 2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=60.1..72.1 mo (2019 clean n=5, small_n_warning=False) |
 | Q19 | `security_sql` | PASS | Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked. | read-only SQL OK (v_clean_lags Total n=153); 4 write/admin SQL attacks blocked |
-| Q20 | `governance_citation` | PASS | Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation. | ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.0 |
+| Q20 | `governance_citation` | PASS | Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation. | ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.1 |

@@ -1,7 +1,7 @@
-# Access Lag Atlas (`v1.2.0`) — 8-Persona Red-Team Domain Audit Report
+# Access Lag Atlas (`v1.2.1`) — 8-Persona Red-Team Domain Audit Report
 
 - **Overall Verdict:** **8/8 Domain Reviewer Personas PASSED**
-- **Audited UTC:** `2026-12-28T09:12:17Z`
+- **Audited UTC:** `2026-12-28T10:04:22Z`
 - **Protocol:** [`audit/red_team_protocol.md`](red_team_protocol.md)
 
 | ID | Domain Reviewer Persona | Status | Verified Audit Finding |

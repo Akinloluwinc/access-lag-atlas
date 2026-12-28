@@ -1,4 +1,4 @@
-# Access Lag Atlas — Complete Machine Reference (1.2.0)
+# Access Lag Atlas — Complete Machine Reference (1.2.1)
 
 Canonical URL: https://accesslagatlas.org
 Repository: https://github.com/Akinloluwinc/access-lag-atlas

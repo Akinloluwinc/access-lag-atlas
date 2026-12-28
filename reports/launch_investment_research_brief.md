@@ -1,8 +1,8 @@
-# Access Lag Atlas (`v1.2.0`): Launch Investment & Research Brief
+# Access Lag Atlas (`v1.2.1`): Launch Investment & Research Brief
 
 ## Measuring Where Time Disappears Between Global Approval and Patient Access Across Africa, Asia & Latin America
 
-**Release:** `v1.2.0` · **Generated:** `2026-12-28` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
+**Release:** `v1.2.1` · **Generated:** `2026-12-28` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
 **Canonical Portal:** https://accesslagatlas.org · **Repository:** https://github.com/Akinloluwinc/access-lag-atlas  
 **Reproducibility:** *The tables and headline lag figures in this brief are computed from `dist/atlas.sqlite` by `python3 -m atlas brief`. Interpretation and recommendations are written by hand.*
 
@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-Global health capital allocation often optimizes for regulatory approval (`M1`) while treating downstream country access (`M6`) as an unmeasured black box. **Access Lag Atlas `v1.2.0`** closes that gap with a byte-provenance-verified database spanning **30 essential health products** (12 vaccines, 10 HIV/TB/malaria medicines, 4 in vitro diagnostics, 4 WHO-prequalified biologics) across **33 countries** in Africa, Asia, and Latin America (**990 product-country pairs**), built from **4020 milestones** (1181 `found`, **100.0% backed by SHA-256 archived raw bytes** across 225 primary sources) and **1252 annual unit price observations**.
+Global health capital allocation often optimizes for regulatory approval (`M1`) while treating downstream country access (`M6`) as an unmeasured black box. **Access Lag Atlas `v1.2.1`** closes that gap with a byte-provenance-verified database spanning **30 essential health products** (12 vaccines, 10 HIV/TB/malaria medicines, 4 in vitro diagnostics, 4 WHO-prequalified biologics) across **33 countries** in Africa, Asia, and Latin America (**990 product-country pairs**), built from **4020 milestones** (1181 `found`, **100.0% backed by SHA-256 archived raw bytes** across 225 primary sources) and **1252 annual unit price observations**.
 
 Five core findings stand out for global health investors, multilateral procurers, manufacturers, and researchers:
 
@@ -20,7 +20,7 @@ Five core findings stand out for global health investors, multilateral procurers
 4. **National registration forensics expose major data traps.** Across `232` found `M3` registrations across all 4 modalities, `national_standard` medicine registrations show a clean `PQ → M3` median of `3.6..6.4 mo` (`n=59`), whereas all `35` `who_crp` registrations carry mandatory `upper_bound` caveats (`≤ 43.0 mo`) because an earlier non-CRP national filing cannot be excluded. Renewal-cycle registers (e.g., NAFDAC Greenbook, Ghana 3-year cycles, Botswana BOMRA renewals) must never be read as initial approval dates.
 5. **Generic entry and market shaping drive 50%–99% nominal price collapses.** Global Fund nominal USD median prices fell sharply for Dolutegravir 50 mg and Bedaquiline while UNICEF Gavi awarded vaccine prices show competitive entry across PCV (`Pneumosil` vs `Prevenar 13`), rotavirus (`Rotavac` vs `Rotarix`), malaria (`R21` vs `Mosquirix`), typhoid (`Typbar-TCV`), and Global Fund diagnostic procurement (`Xpert` cartridges & `OraQuick HIV Self-Test`).
 
-| Corpus Dimension | Verified v1.2.0 Metric | Epistemic Safeguard |
+| Corpus Dimension | Verified v1.2.1 Metric | Epistemic Safeguard |
 | :--- | :--- | :--- |
 | Tracked Products × Countries | **30 × 33 = 990 pairs** | Locked in `registry/products.json` & `registry/countries.json` (`DEC-2026-12-22-04`, `06`, `07`) |
 | Milestones (`found` / total) | **1181 / 4020** (`100.0%` archived bytes) | Every `found` milestone verified against `sources/manifest.csv` SHA-256 |
@@ -267,7 +267,7 @@ Synthesizing the empirical lags, bottlenecks, price curves, and country transiti
 
 ## 8. Epistemic Governance, Byte-Provenance Exemplars & Verification Audit
 
-Access Lag Atlas `v1.2.0` is built to be **maintained autonomously by AI agents under a human-ratified constitution** (`METHODOLOGY.md`, `DECISIONS.jsonl`, `AGENTS.md`). Every update passes `python3 -m atlas check` (0 errors), a 5-gate Adversarial Verifier (`quote_fidelity`, `renewal_trap`, `ceremony_rollout_trap`, `bound_honesty`, `median_regression`), a 20-question AI Agent Epistemic Evaluation Benchmark (`20/20 PASS`, 0 misquoted bounded lags, 100% SHA-256 provenance), two isolated autonomous fire drills (`2/2 PASS`), and an 8-persona Red-Team Domain Audit.
+Access Lag Atlas `v1.2.1` is built to be **maintained autonomously by AI agents under a human-ratified constitution** (`METHODOLOGY.md`, `DECISIONS.jsonl`, `AGENTS.md`). Every update passes `python3 -m atlas check` (0 errors), a 5-gate Adversarial Verifier (`quote_fidelity`, `renewal_trap`, `ceremony_rollout_trap`, `bound_honesty`, `median_regression`), a 20-question AI Agent Epistemic Evaluation Benchmark (`20/20 PASS`, 0 misquoted bounded lags, 100% SHA-256 provenance), two isolated autonomous fire drills (`2/2 PASS`), and an 8-persona Red-Team Domain Audit.
 
 ### 8.1 Sample Byte-Provenance Audit Trail
 
@@ -278,17 +278,17 @@ Access Lag Atlas `v1.2.0` is built to be **maintained autonomously by AI agents 
 | `r21` / `GLOBAL` / `M1` | `2023-12-26` (`day`) | `upper_bound` | `0bbc04256d77a633…` | “CDSCO list of manufacturing licences of vaccines in Form 28D/28DA, 2023, S.No. 45: M/s. Serum Institute of India Lt…” |
 | `bdq` / `KEN` / `M6` | `2015` (`year`) | `national_programme` / `clean` | `edd2e53898d078e1…` | “mdrxdr_bdq_used by year: 2013:no 2014:no 2015:yes(1 started) 2017:yes(10 started) 2018:yes(46 started) 2019:yes(145…” |
 
-### 8.2 How to Cite Access Lag Atlas `v1.2.0`
+### 8.2 How to Cite Access Lag Atlas `v1.2.1`
 
-- **Lancet / Nature:** Access Lag Atlas, version 1.2.0 (2026; https://accesslagatlas.org; accessed 2026-12-28).
-- **APA:** Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.2.0) [Data set]. https://accesslagatlas.org (Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0).
-- **Investment Memo Footnote:** Source: Access Lag Atlas 1.2.0 (CC-BY-4.0, https://github.com/Akinloluwinc/access-lag-atlas) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
+- **Lancet / Nature:** Access Lag Atlas, version 1.2.1 (2026; https://accesslagatlas.org; accessed 2026-12-28).
+- **APA:** Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.2.1) [Data set]. https://accesslagatlas.org (Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0).
+- **Investment Memo Footnote:** Source: Access Lag Atlas 1.2.1 (CC-BY-4.0, https://github.com/Akinloluwinc/access-lag-atlas) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
 
 ```bibtex
-@dataset{access_lag_atlas_1_2_0,
+@dataset{access_lag_atlas_1_2_1,
   title     = {Access Lag Atlas},
   author    = {Access Lag Atlas Contributors},
-  version   = {1.2.0},
+  version   = {1.2.1},
   year      = {2026},
   url       = {https://accesslagatlas.org},
   note      = {Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0}

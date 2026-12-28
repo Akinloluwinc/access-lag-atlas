@@ -28,10 +28,10 @@
   "description": "AI-native, byte-provenance-verified database of regulatory, financing, procurement, and country-rollout access lags (M1-M6) and unit price trajectories for 30 essential health products (vaccines, medicines, diagnostics, biologics) across 33 countries in Africa, Asia, and Latin America.",
   "url": "https://accesslagatlas.org",
   "sameAs": "https://github.com/Akinloluwinc/access-lag-atlas",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "datePublished": "2026-12-28",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "citeAs": "Access Lag Atlas (1.2.0, 2026-12-28). https://github.com/Akinloluwinc/access-lag-atlas",
+  "citeAs": "Access Lag Atlas (1.2.1, 2026-12-28). https://github.com/Akinloluwinc/access-lag-atlas",
   "isLiveDataset": true,
   "distribution": [
     {
