@@ -32,7 +32,7 @@ from atlas.mcp_server import AtlasMCPServer, create_http_server
 from atlas.query import AtlasClient
 from atlas.registry import load_countries, load_countries_doc, load_products, load_products_doc
 from atlas.schema import load_schema, validate_instance, validate_rows
-from atlas.vaccines import MILESTONE_FIELDS, build_vaccine_milestones, read_csv
+from atlas.vaccines import MILESTONE_FIELDS, build_vaccine_milestones, read_csv, write_csv
 
 
 class TestSchemasAndRegistries(unittest.TestCase):
@@ -1133,6 +1133,25 @@ class TestSubmittedEvidence(unittest.TestCase):
         self.assertEqual({(f["key"][1], f["code"]) for f in report["flags"]},
                          {("mosquirix", "product_not_named"), ("rituximab", "pdf_needs_person"), ("rituximab", "country_not_named")})
         self.assertNotIn("verified with archived bytes", " ".join(report["reasons"]))
+
+    @unittest.skipIf(ARCHIVE_INCLUDED, "the archived files are in this repository")
+    def test_a_new_date_whose_source_is_in_the_archive_goes_to_a_person(self) -> None:
+        """The archive keeps some sources as one file and some, such as a register, as a folder of files."""
+        import contextlib
+        import io
+
+        from atlas.verifier import run_verify
+
+        copies = {s["source_id"]: s["archived_copy"] for s in read_csv(UNIFIED / "sources.csv")}
+        rows = read_csv(UNIFIED / "milestones.csv")
+        found = [r for r in rows if r["status"] == "found"]
+        new = [next(r for r in found if copies[r["source_id"]].endswith("/") == folder) for folder in (True, False)]
+        write_csv(self.tmp / "milestones.csv", list(rows[0]), [r for r in rows if r not in new])
+        shutil.copy(UNIFIED / "findings.csv", self.tmp)
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = run_verify(baseline_dir=self.tmp, changed_files=["data/unified/milestones.csv"])
+        about_the_copy = [f for f in report["flags"] if f["code"].startswith("archive")]
+        self.assertEqual([(f["severity"], f["code"]) for f in about_the_copy], [("review", "archive_not_here")] * 2)
 
     @unittest.skipUnless(ARCHIVE_INCLUDED, "submissions are processed where the archive is kept")
     def test_intake_starts_only_by_hand_and_keeps_the_token_away_from_submitted_files(self) -> None:

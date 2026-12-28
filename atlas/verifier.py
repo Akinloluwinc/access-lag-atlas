@@ -464,7 +464,9 @@ def run_verify(
                             })
                     elif full.is_dir():
                         archived_file = full
-                    elif rel_copy in manifest and not ARCHIVE_INCLUDED:
+                    elif not ARCHIVE_INCLUDED and (
+                        rel_copy in manifest or any(path.startswith(rel_copy.rstrip("/") + "/") for path in manifest)
+                    ):
                         gate_flags.append({
                             "key": list(k),
                             "gate": "quote_fidelity",

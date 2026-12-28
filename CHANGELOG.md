@@ -21,7 +21,7 @@ Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Afric
 ### Evidence form, 28 December 2026
 - **Accepted dates now reach the tables.** A submitted medicine date was lost at the next build, and a first vaccine rollout did not change the status of the country. `atlas build` now makes these tables from the curated files each time. A rollout type or pathway stays as it was submitted (`data/reference/submitted_scopes.csv`).
 - **Only what was compared is called verified.** Every PDF goes to a person, and so does a passage that does not name the product, the country or the date. A passage about another product is refused (`atlas/evidence.py`, `registry/names.json`).
-- **The form works from the public repository.** The check no longer needs labels. A maintainer starts it for one issue at a time, as [`docs/EVIDENCE_INTAKE.md`](docs/EVIDENCE_INTAKE.md) describes.
+- **The form works from the public repository.** The check no longer needs labels. A maintainer starts it for one issue at a time, as [`docs/EVIDENCE_INTAKE.md`](docs/EVIDENCE_INTAKE.md) describes. In the public repository, a new date no longer fails because its source file is kept in the private archive: a person checks it there.
 - **Corrected labels in `lag_prices.csv`.** The `26` rows for injectable artesunate still had the bounds from before `DEC-2026-12-25-01`: `17` said the lag was clean where it is a `lower_bound`, and `9` said `upper_bound` where it is an `unknown_bound`. `atlas check` now compares this table with `lags.csv`. No date or lag changed.
 - **Three notes repaired.** A missing quotation mark had cut or mixed up the notes of Rotarix in Brazil (`M6`), Prevenar 13 in Malawi (`M6`) and lenacapavir in Kenya (`M5`).
 
