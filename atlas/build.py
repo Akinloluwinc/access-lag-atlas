@@ -897,10 +897,12 @@ def waiting_inclusive_findings(lags: list[dict[str, Any]]) -> list[dict[str, str
         clean = [r for r in intro if not r["bound"]]
         bounded = [float(r["lag_low_months"]) for r in intro if r["bound"] == "lower_bound"]
         open_waits = [w for (area, _), w in waits.items() if area != left_out]
-        lo, hi = (
+        medians = [
             survival_median([float(r[end]) for r in clean], open_waits + bounded)
             for end in ("lag_low_months", "lag_high_months")
-        )
+        ]
+        # A wait can end between the two dates of a lag, so the later dates can give the smaller median.
+        lo, hi = medians if None in medians else sorted(medians)
         out.append({
             "figure": "total_M1_to_M6_counting_waiting",
             "group": group,
@@ -909,7 +911,7 @@ def waiting_inclusive_findings(lags: list[dict[str, Any]]) -> list[dict[str, str
             "median_high_months": "" if hi is None else str(hi),
             "bounded_or_excluded": str(len(bounded)),
             "waiting": str(len(open_waits)),
-            "note": "Kaplan-Meier estimate; one wait per country and vaccine type; assumes every country listed intends to introduce the vaccine",
+            "note": "Kaplan-Meier estimate; one wait per country and vaccine type; assumes every country listed intends to introduce the vaccine, except a malaria vaccine in countries that WHO has certified malaria-free",
         })
     return out
 

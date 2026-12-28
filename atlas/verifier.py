@@ -411,6 +411,8 @@ def run_verify(
             settled = ""
             if old and mod == "vaccine" and code == "M6" and old["role"] == "other_brand" and cur["role"] == "first_introduction":
                 settled = "that the country introduced this vaccine type with another brand"
+            elif old and old["role"] == "not_needed":
+                settled = "that the country does not need this vaccine"
             elif old_status == "not_applicable" and not (mod == "vaccine" and code == "M6"):
                 settled = "that this milestone does not apply here"
             if settled:

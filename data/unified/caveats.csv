@@ -464,6 +464,7 @@ bdq,medicine,PAK,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015,
 bdq,medicine,BRA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 bdq,medicine,PER,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
 bdq,medicine,MEX,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
+bdq,medicine,ARG,M6,upper_bound,,"No answer for 2016 to 2017: the last answer of 0 patients is for 2015, so the first patients could have been started as early as 2016."
 dlm,medicine,NGA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 dlm,medicine,MOZ,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 dlm,medicine,KEN,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."

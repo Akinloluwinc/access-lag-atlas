@@ -1410,6 +1410,52 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(client.trace_provenance("dtg50", "M3", "MAR")["milestone"]["status"], "not_found")
             self.assertEqual(client.trace_provenance("dtg50", "M3", "ARG")["milestone"]["status"], "not_found")
 
+    def test_vaccine_roles_are_not_guessed(self) -> None:
+        """DEC-2026-12-28-02: "other brand" needs a source that names it, and a wait needs a need for the vaccine."""
+        roles = {(r["product_id"], r["iso3"]): r for r in read_csv(DATA / "extracted" / "m6_roles.csv")}
+        type_of = {pid: r["vaccine_type"] for (pid, _), r in roles.items()}
+        with_event = {(e["iso3"], type_of[e["product_id"]]) for e in read_csv(DATA / "reference" / "m6_events.csv")}
+        m6 = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
+              if r["modality"] == "vaccine" and r["milestone_code"] == "M6"}
+        total = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "lags.csv") if r["segment"] == "Total"}
+        for (pid, iso3), r in roles.items():
+            named = r["brands_received_2016_2026"] != "none" or (iso3, r["vaccine_type"]) in with_event
+            if r["role"] == "other_brand":
+                self.assertTrue(named, (pid, iso3))
+            elif r["role"] == "brand_unknown":
+                self.assertFalse(named, (pid, iso3))
+                self.assertEqual((m6[(pid, iso3)]["status"], total[(pid, iso3)]["status"]), ("not_found", "missing_M6"), (pid, iso3))
+        # Articles name these brands in these countries (PMC6783135, PMC12390058), so "other brand" was wrong.
+        self.assertEqual([roles[k]["role"] for k in (("rotarix", "MEX"), ("prevenar13", "MAR"))], ["brand_unknown"] * 2)
+
+    def test_countries_without_malaria_do_not_wait_for_a_malaria_vaccine(self) -> None:
+        listed = read_csv(DATA / "reference" / "vaccine_not_needed.csv")
+        self.assertEqual({r["iso3"] for r in listed}, {"ARG", "EGY", "MAR"})
+        sources = {r["source_id"]: r["archived_copy"] for r in read_csv(DATA / "sources.csv")}
+        saved = {r["path"] for r in read_csv(REPO / "sources" / "manifest.csv")}
+        names = {c["iso3"]: c["name"] for c in load_countries()}
+        total = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "lags.csv") if r["segment"] == "Total"}
+        for r in listed:
+            self.assertIn(sources[r["source_id"]], saved)
+            year = re.search(r"\d{4}", r["reason"]).group()
+            self.assertTrue(names[r["iso3"]] in r["evidence"] and year in r["evidence"], r["iso3"])
+            for pid in ("mosquirix", "r21"):
+                self.assertEqual((total[(pid, r["iso3"])]["role"], total[(pid, r["iso3"])]["status"]), ("not_needed", "missing_M6"))
+        waiting = {(r["iso3"], r["product_id"]) for r in total.values() if r["modality"] == "vaccine" and r["status"] == "open"}
+        self.assertFalse({iso3 for iso3, pid in waiting if pid in ("mosquirix", "r21")} & {"ARG", "EGY", "MAR"})
+        for f in read_csv(UNIFIED / "findings.csv"):  # the earlier end of an estimate comes first
+            if f["median_low_months"] and f["median_high_months"]:
+                self.assertLessEqual(float(f["median_low_months"]), float(f["median_high_months"]), f["group"])
+
+    def test_no_patient_started_is_not_a_first_use(self) -> None:
+        rows = {(r["product_id"], r["iso3"]): r for r in read_csv(MED / "milestones.csv")
+                if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
+        for key, r in rows.items():
+            self.assertNotIn(f"{r['date']}:yes(0 started)", r["evidence"], key)
+        self.assertEqual(rows[("bdq", "ARG")]["date"], "2018")
+        self.assertIn(("bdq", "ARG", "M6", "upper_bound"),
+                      {(c["product_id"], c["iso3"], c["milestone_code"], c["caveat"]) for c in read_csv(UNIFIED / "caveats.csv")})
+
 
 if __name__ == "__main__":
     unittest.main()

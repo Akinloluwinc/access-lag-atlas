@@ -79,7 +79,9 @@ $$\text{lag\_low\_months} = \text{round}\left(\frac{(b_0 - a_1).\text{days}}{30.
 - If `lag_high_months < 0`: flag `negative`.
 - Else if `lag_low_months < 0`: flag `order_uncertain`.
 - For vaccine pairs with role `not_introduced` where $B = \text{M6}$ and $A$ is `found`: status is `open`, with `lag_low_months` measured from $a_1$ to 31 December of the latest WHO introduction reporting year (`lag_high_months` empty).
-- For vaccine pairs with role `other_brand`: status is `excluded_other_brand`.
+- For vaccine pairs with role `other_brand` (the country uses another brand, which a curated event or a UNICEF Gavi shipment report names): status is `excluded_other_brand`.
+- For vaccine pairs with role `brand_unknown` (the country introduced the vaccine type, but the Atlas has no record of any brand there): M6 is `not_found`, and lags to M6 are missing. A brand that is missing from the shipment reports proves nothing about a country that buys its vaccines without Gavi (`DEC-2026-12-28-02`).
+- For vaccine pairs with role `not_needed` (listed in `data/reference/vaccine_not_needed.csv`, for example a malaria vaccine in a country that WHO has certified malaria-free): M6 is `not_applicable`, and the country does not count as waiting (`DEC-2026-12-28-02`).
 
 ### 4.2 Segments Computed
 

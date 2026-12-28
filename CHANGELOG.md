@@ -26,13 +26,18 @@ Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Afric
 - **Three notes repaired.** A missing quotation mark had cut or mixed up the notes of Rotarix in Brazil (`M6`), Prevenar 13 in Malawi (`M6`) and lenacapavir in Kenya (`M5`).
 
 ### Five more countries, 28 December 2026 (`DEC-2026-12-28-01`)
-- **Added Colombia (`COL`), Mexico (`MEX`), Argentina (`ARG`), Egypt (`EGY`) and Morocco (`MAR`).** The Atlas now covers `33` countries and `990` product-country pairs, with `4,020` milestones (`1,181` found) and `9,306` lag rows (`2,715` computed). The new countries bring `600` milestone rows, of which `61` are found. No earlier date changed.
+- **Added Colombia (`COL`), Mexico (`MEX`), Argentina (`ARG`), Egypt (`EGY`) and Morocco (`MAR`).** The Atlas now covers `33` countries and `990` product-country pairs, with `4,020` milestones (`1,181` found) and `9,306` lag rows (`2,793` computed). The new countries bring `600` milestone rows, of which `61` are found. No earlier date changed.
 - **Mexico's registration dates** come from the yearly COFEPRIS lists of newly issued registrations, 2001 to 2026 (`scripts/registers_wave3a.py`). No registration dates could be read for the other four countries: their registers are blocked, need a CAPTCHA, or print no registration date.
-- **Headline figures move because more countries are counted:**
-  - Vaccines, completed first introductions: `91.2..96.7` → `91.7..96.7` months (`n=74` → `75`). Combinations still waiting: `67` → `82`. The estimate that counts them: `150.8..156.0` → `174.8` months, and without meningococcal A `138.0..148.1` → `148.8..150.8`.
-  - Medicines, national programmes: `24.2..36.1` → `24.4..36.1` months (`n=46` → `51`).
+- **Headline figures move because more countries are counted, and through the corrections below:**
+  - Vaccines, completed first introductions: `91.2..96.7` → `91.7..96.7` months (`n=74` → `75`). Combinations still waiting: `67` → `79`. The estimate that counts them: `150.8..156.0` → `162.8..174.8` months, and without meningococcal A `138.0..148.1` → `148.1..150.8`.
+  - Medicines, national programmes: `24.2..36.1` → `24.9..36.1` months (`n=46` → `50`).
   - Biologics, approval to registration: `115.3` → `98.2` months (`n=21` → `22`, in `7` countries).
   - GeneXpert: `27` → `31` lags, all still bounded, so there is still no median.
+
+### Rules corrected, 28 December 2026 (`DEC-2026-12-28-02`)
+- **"Other brand" now needs a source.** `68` vaccine pairs in `12` countries said that the country uses another brand, although the Atlas has no record of one. The rule read it from the shipment reports, which cover only supplies through Gavi. These pairs now have the role `brand_unknown` ("brand not known"), and M6 is `not_found`. `35` of them are in the first `28` countries. The lags that do not need M6 are now computed for these pairs (`78` more rows).
+- **Malaria-free countries no longer count as waiting for a malaria vaccine.** WHO has certified Morocco (2010), Argentina (2019) and Egypt (2024). They have the role `not_needed`, and [`data/reference/vaccine_not_needed.csv`](data/reference/vaccine_not_needed.csv) holds the reason and the source.
+- **Bedaquiline in Argentina: first use `2018`, not `2014`.** The programme answered "yes" for 2014 and 2015, but with 0 patients started. The year is a latest-possible date, because there is no answer for 2016 and 2017.
 
 ### Cross-Continental Expansion (Asia & Latin America)
 - Added 8 global anchor countries across 4 WHO regions: **India (`IND`)**, **Indonesia (`IDN`)**, **Philippines (`PHL`)**, **Bangladesh (`BGD`)**, **Pakistan (`PAK`)**, **Viet Nam (`VNM`)**, **Brazil (`BRA`)**, and **Peru (`PER`)** (`20` AFRO, `3` SEARO, `2` WPRO, `1` EMRO, `2` PAHO).

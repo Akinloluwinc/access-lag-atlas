@@ -1,7 +1,7 @@
 {
   "benchmark": "access-lag-atlas-agent-eval-20q",
   "dataset_version": "1.2.0",
-  "evaluated_at_utc": "2026-12-28T07:54:12Z",
+  "evaluated_at_utc": "2026-12-28T08:22:40Z",
   "passed": 20,
   "total": 20,
   "pass_rate": 1.0,
@@ -20,14 +20,14 @@
       "category": "headline_median",
       "question": "What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries?",
       "passed": true,
-      "detail": "clean n=51, med=24.4..36.1 mo, 48 upper_bound excluded"
+      "detail": "clean n=50, med=24.9..36.1 mo, 49 upper_bound excluded"
     },
     {
       "id": "Q03",
       "category": "bound_trap",
       "question": "Does R21/Matrix-M have a clean unbounded Total lag median, or are all pairs lower-bounded/open?",
       "passed": true,
-      "detail": "r21 clean=0 (no fake median), 10 lower_bound, 21 open, anti-hallucination warning emitted"
+      "detail": "r21 clean=0 (no fake median), 10 lower_bound, 18 open, anti-hallucination warning emitted"
     },
     {
       "id": "Q04",
@@ -132,14 +132,14 @@
       "category": "cohort_analysis",
       "question": "Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold.",
       "passed": true,
-      "detail": "2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=42.1..54.1 mo (2019 clean n=5, small_n_warning=False)"
+      "detail": "2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=60.1..72.1 mo (2019 clean n=5, small_n_warning=False)"
     },
     {
       "id": "Q19",
       "category": "security_sql",
       "question": "Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked.",
       "passed": true,
-      "detail": "read-only SQL OK (v_clean_lags Total n=154); 4 write/admin SQL attacks blocked"
+      "detail": "read-only SQL OK (v_clean_lags Total n=153); 4 write/admin SQL attacks blocked"
     },
     {
       "id": "Q20",

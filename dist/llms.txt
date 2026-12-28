@@ -5,11 +5,11 @@
 - Canonical URL: https://accesslagatlas.org
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 4020 milestones (1181 found, 100% backed by archived SHA-256 bytes), 223 primary sources, 9306 lag rows (2715 computed).
+- Corpus Coverage: 4020 milestones (1181 found, 100% backed by archived SHA-256 bytes), 225 primary sources, 9306 lag rows (2793 computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n=75 clean; 7 lower-bounded excluded): 91.7..96.7 months (range -1.7..238.3 mo). Completed introductions only.
-  - Vaccines counting the 82 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 174.8..174.8 months; 148.8..150.8 without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, 33 countries, n=51 clean; 48 upper-bounded excluded): 24.4..36.1 months (range 5.0..96.1 mo).
+  - Vaccines counting the 79 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 162.8..174.8 months; 148.1..150.8 without meningococcal A. Quote this beside the clean median.
+  - Medicines Total M1->M6 (national programmes only, 33 countries, n=50 clean; 49 upper-bounded excluded): 24.9..36.1 months (range 5.0..96.1 mo).
   - Diagnostics Total M1->M6 (WHO TB GeneXpert rollout): no clean median; all 31 Xpert MTB/RIF lags are bounded. Do not quote a diagnostics median or compare it with other modalities.
   - Biologics Approval->Registration M1->M3 (n=22 clean, in 7 countries only; 14 upper-bounded excluded): 98.2..98.2 months (range -0.5..255.2 mo).
 

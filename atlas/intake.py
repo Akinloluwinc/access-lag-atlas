@@ -274,7 +274,7 @@ def _vaccine_event(given: str, role: str, held: str, vaccine: str, country: str)
         return "", f"Unknown vaccine event {given!r}; must be one of {', '.join(VACCINE_EVENTS)}."
     if held:  # the pair already has a date: keep its event unless the submission says otherwise
         return given or held, ""
-    if role == "not_introduced":
+    if role in ("not_introduced", "not_needed"):
         if given in ("switch", "addition"):
             return "", (f"{country} uses no vaccine of this type yet, according to WHO, so {vaccine} cannot be a {given} there. "
                         "Choose first_introduction, or submit the other brand first.")
@@ -390,7 +390,7 @@ def _process(
         who_first = role["who_first_year"]
         who_through = next((r["data_through"] for r in read_csv(data / "extracted" / "who_intro_pilot.csv") if r["iso3"] == iso), "")
         vaccine_event, event_problem = _vaccine_event(choice("vaccine_event"), role["role"], cell.get("role", "") if is_conflict else "", name, place)
-        if vaccine_event and role["role"] not in ("not_introduced", vaccine_event):
+        if vaccine_event and role["role"] not in ("not_introduced", "brand_unknown", vaccine_event):
             needs_person.append(f"{place} is recorded as {role['role']} for {name}; this would make it {vaccine_event}.")
     elif cell.get("status") == "not_applicable":
         needs_person.append(f"The Atlas marks {code} as not applicable here: {cell['notes'] or cell['evidence']}")

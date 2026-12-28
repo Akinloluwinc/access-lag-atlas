@@ -736,7 +736,9 @@ def main() -> int:
                           if r["product_id"] == pid and r["iso3"] == iso)
             answers = " ".join(f"{y}:{'yes' if u == '1' else 'no' if u == '0' else 'unknown' if u == '3' else '-'}"
                                f"{'(' + t + ' started)' if t else ''}" for y, u, t in mine)
-            yes = [y for y, u, t in mine if u == "1" or (t.isdigit() and int(t) > 0)]
+            # "Yes" with 0 patients (Argentina, bedaquiline, 2014 and 2015) means that nobody had been started yet.
+            yes = [y for y, u, t in mine if (t.isdigit() and int(t) > 0) or (u == "1" and t != "0")]
+            none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, t in mine if u == "0" or t == "0"}
             asked = [y for y, u, t in mine if u in ("0", "1")]
             source = "med_who_tb_" + tag
             if not mine:
@@ -752,14 +754,14 @@ def main() -> int:
                           f"the last year with an answer. Any later start is not in the file.")
                 continue
             first = yes[0]
-            before = [y for y in asked if y < first and (y, "0") in {(a, u) for a, u, _ in mine}]
+            before = [y for y in none_yet if y < first]
             put(pid, iso, "M6", str(first), "year", "found", source, f"{var}_used by year: {answers}", "medium",
                 f"First year in which the national TB programme told WHO that patients had been started on {label}.")
             if not before:
                 bound(pid, iso, "M6", f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier.")
             elif before[-1] < first - 1:
                 gap = f"{before[-1] + 1}" if before[-1] + 2 == first else f"{before[-1] + 1} to {first - 1}"
-                bound(pid, iso, "M6", f"No answer for {gap}: the last 'no' is for {before[-1]}, so the first patients could have "
+                bound(pid, iso, "M6", f"No answer for {gap}: the last {none_yet[before[-1]]} is for {before[-1]}, so the first patients could have "
                                       f"been started as early as {before[-1] + 1}.")
 
     extra_path = MED / "reference" / "extra_milestones.csv"

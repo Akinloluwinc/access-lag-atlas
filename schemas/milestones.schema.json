@@ -34,7 +34,7 @@
     "confidence": { "type": "string", "enum": ["high", "medium", "low", ""] },
     "role": {
       "type": "string",
-      "enum": ["first_introduction", "switch", "addition", "other_brand", "not_introduced", "medicine_country", "diagnostic_country", "biologic_country", ""]
+      "enum": ["first_introduction", "switch", "addition", "other_brand", "brand_unknown", "not_introduced", "not_needed", "medicine_country", "diagnostic_country", "biologic_country", ""]
     },
     "m6_scope": {
       "type": "string",
