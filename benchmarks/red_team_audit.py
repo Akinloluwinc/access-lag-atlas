@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""8-Persona Epistemic Red-Team Domain Audit Suite for Access Lag Atlas v1.2.2.
+"""8-Persona Epistemic Red-Team Domain Audit Suite for Access Lag Atlas v1.3.0.
 
 Programmatically executes all 8 external domain reviewer red-team lenses defined in
-`audit/red_team_protocol.md` against the compiled v1.2.2 corpus (`dist/atlas.sqlite`,
+`audit/red_team_protocol.md` against the compiled v1.3.0 corpus (`dist/atlas.sqlite`,
 `sources/manifest.csv`, `dist/release_manifest.json`, MCP server, and Web Atlas).
 
 Run via: python3 benchmarks/red_team_audit.py
@@ -193,7 +193,7 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
     )["results"][0]["n"]
     vax_clean = client.query_lags(modality="vaccine", segment="Total", role="first_introduction", include_rows=False)["summary"]
     med_clean = client.query_lags(modality="medicine", segment="Total", include_rows=False)["summary"]
-    dx_clean = client.query_lags(modality="diagnostic", segment="Total", include_rows=False)["summary"]
+    dx_clean = client.query_lags(modality="diagnostic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
     bio_clean = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
     findings_vax = client.run_sql(
         "SELECT pairs, median_low_months, median_high_months FROM findings WHERE modality='vaccine' AND figure='total_M1_to_M6' AND \"group\"='all first introductions'"

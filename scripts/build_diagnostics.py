@@ -274,23 +274,31 @@ def extract_gf_diagnostics(ctrys: list[dict[str, str]]) -> tuple[dict, list[dict
 
 
 def extract_who_tb_xpert_m6(isos: set[str]) -> dict[str, tuple[str, str]]:
-    """Extract first year with lab_xpert > 0 from archived WHO Global TB Laboratories CSV."""
+    """Extract first year with operational GeneXpert sites > 0 from archived WHO Global TB Laboratories CSV.
+
+    WHO renamed the column from `lab_xpert` (2011–2014) to `xpert` (2015–2019); read both in order.
+    """
     by_iso: dict[str, list[tuple[int, int]]] = collections.defaultdict(list)
     with (DX_RAW / "who_tb_labs.csv").open(encoding="utf-8", errors="replace") as f:
         for r in csv.DictReader(f):
             iso = (r.get("iso3") or "").strip()
             if iso not in isos:
                 continue
-            val = (r.get("lab_xpert") or "").strip()
             yr = (r.get("year") or "").strip()
-            if val.isdigit() and int(val) > 0 and yr.isdigit():
+            if not yr.isdigit():
+                continue
+            lx = (r.get("lab_xpert") or "").strip()
+            xp = (r.get("xpert") or "").strip()
+            val = lx if lx.isdigit() and int(lx) > 0 else (xp if xp.isdigit() and int(xp) > 0 else "")
+            if val:
                 by_iso[iso].append((int(yr), int(val)))
     out: dict[str, tuple[str, str]] = {}
     for iso, pairs in by_iso.items():
         pairs.sort()
         y0, sites0 = pairs[0]
+        col = "lab_xpert" if y0 <= 2014 else "xpert"
         trail = " ".join(f"{y}:{s}" for y, s in pairs[:5])
-        out[iso] = (str(y0), f"WHO TB labs lab_xpert sites by year: {trail}")
+        out[iso] = (str(y0), f"WHO TB labs {col} sites by year: {trail}")
     return out
 
 
@@ -304,11 +312,11 @@ def main() -> int:
     m1_rows = {
         "xpert_mtb_rif": {
             "product_id": "xpert_mtb_rif", "iso3": "", "milestone_code": "M1",
-            "date": "2010-12", "date_precision": "month", "status": "found",
-            "source_id": "dx_pmc3126807_xpert_rif",
-            "evidence": "In December 2010, WHO endorsed the Xpert MTB/RIF- Assay for widespread use.",
+            "date": "2009-04", "date_precision": "month", "status": "found",
+            "source_id": "pmc5875728_xpert_ceivd",
+            "evidence": "In April 2009, Xpert MTB/RIF received Conformité Européene marking as an in vitro diagnostic medical device.",
             "confidence": "high",
-            "notes": "WHO global policy endorsement of Xpert MTB/RIF (December 2010); CE-IVD preceded in 2009 and US FDA De Novo followed in July 2013.",
+            "notes": "First stringent regulatory approval: European CE-IVD marking in April 2009 (preceding WHO endorsement Dec 2010 and US FDA De Novo Jul 2013; DEC-2026-12-28-06).",
         },
         "xpert_mtb_ultra": {
             "product_id": "xpert_mtb_ultra", "iso3": "", "milestone_code": "M1",
@@ -348,12 +356,7 @@ def main() -> int:
             bra_ivd_hits[pid].append(r)
 
     rows: list[dict[str, str]] = []
-    # WHO endorsement is the clock, but the test already had a European CE-IVD mark (DEC-2026-12-25-01).
-    caveats: list[dict[str, str]] = [{
-        "product_id": "xpert_mtb_rif", "iso3": "", "milestone_code": "M1",
-        "caveat": "upper_bound", "segments": "",
-        "reason": "WHO endorsement of December 2010 is used as the start; European CE-IVD marking came earlier (2009) but its exact date is not archived yet.",
-    }]
+    caveats: list[dict[str, str]] = []
     first_lab_year = min(yr for yr, _ in xpert_m6.values())
 
     for p in prods:

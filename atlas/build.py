@@ -1047,20 +1047,21 @@ def compile_findings(lags: list[dict[str, Any]]) -> list[dict[str, str]]:
         ):
             sub = [r for r in mod_lags if r["segment"] == seg]
             note = "Clean unbounded lags only; bounded pairs counted separately"
-            if mod == "biologic" and seg == "Total":
-                # DEC-2026-12-28-04: biologic Total headline counts national_programme only
+            if seg == "Total":
+                # DEC-2026-12-28-04 (biologics) & DEC-2026-12-28-05 (diagnostics): Total headline counts national_programme only
+                adr = "DEC-2026-12-28-04" if mod == "biologic" else "DEC-2026-12-28-05"
                 sub = [r for r in sub if (r["m6_scope"] or "national_programme") == "national_programme"]
-                note = "Clean unbounded national_programme lags only; policy_adoption reported separately (DEC-2026-12-28-04)"
+                note = f"Clean unbounded national_programme lags only; pilots and policy_adoption reported separately ({adr})"
             add_mod(label, f"all {plural} ({len(mod_ctrys)} countries)", sub, note)
-        if mod == "biologic":
-            bio_total = [r for r in mod_lags if r["segment"] == "Total"]
-            for scope in ("national_programme", "policy_adoption", "ministry_pilot"):
-                add_mod(
-                    "total_M1_to_M6",
-                    f"m6_scope: {scope}",
-                    [r for r in bio_total if r["m6_scope"] == scope],
-                    "Grouped by explicit M6 scope (DEC-2026-12-28-04)",
-                )
+        mod_total = [r for r in mod_lags if r["segment"] == "Total"]
+        scope_adr = "DEC-2026-12-28-04" if mod == "biologic" else "DEC-2026-12-28-05"
+        for scope in ("national_programme", "policy_adoption", "ministry_pilot"):
+            add_mod(
+                "total_M1_to_M6",
+                f"m6_scope: {scope}",
+                [r for r in mod_total if r["m6_scope"] == scope],
+                f"Grouped by explicit M6 scope ({scope_adr})",
+            )
         for pid, name in mod_prods.items():
             seg_focus = "approval_to_registration" if mod == "biologic" else "Total"
             fig_focus = "approval_to_registration_M1_to_M3" if mod == "biologic" else "total_M1_to_M6"

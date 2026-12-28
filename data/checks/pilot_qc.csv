@@ -25,11 +25,11 @@ order,review,mosquirix,KEN,M2>M6,"M6 2019-09-13 comes before M2 2022-07-15, by 3
 order,review,mosquirix,MWI,M2>M3,"M3 2018-05-16 comes before M2 2022-07-15, by 50.0 to 50.0 months [first_introduction]"
 order,review,mosquirix,MWI,M2>M5,"M5 2019-04-23 comes before M2 2022-07-15, by 38.7 to 38.7 months [first_introduction] (M5 is only a latest-possible date)"
 order,review,mosquirix,MWI,M2>M6,"M6 2019-04-23 comes before M2 2022-07-15, by 38.7 to 38.7 months [first_introduction]"
-order,review,prevenar13,BRA,M2>M3,"M3 2010-04-19 comes before M2 2010-08-20, by 4.0 to 4.0 months [brand_unknown]"
+order,review,prevenar13,BRA,M2>M3,"M3 2010-04-19 comes before M2 2010-08-20, by 4.0 to 4.0 months [other_brand]"
 order,review,prevenar13,CMR,M3>M6,"M6 2011-07 comes before M3 2012-09-20, by 13.7 to 14.7 months [first_introduction]"
 order,review,prevenar13,IND,M4>M6,"M6 2017 comes before M4 2018, by 0.0 to 24.0 months [first_introduction] (M4 is only a latest-possible date)"
 order,review,prevenar13,IND,M5>M6,"M6 2017 comes before M5 2018-04-30, by 3.9 to 15.9 months [first_introduction]"
-order,review,prevenar13,MEX,M2>M3,"M3 2009 comes before M2 2010-08-20, by 7.6 to 19.6 months [brand_unknown]"
+order,review,prevenar13,MEX,M2>M3,"M3 2009 comes before M2 2010-08-20, by 7.6 to 19.6 months [switch]"
 order,review,prevenar13,ZWE,M3>M6,"M6 2012-07-26 comes before M3 2014-02-28, by 19.1 to 19.1 months [first_introduction]"
 order,review,r21,ARG,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [not_needed] (M1 is only a latest-possible date)"
 order,review,r21,BFA,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 0.2 months [addition] (M1 is only a latest-possible date)"
@@ -69,7 +69,8 @@ order,review,r21,ZWE,M1>M2,"M2 2023-12-19 comes before M1 2023-12-26, by 0.2 to 
 order,review,rotarix,BRA,M2>M3,"M3 2005-07-11 comes before M2 2007-01-29, by 18.6 to 18.6 months [first_introduction]"
 order,review,rotarix,BRA,M2>M6,"M6 2006 comes before M2 2007-01-29, by 1.0 to 12.9 months [first_introduction]"
 order,review,rotarix,CMR,M2>M3,"M3 2005-08-24 comes before M2 2007-01-29, by 17.2 to 17.2 months [first_introduction]"
-order,review,rotarix,MEX,M2>M3,"M3 2004 comes before M2 2007-01-29, by 24.9 to 36.9 months [brand_unknown]"
+order,review,rotarix,MEX,M2>M3,"M3 2004 comes before M2 2007-01-29, by 24.9 to 36.9 months [first_introduction]"
+order,review,rotarix,MEX,M2>M6,"M6 2006 comes before M2 2007-01-29, by 1.0 to 12.9 months [first_introduction]"
 order,review,rotarix,PAK,M4>M6,"M6 2016 comes before M4 2017, by 0.0 to 24.0 months [first_introduction] (M4 is only a latest-possible date)"
 order,review,rotarix,PAK,M5>M6,"M6 2016 comes before M5 2017-05-09, by 4.2 to 16.2 months [first_introduction]"
 order,review,rotarix,RWA,M3>M5,"M5 2017-07-13 comes before M3 2024-05-18, by 82.2 to 82.2 months [switch] (M3 is only a latest-possible date)"
@@ -77,7 +78,7 @@ order,review,rotarix,RWA,M3>M6,"M6 2017 comes before M3 2024-05-18, by 76.6 to 8
 order,review,rotarix,UGA,M4>M5,"M5 2017-12-10 comes before M4 2018, by 0.7 to 12.7 months [first_introduction] (M4 is only a latest-possible date)"
 order,review,rotateq,BRA,M2>M3,"M3 2008-04-28 comes before M2 2008-10-07, by 5.3 to 5.3 months [other_brand]"
 order,review,rotateq,CIV,M5>M6,"M6 2017-03-01 comes before M5 2017-10-03, by 7.1 to 7.1 months [first_introduction]"
-order,review,rotateq,MEX,M2>M3,"M3 2005 comes before M2 2008-10-07, by 33.2 to 45.2 months [brand_unknown]"
+order,review,rotateq,MEX,M2>M3,"M3 2005 comes before M2 2008-10-07, by 33.2 to 45.2 months [switch]"
 order,review,rotateq,ZAF,M2>M3,"M3 2007-10-08 comes before M2 2008-10-07, by 12.0 to 12.0 months [other_brand]"
 order,review,rotavac,IND,M2>M6,"M6 2016-03 comes before M2 2018-01-05, by 21.2 to 22.2 months [first_introduction]"
 order,review,rotavac,IND,M4>M6,"M6 2016-03 comes before M4 2018, by 21.1 to 34.0 months [first_introduction] (M4 is only a latest-possible date)"
@@ -86,9 +87,13 @@ order,review,rotavac,NGA,M3>M5,"M5 2022-08-10 comes before M3 2023-12-23, by 16.
 order,review,rotavac,NGA,M3>M6,"M6 2022-08-22 comes before M3 2023-12-23, by 16.0 to 16.0 months [first_introduction] (M3 is only a latest-possible date)"
 order,review,rotavac,ZWE,M3>M5,"M5 2022-09-30 comes before M3 2023-03-17, by 5.5 to 5.5 months [switch]"
 order,review,rotavac,ZWE,M3>M6,"M6 2022 comes before M3 2023-03-17, by 2.5 to 14.5 months [switch] (M6 is only a latest-possible date)"
-order,review,synflorix,BRA,M2>M3,"M3 2009-06-22 comes before M2 2009-10-30, by 4.3 to 4.3 months [brand_unknown]"
+order,review,synflorix,BRA,M2>M3,"M3 2009-06-22 comes before M2 2009-10-30, by 4.3 to 4.3 months [first_introduction]"
 order,review,typbar_tcv,ZWE,M3>M5,"M5 2019-01-07 comes before M3 2022-01-20, by 36.4 to 36.4 months [first_introduction]"
 order,review,typbar_tcv,ZWE,M3>M6,"M6 2021-05-24 comes before M3 2022-01-20, by 7.9 to 7.9 months [first_introduction]"
+who_intro,review,prevenar13,ARG,M6,M6 2012 is more than a year from WHO's first year 2007
+who_intro,review,rotarix,PER,M6,M6 2009 is more than a year from WHO's first year 2007
+who_intro,review,synflorix,BRA,M6,M6 2010 is more than a year from WHO's first year 2004
+who_intro,review,synflorix,COL,M6,M6 2012 is more than a year from WHO's first year 2007
 who_intro,review,typbar_tcv,PAK,M6,M6 2019-11 is more than a year from WHO's first year 2021
 extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"

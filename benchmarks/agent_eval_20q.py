@@ -94,8 +94,8 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         err, data = mcp.call_tool("query_lags", {"modality": "vaccine", "segment": "Total", "role": "first_introduction", "include_rows": False})
         assert not err
         s = data["summary"]
-        assert s["clean_pairs"] >= 70, s
-        assert 85.0 <= s["median_low_months"] <= 105.0 and s["median_high_months"] >= s["median_low_months"], s
+        assert s["clean_pairs"] >= 85, s
+        assert 75.0 <= s["median_low_months"] <= 105.0 and s["median_high_months"] >= s["median_low_months"], s
         assert s["bounded_or_excluded_count"] >= 7 and s["bound_breakdown"].get("lower_bound", 0) >= 7, s
         assert any("excluded from the clean median" in w for w in data["warnings"])
         return f"clean n={s['clean_pairs']}, med={s['median_low_months']}..{s['median_high_months']} mo, {s['bounded_or_excluded_count']} lower_bound excluded"

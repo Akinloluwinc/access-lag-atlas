@@ -296,7 +296,7 @@ function openAgentModal() {
     null,
     2
   );
-  const duckdbSql = `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months),1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months),1) AS med_hi FROM '${origin}/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role='first_introduction') AND (modality NOT IN ('medicine', 'biologic') OR m6_scope='national_programme') GROUP BY modality;"`;
+  const duckdbSql = `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months),1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months),1) AS med_hi FROM '${origin}/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role='first_introduction') AND (modality NOT IN ('medicine', 'diagnostic', 'biologic') OR m6_scope='national_programme') GROUP BY modality;"`;
   const curlCmd = `curl -s "${origin}/v1/lags?modality=vaccine&segment=Total&role=first_introduction&include_rows=false" | jq .summary`;
   const pyCode = `from atlas import AtlasClient\nwith AtlasClient() as client:\n    print(client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme")["summary"])\n    print(client.trace_provenance("len_inj", "M6", "KEN")["milestone"]["source_sha256"])`;
 
@@ -359,9 +359,9 @@ function closeAgentModal() {
 /* =========================================================================
  * View 1: Overview, KPI Strip, Investor Waterfall & 22×13 Heatmap
  * ========================================================================= */
-// Medicine (DEC-2026-12-25-01) and biologic (DEC-2026-12-28-04) headlines count national programmes only.
+// Medicine (DEC-2026-12-25-01), biologic (DEC-2026-12-28-04), and diagnostic (DEC-2026-12-28-05) headlines count national programmes only.
 function defaultWfScope() {
-  return state.wfModality === "medicine" || state.wfModality === "biologic" ? "national_programme" : "";
+  return state.wfModality === "medicine" || state.wfModality === "diagnostic" || state.wfModality === "biologic" ? "national_programme" : "";
 }
 
 function renderOverview(root) {
@@ -686,7 +686,7 @@ function renderCohorts(root) {
   const totalRows = store.filterLags({ segment: "Total" }).filter((r) => {
     if (state.cohortModality !== "all" && r.modality !== state.cohortModality) return false;
     if (r.modality === "vaccine" && r.role !== "first_introduction") return false;
-    if ((r.modality === "medicine" || r.modality === "biologic") && r.m6_scope !== "national_programme") return false;
+    if ((r.modality === "medicine" || r.modality === "diagnostic" || r.modality === "biologic") && r.m6_scope !== "national_programme") return false;
     return true;
   });
 

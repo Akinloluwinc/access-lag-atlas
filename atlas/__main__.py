@@ -40,7 +40,6 @@ def run_stats() -> int:
         if (r["figure"] == "total_M1_to_M6" and r["group"] in {
             "all first introductions",
             "m6_scope: national_programme",
-            f"all diagnostics ({len(countries)} countries)",
         }) or (r["modality"] == "biologic" and r["figure"] == "approval_to_registration_M1_to_M3" and r["group"] == f"all biologics ({len(countries)} countries)"):
             print(
                 f"  [{r['modality']:10}] {r['figure']} | {r['group']}: "

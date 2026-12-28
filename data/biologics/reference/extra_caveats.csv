@@ -1,0 +1,8 @@
+product_id,iso3,milestone_code,caveat,segments,reason
+trastuzumab,MEX,M6,upper_bound,,"Federal FPGC free breast cancer financing began in 2007, but 6.2% of sampled public-hospital patients already received trastuzumab prior to FPGC accreditation and formal-sector IMSS predated 2007; true first public-sector use may be earlier."
+rituximab,MEX,M6,upper_bound,,Mexican public-sector procurement dataset starts in 2010 with rituximab volumes already high; first public-sector use occurred in or before 2010.
+rituximab,ZAF,M6,upper_bound,,Retrospective public-sector R-CHOP cohort starts January 2012 after rituximab became available for public-sector use in South Africa; initial public availability may have occurred earlier.
+trastuzumab,ZAF,M6,upper_bound,,"December 2019 is the NEMLC EML duration amendment (12 to 6 months), establishing EML inclusion no later than December 2019 (initial EML inclusion occurred earlier in 2017)."
+insulin_glargine,ZAF,M6,upper_bound,,Listed in the 2020 edition of the South African STG and EML; initial EML inclusion occurred in or before 2020.
+trastuzumab,BWA,M6,upper_bound,,Public referral cohort at Princess Marina Hospital starts in 2017; earlier public-sector trastuzumab availability in Botswana cannot be excluded.
+insulin_glargine,MEX,M6,upper_bound,,IMSS primary-care cohort starts January 2019 with insulin glargine already on the IMSS cuadro basico; initial public-sector availability in Mexico occurred earlier.

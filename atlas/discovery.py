@@ -34,17 +34,24 @@ def generate_llms_txt(client: AtlasClient) -> str:
     }
     wait_all = waiting["all vaccine types"]
     wait_no_mena = waiting["all vaccine types except meningococcal A"]
-    dx_total = client.query_lags(modality="diagnostic", segment="Total", include_rows=False)["summary"]
+    dx_total = client.query_lags(modality="diagnostic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
     bio = client.query_lags(modality="biologic", segment="approval_to_registration")
     bio_reg = bio["summary"]
     bio_countries = len({r["iso3"] for r in bio["results"]})
+    bio_total = client.query_lags(modality="biologic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
     if dx_total["clean_pairs"]:
         dx_text = (
-            f"n={dx_total['clean_pairs']} clean; {dx_total['bounded_or_excluded_count']} bounded excluded: "
-            f"{dx_total['median_low_months']}..{dx_total['median_high_months']} months"
+            f"national programmes only, n={dx_total['clean_pairs']} clean; {dx_total['bounded_or_excluded_count']} bounded excluded: "
+            f"{dx_total['median_low_months']}..{dx_total['median_high_months']} months (pilots and policy adoption reported separately per DEC-2026-12-28-05)"
         )
     else:
         dx_text = f"no clean median; all {dx_total['bounded_or_excluded_count']} Xpert MTB/RIF lags are bounded. Do not quote a diagnostics median or compare it with other modalities"
+    bio_tot_text = (
+        f" Biologics Total M1->M6 (national programmes only, n={bio_total['clean_pairs']} clean; {bio_total['bounded_or_excluded_count']} upper-bounded excluded): "
+        f"{bio_total['median_low_months']}..{bio_total['median_high_months']} months (policy adoption reported separately per DEC-2026-12-28-04)."
+        if bio_total["clean_pairs"]
+        else ""
+    )
     ms_count = client.run_sql("SELECT COUNT(*) AS n, SUM(CASE WHEN status='found' THEN 1 ELSE 0 END) AS f FROM milestones")["results"][0]
     src_count = client.run_sql("SELECT COUNT(*) AS n FROM sources")["results"][0]["n"]
     lag_count = client.run_sql("SELECT COUNT(*) AS n, SUM(CASE WHEN status='computed' THEN 1 ELSE 0 END) AS c FROM lags")["results"][0]
@@ -67,8 +74,8 @@ def generate_llms_txt(client: AtlasClient) -> str:
   - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} lower-bounded excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.
   - Medicines Total M1->M6 (national programmes only, {len(countries)} countries, n={med_total['clean_pairs']} clean; {med_total['bounded_or_excluded_count']} upper-bounded excluded): {med_total['median_low_months']}..{med_total['median_high_months']} months (range {med_total['shortest_low_months']}..{med_total['longest_high_months']} mo).
-  - Diagnostics Total M1->M6 (WHO TB GeneXpert rollout): {dx_text}.
-  - Biologics Approval->Registration M1->M3 (n={bio_reg['clean_pairs']} clean, in {bio_countries} countries only; {bio_reg['bounded_or_excluded_count']} upper-bounded excluded): {bio_reg['median_low_months']}..{bio_reg['median_high_months']} months (range {bio_reg['shortest_low_months']}..{bio_reg['longest_high_months']} mo).
+  - Diagnostics Total M1->M6 (national programmes only): {dx_text}.
+  - Biologics Approval->Registration M1->M3 (n={bio_reg['clean_pairs']} clean, in {bio_countries} countries only; {bio_reg['bounded_or_excluded_count']} upper-bounded excluded): {bio_reg['median_low_months']}..{bio_reg['median_high_months']} months (range {bio_reg['shortest_low_months']}..{bio_reg['longest_high_months']} mo).{bio_tot_text}
 
 ## Mandatory Anti-Hallucination Rules for AI Agents
 
@@ -97,7 +104,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - **Local HTTP + REST + MCP Server:** `python3 -m atlas serve --port 8787`
 - **Python SDK:** `from atlas import AtlasClient; client = AtlasClient(); client.query_lags(modality="vaccine", segment="Total", role="first_introduction")`
 - **DuckDB Zero-Download Query:**
-  `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi FROM 'dist/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role = 'first_introduction') AND (modality != 'medicine' OR m6_scope = 'national_programme') GROUP BY modality;"`
+  `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi FROM 'dist/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role = 'first_introduction') AND (modality NOT IN ('medicine', 'diagnostic', 'biologic') OR m6_scope = 'national_programme') GROUP BY modality;"`
 
 ## Core MCP Tools
 
@@ -234,6 +241,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
             f"median={_fmt_med(b)}, "
             f"bounded/excluded={b['bounded_or_excluded_count']} ({b['bound_breakdown']})"
         )
+    lines.append("- `E` and `Total` count national programmes only (DEC-2026-12-28-05); pilots and policy adoption are reported separately.")
     lines.append("")
 
     lines.append(f"### Biologics ({len(countries)} Countries)")
@@ -243,6 +251,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
             f"median={_fmt_med(b)}, "
             f"bounded/excluded={b['bounded_or_excluded_count']} ({b['bound_breakdown']})"
         )
+    lines.append("- `E` and `Total` count national programmes only (DEC-2026-12-28-04); policy adoption and pilots are reported separately.")
     lines.append("")
 
     lines.append("### Medicines Total Lag by `m6_scope`")
@@ -275,7 +284,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
     lines.append("       MIN(lag_low_months) AS min_lo, MAX(lag_high_months) AS max_hi")
     lines.append("FROM v_clean_lags")
     lines.append("WHERE segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')")
-    lines.append("  AND (modality != 'medicine' OR m6_scope = 'national_programme')")
+    lines.append("  AND (modality NOT IN ('medicine', 'diagnostic', 'biologic') OR m6_scope = 'national_programme')")
     lines.append("GROUP BY modality;")
     lines.append("")
     lines.append("-- 2. Trace exact byte provenance for Lenacapavir Kenya M6")

@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-28T12:53:31Z",
+  "checked_at_utc": "2026-12-28T15:09:06Z",
   "passed": true,
   "totals": {
     "error": 0,
-    "review": 567,
+    "review": 604,
     "note": 87
   },
   "by_scope": {
@@ -14,7 +14,7 @@
     },
     "vaccine": {
       "error": 0,
-      "review": 91,
+      "review": 96,
       "note": 65
     },
     "medicine": {
@@ -24,12 +24,12 @@
     },
     "diagnostic": {
       "error": 0,
-      "review": 100,
+      "review": 120,
       "note": 1
     },
     "biologic": {
       "error": 0,
-      "review": 30,
+      "review": 42,
       "note": 1
     },
     "unified": {

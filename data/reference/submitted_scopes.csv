@@ -1,0 +1,13 @@
+product_id,iso3,milestone_code,source_id,m6_scope,regulatory_pathway
+trastuzumab,PHL,M6,pmc6873585_phl_trastuzumab,policy_adoption,
+trastuzumab,MAR,M6,pmc11492621_mar_oncology,policy_adoption,
+rituximab,MAR,M6,pmc11492621_mar_oncology,policy_adoption,
+trastuzumab,ZAF,M6,pmc12869804_zaf_trastuzumab,policy_adoption,
+insulin_glargine,ZAF,M6,pmc11251433_zaf_glargine,policy_adoption,
+oraquick_hiv_st,VNM,M6,pmc6055123_vnm_oraquick,ministry_pilot,
+oraquick_hiv_st,MWI,M6,pmc6432106_star_oraquick,ministry_pilot,
+oraquick_hiv_st,ZMB,M6,pmc8287620_zmb_oraquick,ministry_pilot,
+oraquick_hiv_st,ZWE,M6,pmc6432106_star_oraquick,ministry_pilot,
+oraquick_hiv_st,SWZ,M6,pmc10902928_swz_oraquick,ministry_pilot,
+oraquick_hiv_st,KEN,M6,pmc6546533_ken_oraquick,ministry_pilot,
+oraquick_hiv_st,ZAF,M6,pmc10234581_zaf_oraquick,ministry_pilot,

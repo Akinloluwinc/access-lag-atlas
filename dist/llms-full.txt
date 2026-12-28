@@ -1,4 +1,4 @@
-# Access Lag Atlas — Complete Machine Reference (1.2.2)
+# Access Lag Atlas — Complete Machine Reference (1.3.0)
 
 Canonical URL: https://accesslagatlas.org
 Repository: https://github.com/Akinloluwinc/access-lag-atlas
@@ -62,6 +62,8 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - `DEC-2026-12-28-02` (2026-12-28, Tier 2, ratified, scope=vaccine_roles_and_tb_first_use): **Vaccine roles need a source, malaria-free countries are not waiting, and a start needs a patient** — (1) A vaccine pair has the role other_brand only where the Atlas records another brand of the type in that country: an event in data/reference/m6_events.csv, or a delivery in the UNICEF Gavi shipment reports. Where the country introduced the vaccine type and no brand is recorded there, the role is brand_unknown and M6 is not_found. A missing delivery proves nothing, because these reports cover only supplies through Gavi. (2) A pair listed in data/reference/vaccine_not_needed.csv has the role not_needed: M6 is not_applicable, and the country does not count as waiting. A row needs a reason, a verbatim quote and an archived source. The list begins with the malaria vaccines in the three Atlas countries that WHO has certified malaria-free: Morocco (2010), Argentina (2019) and Egypt (2024). It settles part of what DEC-2026-12-25-01 (3) left open: which countries a product is meant for. (3) In WHO's TB data, an answer of 'yes' with 0 patients started is not a first use: M6 is the first year with a patient, or with a 'yes' that gives no number.
 - `DEC-2026-12-28-03` (2026-12-28, Tier 2, ratified, scope=biologics:M3:MEX): **Mexico's list of original biotech medicines dates registrations from before 2001** — COFEPRIS's yearly lists of new registrations start in 2001, so a biologic first approved elsewhere before 2001 needs another source for its first registration in Mexico. COFEPRIS's list of reference biotech medicines (version 9, February 2020) gives the original brand with its registration number, and the year in that number is the year of first registration. For these products, M3 is the earliest date in the two sources. A date from this list has year precision and no upper_bound. A product that the list does not name keeps upper_bound. This changes one part of DEC-2026-12-28-01: trastuzumab (Herceptin, 202M2000, 2000), rituximab (MabThera, 248M98, 1998) and insulin_glargine (Lantus, 189M2001, 2001) no longer carry upper_bound.
 - `DEC-2026-12-28-04` (2026-12-28, Tier 2, ratified, scope=biologics:m6_scope): **Biologic rollout headlines count national programmes only; policy adoption is reported separately** — Extends DEC-2026-12-25-01 (2) to biologics: biologic Total (M1->M6) headline medians and bottleneck totals count m6_scope=national_programme only. Public formulary, HTA, or reimbursement incorporation ordinances such as Brazil CONITEC SUS decisions (m6_scope=policy_adoption) and sub-national pilots (ministry_pilot) are excluded from the biologic Total headline and reported separately under m6_scope: policy_adoption (or via explicit m6_scope filter).
+- `DEC-2026-12-28-05` (2026-12-28, Tier 2, ratified, scope=diagnostics:m6_scope): **Diagnostic rollout headlines count national programmes only; pilots and policy adoption are reported separately** — Extends DEC-2026-12-25-01 (2) and DEC-2026-12-28-04 to diagnostics: pooled diagnostic Total (M1->M6) headline medians and bottleneck totals count m6_scope=national_programme only. Ministry-run pilots or demonstration rollouts (such as Unitaid/PSI STAR and USAID-PATH OraQuick HIV self-testing pilots, m6_scope=ministry_pilot) and national policy/guideline adoption dates (policy_adoption) are excluded from the pooled diagnostic headline and reported in their own m6_scope groups (or via explicit m6_scope filter).
+- `DEC-2026-12-28-06` (2026-12-28, Tier 2, ratified, scope=diagnostics:M1:xpert_mtb_rif): **Anchor Xpert MTB/RIF M1 to its April 2009 European CE-IVD marking, removing the M1 upper bound** — Amends DEC-2026-12-25-01 (1): Xpert MTB/RIF M1 is updated from 2010-12 (WHO endorsement, upper_bound) to 2009-04 (month precision, no upper_bound), backed by archived PMC5875728 (PMID 25373876, Lawn & Nicol, Expert Rev Mol Diagn 2015: 'In April 2009, Xpert MTB/RIF received Conformite Europeene marking as an in vitro diagnostic medical device.'). The 18 countries whose WHO TB laboratory M6 equals 2011 (the first year of WHO TB lab Xpert reporting) retain their M6 upper_bound caveat and remain excluded from clean medians; the 15 countries whose first reported operational Xpert sites began in 2012-2018 become clean unbounded national_programme lags.
 
 ## 3. Compiled Database Schema (12 Tables & 6 Epistemic Views)
 
@@ -170,16 +172,16 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 ## 6. Live Bottleneck Benchmarks (Clean Unbounded Medians)
 
 ### Vaccines (First Introductions)
-- Share of Total lag occurring AFTER WHO PQ (n=74): 78%..79%
-- Segment `A`: clean n=75, median=11.2..11.2 mo, bounded/excluded=7 ({'lower_bound': 7}), open=0
-- Segment `B`: clean n=25, median=3.6..8.2 mo, bounded/excluded=5 ({'excluded': 1, 'upper_bound': 4}), open=0
+- Share of Total lag occurring AFTER WHO PQ (n=86): 77%..79%
+- Segment `A`: clean n=88, median=11.2..11.2 mo, bounded/excluded=7 ({'lower_bound': 7}), open=0
+- Segment `B`: clean n=27, median=3.1..7.4 mo, bounded/excluded=5 ({'excluded': 1, 'upper_bound': 4}), open=0
 - Segment `C`: clean n=2, median=31.6..32.6 mo, bounded/excluded=33 ({'upper_bound': 33}), open=0
 - Segment `D`: clean n=0, median=None..None mo, bounded/excluded=33 ({'lower_bound': 30, 'unknown_bound': 3}), open=0
 - Segment `E`: clean n=31, median=2.1..3.6 mo, bounded/excluded=9 ({'lower_bound': 9}), open=0
 - Segment `PQ_to_first_doses`: clean n=31, median=80.0..80.0 mo, bounded/excluded=9 ({'upper_bound': 9}), open=0
-- Segment `PQ_to_rollout`: clean n=82, median=63.6..66.3 mo, bounded/excluded=0 ({}), open=0
-- Segment `Total`: clean n=75, median=91.7..96.7 mo, bounded/excluded=7 ({'lower_bound': 7}), open=0
-- Segment `reg_to_rollout`: clean n=25, median=11.2..16.8 mo, bounded/excluded=5 ({'excluded': 1, 'lower_bound': 4}), open=0
+- Segment `PQ_to_rollout`: clean n=95, median=55.5..60.8 mo, bounded/excluded=0 ({}), open=0
+- Segment `Total`: clean n=88, median=84.2..92.7 mo, bounded/excluded=7 ({'lower_bound': 7}), open=0
+- Segment `reg_to_rollout`: clean n=27, median=11.2..17.7 mo, bounded/excluded=5 ({'excluded': 1, 'lower_bound': 4}), open=0
 - Segment `to_first_doses`: clean n=24, median=134.7..139.8 mo, bounded/excluded=16 ({'lower_bound': 7, 'upper_bound': 9}), open=0
 
 ### Medicines (33 Countries)
@@ -200,11 +202,12 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `B`: clean n=3, median=-45.6..-33.6 mo, bounded/excluded=2 ({'upper_bound': 2})
 - Segment `C`: clean n=0, median=none (no clean pairs), bounded/excluded=60 ({'upper_bound': 60})
 - Segment `D`: clean n=0, median=none (no clean pairs), bounded/excluded=80 ({'unknown_bound': 80})
-- Segment `E`: clean n=0, median=none (no clean pairs), bounded/excluded=19 ({'lower_bound': 6, 'unknown_bound': 13})
-- Segment `Total`: clean n=2, median=9.1..22.0 mo, bounded/excluded=31 ({'lower_bound': 13, 'unknown_bound': 18})
-- Segment `approval_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=80 ({'unknown_bound': 20, 'upper_bound': 60})
+- Segment `E`: clean n=0, median=none (no clean pairs), bounded/excluded=22 ({'lower_bound': 8, 'unknown_bound': 14})
+- Segment `Total`: clean n=19, median=32.1..45.0 mo, bounded/excluded=19 ({'upper_bound': 19})
+- Segment `approval_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=80 ({'upper_bound': 80})
 - Segment `approval_to_registration`: clean n=3, median=10.7..14.4 mo, bounded/excluded=2 ({'upper_bound': 2})
 - Segment `registration_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=1 ({'unknown_bound': 1})
+- `E` and `Total` count national programmes only (DEC-2026-12-28-05); pilots and policy adoption are reported separately.
 
 ### Biologics (33 Countries)
 - Segment `A`: clean n=132, median=262.4..262.4 mo, bounded/excluded=0 ({})
@@ -212,10 +215,11 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `C`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
 - Segment `D`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
 - Segment `E`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
-- Segment `Total`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- Segment `Total`: clean n=3, median=193.2..205.1 mo, bounded/excluded=5 ({'upper_bound': 5})
 - Segment `approval_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
 - Segment `approval_to_registration`: clean n=25, median=56.4..68.4 mo, bounded/excluded=11 ({'upper_bound': 11})
 - Segment `registration_to_delivery`: clean n=0, median=none (no clean pairs), bounded/excluded=0 ({})
+- `E` and `Total` count national programmes only (DEC-2026-12-28-04); policy adoption and pilots are reported separately.
 
 ### Medicines Total Lag by `m6_scope`
 - `clinic_network_sample`: clean n=0, median=none (no clean pairs), bounded/excluded=7 ({'upper_bound': 7})
@@ -239,7 +243,7 @@ SELECT modality, COUNT(*) AS clean_n,
        MIN(lag_low_months) AS min_lo, MAX(lag_high_months) AS max_hi
 FROM v_clean_lags
 WHERE segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')
-  AND (modality != 'medicine' OR m6_scope = 'national_programme')
+  AND (modality NOT IN ('medicine', 'diagnostic', 'biologic') OR m6_scope = 'national_programme')
 GROUP BY modality;
 
 -- 2. Trace exact byte provenance for Lenacapavir Kenya M6

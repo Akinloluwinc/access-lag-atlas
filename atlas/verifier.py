@@ -252,9 +252,6 @@ def screen_milestone_submission(
         elif modality == "vaccine":
             flag(gate, "fail", "scope_not_for_vaccines",
                  f"{m6_scope} does not apply to vaccines: their M6 date is the first routine use (METHODOLOGY.md).")
-        elif modality == "diagnostic":
-            flag(gate, "review", "scope_without_counting_rule",
-                 f"No rule says yet whether a {m6_scope} date counts in the {modality} totals, and it would be counted. Decide that first.")
         if vaccine_role in ("switch", "addition"):
             flag(gate, "review", f"vaccine_{vaccine_role}",
                  f"Recorded as a{'n' if vaccine_role == 'addition' else ''} {vaccine_role}: check that {country_name or 'the country'} already used "

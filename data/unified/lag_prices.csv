@@ -21,17 +21,17 @@ prevenar13,vaccine,NAM,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,
 prevenar13,vaccine,SWZ,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,IND,first_introduction,Total,84.8,96.7,computed,,2018-04-30,USD,2.95,3.3,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,IDN,first_introduction,Total,84.8,96.7,computed,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,PHL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,PHL,switch,Total,60.7,72.7,computed,,,,,,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,BGD,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,PAK,switch,Total,120.7,132.7,computed,,2020-11-26,USD,2.9,3.3,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,VNM,not_introduced,Total,192.7,,open,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,BRA,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,PER,switch,Total,65.7,66.7,computed,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,MEX,switch,Total,0.8,12.7,computed,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,ARG,first_introduction,Total,24.7,36.7,computed,,,,,,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,EGY,not_introduced,Total,192.7,,open,,,,,,dose,2026,USD,2.75,3.3,,,,
-prevenar13,vaccine,MAR,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,MAR,first_introduction,Total,9.7,10.7,computed,,,,,,dose,2026,USD,2.75,3.3,,,,
 synflorix,vaccine,NGA,first_introduction,Total,68.8,68.8,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
@@ -54,17 +54,17 @@ synflorix,vaccine,NAM,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.
 synflorix,vaccine,SWZ,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,IND,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,IDN,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,PHL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,PHL,first_introduction,Total,45.1,57.1,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,BGD,first_introduction,Total,69.1,81.1,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,PAK,first_introduction,Total,33.1,45.1,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,VNM,not_introduced,Total,201.1,,open,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,BRA,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,BRA,first_introduction,Total,9.1,21.1,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,PER,switch,Total,21.1,33.1,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,COL,first_introduction,Total,33.1,45.1,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,EGY,not_introduced,Total,201.1,,open,,,,,,dose,2026,USD,2.9,2.9,,,,
-synflorix,vaccine,MAR,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,MAR,switch,Total,39.1,40.0,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
 rotarix,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,GHA,first_introduction,Total,74.1,74.1,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,RWA,switch,Total,130.3,142.3,computed,,2017-07-13,EUR,1.88,1.88,dose,2026,EUR,1.7,1.7,,,,
@@ -86,18 +86,18 @@ rotarix,vaccine,BWA,first_introduction,Total,76.4,76.4,computed,,,,,,dose,2026,E
 rotarix,vaccine,NAM,first_introduction,Total,104.6,104.6,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,SWZ,first_introduction,Total,110.6,110.6,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,IND,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
-rotarix,vaccine,IDN,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
-rotarix,vaccine,PHL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,IDN,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,PHL,first_introduction,Total,70.3,82.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,BGD,not_introduced,Total,238.3,,open,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,PAK,first_introduction,Total,118.3,130.3,computed,,2017-05-09,EUR,1.88,1.88,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,VNM,first_introduction,Total,226.3,238.3,computed,,2024-09-16,EUR,1.79,2.05,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,BRA,first_introduction,Total,-1.7,10.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,"No price published for 2006, the year of the introduction (published prices run 2012 to 2026)."
-rotarix,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
-rotarix,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
-rotarix,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
-rotarix,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,PER,first_introduction,Total,34.3,46.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,"No price published for 2009, the year of the introduction (published prices run 2012 to 2026)."
+rotarix,vaccine,COL,first_introduction,Total,34.3,35.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,"No price published for 2009, the year of the introduction (published prices run 2012 to 2026)."
+rotarix,vaccine,MEX,first_introduction,Total,-1.7,10.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,"No price published for 2006, the year of the introduction (published prices run 2012 to 2026)."
+rotarix,vaccine,ARG,first_introduction,Total,106.3,118.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,EGY,not_introduced,Total,238.3,,open,,,,,,dose,2026,EUR,1.7,1.7,,,,
-rotarix,vaccine,MAR,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,MAR,first_introduction,Total,55.3,56.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,"No price published for 2010, the year of the introduction (published prices run 2012 to 2026)."
 rotateq,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,RWA,first_introduction,Total,75.7,75.7,computed,,,,,,dose,2017,USD,3.2,3.2,,,,
@@ -119,18 +119,18 @@ rotateq,vaccine,BWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,
 rotateq,vaccine,NAM,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,SWZ,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,IND,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,IDN,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,PHL,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,IDN,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,PHL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,BGD,not_introduced,Total,238.9,,open,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,VNM,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,MEX,switch,Total,58.9,70.9,computed,,,,,,dose,2017,USD,3.2,3.2,,,,"No price published for 2011, the year of the introduction (published prices run 2012 to 2017)."
+rotateq,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,EGY,not_introduced,Total,238.9,,open,,,,,,dose,2017,USD,3.2,3.2,,,,
-rotateq,vaccine,MAR,brand_unknown,Total,,,missing_M6,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 gardasil4,vaccine,NGA,first_introduction,Total,208.5,208.5,computed,,2023-06-29,USD,4.5,4.5,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,GHA,first_introduction,Total,232.0,232.0,computed,,2013-11,USD,4.5,4.5,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,RWA,first_introduction,Total,58.6,58.6,computed,,2011-04-26,,,,dose,2026,USD,4.5,4.5,,,,"The first doses were donated by the maker, so no price applies to them. No price published for 2011, the year of the introduction (published prices run 2013 to 2026)."
@@ -159,7 +159,7 @@ gardasil4,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,US
 gardasil4,vaccine,VNM,not_introduced,Total,234.8,,open,,,,,,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,BRA,first_introduction,Total,90.8,102.8,computed,,,,,,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,4.5,4.5,,,,
-gardasil4,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,4.5,4.5,,,,
+gardasil4,vaccine,COL,first_introduction,Total,73.8,74.8,computed,,,,,,dose,2026,USD,4.5,4.5,,,,"No price published for 2012, the year of the introduction (published prices run 2013 to 2026)."
 gardasil4,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,EGY,not_introduced,Total,234.8,,open,,,,,,dose,2026,USD,4.5,4.5,,,,
@@ -285,17 +285,17 @@ pneumosil,vaccine,NAM,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.
 pneumosil,vaccine,SWZ,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,IND,addition,Total,24.0,37.0,computed,,2021-04-23,USD,2.0,7.0,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,IDN,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,PHL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,PHL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,BGD,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,VNM,not_introduced,Total,84.0,,open,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,BRA,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,EGY,not_introduced,Total,84.0,,open,,,,,,dose,2026,USD,2.0,2.9,,,,
-pneumosil,vaccine,MAR,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 rotavac,vaccine,NGA,first_introduction,Total,91.7,103.7,computed,,2022-08-10,USD,0.6,1.15,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,GHA,switch,Total,60.0,84.0,computed,,2020-02-20,USD,0.85,0.85,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
@@ -317,18 +317,18 @@ rotavac,vaccine,BWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,
 rotavac,vaccine,NAM,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,SWZ,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,IND,first_introduction,Total,14.0,26.9,computed,,2018-07-30,,,,dose,2026,USD,0.5,1.35,,,,"No price published for 2018, the year of first doses (published prices run 2019 to 2026). No price published for 2016, the year of the introduction (published prices run 2019 to 2026)."
-rotavac,vaccine,IDN,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
-rotavac,vaccine,PHL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,IDN,first_introduction,Total,84.0,108.0,computed,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,PHL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,BGD,not_introduced,Total,132.0,,open,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,VNM,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
-rotavac,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
-rotavac,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
-rotavac,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
-rotavac,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,EGY,not_introduced,Total,132.0,,open,,,,,,dose,2026,USD,0.5,1.35,,,,
-rotavac,vaccine,MAR,brand_unknown,Total,,,missing_M6,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 gardasil9,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
@@ -357,7 +357,7 @@ gardasil9,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,
 gardasil9,vaccine,VNM,not_introduced,Total,132.7,,open,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,PER,brand_unknown,Total,,,missing_M6,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
-gardasil9,vaccine,COL,brand_unknown,Total,,,missing_M6,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
+gardasil9,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,MEX,brand_unknown,Total,,,missing_M6,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,EGY,not_introduced,Total,132.7,,open,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
@@ -725,45 +725,45 @@ pyras,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global F
 pyras,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-xpert_mtb_rif,diagnostic,NGA,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,GHA,diagnostic_country,Total,24.0,37.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,RWA,diagnostic_country,Total,12.0,25.0,computed,lower_bound,2018-11-16,USD,9.9800,9.9800,cartridge,2019,USD,8.4830,8.4830,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,ZWE,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2015-12-03,USD,9.9800,9.9800,cartridge,2017,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,TZA,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2017-11-07,USD,9.9800,9.9800,cartridge,2017,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,UGA,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2015-07-31,USD,9.9800,9.9800,cartridge,2017,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,COD,diagnostic_country,Total,12.0,25.0,computed,lower_bound,2017-05-31,USD,9.9800,9.9800,cartridge,2020,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,BFA,diagnostic_country,Total,24.0,37.0,computed,lower_bound,2016-09-15,USD,9.9800,9.9800,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,ZMB,diagnostic_country,Total,36.0,49.0,computed,lower_bound,2015-06-30,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,MOZ,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2018-02-14,USD,9.9800,9.9800,cartridge,2021,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,KEN,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2026-06-30,USD,7.9700,7.9700,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,ETH,diagnostic_country,Total,12.0,25.0,computed,lower_bound,2018-12-03,USD,9.9800,9.9800,cartridge,2022,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,SEN,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2018-08-15,USD,9.9800,9.9800,cartridge,2022,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,ZAF,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,MWI,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2014-03-14,USD,9.9800,9.9800,cartridge,2022,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,CIV,diagnostic_country,Total,24.0,37.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,CMR,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,BWA,diagnostic_country,Total,12.0,25.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,NAM,diagnostic_country,Total,12.0,25.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,SWZ,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2014-08-22,USD,10.2770,10.2770,cartridge,2020,USD,10.0093,10.0093,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,IND,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2018-12-17,USD,10.9538,10.9538,cartridge,2020,USD,10.4860,10.4860,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,IDN,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2013-11-09,USD,9.9800,9.9800,cartridge,2017,USD,9.9251,9.9251,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,PHL,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2019-03-27,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,BGD,diagnostic_country,Total,12.0,25.0,computed,lower_bound,2019-02-20,USD,9.9800,9.9800,cartridge,2021,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,PAK,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2017-04-20,USD,9.9800,9.9800,cartridge,2020,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,VNM,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2019-04-04,USD,9.9800,9.9800,cartridge,2023,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,BRA,diagnostic_country,Total,12.0,25.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,COL,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,MEX,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,ARG,diagnostic_country,Total,36.0,49.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_rif,diagnostic,EGY,diagnostic_country,Total,,,missing_M6,,2015-02-11,USD,9.9800,9.9800,cartridge,2016,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_rif,diagnostic,MAR,diagnostic_country,Total,36.0,49.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,NGA,diagnostic_country,Total,20.1,33.0,computed,upper_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,GHA,diagnostic_country,Total,44.1,57.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,RWA,diagnostic_country,Total,32.1,45.0,computed,,2018-11-16,USD,9.9800,9.9800,cartridge,2019,USD,8.4830,8.4830,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,ZWE,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2015-12-03,USD,9.9800,9.9800,cartridge,2017,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,TZA,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2017-11-07,USD,9.9800,9.9800,cartridge,2017,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,UGA,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2015-07-31,USD,9.9800,9.9800,cartridge,2017,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,COD,diagnostic_country,Total,32.1,45.0,computed,,2017-05-31,USD,9.9800,9.9800,cartridge,2020,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,BFA,diagnostic_country,Total,44.1,57.0,computed,,2016-09-15,USD,9.9800,9.9800,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,ZMB,diagnostic_country,Total,56.1,69.0,computed,,2015-06-30,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,MOZ,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2018-02-14,USD,9.9800,9.9800,cartridge,2021,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,KEN,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2026-06-30,USD,7.9700,7.9700,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,ETH,diagnostic_country,Total,32.1,45.0,computed,,2018-12-03,USD,9.9800,9.9800,cartridge,2022,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,SEN,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2018-08-15,USD,9.9800,9.9800,cartridge,2022,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,ZAF,diagnostic_country,Total,20.1,33.0,computed,upper_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,MWI,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2014-03-14,USD,9.9800,9.9800,cartridge,2022,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,CIV,diagnostic_country,Total,44.1,57.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,CMR,diagnostic_country,Total,20.1,33.0,computed,upper_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,BWA,diagnostic_country,Total,32.1,45.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,NAM,diagnostic_country,Total,32.1,45.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,SWZ,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2014-08-22,USD,10.2770,10.2770,cartridge,2020,USD,10.0093,10.0093,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,IND,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2018-12-17,USD,10.9538,10.9538,cartridge,2020,USD,10.4860,10.4860,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,IDN,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2013-11-09,USD,9.9800,9.9800,cartridge,2017,USD,9.9251,9.9251,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,PHL,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2019-03-27,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,BGD,diagnostic_country,Total,32.1,45.0,computed,,2019-02-20,USD,9.9800,9.9800,cartridge,2021,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,PAK,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2017-04-20,USD,9.9800,9.9800,cartridge,2020,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,VNM,diagnostic_country,Total,20.1,33.0,computed,upper_bound,2019-04-04,USD,9.9800,9.9800,cartridge,2023,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,BRA,diagnostic_country,Total,32.1,45.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,PER,diagnostic_country,Total,104.1,117.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,COL,diagnostic_country,Total,20.1,33.0,computed,upper_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,MEX,diagnostic_country,Total,20.1,33.0,computed,upper_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,ARG,diagnostic_country,Total,56.1,69.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,EGY,diagnostic_country,Total,68.1,81.0,computed,,2015-02-11,USD,9.9800,9.9800,cartridge,2016,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,MAR,diagnostic_country,Total,56.1,69.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,NGA,diagnostic_country,Total,,,missing_M6,,2022-02-10,USD,9.9800,9.9800,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,GHA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-xpert_mtb_ultra,diagnostic,RWA,diagnostic_country,Total,,,missing_M6,,2023-11-29,USD,14.9000,14.9000,cartridge,2023,USD,14.9000,14.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_ultra,diagnostic,RWA,diagnostic_country,Total,56.0,58.0,computed,upper_bound,2023-11-29,USD,14.9000,14.9000,cartridge,2023,USD,14.9000,14.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,ZWE,diagnostic_country,Total,,,missing_M6,,2019-02-28,USD,9.9800,9.9800,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,TZA,diagnostic_country,Total,,,missing_M6,,2024-07-10,USD,7.9700,7.9700,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_ultra,diagnostic,UGA,diagnostic_country,Total,,,missing_M6,,2018-10-16,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_ultra,diagnostic,UGA,diagnostic_country,Total,15.0,17.0,computed,,2018-10-16,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,COD,diagnostic_country,Total,,,missing_M6,,2025-07-17,USD,7.9700,7.9700,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,BFA,diagnostic_country,Total,,,missing_M6,,2023-03-09,USD,9.9800,9.9800,cartridge,2025,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,ZMB,diagnostic_country,Total,,,missing_M6,,2025-10-04,USD,7.9700,7.9700,cartridge,2025,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
@@ -775,7 +775,7 @@ xpert_mtb_ultra,diagnostic,ZAF,diagnostic_country,Total,-2.9,10.0,computed,,,,,,
 xpert_mtb_ultra,diagnostic,MWI,diagnostic_country,Total,,,missing_M6,,2022-07-14,USD,9.9800,9.9800,cartridge,2024,USD,9.4700,9.4700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,CIV,diagnostic_country,Total,,,missing_M6,,2022-09-22,USD,10.6057,10.6057,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,CMR,diagnostic_country,Total,,,missing_M6,,2019-01-11,USD,9.9800,9.9800,cartridge,2019,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-xpert_mtb_ultra,diagnostic,BWA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_ultra,diagnostic,BWA,diagnostic_country,Total,21.1,34.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,NAM,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,SWZ,diagnostic_country,Total,,,missing_M6,,2020-03-09,USD,8.8161,8.8161,cartridge,2021,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,IND,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
@@ -827,29 +827,29 @@ xpert_mtb_xdr,diagnostic,MAR,diagnostic_country,Total,,,missing_M6,,,,,,cartridg
 oraquick_hiv_st,diagnostic,NGA,diagnostic_country,Total,,,missing_M6,,2022-03-09,USD,2.9000,2.9000,test,2022,USD,2.9000,2.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,GHA,diagnostic_country,Total,,,missing_M6,,2022-05-16,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,RWA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
-oraquick_hiv_st,diagnostic,ZWE,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+oraquick_hiv_st,diagnostic,ZWE,diagnostic_country,Total,36.0,60.0,computed,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,TZA,diagnostic_country,Total,,,missing_M6,,2022-08-16,USD,2.0000,2.0000,test,2024,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,UGA,diagnostic_country,Total,,,missing_M6,,2022-05-18,USD,2.7500,2.7500,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,COD,diagnostic_country,Total,,,missing_M6,,2022-01-10,USD,2.0000,2.0000,test,2024,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,BFA,diagnostic_country,Total,,,missing_M6,,2021-01-13,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-oraquick_hiv_st,diagnostic,ZMB,diagnostic_country,Total,,,missing_M6,,2022-01-22,USD,2.0000,2.0000,test,2024,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+oraquick_hiv_st,diagnostic,ZMB,diagnostic_country,Total,36.0,60.0,computed,,2022-01-22,USD,2.0000,2.0000,test,2024,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,MOZ,diagnostic_country,Total,,,missing_M6,,2021-10-20,USD,2.0000,2.0000,test,2026,USD,3.3800,3.3800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-oraquick_hiv_st,diagnostic,KEN,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+oraquick_hiv_st,diagnostic,KEN,diagnostic_country,Total,58.0,71.0,computed,upper_bound,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,ETH,diagnostic_country,Total,,,missing_M6,,2021-02-19,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,SEN,diagnostic_country,Total,,,missing_M6,,2022-04-01,USD,2.0000,2.0000,test,2026,USD,2.0400,2.0400,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-oraquick_hiv_st,diagnostic,ZAF,diagnostic_country,Total,,,missing_M6,,2021-03-15,USD,3.7802,3.7802,test,2025,USD,3.3409,3.3409,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-oraquick_hiv_st,diagnostic,MWI,diagnostic_country,Total,,,missing_M6,,2020-12-01,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+oraquick_hiv_st,diagnostic,ZAF,diagnostic_country,Total,63.0,75.9,computed,upper_bound,2021-03-15,USD,3.7802,3.7802,test,2025,USD,3.3409,3.3409,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+oraquick_hiv_st,diagnostic,MWI,diagnostic_country,Total,36.0,60.0,computed,,2020-12-01,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,CIV,diagnostic_country,Total,,,missing_M6,,2022-06-09,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,CMR,diagnostic_country,Total,,,missing_M6,,2022-01-17,USD,2.0000,2.0000,test,2024,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,BWA,diagnostic_country,Total,,,missing_M6,,2026-04-15,USD,2.0300,2.0300,test,2026,USD,2.0300,2.0300,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,NAM,diagnostic_country,Total,,,missing_M6,,2021-10-19,USD,2.0000,2.0000,test,2022,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-oraquick_hiv_st,diagnostic,SWZ,diagnostic_country,Total,,,missing_M6,,2021-04-30,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+oraquick_hiv_st,diagnostic,SWZ,diagnostic_country,Total,75.0,87.9,computed,upper_bound,2021-04-30,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,IND,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,IDN,diagnostic_country,Total,,,missing_M6,,2022-11-24,USD,2.0000,2.0000,test,2026,USD,2.0800,2.0800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,PHL,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,BGD,diagnostic_country,Total,,,missing_M6,,2021-02-16,USD,3.0000,3.0000,test,2024,USD,2.5000,2.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,PAK,diagnostic_country,Total,,,missing_M6,,2022-10-17,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
-oraquick_hiv_st,diagnostic,VNM,diagnostic_country,Total,,,missing_M6,,2024-12-28,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+oraquick_hiv_st,diagnostic,VNM,diagnostic_country,Total,40.0,53.0,computed,,2024-12-28,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,BRA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,2025-01-31,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,COL,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country

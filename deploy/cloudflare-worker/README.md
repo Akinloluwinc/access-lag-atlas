@@ -39,6 +39,6 @@ SELECT modality, COUNT(*) AS clean_n,
 FROM 'https://accesslagatlas.org/parquet/lags.parquet'
 WHERE status = 'computed' AND (bound IS NULL OR bound = '') AND segment = 'Total'
   AND (modality != 'vaccine' OR role = 'first_introduction')
-  AND (modality != 'medicine' OR m6_scope = 'national_programme')
+  AND (modality NOT IN ('medicine', 'diagnostic', 'biologic') OR m6_scope = 'national_programme')
 GROUP BY modality;
 ```

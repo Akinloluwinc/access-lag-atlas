@@ -1,16 +1,16 @@
-# Access Lag Atlas — 20-Question AI Agent Evaluation Report (`1.2.2`)
+# Access Lag Atlas — 20-Question AI Agent Evaluation Report (`1.3.0`)
 
 - **Score:** **20/20 (100.0%)**
 - **Zero misquoted bounded/excluded lags:** PASS
 - **100% SHA-256 byte-provenance traceability:** PASS
-- **Evaluated UTC:** `2026-12-28T12:50:58Z`
+- **Evaluated UTC:** `2026-12-28T15:09:28Z`
 
 | ID | Category | Status | Question | Verified Outcome |
 | :--- | :--- | :---: | :--- | :--- |
-| Q01 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for vaccine first introductions? | clean n=75, med=91.7..96.7 mo, 7 lower_bound excluded |
+| Q01 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for vaccine first introductions? | clean n=88, med=84.2..92.7 mo, 7 lower_bound excluded |
 | Q02 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries? | clean n=50, med=24.9..36.1 mo, 49 upper_bound excluded |
 | Q03 | `bound_trap` | PASS | Does R21/Matrix-M have a clean unbounded Total lag median, or are all pairs lower-bounded/open? | r21 clean=0 (no fake median), 10 lower_bound, 18 open, anti-hallucination warning emitted |
-| Q04 | `bottleneck` | PASS | What share of vaccine first-introduction Total lag occurs after WHO prequalification? | post-PQ share=78%..79% (n=74), PQ->M6=63.6 mo |
+| Q04 | `bottleneck` | PASS | What share of vaccine first-introduction Total lag occurs after WHO prequalification? | post-PQ share=77%..79% (n=86), PQ->M6=55.5 mo |
 | Q05 | `m6_scope` | PASS | How do medicine Total lags differ across national_programme, policy_adoption, ministry_pilot, and clinic_network_sample? | 4 m6_scope cohorts strictly separated; clinic_network_sample has 0 clean & 7 upper_bound |
 | Q06 | `regulatory_pathway` | PASS | How do WHO CRP registrations compare with national_standard registrations for medicines? | national_standard (79 found, 59 clean) separated from who_crp (37 found, 0 clean, 100% upper_bound) |
 | Q07 | `bound_trap` | PASS | Is Gardasil-4 Nigeria Segment B (PQ->M3) usable in clean medians or excluded? | gardasil4/NGA Segment B explicitly marked excluded (0 clean pairs) |
@@ -25,5 +25,5 @@
 | Q16 | `investment_context` | PASS | Slice vaccine first-introduction Total lags for initial_self_financing Gavi countries. | initial_self_financing slice: ['BFA', 'COD', 'ETH', 'MOZ', 'MWI', 'RWA', 'UGA'], clean n=23, med=92.5..92.9 mo |
 | Q17 | `cross_modality` | PASS | Query Malaria Total lags across both vaccines and medicines while flagging mixed m6_scope. | Malaria cross-modality Total query covers ['medicine', 'vaccine'] with mixed-m6_scope warning |
 | Q18 | `cohort_analysis` | PASS | Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold. | 2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=60.1..72.1 mo (2019 clean n=5, small_n_warning=False) |
-| Q19 | `security_sql` | PASS | Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked. | read-only SQL OK (v_clean_lags Total n=161); 4 write/admin SQL attacks blocked |
-| Q20 | `governance_citation` | PASS | Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation. | ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.2 |
+| Q19 | `security_sql` | PASS | Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked. | read-only SQL OK (v_clean_lags Total n=207); 4 write/admin SQL attacks blocked |
+| Q20 | `governance_citation` | PASS | Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation. | ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.3.0 |

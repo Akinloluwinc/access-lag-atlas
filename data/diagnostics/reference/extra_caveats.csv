@@ -1,3 +1,7 @@
 product_id,iso3,milestone_code,caveat,segments,reason
-oraquick_hiv_st,NGA,M3,upper_bound,,"Registration via WHO Collaborative Registration Procedure for IVDs (who_crp); an earlier non-CRP national registration cannot be excluded."
-oraquick_hiv_st,RWA,M3,upper_bound,,"Registration listed via WHO Collaborative Registration Procedure for IVDs (who_crp; year 2020 taken from 0541/Rwanda FDA/2020-R1); an earlier non-CRP registration cannot be excluded."
+oraquick_hiv_st,NGA,M3,upper_bound,,Registration via WHO Collaborative Registration Procedure for IVDs (who_crp); an earlier non-CRP national registration cannot be excluded.
+oraquick_hiv_st,RWA,M3,upper_bound,,Registration listed via WHO Collaborative Registration Procedure for IVDs (who_crp; year 2020 taken from 0541/Rwanda FDA/2020-R1); an earlier non-CRP registration cannot be excluded.
+xpert_mtb_ultra,RWA,M6,upper_bound,,Nationwide peripheral health facility RR-TB diagnosis with Xpert MTB/RIF Ultra was already underway in December 2021; initial national switch may have occurred earlier.
+oraquick_hiv_st,SWZ,M6,upper_bound,,"OraQuick HIV-1/2 distribution is explicitly documented from April 2019 to March 2020, while PSI/STAR HIVST distribution in Eswatini began in 2017; OraQuick rollout may have started earlier."
+oraquick_hiv_st,KEN,M6,upper_bound,,"Kisumu County / NASCOP public clinic OraQuick HIVST distribution began November 2017, while Kenya launched national HIVST guidelines in May 2017; earlier OraQuick public distribution cannot be excluded."
+oraquick_hiv_st,ZAF,M6,upper_bound,,"STAR Initiative clinic distribution of OraQuick in South Africa is explicitly dated from April 2018, while STAR Phase 2 began in 2017; earlier public distribution cannot be excluded."
