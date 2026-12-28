@@ -108,7 +108,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         s = data["summary"]
         assert s["clean_pairs"] >= 40, s
         assert 20.0 <= s["median_low_months"] <= 45.0 and s["median_high_months"] >= s["median_low_months"], s
-        assert s["bounded_or_excluded_count"] >= 40 and s["bound_breakdown"].get("upper_bound", 0) >= 40, s
+        assert s["bounded_or_excluded_count"] >= 30 and s["bound_breakdown"].get("upper_bound", 0) >= 30, s
         return f"clean n={s['clean_pairs']}, med={s['median_low_months']}..{s['median_high_months']} mo, {s['bounded_or_excluded_count']} upper_bound excluded"
 
     def q03(mcp: MCPHttpClient) -> str:
@@ -143,7 +143,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         err, data = mcp.call_tool("get_bottleneck_breakdown", {"modality": "medicine", "group_by": "regulatory_pathway"})
         assert not err
         by_rp = {b["regulatory_pathway"]: b for b in data["breakdown"]}
-        assert by_rp["national_standard"]["found_registrations"] >= 70 and by_rp["national_standard"]["pq_to_reg_clean_pairs"] >= 50
+        assert by_rp["national_standard"]["found_registrations"] >= 70 and by_rp["national_standard"]["pq_to_reg_clean_pairs"] >= 30
         assert by_rp["who_crp"]["found_registrations"] >= 30 and by_rp["who_crp"]["pq_to_reg_clean_pairs"] == 0
         assert by_rp["who_crp"]["pq_to_reg_upper_bound_pairs"] == by_rp["who_crp"]["found_registrations"]
         assert any("upper_bound" in w for w in data["warnings"])

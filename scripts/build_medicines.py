@@ -73,6 +73,7 @@ import zipfile
 import openpyxl
 
 import check_registers
+import in_force_registers
 import registers_ken_eth_sen as newreg
 import registers_wave1 as w1reg
 import registers_wave2 as w2reg
@@ -392,6 +393,9 @@ def gf(snap) -> tuple[list[dict], str]:
 
 # ---------------------------------------------------------------- milestones
 
+# A national TB programme rollout needs this many patients started in a year (DEC-2026-12-28-08).
+TB_ROLLOUT_PATIENTS = 10
+
 TB_USE = {
     "bdq": ("mdrxdr_bdq", "bedaquiline"),
     "dlm": ("mdrxdr_dlm", "delamanid (the question counts expanded access and compassionate use too)"),
@@ -604,6 +608,9 @@ def main() -> int:
                     confidence, note = "medium", "Date the current NAFDAC number was issued."
                     bound(pid, iso, "M3", "Date the current NAFDAC number was issued; an earlier registration under an older number "
                                           "or holder cannot be ruled out (the Greenbook shows current licences only).")
+                if iso in in_force_registers.REASONS:
+                    note += in_force_registers.NOTE
+                    bound(pid, iso, "M3", in_force_registers.REASONS[iso])
                 if r["match_basis"] != "full":
                     confidence = "medium"
                     note += f" The entry does not state everything the product definition needs ({r['match_basis'].replace('_', ' ')})."
@@ -753,16 +760,48 @@ def main() -> int:
                     notes=f"The programme told WHO that no patient had been started on {label} by the end of {max(asked)}, "
                           f"the last year with an answer. Any later start is not in the file.")
                 continue
-            first = yes[0]
-            before = [y for y in none_yet if y < first]
+            # DEC-2026-12-28-08: a national rollout is the first year with at least TB_ROLLOUT_PATIENTS patients started.
+            counts = {y: int(t) for y, u, t in mine if t.isdigit()}
+            enough = [y for y in sorted(counts) if counts[y] >= TB_ROLLOUT_PATIENTS]
+            if not enough:
+                # Fewer than the threshold in every year with a number: an early start, not a rollout (atlas.build gives it
+                # the scope ministry_pilot). A 'yes' with no number at all stays as it was.
+                first = yes[0]
+                before = [y for y in none_yet if y < first]
+                small = any(0 < n < TB_ROLLOUT_PATIENTS for n in counts.values())
+                put(pid, iso, "M6", str(first), "year", "found", source, f"{var}_used by year: {answers}", "medium",
+                    f"First year in which the national TB programme told WHO that patients had been started on {label}."
+                    + (f" No year in the file reaches {TB_ROLLOUT_PATIENTS} patients, so this is an early start under the "
+                       f"programme, not a national rollout (DEC-2026-12-28-08)." if small else ""))
+                if not before:
+                    bound(pid, iso, "M6", f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier.")
+                elif before[-1] < first - 1:
+                    gap = f"{before[-1] + 1}" if before[-1] + 2 == first else f"{before[-1] + 1} to {first - 1}"
+                    bound(pid, iso, "M6", f"No answer for {gap}: the last {none_yet[before[-1]]} is for {before[-1]}, so the first patients could have "
+                                          f"been started as early as {before[-1] + 1}.")
+                continue
+            first = enough[0]
+            earlier = [f"{y} ({counts[y]})" for y in sorted(counts) if y < first and counts[y] > 0]
             put(pid, iso, "M6", str(first), "year", "found", source, f"{var}_used by year: {answers}", "medium",
-                f"First year in which the national TB programme told WHO that patients had been started on {label}.")
-            if not before:
-                bound(pid, iso, "M6", f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier.")
-            elif before[-1] < first - 1:
-                gap = f"{before[-1] + 1}" if before[-1] + 2 == first else f"{before[-1] + 1} to {first - 1}"
-                bound(pid, iso, "M6", f"No answer for {gap}: the last {none_yet[before[-1]]} is for {before[-1]}, so the first patients could have "
-                                      f"been started as early as {before[-1] + 1}.")
+                f"First year in which the national TB programme told WHO that at least {TB_ROLLOUT_PATIENTS} patients had been "
+                f"started on {label} (DEC-2026-12-28-08)."
+                + (f" Fewer were started before: {', '.join(earlier)}." if earlier else ""))
+            # A year shows that the threshold was not yet reached if the answer was 'no' or a number below it.
+            below = sorted(y for y, u, t in mine if y < first and (u == "0" or (t.isdigit() and int(t) < TB_ROLLOUT_PATIENTS)))
+            unnumbered = sorted(y for y, u, t in mine if y < first and u == "1" and not t)
+            reasons = []
+            if unnumbered:
+                reasons.append(f"The programme answered 'yes' for {', '.join(map(str, unnumbered))} without a number, so "
+                               f"{TB_ROLLOUT_PATIENTS} patients could have been reached then.")
+            if not below:
+                reasons.append(f"{first} is the first year with a number in answer to WHO's question, so {TB_ROLLOUT_PATIENTS} "
+                               f"patients could have been reached earlier.")
+            elif below[-1] < first - 1 and not (unnumbered and unnumbered[-1] > below[-1]):
+                gap = f"{below[-1] + 1}" if below[-1] + 2 == first else f"{below[-1] + 1} to {first - 1}"
+                reasons.append(f"No answer for {gap}: the last year known to be below {TB_ROLLOUT_PATIENTS} patients is {below[-1]}, "
+                               f"so the threshold could have been reached as early as {below[-1] + 1}.")
+            if reasons:
+                bound(pid, iso, "M6", " ".join(reasons))
 
     extra_path = MED / "reference" / "extra_milestones.csv"
     extra = read_csv(extra_path) if extra_path.exists() else []

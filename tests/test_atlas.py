@@ -380,7 +380,10 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
 
     def assert_headline(self, rows: list[dict], where: str) -> None:
         found = {r["modality"]: tuple(r.values())[1:4] for r in rows}
-        self.assertEqual({m: found[m] for m in self.headline}, self.headline, where)
+        # A modality with no clean pair has no row in a published query and no median in the engine (DEC-2026-12-28-10).
+        expected = {m: figures for m, figures in self.headline.items() if figures[0]}
+        self.assertEqual({m: found.get(m) for m in expected}, expected, where)
+        self.assertFalse(set(found) & (set(self.headline) - set(expected)), where)
 
     def test_published_queries_give_the_headline(self) -> None:
         for page in self.PAGES:
@@ -1363,10 +1366,10 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             bio = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
             table = [r for r in read_csv(UNIFIED / "lags.csv") if r["status"] == "computed"]
             bio_bounds = [r["bound"] for r in table if r["modality"] == "biologic" and r["segment"] == "approval_to_registration"]
-            self.assertGreaterEqual(bio["clean_pairs"], 25)
+            self.assertGreaterEqual(bio["clean_pairs"], 16)  # Uganda, Zimbabwe and Tanzania are bounded (DEC-2026-12-28-07)
             self.assertEqual(bio["clean_pairs"], bio_bounds.count(""))
             self.assertEqual(bio["bounded_or_excluded_count"], len(bio_bounds) - bio_bounds.count(""))
-            self.assertGreater(bio["median_low_months"], 48.0)  # still more than four years
+            self.assertGreater(bio["median_low_months"], 12.0)  # more than a year where the register keeps first-registration dates
 
             # Xpert MTB/RIF M1 anchored to April 2009 European CE-IVD (DEC-2026-12-28-06): 15 post-2011 clean, 18 year-2011 upper_bound
             xpert_m1 = client.trace_provenance("xpert_mtb_rif", "M1")
@@ -1541,9 +1544,45 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
         for key, r in rows.items():
             self.assertNotIn(f"{r['date']}:yes(0 started)", r["evidence"], key)
-        self.assertEqual(rows[("bdq", "ARG")]["date"], "2018")
-        self.assertIn(("bdq", "ARG", "M6", "upper_bound"),
-                      {(c["product_id"], c["iso3"], c["milestone_code"], c["caveat"]) for c in read_csv(UNIFIED / "caveats.csv")})
+
+    def test_tb_rollout_needs_ten_patients_in_a_year(self) -> None:
+        """DEC-2026-12-28-08: one patient is not a national rollout."""
+        rows = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
+                if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
+        bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
+                   if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
+        for key, r in rows.items():
+            counts = {y: int(n) for y, n in re.findall(r"(\d{4}):yes\((\d+) started\)", r["evidence"])}
+            if r["m6_scope"] == "national_programme" and counts:
+                self.assertGreaterEqual(counts.get(r["date"], 10), 10, key)
+            if counts and max(counts.values()) < 10:
+                self.assertEqual(r["m6_scope"], "ministry_pilot", key)
+        # Argentina: 1 patient in 2018, 15 in 2019. Kenya: 1 in 2015, no answer for 2016, 10 in 2017.
+        self.assertEqual((rows[("bdq", "ARG")]["date"], ("bdq", "ARG") in bounded), ("2019", False))
+        self.assertEqual((rows[("bdq", "KEN")]["date"], ("bdq", "KEN") in bounded), ("2017", True))
+        self.assertEqual((rows[("dlm", "CMR")]["date"], rows[("dlm", "CMR")]["m6_scope"]), ("2017", "ministry_pilot"))
+
+    def test_registers_that_list_only_licences_in_force_give_latest_possible_dates(self) -> None:
+        """DEC-2026-12-28-07, with the pairs set aside by DEC-2026-12-28-09 and DEC-2026-12-28-10."""
+        caveats = {(c["product_id"], c["iso3"], c["milestone_code"]): c for c in read_csv(UNIFIED / "caveats.csv")}
+        m3 = [r for r in read_csv(UNIFIED / "milestones.csv")
+              if r["milestone_code"] == "M3" and r["status"] == "found" and r["iso3"] in ("UGA", "ZWE", "TZA")]
+        self.assertGreaterEqual(len(m3), 59)
+        for r in m3:
+            self.assertIn((r["product_id"], r["iso3"], "M3"), caveats, r["source_id"])
+        self.assertEqual(caveats[("rotarix", "UGA", "M3")]["caveat"], "exclude")
+        registers = {c["iso3"]: c["register_lapsed_dropped"] for c in read_csv(UNIFIED / "countries.csv")}
+        self.assertEqual([registers[iso3] for iso3 in ("UGA", "ZWE", "TZA", "KEN", "ETH")], ["yes"] * 5)
+        lags = {(r["product_id"], r["iso3"], r["segment"]): r for r in read_csv(UNIFIED / "lags.csv")}
+        for iso3 in ("MEX", "BRA"):  # registered before the approval that starts the clock
+            self.assertEqual(lags[("rotarix", iso3, "Total")]["bound"], "excluded")
+            self.assertEqual(lags[("rotarix", iso3, "reg_to_rollout")]["bound"], "")
+        for key in (("rituximab", "BWA"), ("rituximab", "IDN"), ("trastuzumab", "IDN"), ("xpert_mtb_ultra", "BWA")):
+            self.assertEqual(caveats[key + ("M6",)]["caveat"], "upper_bound", key)
+        with AtlasClient() as client:
+            bio = client.query_lags(modality="biologic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
+            self.assertEqual((bio["clean_pairs"], bio["median_low_months"]), (0, None))
+            self.assertEqual(client.trace_provenance("dtg_ped", "M2")["milestone"]["date"], "2020-11-19")
 
     def test_track1_depth_milestones_and_standalone_packaging(self) -> None:
         from atlas.cache import resolve_db_path
@@ -1580,7 +1619,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(rwa_ultra["milestone"]["date"], "2021-12")
             self.assertTrue(any(c["caveat"] == "upper_bound" for c in rwa_ultra["caveats"]))
             ultra_tot = client.query_lags(product_id="xpert_mtb_ultra", segment="Total", include_rows=False)["summary"]
-            self.assertEqual(ultra_tot["clean_pairs"], 4)
+            self.assertEqual(ultra_tot["clean_pairs"], 3)  # Botswana is a latest-possible date (DEC-2026-12-28-10)
 
             # Xpert MTB/RIF M6 now covers all 33/33 countries including EGY (2015) and PER (2018) from WHO TB labs xpert column
             self.assertEqual(client.trace_provenance("xpert_mtb_rif", "M6", "EGY")["milestone"]["date"], "2015")
@@ -1602,22 +1641,22 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 self.assertEqual((tr["milestone"]["date"], tr["milestone"]["m6_scope"]), (expected_date, "ministry_pilot"), iso)
                 self.assertEqual(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), is_ub, iso)
 
-            # DEC-2026-12-28-05 & DEC-2026-12-28-06: diagnostic Total headline counts national_programme only (15 Xpert MTB/RIF + 4 Xpert Ultra = 19 clean), separating ministry_pilot (4 clean + 3 bounded OraQuick)
+            # DEC-2026-12-28-05 & DEC-2026-12-28-06: diagnostic Total headline counts national_programme only (15 Xpert MTB/RIF + 3 Xpert Ultra = 18 clean; Ultra in Botswana is bounded under DEC-2026-12-28-10), separating ministry_pilot (4 clean + 3 bounded OraQuick)
             dx_findings = {r["group"]: r for r in client.list_findings(modality="diagnostic", figure="total_M1_to_M6")["findings"]}
-            self.assertEqual(dx_findings["all diagnostics (33 countries)"]["pairs"], 19)
-            self.assertEqual(dx_findings["m6_scope: national_programme"]["pairs"], 19)
+            self.assertEqual(dx_findings["all diagnostics (33 countries)"]["pairs"], 18)
+            self.assertEqual(dx_findings["m6_scope: national_programme"]["pairs"], 18)
             self.assertEqual(dx_findings["m6_scope: ministry_pilot"]["pairs"], 4)
             self.assertEqual(dx_findings["m6_scope: ministry_pilot"]["bounded_or_excluded"], 3)
             dx_bn = client.get_bottleneck_breakdown(modality="diagnostic", group_by="segment")
             dx_tot_seg = next(b for b in dx_bn["breakdown"] if b["group"] == "Total")
-            self.assertEqual(dx_tot_seg["clean_pairs"], 19)
+            self.assertEqual(dx_tot_seg["clean_pairs"], 18)
             self.assertTrue(any("DEC-2026-12-28-05" in w for w in dx_bn["warnings"]), dx_bn["warnings"])
 
-            # DEC-2026-12-28-04: biologic Total headline counts national_programme only (IDN trastuzumab/rituximab + BWA rituximab = 3 clean; MEX/ZAF/BWA = 5 upper_bound), separating policy_adoption (6 clean + 2 upper_bound)
+            # DEC-2026-12-28-04: biologic Total headline counts national_programme only (all 8 are upper_bound: DEC-2026-12-28-10 bounds IDN trastuzumab/rituximab and BWA rituximab, so no median is quoted), separating policy_adoption (6 clean + 2 upper_bound)
             for pid, iso, expected_date, expected_scope, bounded in (
-                ("trastuzumab", "IDN", "2010", "national_programme", False),
-                ("rituximab", "IDN", "2014", "national_programme", False),
-                ("rituximab", "BWA", "2014", "national_programme", False),
+                ("trastuzumab", "IDN", "2010", "national_programme", True),
+                ("rituximab", "IDN", "2014", "national_programme", True),
+                ("rituximab", "BWA", "2014", "national_programme", True),
                 ("trastuzumab", "MEX", "2007", "national_programme", True),
                 ("rituximab", "MEX", "2010", "national_programme", True),
                 ("rituximab", "ZAF", "2012", "national_programme", True),
@@ -1634,14 +1673,14 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 self.assertEqual(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), bounded, (pid, iso))
 
             bio_findings = {r["group"]: r for r in client.list_findings(modality="biologic", figure="total_M1_to_M6")["findings"]}
-            self.assertEqual(bio_findings["all biologics (33 countries)"]["pairs"], 3)
-            self.assertEqual(bio_findings["all biologics (33 countries)"]["bounded_or_excluded"], 5)
-            self.assertEqual(bio_findings["m6_scope: national_programme"]["pairs"], 3)
+            self.assertEqual(bio_findings["all biologics (33 countries)"]["pairs"], 0)
+            self.assertEqual(bio_findings["all biologics (33 countries)"]["bounded_or_excluded"], 8)
+            self.assertEqual(bio_findings["m6_scope: national_programme"]["pairs"], 0)
             self.assertEqual(bio_findings["m6_scope: policy_adoption"]["pairs"], 6)
             self.assertEqual(bio_findings["m6_scope: policy_adoption"]["bounded_or_excluded"], 2)
             bio_bn = client.get_bottleneck_breakdown(modality="biologic", group_by="segment")
             bio_tot_seg = next(b for b in bio_bn["breakdown"] if b["group"] == "Total")
-            self.assertEqual(bio_tot_seg["clean_pairs"], 3)
+            self.assertEqual(bio_tot_seg["clean_pairs"], 0)
             self.assertTrue(any("DEC-2026-12-28-04" in w for w in bio_bn["warnings"]), bio_bn["warnings"])
 
         # 2. Standalone PyPI cache resolution & packaging/registry parity

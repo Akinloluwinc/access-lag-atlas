@@ -38,6 +38,7 @@ if str(REPO / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO / "scripts"))
 
 import check_registers
+import in_force_registers
 import registers_ken_eth_sen as newreg
 import registers_wave1 as w1reg
 import registers_wave2 as w2reg
@@ -339,6 +340,13 @@ def main() -> int:
                         "reason": f"{c['regulator']} register is active-only or floor-bounded; an earlier lapsed/pre-floor biologic registration cannot be ruled out.",
                     })
                     note += " Treated as upper_bound because register is active-only or floor-bounded."
+                elif iso in in_force_registers.REASONS:
+                    caveats.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M3",
+                        "caveat": "upper_bound", "segments": "",
+                        "reason": in_force_registers.REASONS[iso],
+                    })
+                    note += in_force_registers.NOTE
                 elif before_lists and best["source_id"] == MEX_REFERENCE:
                     note = (f"{best['brand']} is the original brand, and {best['reg_no']} is its first registration: a COFEPRIS number "
                             f"keeps the year in which it was given ({best['date']}). COFEPRIS lists it among its reference biotech medicines.")

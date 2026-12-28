@@ -121,6 +121,11 @@ def load_submitted_scopes() -> dict[tuple[str, str, str, str], dict[str, str]]:
     return {(r["product_id"], r["iso3"], r["milestone_code"], r["source_id"]): r for r in rows}
 
 
+# A national TB programme rollout needs this many patients started in a year (DEC-2026-12-28-08).
+# scripts/build_medicines.py dates the rollout by the same number.
+TB_ROLLOUT_PATIENTS = 10
+
+
 def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
     if row["milestone_code"] != "M6" or row["status"] != "found":
         return ""
@@ -136,6 +141,11 @@ def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
     # Medicine M6 scopes (explicit taxonomy per DEC-2026-12-22-03)
     if sid in {"med_web_romo_2022", "med_web_bmjgh_2025_west_africa"}:
         return "clinic_network_sample"
+    if sid.startswith("med_who_tb_"):
+        # DEC-2026-12-28-08: fewer than 10 patients in every year with a number is an early start, not a rollout.
+        started = [int(n) for n in re.findall(r"\((\d+) started\)", row.get("evidence", ""))]
+        if any(started) and max(started) < TB_ROLLOUT_PATIENTS:
+            return "ministry_pilot"
     if sid.startswith(("med_who_wmr", "bra_conitec_")) or (pid, iso) in {("as_inj", "COD"), ("pyras", "GHA")}:
         return "policy_adoption"
     if (pid, iso) in {
