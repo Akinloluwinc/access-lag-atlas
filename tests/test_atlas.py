@@ -481,6 +481,7 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             "misspelt": {"path": "/mcp", "body": sql_call("SELECT nope FROM lags")},
             "long batch": {"path": "/mcp", "body": [ping] * 21},
             "segments": {"path": "/v1/bottlenecks?modality=medicine&group_by=segment"},
+            "pathways": {"path": "/v1/bottlenecks?group_by=regulatory_pathway"},
             **{iso3: {"path": f"/v1/countries/{iso3}"} for iso3 in countries},
         }
         live = self.ask_live_api(list(requests.values()))
@@ -489,6 +490,9 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
 
         self.assert_headline(body["headline"]["result"]["structuredContent"]["results"], "live API")
         self.assertEqual(self.figures({r["group"]: r for r in body["segments"]["breakdown"]}["Total"]), self.headline["medicine"])
+        local = self.client.get_bottleneck_breakdown(group_by="regulatory_pathway")["breakdown"]
+        self.assertTrue(all((r["approval_to_reg_clean_median_high"] is None) == (r["approval_to_reg_clean_pairs"] == 0) for r in local))
+        self.assertEqual(body["pathways"]["breakdown"], local)
         for iso3 in countries:
             local = self.client.get_country_dossier(iso3)["medicine_total_lag_summary"]
             self.assertEqual(self.figures(body[iso3]["medicine_total_lag_summary"]), self.figures(local), iso3)
@@ -925,6 +929,19 @@ class TestSubmittedEvidence(unittest.TestCase):
         b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\nxref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n"
         b"0000000052 00000 n \n0000000101 00000 n \ntrailer<</Size 4/Root 1 0 R>>\nstartxref\n164\n%%EOF"
     )
+
+    def test_a_source_is_read_once_for_many_dates_and_again_when_it_changes(self) -> None:
+        from atlas import evidence
+
+        rows = "id,text\n1,First delivery to Ghana on 3 May 2021\n2,First delivery to Kenya on 4 June 2022\n"
+        path = self.source(rows, "list.csv")
+        with mock.patch.object(evidence, "_texts", wraps=evidence._texts) as read:
+            self.assertEqual([], evidence.check_passage("First delivery to Ghana on 3 May 2021", path))
+            self.assertEqual([], evidence.check_passage("First delivery to Kenya on 4 June 2022", path))
+            self.assertEqual(1, read.call_count)
+            self.source(rows.replace("4 June", "5 June"), "list.csv")
+            found = evidence.check_passage("First delivery to Kenya on 4 June 2022", path)
+        self.assertEqual(["passage_not_in_data_file"], [f["code"] for f in found])
 
     def test_passage_counts_as_found_only_in_the_text_a_reader_sees(self) -> None:
         from atlas.evidence import check_passage

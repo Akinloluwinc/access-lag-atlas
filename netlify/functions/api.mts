@@ -394,6 +394,7 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
           pq_to_reg_upper_bound_median_low: medianRound(ubB.map((r) => Number(r.lag_low_months))),
           approval_to_reg_clean_pairs: cleanA.length,
           approval_to_reg_clean_median_low: medianRound(cleanA.map((r) => Number(r.lag_low_months))),
+          approval_to_reg_clean_median_high: medianRound(cleanA.map((r) => Number(r.lag_high_months))),
           approval_to_reg_upper_bound_pairs: ubA.length,
           approval_to_reg_upper_bound_median_low: medianRound(ubA.map((r) => Number(r.lag_low_months))),
         };
