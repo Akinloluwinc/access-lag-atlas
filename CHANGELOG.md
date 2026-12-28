@@ -2,6 +2,10 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
+## [Unreleased]
+
+- **ORCID iD:** the author's ORCID iD, [0000-0002-8825-2629](https://orcid.org/0000-0002-8825-2629), stands beside their name in the website's footer, the README, the Hugging Face card, `CITATION.cff`, `codemeta.json` and `.zenodo.json`. From the next release on, Zenodo shows it by itself.
+
 ## [1.3.0] — 2026-12-28
 
 Deepens multi-modality rollout coverage (`+44` `not_found` → `found` milestones and `1` M1 upgrade across `34` newly archived open-access PubMed/PMC primary sources), ratifies `DEC-2026-12-28-05` separating diagnostic pilots/policy adoption from national programme headlines, and ratifies `DEC-2026-12-28-06` anchoring `Xpert MTB/RIF` M1 to its April 2009 European CE-IVD marking.
