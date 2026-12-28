@@ -58,6 +58,9 @@ The share of the vaccine lag that falls after WHO prequalification is unchanged 
 - **Launch brief, regulators.** Registers are no longer called "opaque". The brief says what each register's date means, and that the time from WHO prequalification to national registration includes the time before a company applies, so it does not measure how fast a regulator works. The policy suggestions are marked as the authors' reading; the Atlas measures intervals, not causes.
 - **Launch brief, cohorts.** The section is no longer headed "Cohort Acceleration": the vaccine cohort table does not show a steady shortening, and recent cohorts hold only the countries that have already introduced.
 
+### Verifier
+- **A change of caveats counts as a change.** `atlas verify` compared dates only, so a median moved by a new caveat looked like an unexplained shift in an untouched modality and was refused. It now compares caveats with the base as well. A median shift that follows a caveat change is sent to a person (`caveat_driven_shift`, Tier 2); a shift with no change of dates or caveats behind it is still refused.
+
 ### Still open
 - CE-IVD marking is kept as the approval that starts the Xpert MTB/RIF clock. Whether a CE-IVD marking of that period counts as a stringent approval is a judgement, which is why the figure timed from WHO's endorsement is given beside it.
 - No reviewer outside the project has audited the data yet.

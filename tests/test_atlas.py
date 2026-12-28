@@ -1562,6 +1562,36 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual((rows[("bdq", "KEN")]["date"], ("bdq", "KEN") in bounded), ("2017", True))
         self.assertEqual((rows[("dlm", "CMR")]["date"], rows[("dlm", "CMR")]["m6_scope"]), ("2017", "ministry_pilot"))
 
+    def test_a_median_moved_by_a_caveat_goes_to_a_person(self) -> None:
+        """A caveat decides which lags are clean. A shift that follows one is for a person; one with no cause is refused."""
+        import contextlib
+
+        from atlas import verifier
+
+        def write(path: pathlib.Path, rows: list[dict]) -> None:
+            with path.open("w", newline="", encoding="utf-8") as fh:
+                writer = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+
+        def flags(drop_caveat_of: str) -> tuple[str, set[str]]:
+            with tempfile.TemporaryDirectory() as tmp:
+                base = pathlib.Path(tmp)
+                shutil.copy(UNIFIED / "milestones.csv", base / "milestones.csv")
+                findings = read_csv(UNIFIED / "findings.csv")
+                row = next(f for f in findings if f["modality"] == "biologic" and f["figure"] == "approval_to_registration_M1_to_M3")
+                row["pairs"] = str(int(row["pairs"]) + 1)  # the baseline had one more clean biologic pair
+                write(base / "findings.csv", findings)
+                caveats = read_csv(UNIFIED / "caveats.csv")
+                gone = next(c for c in caveats if c["modality"] == drop_caveat_of and c["milestone_code"] == "M3")
+                write(base / "caveats.csv", [c for c in caveats if c is not gone])
+                with contextlib.redirect_stdout(io.StringIO()):
+                    report = verifier.run_verify(baseline_dir=base, changed_files=["data/unified/caveats.csv"])
+            return report["verdict"], {f["code"] for f in report["flags"] if f["gate"] == "median_regression"}
+
+        self.assertEqual(flags("biologic"), ("ESCALATE_TIER2", {"caveat_driven_shift"}))
+        self.assertEqual(flags("vaccine"), ("REQUEST_CHANGES", {"collateral_modality_shift"}))
+
     def test_registers_that_list_only_licences_in_force_give_latest_possible_dates(self) -> None:
         """DEC-2026-12-28-07, with the pairs set aside by DEC-2026-12-28-09 and DEC-2026-12-28-10."""
         caveats = {(c["product_id"], c["iso3"], c["milestone_code"]): c for c in read_csv(UNIFIED / "caveats.csv")}

@@ -1,7 +1,7 @@
 {
   "dataset_version": "1.3.1",
   "engine_version": "1.3.1",
-  "built_at_utc": "2026-12-28T16:38:23Z",
+  "built_at_utc": "2026-12-28T16:43:19Z",
   "license": "CC-BY-4.0",
   "duckdb_and_parquet_compiled": true,
   "table_row_counts": {
@@ -22,7 +22,7 @@
   "artifacts": {
     "atlas.duckdb": {
       "bytes": 3682304,
-      "sha256": "62c840de92a279ea2c8c4430ebaf59c7c4633ffe4af399cd670c8b359fdb912e"
+      "sha256": "6da1cdd79cfead2df51b06c6576f3c2c819efdcfb72468861fdd7e46121b2c28"
     },
     "atlas.sqlite": {
       "bytes": 5197824,
@@ -30,7 +30,7 @@
     },
     "atlas_bundle.json": {
       "bytes": 8038323,
-      "sha256": "3382a88303653802f034c1edf79c390014bfa59c3d2c28a9d007294becf004be"
+      "sha256": "741ac61ee93b57c5330f72e7fa32183a0dce4fcd93a66cf6bf49b012311cad27"
     },
     "croissant.json": {
       "bytes": 73833,
@@ -86,7 +86,7 @@
     },
     "datapackage.json": {
       "bytes": 22339,
-      "sha256": "d7fab35c9d4a361d883709d888460ecc48a1b418c10554e02d9ff5865fc38ffa"
+      "sha256": "40d950d0667efd460a10e5c15be0266573ae015d2835e0cabede644bd09b6fd8"
     },
     "index.html": {
       "bytes": 7100,
