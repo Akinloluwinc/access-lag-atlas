@@ -566,7 +566,8 @@ schema,schema,note,,,,registry/countries.json passed schema validation
 schema,schema,note,,,,DECISIONS.jsonl (18 ADRs) passed schema validation
 unified,lag_parity,note,,,,6930 vaccine/medicine lags match slice baselines and 2376/2376 diagnostic/biologic lags match independent recalculation
 unified,prices,note,,,,1252 annual price rows and donation exclusions checked (0 errors)
-unified,quotes,note,,,,"programmatic quote checks: 5 verified, 23 skipped (PDF/unarchived), 0 failed"
+unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (PDF/unarchived), 0 failed"
+unified,quotes,note,,,,28 quote checks not run: the archived file is not in this repository
 unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validation
 unified,schema,note,,,,data/unified/countries.csv (33 rows) passed schema validation
 unified,schema,note,,,,data/unified/sources.csv (223 rows) passed schema validation
@@ -577,7 +578,8 @@ unified,schema,note,,,,data/unified/prices_annual.csv (1252 rows) passed schema 
 unified,schema,note,,,,data/unified/lag_prices.csv (990 rows) passed schema validation
 unified,schema,note,,,,data/unified/findings.csv (183 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (33 rows) passed schema validation
-unified,sha256,note,,,,201 archived source files verified against SHA-256 (0 mismatches)
+unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
+unified,sha256,note,,,,199 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

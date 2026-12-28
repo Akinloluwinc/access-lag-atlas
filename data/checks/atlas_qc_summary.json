@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-28T05:28:57Z",
+  "checked_at_utc": "2026-12-28T07:46:52Z",
   "passed": true,
   "totals": {
     "error": 0,
     "review": 559,
-    "note": 85
+    "note": 87
   },
   "by_scope": {
     "schema": {
@@ -35,7 +35,7 @@
     "unified": {
       "error": 0,
       "review": 0,
-      "note": 14
+      "note": 16
     }
   }
 }

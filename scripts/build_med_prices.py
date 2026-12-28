@@ -46,7 +46,8 @@ Outputs
                                                moved, and what the slice's countries paid at
                                                their first delivery
 
-Run after build_medicines.py and compute_med_lags.py.
+Run after build_medicines.py and compute_med_lags.py. `python3 -m atlas build`
+refreshes the lag columns of lag_prices.csv by itself (refresh_lags).
 
 Usage: python3 scripts/build_med_prices.py
 """
@@ -64,6 +65,8 @@ PRICES = MED / "prices"
 FAR = 4.0          # flag a unit price this many times above or below the year's worldwide median
 MIN_GROUP = 5      # ...but only where the median rests on at least this many transactions
 LAG_SEGMENTS = ["approval_to_registration", "approval_to_delivery", "registration_to_delivery", "Total"]
+OTHER_DELIVERY = re.compile(r"^The dataset's first delivery \([^)]*\) comes from another source; the price is that of the "
+                            r"first Global Fund delivery\.\s*")
 
 
 def number(text: str) -> float | None:
@@ -153,6 +156,35 @@ def stats(rows: list[dict]) -> dict:
     return out
 
 
+def join_lags(pair_rows: list[dict], ms: dict) -> None:
+    """Fill the lag and first-delivery columns, and say where the first delivery is not the priced one."""
+    lags = {(r["product_id"], r["iso3"], r["segment"]): r for r in read_csv(MED / "analysis" / "lags.csv")}
+    for line in pair_rows:
+        pid, iso = line["product_id"], line["iso3"]
+        for seg in LAG_SEGMENTS:
+            lag = lags.get((pid, iso, seg), {})
+            name = "approval_to_first_use" if seg == "Total" else seg
+            line[f"{name}_months_low"] = lag.get("lag_low_months", "")
+            line[f"{name}_months_high"] = lag.get("lag_high_months", "")
+            line[f"{name}_bound"] = lag.get("bound", "")
+        m5 = ms.get((pid, iso, "M5"), {})
+        line["first_delivery_in_dataset"] = m5.get("date", "")
+        note = OTHER_DELIVERY.sub("", line.get("price_note", ""))
+        if line.get("first_global_fund_delivery") and m5.get("date") and not m5["source_id"].startswith("med_gf_pqr"):
+            note = (f"The dataset's first delivery ({m5['date']}) comes from another source; the price is that of the "
+                    f"first Global Fund delivery. {note}")
+        line["price_note"] = note.strip()
+
+
+def refresh_lags() -> None:
+    """Bring lag_prices.csv up to date with the current dates (run by `python3 -m atlas build`)."""
+    path = MED / "analysis" / "lag_prices.csv"
+    pair_rows = read_csv(path)
+    ms = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in read_csv(MED / "milestones.csv")}
+    join_lags(pair_rows, ms)
+    write_csv(path, list(pair_rows[0]), pair_rows)
+
+
 def main() -> int:
     snap = snapshot()
     ms = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in read_csv(MED / "milestones.csv")}
@@ -214,7 +246,6 @@ def main() -> int:
                                        "ratio_to_worldwide_median"], by_year)
 
     # ---- one row per product and country, beside the lags
-    lags = {(r["product_id"], r["iso3"], r["segment"]): r for r in read_csv(MED / "analysis" / "lags.csv")}
     per_person = {r["product_id"]: r for r in read_csv(MED / "reference" / "price_units.csv")}
     pair_rows, mismatches = [], []
     for p in products():
@@ -223,14 +254,7 @@ def main() -> int:
         for c in countries():
             iso = c["iso3"]
             line = {"product_id": pid, "iso3": iso}
-            for seg in LAG_SEGMENTS:
-                lag = lags.get((pid, iso, seg), {})
-                name = "approval_to_first_use" if seg == "Total" else seg
-                line[f"{name}_months_low"] = lag.get("lag_low_months", "")
-                line[f"{name}_months_high"] = lag.get("lag_high_months", "")
-                line[f"{name}_bound"] = lag.get("bound", "")
             m5 = ms.get((pid, iso, "M5"), {})
-            line["first_delivery_in_dataset"] = m5.get("date", "")
             mine = [t for t in priced if t["iso3"] == iso]
             if not mine:
                 line["price_note"] = "No Global Fund delivery of this product to this country in the file, so no price."
@@ -244,15 +268,11 @@ def main() -> int:
             clean = [t for t in first if not t["flag"]]
             use = clean or [t for t in first if t["unit_price_usd"] != ""]
             price = round(sum(t["unit_price_usd"] * t["units"] for t in use) / sum(t["units"] for t in use), 5) if use else ""
-            notes = []
-            if m5.get("source_id", "").startswith("med_gf_pqr"):
-                if m5.get("date") != first_date:
-                    mismatches.append(f"{pid} {iso}: M5 {m5.get('date')} but first priced delivery {first_date}")
-            elif m5.get("date"):
-                notes.append(f"The dataset's first delivery ({m5['date']}) comes from another source; the price is that of the "
-                             f"first Global Fund delivery.")
+            if m5.get("source_id", "").startswith("med_gf_pqr") and m5.get("date") != first_date:
+                mismatches.append(f"{pid} {iso}: M5 {m5.get('date')} but first priced delivery {first_date}")
             if use and not clean:
-                notes.append("The first delivery's price is flagged (" + ", ".join(sorted({t["flag"] for t in first})) + "); read it with care.")
+                line["price_note"] = ("The first delivery's price is flagged (" + ", ".join(sorted({t["flag"] for t in first}))
+                                      + "); read it with care.")
             year = first_date[:4]
             world_median = ref_median.get((pid, pres, year), "")
             first_year = min((y for (q, r, y), v in ref_median.items() if q == pid and r == pres and v != ""), default="")
@@ -277,10 +297,10 @@ def main() -> int:
                 line.update(cost_per_person_first_delivery_usd=round(price * n, 2) if price != "" else "",
                             cost_per_person_latest_usd=round(latest * n, 2) if latest != "" else "",
                             cost_per_person_basis=f"{dose['period']}: {dose['basis']}")
-            line["price_note"] = " ".join(notes)
             pair_rows.append(line)
     if mismatches:
         raise SystemExit("first deliveries disagree with milestones.csv (rerun build_medicines.py first?):\n  " + "\n  ".join(mismatches))
+    join_lags(pair_rows, ms)
     pair_fields = ["product_id", "iso3"]
     for seg in ("approval_to_registration", "approval_to_delivery", "registration_to_delivery", "approval_to_first_use"):
         pair_fields += [f"{seg}_months_low", f"{seg}_months_high", f"{seg}_bound"]

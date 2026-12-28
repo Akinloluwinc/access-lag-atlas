@@ -1,8 +1,9 @@
 """Unified deterministic build engine for Access Lag Atlas.
 
-1. Rebuilds vaccine data/milestones.csv purely from data/extracted/* +
-   data/overrides/vaccines_milestones.csv (keeping exact field parity).
-2. Recomputes vaccine lags/findings and medicine lags cleanly.
+1. Works out each vaccine's rollout role from data/reference/m6_events.csv, then rebuilds
+   data/milestones.csv from data/extracted/* + data/overrides/vaccines_milestones.csv.
+2. Lays curated dates (reference/extra_*.csv) over the medicine, diagnostic and biologic
+   tables, then recomputes vaccine and medicine lags and the lag columns of the price tables.
 3. Compiles canonical multi-modality tables under data/unified/:
    - products.csv
    - countries.csv
@@ -113,6 +114,13 @@ def archived_as(copy: str, manifest_hashes: dict[str, str]) -> str:
     return "missing"
 
 
+def load_submitted_scopes() -> dict[tuple[str, str, str, str], dict[str, str]]:
+    """Rollout scope or regulatory pathway given with a submitted date, by product, country, milestone and source."""
+    path = DATA / "reference" / "submitted_scopes.csv"
+    rows = read_csv(path) if path.exists() else []
+    return {(r["product_id"], r["iso3"], r["milestone_code"], r["source_id"]): r for r in rows}
+
+
 def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
     if row["milestone_code"] != "M6" or row["status"] != "found":
         return ""
@@ -155,7 +163,8 @@ def classify_regulatory_pathway(modality: str, row: dict[str, str]) -> str:
 
 
 def _overlay_slice_extras(slice_dir: pathlib.Path) -> None:
-    """ deterministically overlay reference/extra_milestones.csv and extra_caveats.csv onto a slice."""
+    """Lay reference/extra_milestones.csv, extra_sources.csv and extra_caveats.csv over a slice's generated tables."""
+    replaced: set[tuple[str, str, str]] = set()
     ms_path = slice_dir / "milestones.csv"
     extra_ms = slice_dir / "reference" / "extra_milestones.csv"
     if ms_path.exists() and extra_ms.exists():
@@ -164,6 +173,7 @@ def _overlay_slice_extras(slice_dir: pathlib.Path) -> None:
         idx_map = {(r["product_id"], r["iso3"], r["milestone_code"]): i for i, r in enumerate(rows)}
         for ext in read_csv(extra_ms):
             key = (ext["product_id"], ext["iso3"], ext["milestone_code"])
+            replaced.add(key)
             clean_row = {f: ext.get(f, "") for f in fields}
             if key in idx_map:
                 rows[idx_map[key]] = clean_row
@@ -172,40 +182,51 @@ def _overlay_slice_extras(slice_dir: pathlib.Path) -> None:
                 rows.append(clean_row)
         write_csv(ms_path, fields, rows)
 
+    src_path = slice_dir / "sources.csv"
+    extra_src = slice_dir / "reference" / "extra_sources.csv"
+    if src_path.exists() and extra_src.exists():
+        srows = read_csv(src_path)
+        known = {r["source_id"] for r in srows}
+        new = [r for r in read_csv(extra_src) if r["source_id"] not in known]
+        if new:
+            write_csv(src_path, list(srows[0]), srows + new)
+
+    # A caveat describes one date, so a replaced date loses the caveats of the date before it.
     cav_path = slice_dir / "milestone_caveats.csv"
     extra_cav = slice_dir / "reference" / "extra_caveats.csv"
-    if cav_path.exists() and extra_cav.exists():
+    extras = read_csv(extra_cav) if extra_cav.exists() else []
+    if cav_path.exists() and (extras or replaced):
+        def cell(r: dict[str, str]) -> tuple[str, str, str]:
+            return r["product_id"], r["iso3"], r["milestone_code"]
+
+        listed = {(*cell(r), r["caveat"]) for r in extras}
         crows = read_csv(cav_path)
         cfields = list(crows[0]) if crows else ["product_id", "iso3", "milestone_code", "caveat", "segments", "reason"]
-        cidx = {(r["product_id"], r["iso3"], r["milestone_code"], r["caveat"]): i for i, r in enumerate(crows)}
-        for ext in read_csv(extra_cav):
-            key = (ext["product_id"], ext["iso3"], ext["milestone_code"], ext["caveat"])
-            clean_cav = {f: ext.get(f, "") for f in cfields}
-            if key in cidx:
-                crows[cidx[key]] = clean_cav
-            else:
-                cidx[key] = len(crows)
-                crows.append(clean_cav)
-        write_csv(cav_path, cfields, crows)
+        kept = [r for r in crows if cell(r) not in replaced and (*cell(r), r["caveat"]) not in listed]
+        write_csv(cav_path, cfields, kept + extras)
 
 
 def rebuild_slices() -> None:
-    """Rebuild vaccine milestones purely from overrides and recompute slice lags & findings."""
-    rebuilt = build_vaccine_milestones()
-    write_csv(DATA / "milestones.csv", MILESTONE_FIELDS, rebuilt)
-
+    """Rebuild every slice from its curated inputs: roles and dates first, then lags, findings and price joins."""
     scripts_dir = str(REPO / "scripts")
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
     import build_findings
+    import build_m6
+    import build_med_prices
+    import build_vaccine_prices
     import compute_lags
     import compute_med_lags
 
+    build_m6.build()
+    write_csv(DATA / "milestones.csv", MILESTONE_FIELDS, build_vaccine_milestones())
     compute_lags.main()
     build_findings.main()
+    build_vaccine_prices.join_lags()
+    for slice_dir in (MED, DX, BIO):
+        _overlay_slice_extras(slice_dir)
     compute_med_lags.main()
-    _overlay_slice_extras(DX)
-    _overlay_slice_extras(BIO)
+    build_med_prices.refresh_lags()
 
 
 def compile_products() -> list[dict[str, str]]:
@@ -308,6 +329,7 @@ def compile_milestones(sources_map: dict[str, dict[str, str]]) -> list[dict[str,
         (r["product_id"], r["iso3"]): r["role"]
         for r in read_csv(DATA / "extracted" / "m6_roles.csv")
     }
+    submitted = load_submitted_scopes()
     rows: list[dict[str, str]] = []
 
     slice_specs = [
@@ -332,6 +354,7 @@ def compile_milestones(sources_map: dict[str, dict[str, str]]) -> list[dict[str,
             else:
                 role = "medicine_country"
             src = sources_map.get(r["source_id"], {})
+            given = submitted.get((r["product_id"], iso, r["milestone_code"], r["source_id"]), {})
             rows.append({
                 "product_id": r["product_id"],
                 "modality": modality,
@@ -344,8 +367,8 @@ def compile_milestones(sources_map: dict[str, dict[str, str]]) -> list[dict[str,
                 "evidence": r["evidence"],
                 "confidence": r["confidence"],
                 "role": role,
-                "m6_scope": classify_m6_scope(modality, r),
-                "regulatory_pathway": classify_regulatory_pathway(modality, r),
+                "m6_scope": given.get("m6_scope") or classify_m6_scope(modality, r),
+                "regulatory_pathway": given.get("regulatory_pathway") or classify_regulatory_pathway(modality, r),
                 "source_sha256": src.get("sha256", ""),
                 "notes": r["notes"],
             })

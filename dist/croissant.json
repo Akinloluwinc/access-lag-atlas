@@ -50,7 +50,7 @@
       "description": "Parquet columnar export of products.",
       "contentUrl": "parquet/products.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "8ecba81e9d33af30dc8e91f44daa8b6436a59b5d6b4df817daf182c863affbbc"
+      "sha256": "0335ef46dbeff4e6087e731756693c0172c4db5317c6dcb5f3e66e4239cd1819"
     },
     {
       "@type": "cr:FileObject",
@@ -68,7 +68,7 @@
       "description": "Parquet columnar export of countries.",
       "contentUrl": "parquet/countries.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "3acab22c624f3f7a34b5f089e06211856953aed414a8d5dcede5ba6ac27ff501"
+      "sha256": "108648e74e840c2e55e7ddea248c1124647c713a9d2dcd3cc996051fd4505491"
     },
     {
       "@type": "cr:FileObject",
@@ -86,7 +86,7 @@
       "description": "Parquet columnar export of sources.",
       "contentUrl": "parquet/sources.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "342126ca8685ecefa99ca374c1ca11eec2289550307e748f50a323b3e58357f5"
+      "sha256": "95a62267d8808d1913196bdb52f9c1682e610de123da330b7a346d2e716989da"
     },
     {
       "@type": "cr:FileObject",
@@ -95,7 +95,7 @@
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "contentUrl": "csv/milestones.csv",
       "encodingFormat": "text/csv",
-      "sha256": "80e54ce27945af5cd9c8b5f663f0b0aa89e03e41b3625a0907db3c68f14fbd85"
+      "sha256": "cac5e80db2676242bb78a14e60d12bd050d3e554a6abcb450bbcbb2035bb2f15"
     },
     {
       "@type": "cr:FileObject",
@@ -104,7 +104,7 @@
       "description": "Parquet columnar export of milestones.",
       "contentUrl": "parquet/milestones.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "1b01fcb0b4600d296ec112ed5a0409a60b29204b8107520dbce88e2112c0ec79"
+      "sha256": "785cab4870c60c5f0735d69952fb33e9bcb4eb3c9850f18b0bf7df9b6cf519bd"
     },
     {
       "@type": "cr:FileObject",
@@ -113,7 +113,7 @@
       "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
       "contentUrl": "csv/caveats.csv",
       "encodingFormat": "text/csv",
-      "sha256": "cf12974023b495bed72ab6f2aa6845c87ed60a213fbe3ad0e29b7d8138b5feb2"
+      "sha256": "f9d06b2a3b7075b530c902be8e16228e6598547b5bcecaa2a5f67274c3bbbd55"
     },
     {
       "@type": "cr:FileObject",
@@ -122,7 +122,7 @@
       "description": "Parquet columnar export of caveats.",
       "contentUrl": "parquet/caveats.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "9ad192a055177361a550269cbecc6b55a1a5ed5574d92e862cc59a14613549c4"
+      "sha256": "c137f1e5484ce5b855b3125588972c11b93f4a07ef245f369311ed74a82eb28e"
     },
     {
       "@type": "cr:FileObject",
@@ -131,7 +131,7 @@
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "contentUrl": "csv/lags.csv",
       "encodingFormat": "text/csv",
-      "sha256": "037b1797ed2523a212c928226a3206a220105049eec8e6901bc64effa407080d"
+      "sha256": "909b8ba3b948163e51f43ee39060b4452dd144ee2bb83fe9b49fa394c95548da"
     },
     {
       "@type": "cr:FileObject",
@@ -140,7 +140,7 @@
       "description": "Parquet columnar export of lags.",
       "contentUrl": "parquet/lags.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "43a9680de551c987d77148d6c50f2e7cf2b42d87906e79f1347ea57b68d3fc6f"
+      "sha256": "15fa15114df17f22e83cd0a27fcb6c94a2f25fe5e2368c7c8cd24b21dd446226"
     },
     {
       "@type": "cr:FileObject",
@@ -158,7 +158,7 @@
       "description": "Parquet columnar export of lag_summary.",
       "contentUrl": "parquet/lag_summary.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "50cb5e8c973a019dd681de69b30b007d1d39e12aebf367df70b68a7cf920ed45"
+      "sha256": "b1ecdd964cd3f736b43c1bc46c49eac92fc792de3c6c0f121fd121553c15f2f1"
     },
     {
       "@type": "cr:FileObject",
@@ -176,7 +176,7 @@
       "description": "Parquet columnar export of prices_annual.",
       "contentUrl": "parquet/prices_annual.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "1abe661ed09977d2ca15358040e550bc0be19321e4b5003cb937647d1732215f"
+      "sha256": "a3068d79b443831e1812840b95f97119f801994e6922c9245b5fac3881f45246"
     },
     {
       "@type": "cr:FileObject",
@@ -194,7 +194,7 @@
       "description": "Parquet columnar export of lag_prices.",
       "contentUrl": "parquet/lag_prices.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "1be94f0f3cf5f848d6bc2868a10fda7d937bcf88847daa42d84e160e07d02bbd"
+      "sha256": "48b7e024085bfb7ace9f2d43fd37612437e5df657480844ef3d59813cc348c6d"
     },
     {
       "@type": "cr:FileObject",
@@ -212,7 +212,7 @@
       "description": "Parquet columnar export of findings.",
       "contentUrl": "parquet/findings.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "d50d3b89445c907b2951ba55091b8ab3289b95b2be0e5d7aba164ba50f0a7014"
+      "sha256": "b28d2ece60045c4a486f7a3e902c9cc5955b19cc113974f53260689c96af283d"
     },
     {
       "@type": "cr:FileObject",
@@ -230,7 +230,7 @@
       "description": "Parquet columnar export of context_country.",
       "contentUrl": "parquet/context_country.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "6ff5eae8862708ed6300b2f78123345163ca9c86939a74fe73ae503951fe33be"
+      "sha256": "a048a2ad72d0029960a48dc51401f1a17121f38b2523290ad832d19d860a85a9"
     },
     {
       "@type": "cr:FileObject",
@@ -248,7 +248,7 @@
       "description": "Parquet columnar export of decisions.",
       "contentUrl": "parquet/decisions.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "6cbf719b22c9f07a0e9ba5ecd820546ba55b8900c2eb761af88818022a292611"
+      "sha256": "4001c6d5c501a3a01213d5515027914374065493c29284f69aeceee70b03a78f"
     }
   ],
   "recordSet": [

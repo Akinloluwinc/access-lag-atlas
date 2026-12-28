@@ -527,7 +527,7 @@ tld,medicine,SEN,M6,upper_bound,,"National ISAARV TLD switch in 2020; Senegalese
 len_inj,medicine,SWZ,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
 dtg_ped,medicine,MWI,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
 tld,medicine,CIV,M6,upper_bound,,Earliest use seen at one research-network clinic; clinics outside it could have started earlier.
-as_inj,medicine,,M1,upper_bound,,"The clock starts at WHO prequalification (November 2010) because no stringent approval existed; India, Indonesia and Pakistan had already adopted it, so the first approval anywhere was earlier."
+as_inj,medicine,,M1,upper_bound,,"The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
 xpert_mtb_rif,diagnostic,,M1,upper_bound,,WHO endorsement of December 2010 is used as the start; European CE-IVD marking came earlier (2009) but its exact date is not archived yet.
 xpert_mtb_rif,diagnostic,NGA,M6,upper_bound,,"2011 is the first year with any Xpert figures in the WHO laboratory file, so use may have started earlier."
 xpert_mtb_rif,diagnostic,RWA,M4,upper_bound,,"Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist."

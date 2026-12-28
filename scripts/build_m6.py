@@ -22,8 +22,9 @@ Every pair gets one of five roles:
                       Mosquirix)
   other_brand         the country introduced the vaccine type with a different brand and
                       never received this one (status not_applicable)
-  not_introduced      no introduction of the vaccine type reported to WHO through the
-                      last year of WHO data (status not_applicable; the lag is still open)
+  not_introduced      no introduction of the vaccine type, neither reported to WHO through
+                      the last year of WHO data nor listed in m6_events.csv (status
+                      not_applicable; the lag is still open)
 
 Outputs
   data/extracted/m6_from_intro.csv      one row per pair in the milestones.csv layout
@@ -31,6 +32,9 @@ Outputs
 
 With --apply the rows are appended to data/milestones.csv; a product, country
 and milestone that already has a row there is skipped, never overwritten.
+
+`python3 -m atlas build` runs build() first, so a new event in m6_events.csv
+updates the country's role and the M6 date without running this script by hand.
 
 Usage: python3 scripts/build_m6.py [--apply]
 """
@@ -76,11 +80,8 @@ def brands_received(countries: dict, brand_names: dict) -> dict:
     return out
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--apply", action="store_true", help="append missing rows to data/milestones.csv")
-    args = ap.parse_args()
-
+def build() -> tuple[list[dict], list[dict], list[str]]:
+    """Write m6_from_intro.csv and m6_roles.csv; return their rows and any warnings."""
     products = {r["product_id"]: r for r in read_csv(REPO / "data" / "products.csv")}
     countries = {r["iso3"]: r for r in read_csv(REPO / "data" / "countries.csv")}
     brand = {pid: r["brand_name"] for pid, r in products.items()}
@@ -116,6 +117,8 @@ def main() -> int:
             first_year = min((int(y) for y in (partial, national) if y), default=None)
             who_text = (f"WHO introduction data for {iso3} {who_name}: first partial year {partial or 'none'}, "
                         f"first national year {national or 'none'}, data through {through or 'unknown'}.")
+            firsts = [(ev["date"], brand[p]) for (p, c), ev in events.items()
+                      if c == iso3 and WHO_INTRO_NAME[p] == who_name and ev["event"] == "first_introduction"]
             got = received.get((iso3, who_name), {})
             got_text = ", ".join(f"{b} (first {d})" for b, d in sorted(got.items(), key=lambda kv: kv[1])) or "none"
             row = {"product_id": pid, "iso3": iso3, "milestone_code": "M6"}
@@ -134,7 +137,7 @@ def main() -> int:
                     warnings.append(f"{pid} {iso3}: event year {year}, WHO first year {first_year}")
                 if role == "first_introduction" and not first_year:
                     warnings.append(f"{pid} {iso3}: first introduction but WHO reports none")
-            elif first_year is None:
+            elif first_year is None and not firsts:
                 role = "not_introduced"
                 extra = ""
                 if brand[pid] in got:
@@ -145,11 +148,9 @@ def main() -> int:
                            notes=f"Not introduced: {country['name']} reported no {label} introduction to WHO "
                                  f"through {through}. The lag is still open.{extra}")
             else:
-                firsts = [(ev["date"], brand[p]) for (p, c), ev in events.items()
-                          if c == iso3 and WHO_INTRO_NAME[p] == who_name and ev["event"] == "first_introduction"]
                 intro_brands = [b for _, b in sorted(firsts)]
                 intro_year = min(d for d, _ in firsts)[:4] if firsts else first_year
-                if brand[pid] in got:
+                if brand[pid] in got and first_year:
                     role = "needs_review"
                     row.update(date="", date_precision="", status="not_found", source_id="who_intro_raw",
                                evidence=who_text, confidence="low",
@@ -161,11 +162,13 @@ def main() -> int:
                     with_brand = (" with " + " and ".join(intro_brands) if intro_brands else
                                   f" with another brand ({', '.join(sorted(got))} in the shipment reports)" if got
                                   else " with another brand")
+                    delivered = (f". {brand[pid]} was delivered once or more (first {got[brand[pid]]}), outside a "
+                                 "routine introduction." if brand[pid] in got else
+                                 f" and received no {brand[pid]} in the 2016-2026 shipment reports.")
                     row.update(date="", date_precision="", status="not_applicable", source_id="who_intro_raw",
                                evidence=f"{who_text} Brands in the 2016-2026 shipment reports: {got_text}.",
                                confidence="medium",
-                               notes=f"Other brand: {country['name']} introduced {label} in {intro_year}{with_brand} "
-                                     f"and received no {brand[pid]} in the 2016-2026 shipment reports.")
+                               notes=f"Other brand: {country['name']} introduced {label} in {intro_year}{with_brand}{delivered}")
             rows.append(row)
             roles.append({"product_id": pid, "iso3": iso3, "vaccine_type": who_name, "role": role,
                           "m6_date": row["date"], "who_first_year": first_year or "",
@@ -173,6 +176,15 @@ def main() -> int:
 
     write_csv(EXTRACTED / "m6_from_intro.csv", MILESTONE_FIELDS, rows)
     write_csv(EXTRACTED / "m6_roles.csv", list(roles[0]), roles)
+    return rows, roles, warnings
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--apply", action="store_true", help="append missing rows to data/milestones.csv")
+    args = ap.parse_args()
+
+    rows, roles, warnings = build()
     if args.apply:
         added, skipped = append_to_milestones(rows)
         print(f"appended {added} rows to data/milestones.csv ({skipped} already there, left untouched)")

@@ -6,7 +6,7 @@ live working tree 100% clean) and executes the exact CLI pipelines used by GitHu
   - Fire Drill 1 (Happy Path — Tier 0 Watcher + Tier 1 Public Evidence Intake):
       1A: Simulated SHA-256 upstream change detection (`atlas watch`) + Tier 0 auto-merge check
       1B: Public GitHub Issue Form ("Submit Primary Evidence") filling a genuine `not_found` cell
-          (`prevenar13` / `BFA` / `M3`) -> `atlas intake --apply` -> `atlas build` -> `atlas compile`
+          (`prevenar13` / `M3`, `BFA` while it is empty) -> `atlas intake --apply` -> `atlas build` -> `atlas compile`
           -> `atlas check` (0 errors) -> `atlas verify` (all 5 gates PASS, classified Tier 1).
   - Fire Drill 2 (Red-Team Adversarial Defense & Tier 2 Governance Escalation):
       2A: Renewal-date trap on M3 rejected at intake (`renewal_date_trap`)
@@ -36,9 +36,24 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from atlas import ARCHIVE_INCLUDED, DATASET_VERSION
-from atlas.vaccines import write_csv
+from atlas import ARCHIVE_INCLUDED, DATASET_VERSION, UNIFIED
+from atlas.registry import load_countries
+from atlas.vaccines import read_csv, write_csv
 from atlas.watcher import load_manifest_rows
+
+
+def free_country(product_id: str, milestone_code: str, preferred: str, skip: tuple[str, ...] = ()) -> dict[str, Any]:
+    """The preferred country, or another one whose date is still missing.
+
+    Real evidence fills these cells over time, and must not break the drills and tests that were written with them.
+    """
+    free = [
+        r["iso3"] for r in read_csv(UNIFIED / "milestones.csv")
+        if (r["product_id"], r["milestone_code"]) == (product_id, milestone_code) and r["iso3"] not in skip
+        and (r["status"] == "not_found" or (r["status"], r["role"]) == ("not_applicable", "not_introduced"))
+    ]
+    chosen = preferred if preferred in free else free[0]
+    return next(c for c in load_countries() if c["iso3"] == chosen)
 
 
 def _make_sandbox(tmp_dir: pathlib.Path) -> pathlib.Path:
@@ -173,9 +188,10 @@ def run_fire_drill_1() -> dict[str, Any]:
         assert tier0_rep["auto_merge_eligible"] is True, tier0_rep
 
         # --- Stage 1B: Public GitHub Issue Form ("Submit Primary Evidence") -> Tier 1 PR pipeline ---
-        raw_html = tmp_path / "bfa_anrp_prevenar13.html"
-        quote = "ANRP Burkina Faso initial marketing authorisation granted 14 August 2013 for Prevenar 13 (PCV13) suspension for injection."
-        raw_html.write_text(f"<html><body><h1>ANRP Official Gazette</h1><p>{quote}</p></body></html>\n", encoding="utf-8")
+        country = free_country("prevenar13", "M3", "BFA")
+        raw_html = tmp_path / "gazette_prevenar13.html"
+        quote = f"Medicines regulator of {country['name']}: initial marketing authorisation granted 14 August 2013 for Prevenar 13 (PCV13) suspension for injection."
+        raw_html.write_text(f"<html><body><h1>Official Gazette</h1><p>{quote}</p></body></html>\n", encoding="utf-8")
 
         issue_md = tmp_path / "issue_tier1.md"
         issue_md.write_text(
@@ -186,7 +202,7 @@ def run_fire_drill_1() -> dict[str, Any]:
                 "",
                 "### Country (ISO3)",
                 "",
-                "BFA — Burkina Faso",
+                f"{country['iso3']} — {country['name']}",
                 "",
                 "### Milestone Code",
                 "",
@@ -202,15 +218,15 @@ def run_fire_drill_1() -> dict[str, Any]:
                 "",
                 "### Primary Source URL",
                 "",
-                "https://www.anrp.bf/gazette/2013/prevenar13-initial-grant.html",
+                "https://www.example.org/gazette/2013/prevenar13-initial-grant.html",
                 "",
                 "### Source Publisher",
                 "",
-                "ANRP Burkina Faso",
+                f"Medicines regulator of {country['name']}",
                 "",
                 "### Source Title",
                 "",
-                "ANRP Official Gazette — Prevenar 13 Initial Authorisation",
+                "Official Gazette — Prevenar 13 Initial Authorisation",
                 "",
                 "### Verbatim Evidence Quote",
                 "",
@@ -234,7 +250,7 @@ def run_fire_drill_1() -> dict[str, Any]:
                 "",
                 "### Caveat Reason / Submitter Notes",
                 "",
-                "Initial registration confirmed from ANRP gazette (first grant, not a renewal).",
+                "Initial registration confirmed from the gazette (first grant, not a renewal).",
             ])
             + "\n",
             encoding="utf-8",
@@ -372,6 +388,7 @@ def run_fire_drill_2() -> dict[str, Any]:
         assert any(f["code"] == "ceremony_or_future_pledge_trap" for f in res_2b["flags"]), res_2b["flags"]
 
         # --- Attack 2C: Direct override bypass with fabricated quote + missing upper_bound caveat ---
+        country = free_country("prevenar13", "M3", "COD")
         # Inject directly into declarative overrides & sources to prove Verifier catches it even if intake is bypassed!
         fake_src_rel = "sources/web/2026-12-22/fabricated_test.html"
         fake_src_abs = sb / fake_src_rel
@@ -399,13 +416,13 @@ def run_fire_drill_2() -> dict[str, Any]:
             ("product_id", "iso3", "milestone_code"),
             {
                 "product_id": "prevenar13",
-                "iso3": "COD",
+                "iso3": country["iso3"],
                 "milestone_code": "M3",
                 "date": "2019",
                 "date_precision": "year",
                 "status": "found",
                 "source_id": "fabricated_test_src",
-                "evidence": "Prevenar 13 was already registered by 2019 in DR Congo.",
+                "evidence": f"Prevenar 13 was already registered by 2019 in {country['name']}.",
                 "confidence": "medium",
                 "notes": "Injected red-team test row",
                 "override_kind": "curated_override",
