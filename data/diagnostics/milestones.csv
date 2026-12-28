@@ -119,6 +119,26 @@ xpert_mtb_rif,PER,M3,,,not_found,,,low,No dated public IVD regulatory register a
 xpert_mtb_rif,PER,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
 xpert_mtb_rif,PER,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
 xpert_mtb_rif,PER,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_rif,COL,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Colombia (INVIMA).
+xpert_mtb_rif,COL,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,COL,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,COL,M6,2011,year,found,dx_who_tb_labs_2026_12_23,WHO TB labs lab_xpert sites by year: 2011:1 2012:4 2013:10 2014:18,high,First year national TB programme reported >=1 operational GeneXpert laboratory site to WHO Global TB Programme (m6_scope=national_programme).
+xpert_mtb_rif,MEX,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Mexico (COFEPRIS).
+xpert_mtb_rif,MEX,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,MEX,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,MEX,M6,2011,year,found,dx_who_tb_labs_2026_12_23,WHO TB labs lab_xpert sites by year: 2011:2 2012:6 2013:11 2014:39,high,First year national TB programme reported >=1 operational GeneXpert laboratory site to WHO Global TB Programme (m6_scope=national_programme).
+xpert_mtb_rif,ARG,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Argentina (ANMAT).
+xpert_mtb_rif,ARG,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,ARG,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,ARG,M6,2014,year,found,dx_who_tb_labs_2026_12_23,WHO TB labs lab_xpert sites by year: 2014:2,high,First year national TB programme reported >=1 operational GeneXpert laboratory site to WHO Global TB Programme (m6_scope=national_programme).
+xpert_mtb_rif,EGY,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Egypt (EDA (Egyptian Drug Authority)).
+xpert_mtb_rif,EGY,M4,2015-02-04,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR PO S142895-A (2015-02-04): Egypt | Cepheid Xpert MTB/RIF kit (10s, 50s) [CGXMTBRIF] | 50 tests",medium,Earliest Global Fund PQR purchase order across 2 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
+xpert_mtb_rif,EGY,M5,2015-02-11,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR delivery 2015-02-11 (PO S142895-A): Egypt | Cepheid Xpert MTB/RIF kit (10s, 50s) [CGXMTBRIF] | 50 tests",medium,Earliest Global Fund PQR actual delivery date across 2 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
+xpert_mtb_rif,EGY,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_rif,MAR,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Morocco (AMMPS (Agence Marocaine du Médicament et des Produits de Santé)).
+xpert_mtb_rif,MAR,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,MAR,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_rif,MAR,M6,2014,year,found,dx_who_tb_labs_2026_12_23,WHO TB labs lab_xpert sites by year: 2014:14,high,First year national TB programme reported >=1 operational GeneXpert laboratory site to WHO Global TB Programme (m6_scope=national_programme).
 xpert_mtb_ultra,NGA,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Nigeria (NAFDAC).
 xpert_mtb_ultra,NGA,M4,2021-11-17,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO 10812 (2021-11-17): Nigeria | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 tests,medium,Earliest Global Fund PQR purchase order across 11 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
 xpert_mtb_ultra,NGA,M5,2022-02-10,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2022-02-10 (PO 10812): Nigeria | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 tests,medium,Earliest Global Fund PQR actual delivery date across 11 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
@@ -231,6 +251,26 @@ xpert_mtb_ultra,PER,M3,,,not_found,,,low,No dated public IVD regulatory register
 xpert_mtb_ultra,PER,M4,2019-11-26,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO 190973 (2019-11-26): Peru | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 tests,medium,Earliest Global Fund PQR purchase order across 4 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
 xpert_mtb_ultra,PER,M5,2021-02-18,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2021-02-18 (PO 190973): Peru | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 tests,medium,Earliest Global Fund PQR actual delivery date across 4 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
 xpert_mtb_ultra,PER,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_ultra,COL,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Colombia (INVIMA).
+xpert_mtb_ultra,COL,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_ultra,COL,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_ultra,COL,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_ultra,MEX,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Mexico (COFEPRIS).
+xpert_mtb_ultra,MEX,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_ultra,MEX,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_ultra,MEX,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_ultra,ARG,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Argentina (ANMAT).
+xpert_mtb_ultra,ARG,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_ultra,ARG,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_ultra,ARG,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_ultra,EGY,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Egypt (EDA (Egyptian Drug Authority)).
+xpert_mtb_ultra,EGY,M4,2024-07-07,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO 10239689 (2024-07-07): Egypt | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 tests,medium,Earliest Global Fund PQR purchase order across 2 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
+xpert_mtb_ultra,EGY,M5,2024-11-01,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2024-11-01 (PO 10239689): Egypt | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 tests,medium,Earliest Global Fund PQR actual delivery date across 2 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
+xpert_mtb_ultra,EGY,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_ultra,MAR,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Morocco (AMMPS (Agence Marocaine du Médicament et des Produits de Santé)).
+xpert_mtb_ultra,MAR,M4,2022-12-26,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO 1010340465 (2022-12-26): Morocco | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 Units per pack,medium,Earliest Global Fund PQR purchase order across 3 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
+xpert_mtb_ultra,MAR,M5,2023-03-21,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2023-03-21 (PO 1010340465): Morocco | Cepheid Xpert MTB/RIF Ultra (50s) [GXMTB/RIF-ULTRA-50] | 50 Units per pack,medium,Earliest Global Fund PQR actual delivery date across 3 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
+xpert_mtb_ultra,MAR,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
 xpert_mtb_xdr,NGA,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Nigeria (NAFDAC).
 xpert_mtb_xdr,NGA,M4,2026-06-16,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO PFI20167182 (2026-06-16): Nigeria | Cepheid Xpert MTB/XDR kit (10s) [GXMTB/XDR-10] | 10 tests,medium,Earliest Global Fund PQR purchase order across 1 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
 xpert_mtb_xdr,NGA,M5,2026-07-20,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2026-07-20 (PO PFI20167182): Nigeria | Cepheid Xpert MTB/XDR kit (10s) [GXMTB/XDR-10] | 10 tests,medium,Earliest Global Fund PQR actual delivery date across 1 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
@@ -343,6 +383,26 @@ xpert_mtb_xdr,PER,M3,,,not_found,,,low,No dated public IVD regulatory register a
 xpert_mtb_xdr,PER,M4,2024-06-24,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO PER/IH/24/24995 (2024-06-24): Peru | Cepheid Xpert MTB/XDR kit (10s) [GXMTB/XDR-10] | 1 unit / test,medium,Earliest Global Fund PQR purchase order across 1 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
 xpert_mtb_xdr,PER,M5,2024-10-30,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2024-10-30 (PO PER/IH/24/24995): Peru | Cepheid Xpert MTB/XDR kit (10s) [GXMTB/XDR-10] | 1 unit / test,medium,Earliest Global Fund PQR actual delivery date across 1 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
 xpert_mtb_xdr,PER,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_xdr,COL,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Colombia (INVIMA).
+xpert_mtb_xdr,COL,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,COL,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,COL,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_xdr,MEX,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Mexico (COFEPRIS).
+xpert_mtb_xdr,MEX,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,MEX,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,MEX,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_xdr,ARG,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Argentina (ANMAT).
+xpert_mtb_xdr,ARG,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,ARG,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,ARG,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_xdr,EGY,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Egypt (EDA (Egyptian Drug Authority)).
+xpert_mtb_xdr,EGY,M4,2025-01-16,day,found,med_gf_pqr_2026_12_12,Global Fund PQR PO 10341147 (2025-01-16): Egypt | Cepheid Xpert MTB/XDR kit (10s) [GXMTB/XDR-10] | 10 tests,medium,Earliest Global Fund PQR purchase order across 2 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
+xpert_mtb_xdr,EGY,M5,2025-03-02,day,found,med_gf_pqr_2026_12_12,Global Fund PQR delivery 2025-03-02 (PO 10341147): Egypt | Cepheid Xpert MTB/XDR kit (10s) [GXMTB/XDR-10] | 10 tests,medium,Earliest Global Fund PQR actual delivery date across 2 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
+xpert_mtb_xdr,EGY,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+xpert_mtb_xdr,MAR,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Morocco (AMMPS (Agence Marocaine du Médicament et des Produits de Santé)).
+xpert_mtb_xdr,MAR,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,MAR,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+xpert_mtb_xdr,MAR,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
 oraquick_hiv_st,NGA,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Nigeria (NAFDAC).
 oraquick_hiv_st,NGA,M4,2021-04-23,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR PO Req 12733 ePO 4612 (2021-04-23): Nigeria | OraQuick HIV Self-Test, Kit of 250 Tests [5X4-1001] | 250 tests",medium,Earliest Global Fund PQR purchase order across 4 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
 oraquick_hiv_st,NGA,M5,2022-03-09,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR delivery 2022-03-09 (PO Req 12733 ePO 4612): Nigeria | OraQuick HIV Self-Test, Kit of 250 Tests [5X4-1001] | 250 tests",medium,Earliest Global Fund PQR actual delivery date across 4 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
@@ -455,3 +515,23 @@ oraquick_hiv_st,PER,M3,,,not_found,,,low,No dated public IVD regulatory register
 oraquick_hiv_st,PER,M4,2024-05-03,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR PO Req 23320 ePO 9568 (2024-05-03): Peru | OraQuick HIV Self-Test, Kit of 250 Tests [5X4-1001] | 250 tests",medium,Earliest Global Fund PQR purchase order across 1 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
 oraquick_hiv_st,PER,M5,2025-01-31,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR delivery 2025-01-31 (PO Req 23320 ePO 9568): Peru | OraQuick HIV Self-Test, Kit of 250 Tests [5X4-1001] | 250 tests",medium,Earliest Global Fund PQR actual delivery date across 1 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
 oraquick_hiv_st,PER,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+oraquick_hiv_st,COL,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Colombia (INVIMA).
+oraquick_hiv_st,COL,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,COL,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,COL,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+oraquick_hiv_st,MEX,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Mexico (COFEPRIS).
+oraquick_hiv_st,MEX,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,MEX,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,MEX,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+oraquick_hiv_st,ARG,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Argentina (ANMAT).
+oraquick_hiv_st,ARG,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,ARG,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,ARG,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+oraquick_hiv_st,EGY,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Egypt (EDA (Egyptian Drug Authority)).
+oraquick_hiv_st,EGY,M4,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,EGY,M5,,,not_found,med_gf_pqr_2026_12_12,,low,No delivered Global Fund PQR diagnostic transaction recorded for this product and country.
+oraquick_hiv_st,EGY,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
+oraquick_hiv_st,MAR,M3,,,not_found,,,low,No dated public IVD regulatory register archived for Morocco (AMMPS (Agence Marocaine du Médicament et des Produits de Santé)).
+oraquick_hiv_st,MAR,M4,2025-02-20,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR PO 24303397SQ (2025-02-20): Morocco | OraQuick HIV Self-Test, Kit of 250 Tests [5X4-1001] | 250 tests",medium,Earliest Global Fund PQR purchase order across 1 delivered diagnostic transaction(s); upper_bound because non-Global Fund orders (PEPFAR/UNITAID/domestic) are excluded.
+oraquick_hiv_st,MAR,M5,2025-07-30,day,found,med_gf_pqr_2026_12_12,"Global Fund PQR delivery 2025-07-30 (PO 24303397SQ): Morocco | OraQuick HIV Self-Test, Kit of 250 Tests [5X4-1001] | 250 tests",medium,Earliest Global Fund PQR actual delivery date across 1 delivered transaction(s); upper_bound because non-Global Fund shipments are excluded.
+oraquick_hiv_st,MAR,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.

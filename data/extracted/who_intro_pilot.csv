@@ -1,4 +1,10 @@
 iso3,who_vaccine,first_year_partial,first_year_national,data_through
+ARG,HPV (Human papillomavirus) vaccine,,2011,2025
+ARG,Malaria vaccine,,,2025
+ARG,Meningococcal meningitis vaccines (any strain),2007,2017,2025
+ARG,PCV (Pneumococcal conjugate vaccine),2007,2012,2025
+ARG,Rotavirus vaccine,,2015,2025
+ARG,Typhoid conjugate vaccine,,,2025
 BFA,HPV (Human papillomavirus) vaccine,,2022,2025
 BFA,Malaria vaccine,2024,2025,2025
 BFA,Meningococcal meningitis vaccines (any strain),,2017,2025
@@ -41,6 +47,18 @@ COD,Meningococcal meningitis vaccines (any strain),,,2025
 COD,PCV (Pneumococcal conjugate vaccine),2011,2013,2025
 COD,Rotavirus vaccine,,2019,2025
 COD,Typhoid conjugate vaccine,,,2025
+COL,HPV (Human papillomavirus) vaccine,,2012,2025
+COL,Malaria vaccine,,,2025
+COL,Meningococcal meningitis vaccines (any strain),2016,,2025
+COL,PCV (Pneumococcal conjugate vaccine),2007,2011,2025
+COL,Rotavirus vaccine,2008,2009,2025
+COL,Typhoid conjugate vaccine,,,2025
+EGY,HPV (Human papillomavirus) vaccine,,,2025
+EGY,Malaria vaccine,,,2025
+EGY,Meningococcal meningitis vaccines (any strain),,2006,2025
+EGY,PCV (Pneumococcal conjugate vaccine),,,2025
+EGY,Rotavirus vaccine,,,2025
+EGY,Typhoid conjugate vaccine,,,2025
 ETH,HPV (Human papillomavirus) vaccine,,2018,2025
 ETH,Malaria vaccine,2025,,2025
 ETH,Meningococcal meningitis vaccines (any strain),,,2025
@@ -71,6 +89,18 @@ KEN,Meningococcal meningitis vaccines (any strain),,,2025
 KEN,PCV (Pneumococcal conjugate vaccine),,2011,2025
 KEN,Rotavirus vaccine,,2014,2025
 KEN,Typhoid conjugate vaccine,,2025,2025
+MAR,HPV (Human papillomavirus) vaccine,,2022,2025
+MAR,Malaria vaccine,,,2025
+MAR,Meningococcal meningitis vaccines (any strain),,,2025
+MAR,PCV (Pneumococcal conjugate vaccine),,2010,2025
+MAR,Rotavirus vaccine,,2010,2025
+MAR,Typhoid conjugate vaccine,,,2025
+MEX,HPV (Human papillomavirus) vaccine,2008,2012,2025
+MEX,Malaria vaccine,,,2025
+MEX,Meningococcal meningitis vaccines (any strain),,,2025
+MEX,PCV (Pneumococcal conjugate vaccine),2006,2009,2025
+MEX,Rotavirus vaccine,2006,2007,2025
+MEX,Typhoid conjugate vaccine,,,2025
 MOZ,HPV (Human papillomavirus) vaccine,,2021,2025
 MOZ,Malaria vaccine,2024,,2025
 MOZ,Meningococcal meningitis vaccines (any strain),,,2025

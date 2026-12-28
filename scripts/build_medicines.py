@@ -76,6 +76,7 @@ import check_registers
 import registers_ken_eth_sen as newreg
 import registers_wave1 as w1reg
 import registers_wave2 as w2reg
+import registers_wave3a as w3areg
 from med_products import (EXTRACTED, MED, MILESTONE_FIELDS, RAW, REGISTERS, REPO, classify, countries,
                           latest_snapshot, products, read_csv, write_csv)
 
@@ -254,7 +255,7 @@ def register_entries() -> tuple[list[dict], dict[str, str]]:
         add("ETH", snap.name, r["name"], "", r["form"], r["brand"], r["registration_no"], r["holder"],
             date, "day" if date else "", r["date_kind"], shown)
 
-    for iso, loader in (("ZAF", w1reg.load_zaf), ("BWA", w1reg.load_bwa), ("CMR", w1reg.load_cmr), ("BRA", w2reg.load_bra)):
+    for iso, loader in (("ZAF", w1reg.load_zaf), ("BWA", w1reg.load_bwa), ("CMR", w1reg.load_cmr), ("BRA", w2reg.load_bra), ("MEX", w3areg.load_mex)):
         if (REGISTERS / iso).exists():
             snap = latest_snapshot(REGISTERS / iso)
             for r in loader(snap):
@@ -493,7 +494,7 @@ def main() -> int:
     register_source = {"ZWE": "med_register_zwe", "TZA": "med_register_tza", "UGA": "med_register_uga",
                        "RWA": "med_register_rwa", "NGA": "med_register_nga", "KEN": "med_register_ken",
                        "ETH": "med_register_eth", "ZAF": "med_register_zaf", "BWA": "med_register_bwa",
-                       "CMR": "med_register_cmr", "BRA": "med_register_bra"}
+                       "CMR": "med_register_cmr", "BRA": "med_register_bra", "MEX": "med_register_mex"}
     usable = {"first_registration", "first_by_rwanda_fda", "number_issue", "new_registration"}
     in_force = {"KEN": "Kenya's register lists only registrations in force (five years; its earliest date is {first}), so a "
                        "version registered earlier and since lapsed, or not yet renewed, cannot be seen.",
@@ -572,6 +573,9 @@ def main() -> int:
                     note = "Date aligns with the registration/AMM number year, so this is the first registration."
                 elif iso == "ZAF":
                     note = "First registration Date Registered from SAHPRA register (retains canceled/old entries; separate Renewal Date field)."
+                elif iso == "MEX":
+                    note = ("COFEPRIS annual issued-registration PDF (EXPEDIDOS 2001-2026; renewals/prórrogas live in separate files). "
+                            "Issue date derived from 5-year Vigencia (Art. 376 LGS) where vig_year - reg_year == 5.")
                 elif iso == "UGA" and precision == "year":
                     confidence, note = "medium", "The register prints the year only."
                 elif iso == "RWA":
@@ -608,7 +612,7 @@ def main() -> int:
                             f"{r['registration_no']} | sheet '{r['sheet']}' row {r['row']}")
                 source, confidence = "med_who_crp_" + tag, "medium"
                 note = "Registration through WHO's collaborative procedure." + (f" Date: {r['date_note']}." if r["date_note"] else "")
-                if iso in ("ZWE", "TZA", "UGA", "KEN", "ETH", "ZAF", "BWA", "CMR") and n_reg:
+                if iso in ("ZWE", "TZA", "UGA", "KEN", "ETH", "ZAF", "BWA", "CMR", "MEX") and n_reg:
                     note += " Earlier than every dated entry in the national register; worth a look."
                 bound(pid, iso, "M3", "Earliest registration made through WHO's collaborative procedure; a version registered "
                                       "outside that procedure could be earlier.")
@@ -838,7 +842,9 @@ def write_sources(snap, tag: str) -> None:
             ("CMR", "DPML (Cameroon)", "DPML Repertoire des medicaments homologues (AMM)",
              "https://www.dpml.cm/repertoireDesAmm/index.php"),
             ("BRA", "ANVISA (Brazil)", "ANVISA Open Data — Medicamentos Registrados (DADOS_ABERTOS_MEDICAMENTOS.csv)",
-             "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv")):
+             "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv"),
+            ("MEX", "COFEPRIS (Mexico)", "Registros Sanitarios de Medicamentos Alopáticos Expedidos (2001-2026 PDFs) & Vacunas.pdf",
+             "https://www.gob.mx/cofepris/documentos/registros-sanitarios-medicamentos")):
         if (REGISTERS / iso).exists():
             s = latest_snapshot(REGISTERS / iso)
             r = row(f"med_register_{iso.lower()}", publisher, title,

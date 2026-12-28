@@ -440,7 +440,7 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/countries": {
                 "get": {
                     "operationId": "listCountries",
-                    "summary": "List all 28 tracked countries with regulator metadata and World Bank/Gavi context",
+                    "summary": "List all 33 tracked countries with regulator metadata and World Bank/Gavi context",
                     "responses": {"200": json_resp["200"]},
                 }
             },

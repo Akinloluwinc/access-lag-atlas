@@ -81,7 +81,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "product_id": {"type": "string", "description": "Canonical product_id (e.g. 'r21', 'bdq', 'len_inj', 'xpert_mtb_rif', 'trastuzumab')."},
-                "iso3": {"type": "string", "description": "ISO3 country code across 28 tracked countries (e.g. 'KEN', 'NGA', 'ZAF', 'IND', 'BRA')."},
+                "iso3": {"type": "string", "description": "ISO3 country code across 33 tracked countries (e.g. 'KEN', 'NGA', 'ZAF', 'IND', 'BRA', 'MEX', 'COL')."},
                 "modality": {"type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"]},
                 "segment": {
                     "type": "string",
@@ -158,7 +158,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
     {
         "name": "get_country_dossier",
         "description": (
-            "Return the complete dossier for one tracked country (28 countries across Africa, Asia, and Latin America): "
+            "Return the complete dossier for one tracked country (33 countries across Africa, Asia, Latin America, and MENA): "
             "national regulator register forensics, World Bank/Gavi investment context, 4-modality summaries, and all 30 product timelines."
         ),
         "annotations": READ_ONLY_ANNOTATIONS,
@@ -166,7 +166,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "required": ["iso3"],
             "properties": {
-                "iso3": {"type": "string", "description": "ISO3 country code across 28 tracked countries (e.g. KEN, NGA, ZAF, IND, IDN, BRA, PER, PAK, BGD, VNM, PHL)."}
+                "iso3": {"type": "string", "description": "ISO3 country code across 33 tracked countries (e.g. KEN, NGA, ZAF, IND, IDN, BRA, PER, COL, MEX, ARG, EGY, MAR)."}
             },
             "additionalProperties": False,
         },

@@ -248,8 +248,8 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         assert not err
         by_yr = {b["group"]: b for b in data["breakdown"]}
         assert "2025" in by_yr and by_yr["2025"]["clean_pairs"] >= 6 and by_yr["2025"]["median_high_months"] <= 11.0, by_yr["2025"]
-        assert by_yr["2012"]["median_low_months"] > 2 * by_yr["2025"]["median_high_months"] and by_yr["2019"]["small_n_warning"] is True
-        return f"2025 cohort clean n={by_yr['2025']['clean_pairs']} med={by_yr['2025']['median_low_months']}..{by_yr['2025']['median_high_months']} mo vs 2012 med={by_yr['2012']['median_low_months']}..{by_yr['2012']['median_high_months']} mo (2019 small_n_warning=True)"
+        assert by_yr["2012"]["median_low_months"] > 2 * by_yr["2025"]["median_high_months"] and by_yr["2019"]["clean_pairs"] >= 5 and by_yr["2019"]["small_n_warning"] is False
+        return f"2025 cohort clean n={by_yr['2025']['clean_pairs']} med={by_yr['2025']['median_low_months']}..{by_yr['2025']['median_high_months']} mo vs 2012 med={by_yr['2012']['median_low_months']}..{by_yr['2012']['median_high_months']} mo (2019 clean n={by_yr['2019']['clean_pairs']}, small_n_warning=False)"
 
     def q19(mcp: MCPHttpClient) -> str:
         err_ok, data_ok = mcp.call_tool("run_sql", {"sql": "SELECT COUNT(*) AS n FROM v_clean_lags WHERE segment='Total'"})
@@ -286,7 +286,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         {"id": "Q15", "category": "investment_context", "question": "Return Kenya's full country dossier including Gavi transition phase, 0-14 cohort, and all 30 products across 4 modalities.", "fn": q15},
         {"id": "Q16", "category": "investment_context", "question": "Slice vaccine first-introduction Total lags for initial_self_financing Gavi countries.", "fn": q16},
         {"id": "Q17", "category": "cross_modality", "question": "Query Malaria Total lags across both vaccines and medicines while flagging mixed m6_scope.", "fn": q17},
-        {"id": "Q18", "category": "cohort_analysis", "question": "Verify 2025 medicine M1 approval cohort speed-up and small-n warning flag.", "fn": q18},
+        {"id": "Q18", "category": "cohort_analysis", "question": "Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold.", "fn": q18},
         {"id": "Q19", "category": "security_sql", "question": "Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked.", "fn": q19},
         {"id": "Q20", "category": "governance_citation", "question": "Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation.", "fn": q20},
     ]

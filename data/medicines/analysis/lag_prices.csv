@@ -27,6 +27,11 @@ dtg50,PAK,,,,55.5,55.5,upper_bound,,,,,,,2018-03-29,2018-03-29,50mg | tablet,tab
 dtg50,VNM,,,,113.1,113.1,upper_bound,,,,,,,2023-01-16,2023-01-16,50mg | tablet,tablet,Bottle-30,Mylan Laboratories,2,0.06785,0.04333,1.57,2016,5.43333,-98.8,2023,0.066,,24.77,24.09,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 dtg50,BRA,6.4,6.4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg50,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,MEX,14.3,14.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,EGY,,,,130.5,130.5,upper_bound,,,,,,,2024-06-28,2024-06-28,50mg | tablet,tablet,Container-30,Emcure Pharmaceuticals Limited,1,0.03167,0.039,0.81,2016,5.43333,-99.4,2024,0.03167,,11.56,11.56,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
+dtg50,MAR,,,,57.0,57.0,upper_bound,,,,,,,2018-05-13,2018-05-13,50mg | tablet,tablet,Bottle-30,Aurobindo Pharma Ltd,1,0.18033,0.12233,1.47,2016,5.43333,-96.7,2024,0.06,-66.7,65.82,21.9,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 tld,NGA,29.9,29.9,upper_bound,17.5,17.5,upper_bound,-12.4,-12.4,unknown_bound,15.0,15.9,,2019-01-18,2019-01-18,50mg+300mg+300mg | tablet,tablet,Bottle-30,Mylan Laboratories,2,0.19667,0.195,1.01,2018,0.2,-1.7,2025,0.09889,-49.7,71.78,36.09,per person per year: One tablet a day (the standard adult dose) for a year.,
 tld,GHA,46.5,46.5,upper_bound,29.7,29.7,upper_bound,-16.8,-16.8,unknown_bound,22.9,23.9,,2020-01-24,2020-01-24,50mg+300mg+300mg | tablet,tablet,Bottle-30,Mylan Laboratories,1,0.18333,0.17833,1.03,2018,0.2,-8.3,2025,0.10256,-44.1,66.92,37.43,per person per year: One tablet a day (the standard adult dose) for a year.,
 tld,RWA,43.0,43.0,upper_bound,20.3,20.3,upper_bound,-22.7,-22.7,unknown_bound,6.0,6.9,upper_bound,2019-04-12,2019-04-12,50mg+300mg+300mg | tablet,tablet,Bottle-30,Mylan Laboratories,1,0.17,0.195,0.87,2018,0.2,-15.0,2024,0.096,-43.5,62.05,35.04,per person per year: One tablet a day (the standard adult dose) for a year.,
@@ -55,6 +60,11 @@ tld,PAK,,,,25.1,25.1,upper_bound,,,,,,,2019-09-05,2019-09-05,50mg+300mg+300mg | 
 tld,VNM,,,,39.2,39.2,upper_bound,,,,,,,2020-11-07,2020-11-07,50mg+300mg+300mg | tablet,tablet,Bottle-30,Mylan Laboratories,1,0.18167,0.17833,1.02,2018,0.2,-9.2,2023,0.11084,-39.0,66.31,40.46,per person per year: One tablet a day (the standard adult dose) for a year.,
 tld,BRA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 tld,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,COL,,,,90.3,90.3,upper_bound,,,,,,,2025-02-11,2025-02-11,50mg+300mg+300mg | tablet,tablet,Bottle-30,Aurobindo/APL Healthcare,1,0.10731,0.0981,1.09,2018,0.2,-46.3,2025,0.10731,,39.17,39.17,per person per year: One tablet a day (the standard adult dose) for a year.,
+tld,MEX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,MAR,,,,39.9,39.9,upper_bound,,,,,,,2020-11-29,2020-11-29,50mg+300mg+300mg | tablet,tablet,Bottle-30,Sun Pharmaceuticals (formerly: Ranbaxy),1,0.18233,0.17833,1.02,2018,0.2,-8.8,2024,0.14567,-20.1,66.55,53.17,per person per year: One tablet a day (the standard adult dose) for a year.,
 dtg_ped,NGA,48.5,48.5,upper_bound,15.7,15.7,upper_bound,-32.8,-32.8,unknown_bound,6.7,18.6,,2021-10-04,2023-03-03,10mg | dispersible tablet,tablet,Bottle-90,Mylan Laboratories Limited,1,0.05,0.04778,1.05,2021,0.05,0.0,2023,0.05,,,,,The dataset's first delivery (2021-10-04) comes from another source; the price is that of the first Global Fund delivery.
 dtg_ped,GHA,,,,21.7,21.7,upper_bound,,,,,,,2022-04-04,2022-04-04,10mg | dispersible tablet,tablet,Bottle-90,Macleods Pharmaceuticals Ltd; Mylan Laboratories Limited,2,0.05,0.05,1.0,2021,0.05,0.0,2025,0.04278,-14.4,,,,
 dtg_ped,RWA,35.0,35.0,upper_bound,54.0,54.0,upper_bound,19.1,19.1,unknown_bound,,,,2024-12-12,2024-12-12,10mg | dispersible tablet,tablet,Bottle-90,Mylan Laboratories Limited,1,0.05111,0.04722,1.08,2021,0.05,2.2,2024,0.05111,,,,,
@@ -83,6 +93,11 @@ dtg_ped,PAK,,,,36.7,36.7,upper_bound,,,,,,,2023-07-04,2023-07-04,10mg | dispersi
 dtg_ped,VNM,,,,42.4,42.4,upper_bound,,,,,,,2023-12-24,2023-12-24,10mg | dispersible tablet,tablet,Bottle-90,Mylan Laboratories Limited,1,0.04956,0.04778,1.04,2021,0.05,-0.9,2024,0.04444,-10.3,,,,
 dtg_ped,BRA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg_ped,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,MEX,24.9,24.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,MAR,,,,36.5,36.5,upper_bound,,,,,,,2023-06-27,2023-06-27,10mg | dispersible tablet,tablet,Bottle-90,Mylan Laboratories Limited,1,0.06611,0.04778,1.38,2021,0.05,32.2,2024,0.05806,-12.2,,,,
 cab_la,NGA,21.3,21.3,upper_bound,35.4,36.4,,14.1,15.1,lower_bound,36.4,37.4,upper_bound,2024-12,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,GHA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,RWA,31.2,31.2,upper_bound,,,,,,,36.4,37.4,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -111,6 +126,11 @@ cab_la,PAK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this produ
 cab_la,VNM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,BRA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,MEX,42.4,42.4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,MAR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,NGA,,,,9.9,9.9,upper_bound,,,,9.9,9.9,upper_bound,2026-04-14,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,GHA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,RWA,5.8,5.8,,16.5,16.5,,10.7,10.7,,17.4,17.4,,2026-11-03,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -139,6 +159,11 @@ len_inj,PAK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this prod
 len_inj,VNM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,BRA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,MEX,14.9,14.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,MAR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 bdq,NGA,,,,28.8,28.8,upper_bound,,,,0.1,12.1,upper_bound,2015-05-24,2015-05-24,100mg | tablet,tablet,Bottle-188,Kemwell  Biopharma Pvt. Ltd,1,4.78723,4.78723,1.0,2015,4.78723,,2025,0.65,-86.4,900.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
 bdq,GHA,,,,,,,,,,60.1,72.1,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 bdq,RWA,136.2,136.2,upper_bound,,,,,,,60.1,72.1,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -167,6 +192,11 @@ bdq,PAK,,,,45.5,45.5,upper_bound,,,,48.1,60.1,upper_bound,2016-10-13,2016-10-13,
 bdq,VNM,,,,33.1,33.1,upper_bound,,,,24.1,36.1,,2015-10-02,2015-10-02,100mg | tablet,tablet,Bottle-188,Janssen,1,4.78723,4.78723,1.0,2015,4.78723,,2025,0.65,-86.4,900.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
 bdq,BRA,73.9,73.9,,,,,,,,48.1,60.1,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 bdq,PER,,,,134.7,134.7,upper_bound,,,,0.1,12.1,upper_bound,2024-03-19,2024-03-19,100mg | tablet,tablet,Bottle-188,Janssen,1,0.65,0.65,1.0,2015,4.78723,-86.4,2025,0.45,-30.8,122.2,84.6,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
+bdq,COL,,,,,,,,,,72.1,84.1,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+bdq,MEX,73.1,73.1,,,,,,,,48.1,60.1,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+bdq,ARG,,,,,,,,,,12.1,24.1,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+bdq,EGY,,,,94.6,94.6,upper_bound,,,,84.1,96.1,,2020-11-15,2020-11-15,100mg | tablet,tablet,Bottle-188,Janssen,1,1.80851,2.12766,0.85,2015,4.78723,-62.2,2025,0.65,-64.1,340.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
+bdq,MAR,,,,75.5,75.5,upper_bound,,,,60.1,72.1,,2019-04-15,2019-04-15,100mg | tablet,tablet,Bottle-188,Janssen,2,2.12766,2.12766,1.0,2015,4.78723,-55.6,2025,0.65,-69.5,400.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
 dlm,NGA,,,,36.2,36.2,upper_bound,,,,32.2,44.2,upper_bound,2017-05-04,2017-05-04,50mg | tablet,tablet,Blister-672,Otsuka Novel Products GmbH,1,2.52976,2.52976,1.0,2016,2.52976,0.0,2025,1.77083,-30.0,1700.0,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
 dlm,GHA,135.4,135.4,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,RWA,,,,51.2,51.2,upper_bound,,,,44.2,56.1,,2018-08-02,2018-08-02,50mg | tablet,tablet,Blister-672,Otsuka Novel Products GmbH,1,2.52976,2.52976,1.0,2016,2.52976,0.0,2018,2.52976,,1700.0,1700.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
@@ -195,6 +225,11 @@ dlm,PAK,,,,41.7,41.7,upper_bound,,,,32.2,44.2,upper_bound,2017-10-18,2017-10-18,
 dlm,VNM,,,,71.0,71.0,upper_bound,,,,,,,2020-03-28,2020-03-28,50mg | tablet,tablet,Blister-672,Otsuka Novel Products GmbH,1,2.52976,2.52976,1.0,2016,2.52976,0.0,2025,1.77083,-30.0,1700.0,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
 dlm,BRA,110.9,110.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,PER,,,,,,,,,,32.2,44.2,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,MEX,,,,,,,,,,32.2,44.2,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,MAR,,,,38.5,38.5,upper_bound,,,,32.2,44.2,upper_bound,2017-07-11,2017-07-11,50mg | tablet,tablet,Blister-672,Otsuka Novel Products GmbH,1,0.03514,2.52976,0.01,2016,2.52976,-98.6,2025,1.77083,4939.4,23.61,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",The first delivery's price is flagged (far_from_typical); read it with care.
 pa,NGA,,,,39.7,39.7,upper_bound,,,,28.6,40.6,upper_bound,2022-12-05,2022-12-05,200mg | tablet,tablet,Bottle of 26 tablet,Mylan Laboratories,1,2.0,2.0,1.0,2021,2.0,0.0,2025,1.23077,-38.5,364.0,224.0,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,GHA,,,,,,,,,,28.6,40.6,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pa,RWA,85.1,85.1,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -223,34 +258,44 @@ pa,PAK,,,,34.3,34.3,upper_bound,,,,28.6,40.6,upper_bound,2022-06-23,2022-06-23,2
 pa,VNM,,,,33.6,33.6,upper_bound,,,,28.6,40.6,upper_bound,2022-06-03,2022-06-03,200mg | tablet,tablet,Bottle of 26 tablet,Mylan Laboratories,1,2.0,2.0,1.0,2021,2.0,0.0,2025,1.31885,-34.1,364.0,240.03,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,BRA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pa,PER,,,,55.2,55.2,upper_bound,,,,,,,2024-03-19,2024-03-19,200mg | tablet,tablet,Bottle of 26 tablet,Mylan Laboratories,1,1.31885,1.31885,1.0,2021,2.0,-34.1,2025,1.3057,-1.0,240.03,237.64,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
-as_inj,NGA,139.4,139.4,upper_bound,68.5,68.5,upper_bound,-70.9,-70.9,unknown_bound,1.9,13.8,,2016-07-20,2016-07-20,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2025,1.35,-4.9,,,,
-as_inj,GHA,135.2,135.2,upper_bound,40.0,40.0,upper_bound,-95.2,-95.2,unknown_bound,37.9,49.8,upper_bound,2014-03-05,2014-03-05,60mg | powder for inj,vial,Ampoule/Vial - 5 +diluent,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.35,1.42,0.95,2011,1.35,0.0,2026,1.35,0.0,,,,
-as_inj,RWA,164.7,164.7,upper_bound,35.6,35.6,upper_bound,-129.1,-129.1,unknown_bound,13.9,25.9,,2013-10-25,2013-10-25,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,2.0,1.5,1.33,2011,1.35,48.1,2013,2.0,,,,,
-as_inj,ZWE,131.1,131.1,,102.7,102.7,upper_bound,-28.3,-28.3,upper_bound,97.9,109.8,upper_bound,2019-05-29,2019-05-29,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,2,1.45,1.45,1.0,2011,1.35,7.4,2026,1.35,-6.9,,,,
-as_inj,TZA,-46.1,-34.2,,63.6,63.6,upper_bound,97.7,109.7,upper_bound,37.9,49.8,,2016-02-22,2016-02-22,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2025,1.3,-8.5,,,,
-as_inj,UGA,-34.1,-22.1,,50.8,50.8,upper_bound,72.9,84.9,upper_bound,13.9,25.9,,2015-01-29,2015-01-29,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.55,0.92,2011,1.35,5.2,2025,1.25,-12.0,,,,
-as_inj,COD,,,,43.0,43.0,upper_bound,,,,13.9,25.9,,2014-06-05,2014-06-05,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,2.0408,1.42,1.44,2011,1.35,51.2,2026,1.3,-36.3,,,,
-as_inj,BFA,,,,64.6,64.6,upper_bound,,,,37.9,49.8,upper_bound,2016-03-25,2016-03-25,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2025,1.29,-9.2,,,,
-as_inj,ZMB,,,,68.3,68.3,upper_bound,,,,37.9,49.8,,2016-07-15,2016-07-15,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.56,1.56,1.0,2011,1.35,15.6,2026,1.33,-14.7,,,,
-as_inj,MOZ,132.2,132.2,upper_bound,62.1,62.1,upper_bound,-70.1,-70.1,unknown_bound,37.9,49.8,upper_bound,2016-01-08,2016-01-08,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2026,1.33,-6.3,,,,
-as_inj,KEN,130.3,130.3,upper_bound,4.6,4.6,upper_bound,-125.7,-125.7,unknown_bound,13.9,25.9,,2011-03-25,2011-03-25,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,6.6901,1.35,4.96,2011,1.35,,2022,1.19,-82.2,,,,The first delivery's price is flagged (far_from_typical); read it with care.
-as_inj,ETH,170.0,170.0,upper_bound,,,,,,,13.9,25.9,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,SEN,,,,,,,,,,37.9,49.8,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,ZAF,157.2,157.2,,,,,,,,97.9,109.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,MWI,127.0,127.0,upper_bound,59.8,59.8,upper_bound,-67.2,-67.2,unknown_bound,25.9,37.8,,2015-10-30,2015-10-30,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.55,0.92,2011,1.35,5.2,2026,1.35,-4.9,,,,
-as_inj,CIV,144.9,144.9,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,CMR,-29.2,-29.2,,45.7,45.7,upper_bound,74.9,74.9,upper_bound,37.9,49.8,,2014-08-26,2014-08-26,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.42,1.0,2011,1.35,5.2,2025,1.29,-9.2,,,,
-as_inj,BWA,119.3,119.3,,,,,,,,157.9,169.9,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,NAM,,,,,,,,,,145.9,157.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,SWZ,,,,,,,,,,37.9,49.8,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,IND,,,,,,,,,,-46.1,-34.2,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,IDN,,,,7.5,7.5,upper_bound,,,,-82.1,-70.1,,2011-06-21,2011-06-21,60mg | powder for inj,vial,Ampoule/Vial - 5 +diluent,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.35,1.35,1.0,2011,1.35,,2011,1.35,,,,,
-as_inj,PHL,,,,73.5,73.5,upper_bound,,,,97.9,109.8,,2016-12-20,2016-12-20,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,2.46,1.56,1.58,2011,1.35,82.2,2025,1.33,-45.9,,,,
-as_inj,BGD,,,,11.7,11.7,upper_bound,,,,133.9,145.8,,2011-10-28,2011-10-28,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.35,1.35,1.0,2011,1.35,,2025,1.33,-1.5,,,,
-as_inj,PAK,,,,21.8,21.8,upper_bound,,,,-46.1,-34.2,,2012-08-29,2012-08-29,60mg | powder for inj,vial,Ampoule/Vial - 5 +diluent,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.48,1.35,1.1,2011,1.35,9.6,2025,1.25,-15.5,,,,
-as_inj,VNM,,,,,,,,,,61.9,73.9,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,BRA,,,,,,,,,,121.9,133.8,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,COL,,,,,,,,,,40.6,52.6,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,MEX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,EGY,,,,64.6,64.6,upper_bound,,,,,,,2025-01-01,2025-01-01,200mg | tablet,tablet,Bottle of 26 tablet,Mylan Laboratories,1,1.31885,1.3057,1.01,2021,2.0,-34.1,2025,1.27481,,240.03,232.02,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
+pa,MAR,,,,61.0,61.0,upper_bound,,,,,,,2024-09-13,2024-09-13,200mg | tablet,tablet,Bottle of 26 tablet,Mylan Laboratories,2,1.31879,1.31885,1.0,2021,2.0,-34.1,2025,1.23077,-6.7,240.02,224.0,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
+as_inj,NGA,139.4,139.4,unknown_bound,68.5,68.5,unknown_bound,-70.9,-70.9,unknown_bound,1.9,13.8,lower_bound,2016-07-20,2016-07-20,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2025,1.35,-4.9,,,,
+as_inj,GHA,135.2,135.2,unknown_bound,40.0,40.0,unknown_bound,-95.2,-95.2,unknown_bound,37.9,49.8,unknown_bound,2014-03-05,2014-03-05,60mg | powder for inj,vial,Ampoule/Vial - 5 +diluent,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.35,1.42,0.95,2011,1.35,0.0,2026,1.35,0.0,,,,
+as_inj,RWA,164.7,164.7,unknown_bound,35.6,35.6,unknown_bound,-129.1,-129.1,unknown_bound,13.9,25.9,lower_bound,2013-10-25,2013-10-25,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,2.0,1.5,1.33,2011,1.35,48.1,2013,2.0,,,,,
+as_inj,ZWE,131.1,131.1,lower_bound,102.7,102.7,unknown_bound,-28.3,-28.3,upper_bound,97.9,109.8,unknown_bound,2019-05-29,2019-05-29,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,2,1.45,1.45,1.0,2011,1.35,7.4,2026,1.35,-6.9,,,,
+as_inj,TZA,-46.1,-34.2,lower_bound,63.6,63.6,unknown_bound,97.7,109.7,upper_bound,37.9,49.8,lower_bound,2016-02-22,2016-02-22,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2025,1.3,-8.5,,,,
+as_inj,UGA,-34.1,-22.1,lower_bound,50.8,50.8,unknown_bound,72.9,84.9,upper_bound,13.9,25.9,lower_bound,2015-01-29,2015-01-29,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.55,0.92,2011,1.35,5.2,2025,1.25,-12.0,,,,
+as_inj,COD,,,,43.0,43.0,unknown_bound,,,,13.9,25.9,lower_bound,2014-06-05,2014-06-05,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,2.0408,1.42,1.44,2011,1.35,51.2,2026,1.3,-36.3,,,,
+as_inj,BFA,,,,64.6,64.6,unknown_bound,,,,37.9,49.8,unknown_bound,2016-03-25,2016-03-25,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2025,1.29,-9.2,,,,
+as_inj,ZMB,,,,68.3,68.3,unknown_bound,,,,37.9,49.8,lower_bound,2016-07-15,2016-07-15,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.56,1.56,1.0,2011,1.35,15.6,2026,1.33,-14.7,,,,
+as_inj,MOZ,132.2,132.2,unknown_bound,62.1,62.1,unknown_bound,-70.1,-70.1,unknown_bound,37.9,49.8,unknown_bound,2016-01-08,2016-01-08,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.56,0.91,2011,1.35,5.2,2026,1.33,-6.3,,,,
+as_inj,KEN,130.3,130.3,unknown_bound,4.6,4.6,unknown_bound,-125.7,-125.7,unknown_bound,13.9,25.9,lower_bound,2011-03-25,2011-03-25,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,6.6901,1.35,4.96,2011,1.35,,2022,1.19,-82.2,,,,The first delivery's price is flagged (far_from_typical); read it with care.
+as_inj,ETH,170.0,170.0,unknown_bound,,,,,,,13.9,25.9,lower_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,SEN,,,,,,,,,,37.9,49.8,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,ZAF,157.2,157.2,lower_bound,,,,,,,97.9,109.8,lower_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,MWI,127.0,127.0,unknown_bound,59.8,59.8,unknown_bound,-67.2,-67.2,unknown_bound,25.9,37.8,lower_bound,2015-10-30,2015-10-30,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.55,0.92,2011,1.35,5.2,2026,1.35,-4.9,,,,
+as_inj,CIV,144.9,144.9,unknown_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,CMR,-29.2,-29.2,lower_bound,45.7,45.7,unknown_bound,74.9,74.9,upper_bound,37.9,49.8,lower_bound,2014-08-26,2014-08-26,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.42,1.42,1.0,2011,1.35,5.2,2025,1.29,-9.2,,,,
+as_inj,BWA,119.3,119.3,lower_bound,,,,,,,157.9,169.9,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,NAM,,,,,,,,,,145.9,157.8,lower_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,SWZ,,,,,,,,,,37.9,49.8,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,IND,,,,,,,,,,-46.1,-34.2,lower_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,IDN,,,,7.5,7.5,unknown_bound,,,,-82.1,-70.1,lower_bound,2011-06-21,2011-06-21,60mg | powder for inj,vial,Ampoule/Vial - 5 +diluent,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.35,1.35,1.0,2011,1.35,,2011,1.35,,,,,
+as_inj,PHL,,,,73.5,73.5,unknown_bound,,,,97.9,109.8,lower_bound,2016-12-20,2016-12-20,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,2.46,1.56,1.58,2011,1.35,82.2,2025,1.33,-45.9,,,,
+as_inj,BGD,,,,11.7,11.7,unknown_bound,,,,133.9,145.8,lower_bound,2011-10-28,2011-10-28,60mg | powder for inj,vial,Ampoule/Vial - 1,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.35,1.35,1.0,2011,1.35,,2025,1.33,-1.5,,,,
+as_inj,PAK,,,,21.8,21.8,unknown_bound,,,,-46.1,-34.2,lower_bound,2012-08-29,2012-08-29,60mg | powder for inj,vial,Ampoule/Vial - 5 +diluent,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,1,1.48,1.35,1.1,2011,1.35,9.6,2025,1.25,-15.5,,,,
+as_inj,VNM,,,,,,,,,,61.9,73.9,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,BRA,,,,,,,,,,121.9,133.8,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 as_inj,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,COL,,,,,,,,,,37.9,49.8,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,MEX,,,,,,,,,,109.9,121.9,lower_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,ARG,,,,,,,,,,85.9,97.8,lower_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,MAR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,NGA,,,,,,,,,,94.1,107.0,upper_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,GHA,,,,151.1,152.0,upper_bound,,,,118.1,131.0,,2024-10-03,2024-10-03,20mg+60mg | granule for oral suspension,sachet,Sachet - 90*1g,Shin Poong Pharmaceutical,1,0.13578,0.13578,1.0,2022,0.13578,0.0,2026,0.13333,-1.8,,,,
 pyras,RWA,149.6,150.5,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -279,3 +324,8 @@ pyras,PAK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this produc
 pyras,VNM,,,,,,,,,,94.1,107.0,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,BRA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,MEX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,MAR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."

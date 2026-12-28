@@ -27,3 +27,8 @@ PAK,Pakistan,no,Pakistan,Pakistan,DRAP public registered-products endpoint retur
 VNM,Viet Nam,no,Viet Nam,Viet Nam,DAV AngularJS public portal requires interactive client session; monitored by dedicated JS watcher.
 BRA,Brazil,no,Brazil,Brazil,"ANVISA Open Data bulk CSVs (saved 2026-12-23): DADOS_ABERTOS_MEDICAMENTOS.csv (230,420 entries: 85,777 Ativo + 144,643 Inativo) and TA_PRODUTO_SAUDE_SITE.csv (117,519 medical device/IVD entries). DATA_FINALIZACAO_PROCESSO / DT_PUB_REGISTRO_CADASTRO preserve original registration dates to the day even after multi-decade renewals."
 PER,Peru,no,Peru,Peru,DIGEMID portal returned HTTP 403 to non-browser clients on 2026-12-23 (never bypassed); monitored by dedicated JS watcher.
+COL,Colombia,no,Colombia,Colombia,"datos.gov.co Socrata API (i7cb-raxc, vwwf-4ftk) returned HTTP 403 (nginx WAF) on 2026-12-28 (never bypassed); INVIMA query portal is CAPTCHA-gated."
+MEX,Mexico,no,Mexico,Mexico,"COFEPRIS annual issued-registration PDFs (EXPEDIDOS 2001-2026, archived 2026-12-28): Vigencia - 5y day precision where diff==5 (99.8% of 4,415 dated rows), else year from M<YYYY>. Floor 2001; renewals/prórrogas live in separate PDFs."
+ARG,Argentina,no,Argentina,Argentina,"2018 VNM CSV snapshots (archived 2026-12-28) lack registration dates; interactive ANMAT/PAMI portals timed out."
+EGY,Egypt,no,Egypt,Egypt,"EDA SearchRegDrugs.aspx requires image CAPTCHA (CImage.aspx / txtimgcode) on 2026-12-28 (never bypassed)."
+MAR,Morocco,no,Morocco,Morocco,"AMMPS active medicines list (archived sample 2026-12-28) omits AMM numbers and registration dates."

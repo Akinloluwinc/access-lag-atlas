@@ -3,19 +3,19 @@
 - **Score:** **20/20 (100.0%)**
 - **Zero misquoted bounded/excluded lags:** PASS
 - **100% SHA-256 byte-provenance traceability:** PASS
-- **Evaluated UTC:** `2026-12-28T03:57:56Z`
+- **Evaluated UTC:** `2026-12-28T05:29:21Z`
 
 | ID | Category | Status | Question | Verified Outcome |
 | :--- | :--- | :---: | :--- | :--- |
-| Q01 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for vaccine first introductions? | clean n=74, med=91.2..96.7 mo, 7 lower_bound excluded |
-| Q02 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries? | clean n=46, med=24.2..36.1 mo, 45 upper_bound excluded |
-| Q03 | `bound_trap` | PASS | Does R21/Matrix-M have a clean unbounded Total lag median, or are all pairs lower-bounded/open? | r21 clean=0 (no fake median), 10 lower_bound, 16 open, anti-hallucination warning emitted |
-| Q04 | `bottleneck` | PASS | What share of vaccine first-introduction Total lag occurs after WHO prequalification? | post-PQ share=78%..79% (n=73), PQ->M6=62.9 mo |
+| Q01 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for vaccine first introductions? | clean n=75, med=91.7..96.7 mo, 7 lower_bound excluded |
+| Q02 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries? | clean n=51, med=24.4..36.1 mo, 48 upper_bound excluded |
+| Q03 | `bound_trap` | PASS | Does R21/Matrix-M have a clean unbounded Total lag median, or are all pairs lower-bounded/open? | r21 clean=0 (no fake median), 10 lower_bound, 21 open, anti-hallucination warning emitted |
+| Q04 | `bottleneck` | PASS | What share of vaccine first-introduction Total lag occurs after WHO prequalification? | post-PQ share=78%..79% (n=74), PQ->M6=63.6 mo |
 | Q05 | `m6_scope` | PASS | How do medicine Total lags differ across national_programme, policy_adoption, ministry_pilot, and clinic_network_sample? | 4 m6_scope cohorts strictly separated; clinic_network_sample has 0 clean & 7 upper_bound |
-| Q06 | `regulatory_pathway` | PASS | How do WHO CRP registrations compare with national_standard registrations for medicines? | national_standard (74 found, 54 clean) separated from who_crp (35 found, 0 clean, 100% upper_bound) |
+| Q06 | `regulatory_pathway` | PASS | How do WHO CRP registrations compare with national_standard registrations for medicines? | national_standard (79 found, 59 clean) separated from who_crp (35 found, 0 clean, 100% upper_bound) |
 | Q07 | `bound_trap` | PASS | Is Gardasil-4 Nigeria Segment B (PQ->M3) usable in clean medians or excluded? | gardasil4/NGA Segment B explicitly marked excluded (0 clean pairs) |
 | Q08 | `bound_trap` | PASS | Is Rotarix Rwanda Segment E (M5->M6) usable in clean medians or excluded? | rotarix/RWA Segment E explicitly marked excluded (0 clean pairs) |
-| Q09 | `bound_trap` | PASS | Can Global Fund M1->M5 medicine delivery lags be summarized as clean unbounded medians? | medicine M1->M5 isolates all 138 Global Fund upper_bound rows; 6 exact non-GF deliveries in clean median (12.9 mo) |
+| Q09 | `bound_trap` | PASS | Can Global Fund M1->M5 medicine delivery lags be summarized as clean unbounded medians? | medicine M1->M5 isolates all 148 Global Fund upper_bound rows; 6 exact non-GF deliveries in clean median (12.9 mo) |
 | Q10 | `provenance` | PASS | Trace Lenacapavir Kenya M6 to its archived file, SHA-256 hash, and verbatim evidence quote. | len_inj/KEN/M6=2026-02-26 verified with verbatim quote & SHA-256 50010e57d79b... |
 | Q11 | `provenance` | PASS | Trace R21 M1 to its archived source, SHA-256 hash, and upper_bound caveat. | r21/M1=2023-12-26 verified with upper_bound caveat & SHA-256 0bbc04256d77... |
 | Q12 | `price_vs_lag` | PASS | Quantify the Global Fund nominal USD unit price collapse for Bedaquiline alongside access lags. | bdq Global Fund median fell $4.787 -> $0.444/tab (-90.7%, 12 years, USD) |
@@ -24,6 +24,6 @@
 | Q15 | `investment_context` | PASS | Return Kenya's full country dossier including Gavi transition phase, 0-14 cohort, and all 30 products across 4 modalities. | KEN dossier: 30 products across 4 modalities, Gavi=preparatory_transition, Pop0-14=20,722,869 |
 | Q16 | `investment_context` | PASS | Slice vaccine first-introduction Total lags for initial_self_financing Gavi countries. | initial_self_financing slice: ['BFA', 'COD', 'ETH', 'MOZ', 'MWI', 'RWA', 'UGA'], clean n=23, med=92.5..92.9 mo |
 | Q17 | `cross_modality` | PASS | Query Malaria Total lags across both vaccines and medicines while flagging mixed m6_scope. | Malaria cross-modality Total query covers ['medicine', 'vaccine'] with mixed-m6_scope warning |
-| Q18 | `cohort_analysis` | PASS | Verify 2025 medicine M1 approval cohort speed-up and small-n warning flag. | 2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=24.1..36.1 mo (2019 small_n_warning=True) |
-| Q19 | `security_sql` | PASS | Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked. | read-only SQL OK (v_clean_lags Total n=148); 4 write/admin SQL attacks blocked |
+| Q18 | `cohort_analysis` | PASS | Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold. | 2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=42.1..54.1 mo (2019 clean n=5, small_n_warning=False) |
+| Q19 | `security_sql` | PASS | Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked. | read-only SQL OK (v_clean_lags Total n=154); 4 write/admin SQL attacks blocked |
 | Q20 | `governance_citation` | PASS | Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation. | ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.0 |

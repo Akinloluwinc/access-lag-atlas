@@ -48,11 +48,11 @@ class TestSchemasAndRegistries(unittest.TestCase):
     def test_countries_registry_schema_and_counts(self) -> None:
         doc = load_countries_doc()
         self.assertEqual(validate_instance(doc, load_schema("registry_countries")), [])
-        self.assertEqual(len(load_countries("vaccine")), 28)
-        self.assertEqual(len(load_countries("medicine")), 28)
-        self.assertEqual(len(load_countries("diagnostic")), 28)
-        self.assertEqual(len(load_countries("biologic")), 28)
-        self.assertEqual(len(load_countries()), 28)
+        self.assertEqual(len(load_countries("vaccine")), 33)
+        self.assertEqual(len(load_countries("medicine")), 33)
+        self.assertEqual(len(load_countries("diagnostic")), 33)
+        self.assertEqual(len(load_countries("biologic")), 33)
+        self.assertEqual(len(load_countries()), 33)
 
     def test_decisions_ledger_valid(self) -> None:
         schema = load_schema("decision")
@@ -153,8 +153,8 @@ class TestUnifiedBuildCheckAndDiff(unittest.TestCase):
                 for f in ("lag_low_months", "lag_high_months", "status", "bound"):
                     self.assertEqual(uni[f], r[f], f"Lag parity mismatch on {(mod, r['product_id'], r['iso3'], r['segment'], f)}")
         # Verify diagnostic and biologic grids exist directly in unified lags
-        self.assertEqual(len([k for k in u_lags if k[0] == "diagnostic"]), 4 * 28 * 9)
-        self.assertEqual(len([k for k in u_lags if k[0] == "biologic"]), 4 * 28 * 9)
+        self.assertEqual(len([k for k in u_lags if k[0] == "diagnostic"]), 4 * 33 * 9)
+        self.assertEqual(len([k for k in u_lags if k[0] == "biologic"]), 4 * 33 * 9)
 
     def test_atlas_check_passes_zero_errors(self) -> None:
         code = run_check()
@@ -242,7 +242,7 @@ class TestWeek3QueryEngineMcpAndRest(unittest.TestCase):
     def test_atlas_client_epistemic_invariants_and_sql_guard(self) -> None:
         with AtlasClient() as client:
             self.assertEqual(client.list_products()["count"], 30)
-            self.assertEqual(client.list_countries()["count"], 28)
+            self.assertEqual(client.list_countries()["count"], 33)
             self.assertGreaterEqual(client.list_findings()["count"], 150)
 
             r21 = client.get_product_dossier("r21")
@@ -579,12 +579,12 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
         doc = load_watchers_doc()
         self.assertEqual(validate_instance(doc, load_schema("registry_watchers")), [])
         self.assertEqual(len(load_watchers("weekly_global_feeds")), 8)
-        self.assertEqual(len(load_watchers("monthly_nra_registers")), 13)
-        self.assertEqual(len(load_watchers("dedicated_js_nra_portals")), 16)
+        self.assertEqual(len(load_watchers("monthly_nra_registers")), 16)
+        self.assertEqual(len(load_watchers("dedicated_js_nra_portals")), 18)
         self.assertTrue(all(w["tls_strict"] and w["never_bypass_bot_gate"] for w in load_watchers("all")))
 
         rep = run_watch(group="all", mode="dry-run")
-        self.assertEqual(rep["watcher_count"], 37)
+        self.assertEqual(rep["watcher_count"], 42)
         self.assertEqual(rep["error_count"], 0)
 
     def test_github_workflows_and_issue_template_present(self) -> None:
@@ -917,7 +917,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         md = md_path.read_text(encoding="utf-8")
         self.assertGreater(len(md), 18_000)
-        for expected_tok in ("v1.2.0", "28 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
+        for expected_tok in ("v1.2.0", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
             self.assertIn(expected_tok, md)
 
         bench_dir = str(REPO / "benchmarks")
@@ -973,15 +973,15 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(client.trace_provenance("trastuzumab", "M1")["milestone"]["date"], "1998-09-25")
             self.assertEqual(client.trace_provenance("trastuzumab", "M2")["milestone"]["date"], "2019-12-18")
             bio = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
-            self.assertEqual(bio["clean_pairs"], 21)
-            self.assertEqual(bio["bounded_or_excluded_count"], 11)
-            self.assertGreater(bio["median_low_months"], 100.0)
+            self.assertEqual(bio["clean_pairs"], 22)
+            self.assertEqual(bio["bounded_or_excluded_count"], 14)
+            self.assertGreater(bio["median_low_months"], 95.0)
 
             # Diagnostic GeneXpert M1->M6 has no clean pair (DEC-2026-12-25-01) & Global Fund USD prices
             dx = client.query_lags(modality="diagnostic", segment="Total", include_rows=False)["summary"]
             self.assertEqual(dx["clean_pairs"], 0)
             self.assertIsNone(dx["median_low_months"])
-            self.assertEqual(dx["bound_breakdown"], {"lower_bound": 11, "unknown_bound": 16})
+            self.assertEqual(dx["bound_breakdown"], {"lower_bound": 13, "unknown_bound": 18})
             dx_prices = client.get_price_vs_lag(modality="diagnostic")
             self.assertGreater(len(dx_prices["annual_price_series"]), 200)
             self.assertEqual({r["currency"] for r in dx_prices["annual_price_series"]}, {"USD"})
@@ -1030,13 +1030,13 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual(q_tool["inputSchema"]["properties"]["modality"]["enum"], ["vaccine", "medicine", "diagnostic", "biologic"])
         self.assertIn("not_eligible", q_tool["inputSchema"]["properties"]["gavi_transition_phase"]["enum"])
 
-        # 3. lag_prices covers all 30 x 28 = 840 pairs including priced diagnostic pairs
+        # 3. lag_prices covers all 30 x 33 = 990 pairs including priced diagnostic pairs
         with AtlasClient() as client:
             dx_pvl = client.get_price_vs_lag(modality="diagnostic")
-            self.assertEqual(dx_pvl["total_pairs"], 112)
+            self.assertEqual(dx_pvl["total_pairs"], 132)
             self.assertGreater(dx_pvl["priced_pairs"], 50)
             all_pvl = client.get_price_vs_lag()
-            self.assertEqual(all_pvl["total_pairs"], 840)
+            self.assertEqual(all_pvl["total_pairs"], 990)
 
         # 4. Segment C is M2 -> M4 (never M3 -> M4) in Web charts and Launch Brief
         charts_js = (REPO / "web" / "js" / "charts.js").read_text(encoding="utf-8")
@@ -1055,6 +1055,41 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(summary["file_count"], 29)
             cr = json.loads((pathlib.Path(tmp) / "croissant.json").read_text(encoding="utf-8"))
             self.assertEqual(cr["recordSet"][0]["field"][0]["source"]["fileObject"]["@id"], "products-parquet")
+
+    def test_wave3a_latam_mena_and_mexico_cofepris(self) -> None:
+        with AtlasClient() as client:
+            # Mexico COFEPRIS annual issued-registration PDFs (2001-2026) across vaccines, medicines, and biologics
+            self.assertEqual(client.trace_provenance("rotarix", "M3", "MEX")["milestone"]["date"], "2004")
+            self.assertEqual(client.trace_provenance("rotateq", "M3", "MEX")["milestone"]["date"], "2005")
+            self.assertEqual(client.trace_provenance("gardasil4", "M3", "MEX")["milestone"]["date"], "2006")
+            self.assertEqual(client.trace_provenance("prevenar13", "M3", "MEX")["milestone"]["date"], "2009")
+            self.assertEqual(client.trace_provenance("synflorix", "M3", "MEX")["milestone"]["date"], "2009")
+            self.assertEqual(client.trace_provenance("gardasil9", "M3", "MEX")["milestone"]["date"], "2022-02-15")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "MEX")["milestone"]["date"], "2014-10-21")
+            self.assertEqual(client.trace_provenance("bdq", "M3", "MEX")["milestone"]["date"], "2019-01-31")
+            self.assertEqual(client.trace_provenance("dtg_ped", "M3", "MEX")["milestone"]["date"], "2022-07-11")
+            # VOCABRIA (182M2022, treatment) excluded from cab_la PrEP; APRETUDE (177M2025) kept
+            self.assertEqual(client.trace_provenance("cab_la", "M3", "MEX")["milestone"]["date"], "2025-07-03")
+            self.assertEqual(client.trace_provenance("len_inj", "M3", "MEX")["milestone"]["date"], "2026-09-14")
+            # Pre-2001 global M1 biologics carry upper_bound due to COFEPRIS PDF floor_year=2001; tocilizumab (2009) clean
+            self.assertEqual(client.trace_provenance("insulin_glargine", "M3", "MEX")["milestone"]["date"], "2001")
+            self.assertEqual(client.trace_provenance("rituximab", "M3", "MEX")["milestone"]["date"], "2010")
+            self.assertEqual(client.trace_provenance("trastuzumab", "M3", "MEX")["milestone"]["date"], "2019-11-11")
+            self.assertEqual(client.trace_provenance("tocilizumab", "M3", "MEX")["milestone"]["date"], "2009")
+            self.assertEqual(client.trace_provenance("tocilizumab", "M3", "MEX")["caveats"], [])
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("trastuzumab", "M3", "MEX")["caveats"]))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("rituximab", "M3", "MEX")["caveats"]))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in client.trace_provenance("insulin_glargine", "M3", "MEX")["caveats"]))
+            # Wave 3A WHO region tags & blocked/undated registers remain honestly not_found
+            self.assertEqual(client.get_country_dossier("COL")["investment_context"]["who_region"], "PAHO")
+            self.assertEqual(client.get_country_dossier("MEX")["investment_context"]["who_region"], "PAHO")
+            self.assertEqual(client.get_country_dossier("ARG")["investment_context"]["who_region"], "PAHO")
+            self.assertEqual(client.get_country_dossier("EGY")["investment_context"]["who_region"], "EMRO")
+            self.assertEqual(client.get_country_dossier("MAR")["investment_context"]["who_region"], "EMRO")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "EGY")["milestone"]["status"], "not_found")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "COL")["milestone"]["status"], "not_found")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "MAR")["milestone"]["status"], "not_found")
+            self.assertEqual(client.trace_provenance("dtg50", "M3", "ARG")["milestone"]["status"], "not_found")
 
 
 if __name__ == "__main__":

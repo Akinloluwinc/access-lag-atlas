@@ -27,6 +27,11 @@ prevenar13,vaccine,PAK,switch,Total,120.7,132.7,computed,,2020-11-26,USD,2.9,3.3
 prevenar13,vaccine,VNM,not_introduced,Total,192.7,,open,,,,,,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
 prevenar13,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,EGY,not_introduced,Total,192.7,,open,,,,,,dose,2026,USD,2.75,3.3,,,,
+prevenar13,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.75,3.3,,,,
 synflorix,vaccine,NGA,first_introduction,Total,68.8,68.8,computed,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
@@ -55,6 +60,11 @@ synflorix,vaccine,PAK,first_introduction,Total,33.1,45.1,computed,,,,,,dose,2026
 synflorix,vaccine,VNM,not_introduced,Total,201.1,,open,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
 synflorix,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,EGY,not_introduced,Total,201.1,,open,,,,,,dose,2026,USD,2.9,2.9,,,,
+synflorix,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.9,2.9,,,,
 rotarix,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,GHA,first_introduction,Total,74.1,74.1,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,RWA,switch,Total,130.3,142.3,computed,,2017-07-13,EUR,1.88,1.88,dose,2026,EUR,1.7,1.7,,,,
@@ -83,6 +93,11 @@ rotarix,vaccine,PAK,first_introduction,Total,118.3,130.3,computed,,2017-05-09,EU
 rotarix,vaccine,VNM,first_introduction,Total,226.3,238.3,computed,,2024-09-16,EUR,1.79,2.05,dose,2026,EUR,1.7,1.7,,,,
 rotarix,vaccine,BRA,first_introduction,Total,-1.7,10.3,computed,,,,,,dose,2026,EUR,1.7,1.7,,,,"No price published for 2006, the year of the introduction (published prices run 2012 to 2026)."
 rotarix,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,EGY,not_introduced,Total,238.3,,open,,,,,,dose,2026,EUR,1.7,1.7,,,,
+rotarix,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,1.7,1.7,,,,
 rotateq,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,RWA,first_introduction,Total,75.7,75.7,computed,,,,,,dose,2017,USD,3.2,3.2,,,,
@@ -111,6 +126,11 @@ rotateq,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,
 rotateq,vaccine,VNM,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 rotateq,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,EGY,not_introduced,Total,238.9,,open,,,,,,dose,2017,USD,3.2,3.2,,,,
+rotateq,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2017,USD,3.2,3.2,,,,
 gardasil4,vaccine,NGA,first_introduction,Total,208.5,208.5,computed,,2023-06-29,USD,4.5,4.5,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,GHA,first_introduction,Total,232.0,232.0,computed,,2013-11,USD,4.5,4.5,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,RWA,first_introduction,Total,58.6,58.6,computed,,2011-04-26,,,,dose,2026,USD,4.5,4.5,,,,"The first doses were donated by the maker, so no price applies to them. No price published for 2011, the year of the introduction (published prices run 2013 to 2026)."
@@ -139,6 +159,11 @@ gardasil4,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,US
 gardasil4,vaccine,VNM,not_introduced,Total,234.8,,open,,,,,,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,BRA,first_introduction,Total,90.8,102.8,computed,,,,,,dose,2026,USD,4.5,4.5,,,,
 gardasil4,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,4.5,4.5,,,,
+gardasil4,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,4.5,4.5,,,,
+gardasil4,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,4.5,4.5,,,,
+gardasil4,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,4.5,4.5,,,,
+gardasil4,vaccine,EGY,not_introduced,Total,234.8,,open,,,,,,dose,2026,USD,4.5,4.5,,,,
+gardasil4,vaccine,MAR,first_introduction,Total,186.8,198.8,computed,,,,,,dose,2026,USD,4.5,4.5,,,,
 menafrivac,vaccine,NGA,first_introduction,Total,115.5,115.5,computed,,2011-12,USD,0.426,0.52,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,GHA,first_introduction,Total,72.2,84.2,computed,,2012-09-28,USD,0.525,0.525,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,RWA,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
@@ -167,6 +192,11 @@ menafrivac,vaccine,PAK,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729
 menafrivac,vaccine,VNM,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,PER,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
+menafrivac,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2025,USD,0.729,0.957,,,,
+menafrivac,vaccine,MEX,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
+menafrivac,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2025,USD,0.729,0.957,,,,
+menafrivac,vaccine,EGY,other_brand,Total,,,excluded_other_brand,,,,,,dose,2025,USD,0.729,0.957,,,,
+menafrivac,vaccine,MAR,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
 mosquirix,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,EUR,9.3,9.3,,,,
 mosquirix,vaccine,GHA,first_introduction,Total,45.2,45.2,computed,,2019-04-30,,,,dose,2026,EUR,9.3,9.3,,,,"The first doses were donated by the maker, so no price applies to them. No price published for 2019, the year of the introduction (published prices run 2023 to 2026)."
 mosquirix,vaccine,RWA,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
@@ -195,6 +225,11 @@ mosquirix,vaccine,PAK,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.
 mosquirix,vaccine,VNM,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
 mosquirix,vaccine,BRA,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
 mosquirix,vaccine,PER,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
+mosquirix,vaccine,COL,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
+mosquirix,vaccine,MEX,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
+mosquirix,vaccine,ARG,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
+mosquirix,vaccine,EGY,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
+mosquirix,vaccine,MAR,not_introduced,Total,125.3,,open,,,,,,dose,2026,EUR,9.3,9.3,,,,
 r21,vaccine,NGA,first_introduction,Total,11.2,12.2,computed,lower_bound,2024-09-28,USD,3.9,3.9,dose,2026,USD,2.99,3.9,,,,
 r21,vaccine,GHA,addition,Total,9.0,9.0,computed,lower_bound,2024-08-30,USD,3.9,3.9,dose,2026,USD,2.99,3.9,,,,
 r21,vaccine,RWA,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
@@ -223,6 +258,11 @@ r21,vaccine,PAK,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
 r21,vaccine,VNM,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
 r21,vaccine,BRA,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
 r21,vaccine,PER,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
+r21,vaccine,COL,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
+r21,vaccine,MEX,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
+r21,vaccine,ARG,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
+r21,vaccine,EGY,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
+r21,vaccine,MAR,not_introduced,Total,24.2,,open,,,,,,dose,2026,USD,2.99,3.9,,,,
 pneumosil,vaccine,NGA,switch,Total,84.0,97.0,computed,,2026-01-07,USD,2.0,2.9,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
@@ -251,6 +291,11 @@ pneumosil,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,US
 pneumosil,vaccine,VNM,not_introduced,Total,84.0,,open,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 pneumosil,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,EGY,not_introduced,Total,84.0,,open,,,,,,dose,2026,USD,2.0,2.9,,,,
+pneumosil,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,2.0,2.9,,,,
 rotavac,vaccine,NGA,first_introduction,Total,91.7,103.7,computed,,2022-08-10,USD,0.6,1.15,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,GHA,switch,Total,60.0,84.0,computed,,2020-02-20,USD,0.85,0.85,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
@@ -279,6 +324,11 @@ rotavac,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,
 rotavac,vaccine,VNM,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 rotavac,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,EGY,not_introduced,Total,132.0,,open,,,,,,dose,2026,USD,0.5,1.35,,,,
+rotavac,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,2026,USD,0.5,1.35,,,,
 gardasil9,vaccine,NGA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,GHA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,RWA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
@@ -307,6 +357,11 @@ gardasil9,vaccine,PAK,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,
 gardasil9,vaccine,VNM,not_introduced,Total,132.7,,open,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,BRA,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 gardasil9,vaccine,PER,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
+gardasil9,vaccine,COL,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
+gardasil9,vaccine,MEX,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
+gardasil9,vaccine,ARG,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
+gardasil9,vaccine,EGY,not_introduced,Total,132.7,,open,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
+gardasil9,vaccine,MAR,other_brand,Total,,,excluded_other_brand,,,,,,dose,,,,,,,,No published UNICEF price matched to this vaccine.
 typbar_tcv,vaccine,NGA,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
 typbar_tcv,vaccine,GHA,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
 typbar_tcv,vaccine,RWA,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
@@ -335,6 +390,11 @@ typbar_tcv,vaccine,PAK,first_introduction,Total,70.0,82.9,computed,,2019-10-16,U
 typbar_tcv,vaccine,VNM,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
 typbar_tcv,vaccine,BRA,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
 typbar_tcv,vaccine,PER,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
+typbar_tcv,vaccine,COL,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
+typbar_tcv,vaccine,MEX,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
+typbar_tcv,vaccine,ARG,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
+typbar_tcv,vaccine,EGY,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
+typbar_tcv,vaccine,MAR,not_introduced,Total,144.0,,open,,,,,,dose,2026,USD,0.99,0.99,,,,
 dtg50,medicine,NGA,medicine_country,Total,46.6,47.6,computed,,2019-03-11,USD,0.11667,0.11667,tablet,2025,USD,0.02967,0.02967,42.58,10.83,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 dtg50,medicine,GHA,medicine_country,Total,,,missing_M6,,2020-01-24,USD,0.11667,0.11667,tablet,2023,USD,0.04667,0.04667,42.58,17.03,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 dtg50,medicine,RWA,medicine_country,Total,,,missing_M6,,2019-10-02,USD,0.10568,0.10568,tablet,2023,USD,0.07033,0.07033,38.57,25.67,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
@@ -363,6 +423,11 @@ dtg50,medicine,PAK,medicine_country,Total,,,missing_M6,,2018-03-29,USD,0.12233,0
 dtg50,medicine,VNM,medicine_country,Total,,,missing_M6,,2023-01-16,USD,0.06785,0.06785,tablet,2023,USD,0.066,0.066,24.77,24.09,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 dtg50,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg50,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg50,medicine,EGY,medicine_country,Total,,,missing_M6,,2024-06-28,USD,0.03167,0.03167,tablet,2024,USD,0.03167,0.03167,11.56,11.56,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
+dtg50,medicine,MAR,medicine_country,Total,,,missing_M6,,2018-05-13,USD,0.18033,0.18033,tablet,2024,USD,0.06,0.06,65.82,21.9,per person per year: One 50 mg tablet a day (the standard adult dose) for a year.,
 tld,medicine,NGA,medicine_country,Total,15.0,15.9,computed,,2019-01-18,USD,0.19667,0.19667,tablet,2025,USD,0.09889,0.09889,71.78,36.09,per person per year: One tablet a day (the standard adult dose) for a year.,
 tld,medicine,GHA,medicine_country,Total,22.9,23.9,computed,,2020-01-24,USD,0.18333,0.18333,tablet,2025,USD,0.10256,0.10256,66.92,37.43,per person per year: One tablet a day (the standard adult dose) for a year.,
 tld,medicine,RWA,medicine_country,Total,6.0,6.9,computed,upper_bound,2019-04-12,USD,0.17,0.17,tablet,2024,USD,0.096,0.096,62.05,35.04,per person per year: One tablet a day (the standard adult dose) for a year.,
@@ -391,6 +456,11 @@ tld,medicine,PAK,medicine_country,Total,,,missing_M6,,2019-09-05,USD,0.198,0.198
 tld,medicine,VNM,medicine_country,Total,,,missing_M6,,2020-11-07,USD,0.18167,0.18167,tablet,2023,USD,0.11084,0.11084,66.31,40.46,per person per year: One tablet a day (the standard adult dose) for a year.,
 tld,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 tld,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,medicine,COL,medicine_country,Total,,,missing_M6,,2025-02-11,USD,0.10731,0.10731,tablet,2025,USD,0.10731,0.10731,39.17,39.17,per person per year: One tablet a day (the standard adult dose) for a year.,
+tld,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+tld,medicine,MAR,medicine_country,Total,,,missing_M6,,2020-11-29,USD,0.18233,0.18233,tablet,2024,USD,0.14567,0.14567,66.55,53.17,per person per year: One tablet a day (the standard adult dose) for a year.,
 dtg_ped,medicine,NGA,medicine_country,Total,6.7,18.6,computed,,2021-10-04,USD,0.05,0.05,tablet,2023,USD,0.05,0.05,,,,The dataset's first delivery (2021-10-04) comes from another source; the price is that of the first Global Fund delivery.
 dtg_ped,medicine,GHA,medicine_country,Total,,,missing_M6,,2022-04-04,USD,0.05,0.05,tablet,2025,USD,0.04278,0.04278,,,,
 dtg_ped,medicine,RWA,medicine_country,Total,,,missing_M6,,2024-12-12,USD,0.05111,0.05111,tablet,2024,USD,0.05111,0.05111,,,,
@@ -419,6 +489,11 @@ dtg_ped,medicine,PAK,medicine_country,Total,,,missing_M6,,2023-07-04,USD,0.05,0.
 dtg_ped,medicine,VNM,medicine_country,Total,,,missing_M6,,2023-12-24,USD,0.04956,0.04956,tablet,2024,USD,0.04444,0.04444,,,,
 dtg_ped,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dtg_ped,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dtg_ped,medicine,MAR,medicine_country,Total,,,missing_M6,,2023-06-27,USD,0.06611,0.06611,tablet,2024,USD,0.05806,0.05806,,,,
 cab_la,medicine,NGA,medicine_country,Total,36.4,37.4,computed,upper_bound,2024-12,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,medicine,GHA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,medicine,RWA,medicine_country,Total,36.4,37.4,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -447,6 +522,11 @@ cab_la,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global 
 cab_la,medicine,VNM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 cab_la,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+cab_la,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,medicine,NGA,medicine_country,Total,9.9,9.9,computed,upper_bound,2026-04-14,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,medicine,GHA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,medicine,RWA,medicine_country,Total,17.4,17.4,computed,,2026-11-03,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -475,6 +555,11 @@ len_inj,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global
 len_inj,medicine,VNM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 len_inj,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+len_inj,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 bdq,medicine,NGA,medicine_country,Total,0.1,12.1,computed,upper_bound,2015-05-24,USD,4.78723,4.78723,tablet,2025,USD,0.65,0.65,900.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
 bdq,medicine,GHA,medicine_country,Total,60.1,72.1,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 bdq,medicine,RWA,medicine_country,Total,60.1,72.1,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -503,6 +588,11 @@ bdq,medicine,PAK,medicine_country,Total,48.1,60.1,computed,upper_bound,2016-10-1
 bdq,medicine,VNM,medicine_country,Total,24.1,36.1,computed,,2015-10-02,USD,4.78723,4.78723,tablet,2025,USD,0.65,0.65,900.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
 bdq,medicine,BRA,medicine_country,Total,48.1,60.1,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 bdq,medicine,PER,medicine_country,Total,0.1,12.1,computed,upper_bound,2024-03-19,USD,0.65,0.65,tablet,2025,USD,0.45,0.45,122.2,84.6,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
+bdq,medicine,COL,medicine_country,Total,72.1,84.1,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+bdq,medicine,MEX,medicine_country,Total,48.1,60.1,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+bdq,medicine,ARG,medicine_country,Total,12.1,24.1,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+bdq,medicine,EGY,medicine_country,Total,84.1,96.1,computed,,2020-11-15,USD,1.80851,1.80851,tablet,2025,USD,0.65,0.65,340.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
+bdq,medicine,MAR,medicine_country,Total,60.1,72.1,computed,,2019-04-15,USD,2.12766,2.12766,tablet,2025,USD,0.65,0.65,400.0,122.2,"per six-month course: 400 mg a day for 2 weeks (56 tablets), then 200 mg three times a week for 22 weeks (132 tablets): 188 tablets of 100 mg, the size of the standard bottle.",
 dlm,medicine,NGA,medicine_country,Total,32.2,44.2,computed,upper_bound,2017-05-04,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
 dlm,medicine,GHA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,medicine,RWA,medicine_country,Total,44.2,56.1,computed,,2018-08-02,USD,2.52976,2.52976,tablet,2018,USD,2.52976,2.52976,1700.0,1700.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
@@ -531,6 +621,11 @@ dlm,medicine,PAK,medicine_country,Total,32.2,44.2,computed,upper_bound,2017-10-1
 dlm,medicine,VNM,medicine_country,Total,,,missing_M6,,2020-03-28,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",
 dlm,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 dlm,medicine,PER,medicine_country,Total,32.2,44.2,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,medicine,MEX,medicine_country,Total,32.2,44.2,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+dlm,medicine,MAR,medicine_country,Total,32.2,44.2,computed,upper_bound,2017-07-11,USD,0.03514,0.03514,tablet,2025,USD,1.77083,1.77083,23.61,1190.0,"per 24-week course: 100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",The first delivery's price is flagged (far_from_typical); read it with care.
 pa,medicine,NGA,medicine_country,Total,28.6,40.6,computed,upper_bound,2022-12-05,USD,2.0,2.0,tablet,2025,USD,1.23077,1.23077,364.0,224.0,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,medicine,GHA,medicine_country,Total,28.6,40.6,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pa,medicine,RWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -559,34 +654,44 @@ pa,medicine,PAK,medicine_country,Total,28.6,40.6,computed,upper_bound,2022-06-23
 pa,medicine,VNM,medicine_country,Total,28.6,40.6,computed,upper_bound,2022-06-03,USD,2.0,2.0,tablet,2025,USD,1.31885,1.31885,364.0,240.03,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
 pa,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pa,medicine,PER,medicine_country,Total,,,missing_M6,,2024-03-19,USD,1.31885,1.31885,tablet,2025,USD,1.3057,1.3057,240.03,237.64,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
-as_inj,medicine,NGA,medicine_country,Total,1.9,13.8,computed,,2016-07-20,USD,1.42,1.42,vial,2025,USD,1.35,1.35,,,,
-as_inj,medicine,GHA,medicine_country,Total,37.9,49.8,computed,upper_bound,2014-03-05,USD,1.35,1.35,vial,2026,USD,1.35,1.35,,,,
-as_inj,medicine,RWA,medicine_country,Total,13.9,25.9,computed,,2013-10-25,USD,2.0,2.0,vial,2013,USD,2.0,2.0,,,,
-as_inj,medicine,ZWE,medicine_country,Total,97.9,109.8,computed,upper_bound,2019-05-29,USD,1.45,1.45,vial,2026,USD,1.35,1.35,,,,
-as_inj,medicine,TZA,medicine_country,Total,37.9,49.8,computed,,2016-02-22,USD,1.42,1.42,vial,2025,USD,1.3,1.3,,,,
-as_inj,medicine,UGA,medicine_country,Total,13.9,25.9,computed,,2015-01-29,USD,1.42,1.42,vial,2025,USD,1.25,1.25,,,,
-as_inj,medicine,COD,medicine_country,Total,13.9,25.9,computed,,2014-06-05,USD,2.0408,2.0408,vial,2026,USD,1.3,1.3,,,,
-as_inj,medicine,BFA,medicine_country,Total,37.9,49.8,computed,upper_bound,2016-03-25,USD,1.42,1.42,vial,2025,USD,1.29,1.29,,,,
-as_inj,medicine,ZMB,medicine_country,Total,37.9,49.8,computed,,2016-07-15,USD,1.56,1.56,vial,2026,USD,1.33,1.33,,,,
-as_inj,medicine,MOZ,medicine_country,Total,37.9,49.8,computed,upper_bound,2016-01-08,USD,1.42,1.42,vial,2026,USD,1.33,1.33,,,,
-as_inj,medicine,KEN,medicine_country,Total,13.9,25.9,computed,,2011-03-25,USD,6.6901,6.6901,vial,2022,USD,1.19,1.19,,,,The first delivery's price is flagged (far_from_typical); read it with care.
-as_inj,medicine,ETH,medicine_country,Total,13.9,25.9,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,SEN,medicine_country,Total,37.9,49.8,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,ZAF,medicine_country,Total,97.9,109.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,MWI,medicine_country,Total,25.9,37.8,computed,,2015-10-30,USD,1.42,1.42,vial,2026,USD,1.35,1.35,,,,
+pa,medicine,COL,medicine_country,Total,40.6,52.6,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pa,medicine,EGY,medicine_country,Total,,,missing_M6,,2025-01-01,USD,1.31885,1.31885,tablet,2025,USD,1.27481,1.27481,240.03,232.02,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
+pa,medicine,MAR,medicine_country,Total,,,missing_M6,,2024-09-13,USD,1.31879,1.31879,tablet,2025,USD,1.23077,1.23077,240.02,224.0,"per 26-week course: 200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",
+as_inj,medicine,NGA,medicine_country,Total,1.9,13.8,computed,lower_bound,2016-07-20,USD,1.42,1.42,vial,2025,USD,1.35,1.35,,,,
+as_inj,medicine,GHA,medicine_country,Total,37.9,49.8,computed,unknown_bound,2014-03-05,USD,1.35,1.35,vial,2026,USD,1.35,1.35,,,,
+as_inj,medicine,RWA,medicine_country,Total,13.9,25.9,computed,lower_bound,2013-10-25,USD,2.0,2.0,vial,2013,USD,2.0,2.0,,,,
+as_inj,medicine,ZWE,medicine_country,Total,97.9,109.8,computed,unknown_bound,2019-05-29,USD,1.45,1.45,vial,2026,USD,1.35,1.35,,,,
+as_inj,medicine,TZA,medicine_country,Total,37.9,49.8,computed,lower_bound,2016-02-22,USD,1.42,1.42,vial,2025,USD,1.3,1.3,,,,
+as_inj,medicine,UGA,medicine_country,Total,13.9,25.9,computed,lower_bound,2015-01-29,USD,1.42,1.42,vial,2025,USD,1.25,1.25,,,,
+as_inj,medicine,COD,medicine_country,Total,13.9,25.9,computed,lower_bound,2014-06-05,USD,2.0408,2.0408,vial,2026,USD,1.3,1.3,,,,
+as_inj,medicine,BFA,medicine_country,Total,37.9,49.8,computed,unknown_bound,2016-03-25,USD,1.42,1.42,vial,2025,USD,1.29,1.29,,,,
+as_inj,medicine,ZMB,medicine_country,Total,37.9,49.8,computed,lower_bound,2016-07-15,USD,1.56,1.56,vial,2026,USD,1.33,1.33,,,,
+as_inj,medicine,MOZ,medicine_country,Total,37.9,49.8,computed,unknown_bound,2016-01-08,USD,1.42,1.42,vial,2026,USD,1.33,1.33,,,,
+as_inj,medicine,KEN,medicine_country,Total,13.9,25.9,computed,lower_bound,2011-03-25,USD,6.6901,6.6901,vial,2022,USD,1.19,1.19,,,,The first delivery's price is flagged (far_from_typical); read it with care.
+as_inj,medicine,ETH,medicine_country,Total,13.9,25.9,computed,lower_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,SEN,medicine_country,Total,37.9,49.8,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,ZAF,medicine_country,Total,97.9,109.8,computed,lower_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,MWI,medicine_country,Total,25.9,37.8,computed,lower_bound,2015-10-30,USD,1.42,1.42,vial,2026,USD,1.35,1.35,,,,
 as_inj,medicine,CIV,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,CMR,medicine_country,Total,37.9,49.8,computed,,2014-08-26,USD,1.42,1.42,vial,2025,USD,1.29,1.29,,,,
-as_inj,medicine,BWA,medicine_country,Total,157.9,169.9,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,NAM,medicine_country,Total,145.9,157.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,SWZ,medicine_country,Total,37.9,49.8,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,IND,medicine_country,Total,-46.1,-34.2,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,IDN,medicine_country,Total,-82.1,-70.1,computed,,2011-06-21,USD,1.35,1.35,vial,2011,USD,1.35,1.35,,,,
-as_inj,medicine,PHL,medicine_country,Total,97.9,109.8,computed,,2016-12-20,USD,2.46,2.46,vial,2025,USD,1.33,1.33,,,,
-as_inj,medicine,BGD,medicine_country,Total,133.9,145.8,computed,,2011-10-28,USD,1.35,1.35,vial,2025,USD,1.33,1.33,,,,
-as_inj,medicine,PAK,medicine_country,Total,-46.1,-34.2,computed,,2012-08-29,USD,1.48,1.48,vial,2025,USD,1.25,1.25,,,,
-as_inj,medicine,VNM,medicine_country,Total,61.9,73.9,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-as_inj,medicine,BRA,medicine_country,Total,121.9,133.8,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,CMR,medicine_country,Total,37.9,49.8,computed,lower_bound,2014-08-26,USD,1.42,1.42,vial,2025,USD,1.29,1.29,,,,
+as_inj,medicine,BWA,medicine_country,Total,157.9,169.9,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,NAM,medicine_country,Total,145.9,157.8,computed,lower_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,SWZ,medicine_country,Total,37.9,49.8,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,IND,medicine_country,Total,-46.1,-34.2,computed,lower_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,IDN,medicine_country,Total,-82.1,-70.1,computed,lower_bound,2011-06-21,USD,1.35,1.35,vial,2011,USD,1.35,1.35,,,,
+as_inj,medicine,PHL,medicine_country,Total,97.9,109.8,computed,lower_bound,2016-12-20,USD,2.46,2.46,vial,2025,USD,1.33,1.33,,,,
+as_inj,medicine,BGD,medicine_country,Total,133.9,145.8,computed,lower_bound,2011-10-28,USD,1.35,1.35,vial,2025,USD,1.33,1.33,,,,
+as_inj,medicine,PAK,medicine_country,Total,-46.1,-34.2,computed,lower_bound,2012-08-29,USD,1.48,1.48,vial,2025,USD,1.25,1.25,,,,
+as_inj,medicine,VNM,medicine_country,Total,61.9,73.9,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,BRA,medicine_country,Total,121.9,133.8,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 as_inj,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,COL,medicine_country,Total,37.9,49.8,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,MEX,medicine_country,Total,109.9,121.9,computed,lower_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,ARG,medicine_country,Total,85.9,97.8,computed,lower_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+as_inj,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,medicine,NGA,medicine_country,Total,94.1,107.0,computed,upper_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,medicine,GHA,medicine_country,Total,118.1,131.0,computed,,2024-10-03,USD,0.13578,0.13578,sachet,2026,USD,0.13333,0.13333,,,,
 pyras,medicine,RWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -615,6 +720,11 @@ pyras,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global F
 pyras,medicine,VNM,medicine_country,Total,94.1,107.0,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 pyras,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+pyras,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 xpert_mtb_rif,diagnostic,NGA,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_rif,diagnostic,GHA,diagnostic_country,Total,24.0,37.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_rif,diagnostic,RWA,diagnostic_country,Total,12.0,25.0,computed,lower_bound,2018-11-16,USD,9.9800,9.9800,cartridge,2019,USD,8.4830,8.4830,,,,Global Fund PQR diagnostic delivery-year median USD unit price
@@ -643,6 +753,11 @@ xpert_mtb_rif,diagnostic,PAK,diagnostic_country,Total,0.0,13.0,computed,unknown_
 xpert_mtb_rif,diagnostic,VNM,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,2019-04-04,USD,9.9800,9.9800,cartridge,2023,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_rif,diagnostic,BRA,diagnostic_country,Total,12.0,25.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_rif,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,COL,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,MEX,diagnostic_country,Total,0.0,13.0,computed,unknown_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,ARG,diagnostic_country,Total,36.0,49.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_rif,diagnostic,EGY,diagnostic_country,Total,,,missing_M6,,2015-02-11,USD,9.9800,9.9800,cartridge,2016,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_rif,diagnostic,MAR,diagnostic_country,Total,36.0,49.0,computed,lower_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,NGA,diagnostic_country,Total,,,missing_M6,,2022-02-10,USD,9.9800,9.9800,cartridge,2026,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,GHA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,RWA,diagnostic_country,Total,,,missing_M6,,2023-11-29,USD,14.9000,14.9000,cartridge,2023,USD,14.9000,14.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
@@ -671,6 +786,11 @@ xpert_mtb_ultra,diagnostic,PAK,diagnostic_country,Total,,,missing_M6,,2019-02-02
 xpert_mtb_ultra,diagnostic,VNM,diagnostic_country,Total,,,missing_M6,,2020-02-03,USD,9.9800,9.9800,cartridge,2023,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_ultra,diagnostic,BRA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_ultra,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,2021-02-18,USD,14.1826,14.1826,cartridge,2024,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_ultra,diagnostic,COL,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_ultra,diagnostic,MEX,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_ultra,diagnostic,ARG,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_ultra,diagnostic,EGY,diagnostic_country,Total,,,missing_M6,,2024-11-01,USD,7.9700,7.9700,cartridge,2025,USD,7.9700,7.9700,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_ultra,diagnostic,MAR,diagnostic_country,Total,,,missing_M6,,2023-03-21,USD,9.9800,9.9800,cartridge,2023,USD,9.9800,9.9800,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_xdr,diagnostic,NGA,diagnostic_country,Total,,,missing_M6,,2026-07-20,USD,14.9000,14.9000,cartridge,2026,USD,14.9000,14.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_xdr,diagnostic,GHA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_xdr,diagnostic,RWA,diagnostic_country,Total,,,missing_M6,,2023-11-29,USD,14.9000,14.9000,cartridge,2023,USD,14.9000,14.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
@@ -699,6 +819,11 @@ xpert_mtb_xdr,diagnostic,PAK,diagnostic_country,Total,,,missing_M6,,,,,,cartridg
 xpert_mtb_xdr,diagnostic,VNM,diagnostic_country,Total,,,missing_M6,,2023-01-06,USD,19.8000,19.8000,cartridge,2023,USD,19.8000,19.8000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 xpert_mtb_xdr,diagnostic,BRA,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_xdr,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,2024-10-30,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_xdr,diagnostic,COL,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_xdr,diagnostic,MEX,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_xdr,diagnostic,ARG,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+xpert_mtb_xdr,diagnostic,EGY,diagnostic_country,Total,,,missing_M6,,2025-03-02,USD,14.9000,14.9000,cartridge,2025,USD,14.9000,14.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+xpert_mtb_xdr,diagnostic,MAR,diagnostic_country,Total,,,missing_M6,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,NGA,diagnostic_country,Total,,,missing_M6,,2022-03-09,USD,2.9000,2.9000,test,2022,USD,2.9000,2.9000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,GHA,diagnostic_country,Total,,,missing_M6,,2022-05-16,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,RWA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
@@ -727,6 +852,11 @@ oraquick_hiv_st,diagnostic,PAK,diagnostic_country,Total,,,missing_M6,,2022-10-17
 oraquick_hiv_st,diagnostic,VNM,diagnostic_country,Total,,,missing_M6,,2024-12-28,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,BRA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 oraquick_hiv_st,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,2025-01-31,USD,2.0000,2.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+oraquick_hiv_st,diagnostic,COL,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+oraquick_hiv_st,diagnostic,MEX,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+oraquick_hiv_st,diagnostic,ARG,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+oraquick_hiv_st,diagnostic,EGY,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+oraquick_hiv_st,diagnostic,MAR,diagnostic_country,Total,,,missing_M6,,2025-07-30,USD,2.4694,2.4694,test,2025,USD,2.4694,2.4694,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 trastuzumab,biologic,NGA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,GHA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,RWA,biologic_country,approval_to_registration,297.4,297.4,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -755,6 +885,11 @@ trastuzumab,biologic,PAK,biologic_country,approval_to_registration,,,missing_M3,
 trastuzumab,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,BRA,biologic_country,approval_to_registration,11.7,11.7,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+trastuzumab,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+trastuzumab,biologic,MEX,biologic_country,approval_to_registration,253.5,253.5,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+trastuzumab,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+trastuzumab,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+trastuzumab,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,NGA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,GHA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,RWA,biologic_country,approval_to_registration,307.4,307.4,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -783,6 +918,11 @@ rituximab,biologic,PAK,biologic_country,approval_to_registration,,,missing_M3,,,
 rituximab,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,BRA,biologic_country,approval_to_registration,7.1,7.1,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+rituximab,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+rituximab,biologic,MEX,biologic_country,approval_to_registration,145.2,157.1,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+rituximab,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+rituximab,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+rituximab,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,NGA,biologic_country,approval_to_registration,299.1,299.1,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,GHA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,RWA,biologic_country,approval_to_registration,286.2,286.2,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -811,6 +951,11 @@ insulin_glargine,biologic,PAK,biologic_country,approval_to_registration,,,missin
 insulin_glargine,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,BRA,biologic_country,approval_to_registration,6.7,6.7,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+insulin_glargine,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+insulin_glargine,biologic,MEX,biologic_country,approval_to_registration,8.4,20.4,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+insulin_glargine,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+insulin_glargine,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+insulin_glargine,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,NGA,biologic_country,approval_to_registration,167.0,167.0,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,GHA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,RWA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -839,3 +984,8 @@ tocilizumab,biologic,PAK,biologic_country,approval_to_registration,,,missing_M3,
 tocilizumab,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,BRA,biologic_country,approval_to_registration,0.1,0.1,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+tocilizumab,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+tocilizumab,biologic,MEX,biologic_country,approval_to_registration,-0.5,11.5,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+tocilizumab,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+tocilizumab,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+tocilizumab,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics

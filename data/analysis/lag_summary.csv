@@ -1,7 +1,7 @@
 segment,role,pairs,median_low_months,median_high_months,shortest_low_months,longest_high_months,negative,year_precision,bounded_or_excluded
 A,addition,1,11.6,12.6,11.6,12.6,0,0,3
-A,first_introduction,74,11.2,11.2,5.9,83.7,0,7,7
-A,not_introduced,74,47.7,59.7,5.9,83.7,0,24,16
+A,first_introduction,75,11.2,11.2,5.9,83.7,0,7,7
+A,not_introduced,94,47.7,59.7,5.9,83.7,0,30,21
 A,switch,17,11.6,12.6,8.3,48.1,0,7,0
 B,addition,1,-8.7,-8.7,-8.7,-8.7,1,0,0
 B,first_introduction,25,3.6,8.2,-50.5,76.9,9,7,5
@@ -19,10 +19,10 @@ E,addition,2,-1.4,4.6,-3.7,8.3,0,1,2
 E,first_introduction,31,2.1,3.6,-28.9,51.1,5,11,9
 E,switch,2,-1.0,5.5,-1.6,10.3,0,1,13
 Total,addition,1,24.0,37.0,24.0,37.0,0,1,3
-Total,first_introduction,74,91.2,96.7,-1.7,238.3,0,28,7
+Total,first_introduction,75,91.7,96.7,-1.7,238.3,0,29,7
 Total,switch,17,84.0,108.0,16.7,238.3,0,15,0
 PQ_to_rollout,addition,4,12.5,24.4,9.2,36.4,0,3,0
-PQ_to_rollout,first_introduction,81,62.9,65.2,-38.7,227.1,5,24,0
+PQ_to_rollout,first_introduction,82,63.6,66.3,-38.7,227.1,5,25,0
 PQ_to_rollout,switch,17,47.9,59.8,8.3,227.1,0,14,0
 reg_to_rollout,addition,1,18.0,18.0,18.0,18.0,0,0,0
 reg_to_rollout,first_introduction,25,11.2,16.8,-19.1,154.8,4,13,5

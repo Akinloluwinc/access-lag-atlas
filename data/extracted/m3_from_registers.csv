@@ -335,3 +335,63 @@ pneumosil,PER,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine
 rotavac,PER,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for PER yet.
 gardasil9,PER,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for PER yet.
 typbar_tcv,PER,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for PER yet.
+prevenar13,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+synflorix,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+rotarix,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+rotateq,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+gardasil4,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+menafrivac,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+mosquirix,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+r21,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+pneumosil,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+rotavac,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+gardasil9,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+typbar_tcv,COL,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for COL yet.
+prevenar13,MEX,M3,2009,year,found,mex_cofepris_register_2026_12_28,"PREVENAR | 234M2009 | year 2009 in reg_no 234M2009 [Alop_ticos2009.pdf p.14] | WYETH, S.A. DE C.V.",medium,Earliest of 1 dated register entry in MEX national register. Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day).
+synflorix,MEX,M3,2009,year,found,mex_cofepris_register_2026_12_28,SYNFLORIX | 087M2009 | year 2009 in reg_no 087M2009 SSA [cofepris_registros_index.html] | GSK,medium,Earliest of 1 dated register entry in MEX national register. Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day).
+rotarix,MEX,M3,2004,year,found,mex_cofepris_register_2026_12_28,"ROTARIX | 373M2004 | year 2004 in reg_no 373M2004 [regalopa2004.pdf p.13] | GLAXOSMITHKLINE MEXICO, S.A. DE C.V.",medium,Earliest of 1 dated register entry in MEX national register. Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day).
+rotateq,MEX,M3,2005,year,found,mex_cofepris_register_2026_12_28,"ROTATEQ | 626M2005 | year 2005 in reg_no 626M2005 [Regalopa2005.pdf p.21] | MERCK SHARP & DOHME DE MEXICO, S.A. DE C.V.",medium,Earliest of 1 dated register entry in MEX national register. Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day).
+gardasil4,MEX,M3,2006,year,found,mex_cofepris_register_2026_12_28,"GARDASIL | 148M2006 | year 2006 in reg_no 148M2006 [Alopaticos2006.pdf p.7] | MERCK SHARP & DOHME DE MEXICO, S.A. DE C.V.",medium,Earliest of 1 dated register entry in MEX national register. Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day).
+menafrivac,MEX,M3,,,not_found,mex_cofepris_register_2026_12_28,,medium,Not listed in the saved MEX national register snapshot (2026-12-28).
+mosquirix,MEX,M3,,,not_found,mex_cofepris_register_2026_12_28,,medium,Not listed in the saved MEX national register snapshot (2026-12-28).
+r21,MEX,M3,,,not_found,mex_cofepris_register_2026_12_28,,medium,Not listed in the saved MEX national register snapshot (2026-12-28).
+pneumosil,MEX,M3,,,not_found,mex_cofepris_register_2026_12_28,,medium,Not listed in the saved MEX national register snapshot (2026-12-28).
+rotavac,MEX,M3,,,not_found,mex_cofepris_register_2026_12_28,,medium,Not listed in the saved MEX national register snapshot (2026-12-28).
+gardasil9,MEX,M3,2022-02-15,day,found,mex_cofepris_register_2026_12_28,"GARDASIL 9 | 041M2022 | Vigencia 15-feb-2027 (5-yr term -> issued 2022-02-15) [Alop_ticos_2022.pdf p.2] | Schering Plough, S.A. de C.V.",high,Earliest of 1 dated register entry in MEX national register.
+typbar_tcv,MEX,M3,,,not_found,mex_cofepris_register_2026_12_28,,medium,Not listed in the saved MEX national register snapshot (2026-12-28).
+prevenar13,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+synflorix,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+rotarix,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+rotateq,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+gardasil4,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+menafrivac,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+mosquirix,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+r21,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+pneumosil,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+rotavac,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+gardasil9,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+typbar_tcv,ARG,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for ARG yet.
+prevenar13,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+synflorix,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+rotarix,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+rotateq,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+gardasil4,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+menafrivac,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+mosquirix,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+r21,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+pneumosil,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+rotavac,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+gardasil9,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+typbar_tcv,EGY,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for EGY yet.
+prevenar13,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+synflorix,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+rotarix,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+rotateq,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+gardasil4,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+menafrivac,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+mosquirix,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+r21,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+pneumosil,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+rotavac,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+gardasil9,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
+typbar_tcv,MAR,M3,,,not_found,vax_register_unavailable_2026_12_22,,low,No machine-readable public national register with first-registration dates archived for MAR yet.
