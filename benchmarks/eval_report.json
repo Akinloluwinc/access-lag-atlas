@@ -1,7 +1,7 @@
 {
   "benchmark": "access-lag-atlas-agent-eval-20q",
   "dataset_version": "1.2.0",
-  "evaluated_at_utc": "2026-12-28T03:57:56Z",
+  "evaluated_at_utc": "2026-12-28T06:28:46Z",
   "passed": 20,
   "total": 20,
   "pass_rate": 1.0,

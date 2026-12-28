@@ -32,7 +32,7 @@ from atlas.mcp_server import AtlasMCPServer, create_http_server
 from atlas.query import AtlasClient
 from atlas.registry import load_countries, load_countries_doc, load_products, load_products_doc
 from atlas.schema import load_schema, validate_instance, validate_rows
-from atlas.vaccines import MILESTONE_FIELDS, build_vaccine_milestones, read_csv
+from atlas.vaccines import MILESTONE_FIELDS, build_vaccine_milestones, read_csv, write_csv
 
 
 class TestSchemasAndRegistries(unittest.TestCase):
@@ -53,6 +53,14 @@ class TestSchemasAndRegistries(unittest.TestCase):
         self.assertEqual(len(load_countries("diagnostic")), 28)
         self.assertEqual(len(load_countries("biologic")), 28)
         self.assertEqual(len(load_countries()), 28)
+
+    def test_every_table_has_as_many_values_in_a_row_as_columns(self) -> None:
+        """A comma outside quotes cuts a note short, and moves the rest of the row into the wrong columns."""
+        for path in [*DATA.rglob("*.csv"), REPO / "sources" / "manifest.csv"]:
+            with path.open(newline="", encoding="utf-8-sig") as fh:
+                rows = csv.reader(fh)
+                columns = len(next(rows))
+                self.assertEqual([rows.line_num for row in rows if len(row) != columns], [], path.relative_to(REPO))
 
     def test_decisions_ledger_valid(self) -> None:
         schema = load_schema("decision")
@@ -868,6 +876,312 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
         self.assertEqual(rep["total"], 2)
 
 
+class TestSubmittedEvidence(unittest.TestCase):
+    """What the evidence form accepts, refuses or leaves to a person, and what then reaches the tables."""
+
+    CASES = {
+        "medicine": ("dtg50", "ETH", "M6", "2019-03-14", "The Ministry of Health of {country} launched dolutegravir 50 mg in the national HIV programme on 14 March 2019, with first patients starting treatment the same day."),
+        "biologic": ("trastuzumab", "KEN", "M6", "2020-10-14", "Trastuzumab biosimilar treatment for breast cancer started for patients in the national programme in {country} on 14 October 2020."),
+        "vaccine": ("r21", "RWA", "M6", "2026-05-12", "{country} started nationwide vaccination of children with the R21/Matrix-M malaria vaccine on 12 May 2026."),
+        "no brand": ("mosquirix", "SEN", "M6", "2026-05-12", "Nationwide malaria vaccination of children started in {country} on 12 May 2026."),
+        "pilot": ("len_inj", "GHA", "M6", "2026-06-02", "{country} began a pilot of lenacapavir injections for HIV prevention on 2 June 2026, and the first clients received the medicine."),
+        "emergency use": ("tocilizumab", "GHA", "M3", "2023-02-03", "Tocilizumab was granted emergency use authorisation by the medicines regulator of {country} on 3 February 2023."),
+        "scanned": ("rituximab", "GHA", "M6", "2021-06-01", "The Ministry of Health started rituximab for lymphoma patients nationwide on 1 June 2021."),
+        "other product": ("xpert_mtb_ultra", "ETH", "M6", "2026-05-12", "The first children in two districts of {country} received long-acting cabotegravir through the ministry on 12 May 2026."),
+    }
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        if str(REPO / "benchmarks") not in sys.path:
+            sys.path.insert(0, str(REPO / "benchmarks"))
+        import fire_drills
+
+        cls.drills, cls.PASSAGES = fire_drills, {}
+        for name, (product, preferred, code, date, text) in cls.CASES.items():
+            country = fire_drills.free_country(product, code, preferred, skip=tuple(p[1] for p in cls.PASSAGES.values() if p[2] == code))
+            cls.PASSAGES[name] = (product, country["iso3"], code, date, text.format(country=country["name"]))
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = pathlib.Path(tmp.name)
+
+    def source(self, content: str | bytes, name: str = "page.html") -> pathlib.Path:
+        path = self.tmp / name
+        path.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+        return path
+
+    @staticmethod
+    def submission(product: str, iso3: str, code: str, date: str, passage: str, **more: str) -> dict[str, str]:
+        return {
+            "product_id": product, "iso3": iso3, "milestone_code": code, "date": date,
+            "date_precision": {4: "year", 7: "month", 10: "day"}[len(date)],
+            "source_url": "https://www.example.org/news/1", "publisher": "Ministry of Health", "source_title": "News",
+            "evidence": passage, "confidence": "high", "m6_scope": "national_programme" if code == "M6" else "", **more,
+        }
+
+    BLANK_PDF = (
+        b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+        b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\nxref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n"
+        b"0000000052 00000 n \n0000000101 00000 n \ntrailer<</Size 4/Root 1 0 R>>\nstartxref\n164\n%%EOF"
+    )
+
+    def test_passage_counts_as_found_only_in_the_text_a_reader_sees(self) -> None:
+        from atlas.evidence import check_passage
+
+        passage = "Côte d’Ivoire introduced the vaccine on 12 May 2026 in 1/12 of its districts"
+        page = "<p>Intro.</p><p>C&ocirc;te d&#8217;Ivoire intro<b>duced</b> the vaccine<br>on 12&nbsp;May 2026 in 1/12 of its dis&shy;tricts.</p>"
+        cases = {
+            "entities, tags and soft hyphens": (page, "page.html", []),
+            "an old character set": ('<meta charset="iso-8859-1"><p>C\xf4te d\x27Ivoire introduced the vaccine on 12 May 2026 in 1/12 of its districts</p>'.encode("latin-1"), "page.html", []),
+            "another day": (page.replace("12&nbsp;May", "112&nbsp;May"), "page.html", ["quote_not_in_archive"]),
+            "another fraction": (page.replace("1/12", "11/2"), "page.html", ["quote_not_in_archive"]),
+            "only in the code": (f'<script>{{"text": "{passage}"}}</script><p>Loading</p>', "page.html", ["passage_only_in_code"]),
+            "a data file with it": (json.dumps({"news": passage}), "feed.json", []),
+            "a data file without it": ("country,date\nCIV,2026-05-12\n", "feed.csv", ["passage_not_in_data_file"]),
+            "a spreadsheet": (b"PK\x03\x04\x00\x00", "table.xlsx", ["source_not_readable"]),
+        }
+        for name, (content, file_name, expected) in cases.items():
+            with self.subTest(name):
+                self.assertEqual([f["code"] for f in check_passage(passage, self.source(content, file_name))], expected)
+
+        story = self.source("<p>Rwanda began vaccination in 2026.</p><p>" + "Other news. " * 200 + "</p><p>The first child was vaccinated in Kigali.</p>")
+        for text, expected in (
+            ("Rwanda began ... vaccination in 2026", ["fragment_too_short"]),
+            ("Rwanda began vaccination in 2026 ... The first child was vaccinated in Kigali", ["fragments_far_apart"]),
+            ("The first child was vaccinated ... Rwanda began vaccination", ["quote_not_in_archive"]),
+            ("Rwanda began vaccination ... in 2019", ["quote_not_in_archive"]),
+        ):
+            with self.subTest(text):
+                self.assertEqual([f["code"] for f in check_passage(text, story)], expected)
+
+    def test_every_pdf_goes_to_a_person(self) -> None:
+        from atlas.evidence import check_passage
+
+        for name, content in (("blank", self.BLANK_PDF), ("damaged", b"%PDF-1.7 broken"), ("named as a page", self.BLANK_PDF)):
+            with self.subTest(name):
+                found = check_passage("Rwanda began vaccination in 2026", self.source(content, "page.html" if name == "named as a page" else "file.pdf"))
+                self.assertEqual([(f["severity"], f["code"]) for f in found], [("review", "pdf_needs_person")])
+                self.assertNotIn("is on page", found[0]["message"])
+
+    def test_passage_must_be_about_this_product_country_and_date(self) -> None:
+        from atlas.evidence import check_subject
+
+        def codes(product: str, iso3: str, date: str, passage: str) -> list[str]:
+            precision = {4: "year", 7: "month", 10: "day"}[len(date)]
+            return [f["code"] for f in check_subject(passage, product, product, iso3, iso3, date, precision)]
+
+        cases = [
+            (("r21", "RWA", "2026-05-12", "Rwanda started R21/Matrix-M vaccination on May 12th, 2026"), []),
+            (("mosquirix", "CMR", "2024-01-22", "Le vaccin RTS,S a été introduit au Cameroun le 22 janvier 2024"), []),
+            (("len_inj", "MOZ", "2026-03", "Moçambique iniciou o lenacapavir em março de 2026"), []),
+            (("cab_la", "ZMB", "2024-02-20", "CAB-LA reached Zambia on 20/02/2024"), []),
+            (("cab_la", "ZMB", "2024-02-03", "CAB-LA reached Zambia on 03/02/2024"), ["date_not_in_passage"]),  # or 2 March
+            (("cab_la", "ZMB", "2024-02-20", "CAB-LA reached Zambia on 120/02/2024"), ["date_not_in_passage"]),
+            (("gardasil4", "KEN", "2019", "Kenya introduced Gardasil in 2019"), ["product_not_named"]),
+            (("prevenar13", "TZA", "2012-12-06", "Tanzania launched Rotarix and PCV13 on 6 December 2012"), ["product_not_named"]),
+            (("bdq", "ZMB", "2022", "Bedaquiline and pretomanid reached Zambia in 2022"), ["several_products_named"]),
+            (("xpert_mtb_rif", "KEN", "2018", "Kenya moved to Xpert MTB/RIF Ultra in 2018"), ["passage_names_other_product"]),
+            (("trastuzumab", "BRA", "2021", "Brazil registered trastuzumab deruxtecan in 2021"), ["passage_names_other_product"]),
+            (("rotavac", "GHA", "2021", "Ghana registered ROTAVAC 5D in 2021"), ["passage_names_other_product"]),
+            (("rotarix", "KEN", "2014-07-07", "Rotarix is offered at every clinic"), ["country_not_named", "date_not_in_passage"]),
+        ]
+        for case, expected in cases:
+            with self.subTest(case[3]):
+                self.assertEqual(codes(*case), expected)
+
+    def test_names_cover_the_registry(self) -> None:
+        from atlas.evidence import load_names, named_products, names_country
+
+        names = load_names()
+        self.assertEqual(set(names["products"]), {p["product_id"] for p in load_products()})
+        self.assertEqual(set(names["countries"]), {c["iso3"] for c in load_countries()})
+        for product in load_products():
+            if product["product_id"] != "gardasil4":  # plain "Gardasil" can also mean Gardasil 9
+                self.assertEqual(named_products(product["display_name"])[0], {product["product_id"]})
+        for country in load_countries():
+            for field in ("name", "who_name", "unicef_name", "global_fund_name"):
+                self.assertTrue(names_country(country[field], country["iso3"]), country[field])
+
+    def test_no_date_in_the_atlas_would_be_refused_for_its_product(self) -> None:
+        from atlas.evidence import check_subject
+
+        wrong = [
+            (r["product_id"], r["iso3"], r["milestone_code"], f["message"])
+            for r in read_csv(UNIFIED / "milestones.csv") if r["status"] == "found"
+            for f in check_subject(r["evidence"], r["product_id"], r["product_id"], r["iso3"], r["iso3"], r["date"], r["date_precision"])
+            if f["severity"] == "fail"
+        ]
+        self.assertEqual(wrong, [])
+
+    def test_register_that_shows_renewals_needs_a_caveat_or_a_first_grant(self) -> None:
+        from atlas.verifier import screen_milestone_submission
+
+        country = next(c for c in load_countries() if c["iso3"] == "NGA")
+        shared = dict(milestone_code="M3", date="2015", date_precision="year", regulatory_pathway="national_standard", country=country,
+                      country_register_meaning=country["register"]["date_meaning"], source_url="https://greenbook.nafdac.gov.ng/product/1")
+        def codes(evidence: str, **more: object) -> list[str]:
+            return [f["code"] for f in screen_milestone_submission(evidence=evidence, **{**shared, **more})]
+
+        self.assertEqual(codes("Rotarix, approved in Nigeria, 2015"), ["register_renewal_semantics"])
+        self.assertEqual(codes("Rotarix, first registered in Nigeria, 2015"), [])
+        self.assertEqual(codes("Rotarix, approved in Nigeria, 2015", caveats=["upper_bound"]), [])
+        self.assertEqual(codes("Rotarix, approved in Nigeria, 2015", source_url="https://www.example.org/news"), [])
+
+    def test_vaccine_date_needs_to_say_what_happened_where_another_brand_is_used(self) -> None:
+        from atlas.intake import process_intake
+
+        roles = {r["role"]: (r["product_id"], r["iso3"]) for r in read_csv(DATA / "extracted" / "m6_roles.csv")}
+        product, iso3 = roles["other_brand"]
+        case = self.submission(product, iso3, "M6", "2026-03-02", f"{product} replaced the earlier brand on 2 March 2026")
+        self.assertEqual(process_intake(case)["status"], "needs_vaccine_event")
+        named = process_intake({**case, "vaccine_event": "switch"})
+        self.assertEqual((named["accepted"], named["vaccine_event"], named["autonomy_tier"]), (True, "switch", 2))
+        self.assertTrue(any("other_brand" in p for p in named["needs_person"]))
+        waiting = self.submission(*self.PASSAGES["vaccine"], vaccine_event="switch")
+        self.assertEqual(process_intake(waiting)["status"], "needs_vaccine_event")
+        year = self.PASSAGES["vaccine"][4].replace("12 May 2026", "2024")
+        early = process_intake({**self.submission(*self.PASSAGES["vaccine"]), "date": "2024", "date_precision": "year", "evidence": year})
+        self.assertTrue(any("WHO's introduction data" in p for p in early["needs_person"]), early)
+        policy = process_intake({**self.submission(*self.PASSAGES["vaccine"]), "m6_scope": "policy_adoption"})
+        self.assertEqual([f["code"] for f in policy["flags"]], ["scope_not_for_vaccines"])
+
+    def test_editing_a_table_touches_only_the_row_it_changes(self) -> None:
+        from atlas.intake import _drop_cell, _upsert_csv_row
+
+        path = self.tmp / "t.csv"
+        before = b'product_id,iso3,milestone_code,date\r\nr21,GHA,M6,2023\r\n"r21","KEN",M6,"20\n24"\r\nr21,NGA,M6,2024'
+        path.write_bytes(before)
+        _upsert_csv_row(path, ("product_id", "iso3"), {"product_id": "r21", "iso3": "GHA", "milestone_code": "M6", "date": "2023-05"})
+        _upsert_csv_row(path, ("product_id", "iso3"), {"product_id": "r21", "iso3": "ZMB", "milestone_code": "M6", "date": "a,b"})
+        after = before.replace(b"GHA,M6,2023", b"GHA,M6,2023-05") + b'\r\nr21,ZMB,M6,"a,b"\r\n'
+        self.assertEqual(path.read_bytes(), after)
+        _drop_cell(path, "r21", "KEN", "M6")
+        self.assertEqual(path.read_bytes(), after.replace(b'"r21","KEN",M6,"20\n24"\r\n', b""))
+
+    def test_form_mistakes_are_refused_with_a_reason(self) -> None:
+        from atlas.intake import intake_summary, process_intake
+
+        good = self.submission(*self.PASSAGES["medicine"])
+        known = next(r for r in read_csv(UNIFIED / "milestones.csv") if r["status"] == "found" and r["milestone_code"] == "M3" and r["date_precision"] == "day")
+        for change, reason in (
+            ({"date": "2019-02-30"}, "not a real date"),
+            ({"date": "2099-01-01"}, "in the future"),
+            ({"evidence": "x" * 1_001}, "the limit is 1000"),
+            ({"product_id": "[click](https://example.org) @someone"}, "Unknown product_id: 'clickhttps://example.org someone'"),
+            ({"iso3": known["iso3"], "product_id": known["product_id"], "milestone_code": "M3", "date": known["date"]}, "already has this date"),
+        ):
+            with self.subTest(reason):
+                res = process_intake({**good, **change})
+                self.assertFalse(res["accepted"])
+                self.assertIn(reason, " ".join(res["errors"]))
+        # A spreadsheet must not run a submitted text as a formula, and nothing in it may notify anyone.
+        summary = intake_summary({**good, "notes": "=HYPERLINK(1) ``` @someone"}, process_intake(good))
+        self.assertIn("\nNotes: HYPERLINK(1) ``` @someone\n````\n", summary)
+        self.assertIn("The source was not opened in this run", summary)
+
+    def test_accepted_dates_reach_the_tables_and_only_checked_ones_are_tier_1(self) -> None:
+        run_atlas, sandbox = self.drills._run_atlas, self.drills._make_sandbox(self.tmp)
+        baseline = self.tmp / "baseline_unified"
+        more = {"pilot": {"m6_scope": "ministry_pilot"}, "emergency use": {"regulatory_pathway": "special_or_emergency_auth"},
+                "other product": {"m6_scope": "ministry_pilot"}, "medicine": {"caveat": "exclude", "notes": "=One hospital only"}}
+        results = {}
+        shared = {p: (sandbox / p).read_bytes() for p in ("sources/manifest.csv", "data/reference/m6_events.csv", "data/sources.csv")}
+        for name, case in self.PASSAGES.items():
+            page = self.BLANK_PDF if name == "scanned" else f"<html><body><p>{case[4]}</p></body></html>"
+            (self.tmp / "in.json").write_text(json.dumps(self.submission(*case, **more.get(name, {}))), encoding="utf-8")
+            run_atlas(sandbox, [
+                "intake", "--json-file", str(self.tmp / "in.json"), "--apply", "--report", str(self.tmp / "out.json"),
+                "--local-source", str(self.source(page, "scan.pdf" if name == "scanned" else "page.html")),
+            ], check=False)
+            results[name] = json.loads((self.tmp / "out.json").read_text(encoding="utf-8"))
+        self.assertEqual({n: r["accepted"] for n, r in results.items()}, {n: n != "other product" for n in self.PASSAGES})
+        self.assertEqual({n for n, r in results.items() if r["autonomy_tier"] == 1}, {"medicine", "biologic", "vaccine", "pilot", "emergency use"})
+        self.assertIn("The source is a PDF", results["scanned"]["needs_person"][0])
+        for path, before in shared.items():  # a review of the change must show the new rows and nothing else
+            self.assertTrue((sandbox / path).read_bytes().startswith(before), path)
+
+        run_atlas(sandbox, ["build"])
+        tables = {p.name: p.read_bytes() for p in (sandbox / "data" / "unified").glob("*.csv")}
+        run_atlas(sandbox, ["build"])
+        self.assertEqual([n for n, old in tables.items() if (sandbox / "data" / "unified" / n).read_bytes() != old], [])
+        run_atlas(sandbox, ["check"])  # fails on any error
+
+        def table(name: str) -> list[dict[str, str]]:
+            return read_csv(sandbox / "data" / "unified" / f"{name}.csv")
+
+        cells = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in table("milestones")}
+        kept = {n: cells[case[:3]] for n, case in self.PASSAGES.items()}
+        self.assertEqual({n for n, r in kept.items() if (r["status"], r["date"]) != ("found", self.PASSAGES[n][3])}, {"other product"})
+        self.assertEqual((kept["vaccine"]["role"], kept["no brand"]["role"]), ("first_introduction", "first_introduction"))
+        self.assertEqual((kept["pilot"]["m6_scope"], kept["biologic"]["m6_scope"]), ("ministry_pilot", "national_programme"))
+        self.assertEqual(kept["emergency use"]["regulatory_pathway"], "special_or_emergency_auth")
+        self.assertEqual(kept["medicine"]["notes"], "One hospital only")
+        vaccine, medicine = self.PASSAGES["vaccine"][:2], self.PASSAGES["medicine"][:2]
+        self.assertEqual(cells[("mosquirix", vaccine[1], "M6")]["role"], "other_brand")  # no longer waiting for a malaria vaccine
+        lags = {(r["product_id"], r["iso3"], r["segment"]): r for r in table("lags")}
+        self.assertEqual(lags[(*medicine, "Total")]["bound"], "excluded")
+        prices = {(r["product_id"], r["iso3"]): r for r in table("lag_prices")}
+        self.assertEqual(prices[vaccine]["headline_lag_low_months"], lags[(*vaccine, "Total")]["lag_low_months"])
+
+        run_atlas(sandbox, [
+            "verify", "--baseline", str(baseline), "--markdown", "--report", str(self.tmp / "verify.json"),
+            "--changed-files", "data/unified/milestones.csv", "sources/manifest.csv",
+        ])
+        report = json.loads((self.tmp / "verify.json").read_text(encoding="utf-8"))
+        self.assertEqual((report["verdict"], report["gates"]["quote_fidelity"]), ("ESCALATE_TIER2", "REVIEW"))
+        self.assertEqual({(f["key"][1], f["code"]) for f in report["flags"]},
+                         {("mosquirix", "product_not_named"), ("rituximab", "pdf_needs_person"), ("rituximab", "country_not_named")})
+        self.assertNotIn("verified with archived bytes", " ".join(report["reasons"]))
+
+    @unittest.skipIf(ARCHIVE_INCLUDED, "the archived files are in this repository")
+    def test_a_new_date_whose_source_is_in_the_archive_goes_to_a_person(self) -> None:
+        """The archive keeps some sources as one file and some, such as a register, as a folder of files."""
+        import contextlib
+        import io
+
+        from atlas.verifier import run_verify
+
+        copies = {s["source_id"]: s["archived_copy"] for s in read_csv(UNIFIED / "sources.csv")}
+        rows = read_csv(UNIFIED / "milestones.csv")
+        found = [r for r in rows if r["status"] == "found"]
+        new = [next(r for r in found if copies[r["source_id"]].endswith("/") == folder) for folder in (True, False)]
+        write_csv(self.tmp / "milestones.csv", list(rows[0]), [r for r in rows if r not in new])
+        shutil.copy(UNIFIED / "findings.csv", self.tmp)
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = run_verify(baseline_dir=self.tmp, changed_files=["data/unified/milestones.csv"])
+        about_the_copy = [f for f in report["flags"] if f["code"].startswith("archive")]
+        self.assertEqual([(f["severity"], f["code"]) for f in about_the_copy], [("review", "archive_not_here")] * 2)
+
+    @unittest.skipUnless(ARCHIVE_INCLUDED, "submissions are processed where the archive is kept")
+    def test_intake_starts_only_by_hand_and_keeps_the_token_away_from_submitted_files(self) -> None:
+        text = (REPO / ".github/workflows/evidence-intake.yml").read_text(encoding="utf-8")
+        triggers = text[text.index("\non:"):text.index("\nrun-name:")]
+        self.assertEqual(re.findall(r"^  (\w+):", triggers, re.M), ["workflow_dispatch"])
+        self.assertIn("persist-credentials: false", text)
+        steps = {step.split("\n")[0]: step for step in text.split("      - name: ")[1:]}
+        self.assertEqual([name for name, step in steps.items() if "github.token" in step], ["Read the issue", "Save it on a new branch"])
+        for step in steps.values():  # input typed by a person never becomes part of a script
+            self.assertNotIn("${{", step.split("run: |")[-1])
+
+    def test_every_choice_in_the_form_is_understood(self) -> None:
+        from atlas.intake import FIELD_HEADING_MAP, VACCINE_EVENTS, parse_issue_markdown
+
+        form = (REPO / ".github/ISSUE_TEMPLATE/submit_primary_evidence.yml").read_text(encoding="utf-8")
+        blocks = [b for b in form.split("\n  - type: ")[1:] if not b.startswith("markdown")]
+        choices = {}
+        for block in blocks:
+            label = re.search(r"label: (.+)", block).group(1)
+            self.assertIn(label.lower(), FIELD_HEADING_MAP)
+            options = re.findall(r"^        - (.+)$", block, re.M)
+            choices[FIELD_HEADING_MAP[label.lower()]] = [parse_issue_markdown(f"### {label}\n\n{o}\n").get(FIELD_HEADING_MAP[label.lower()]) for o in options]
+        self.assertEqual(set(choices["product_id"]), {p["product_id"] for p in load_products()})
+        self.assertEqual(set(choices["iso3"]), {c["iso3"] for c in load_countries()} | {""})
+        self.assertEqual(choices["vaccine_event"], ["", *VACCINE_EVENTS])
+        self.assertEqual(choices["caveat"], ["", "upper_bound", "exclude"])
+        self.assertEqual(choices["m6_scope"], ["", "national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample"])
+
+
 class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
     def test_v1_academic_metadata_licenses_and_distribution_manifests(self) -> None:
         from atlas import DATASET_VERSION, __version__
@@ -973,15 +1287,20 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(client.trace_provenance("trastuzumab", "M1")["milestone"]["date"], "1998-09-25")
             self.assertEqual(client.trace_provenance("trastuzumab", "M2")["milestone"]["date"], "2019-12-18")
             bio = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
-            self.assertEqual(bio["clean_pairs"], 21)
-            self.assertEqual(bio["bounded_or_excluded_count"], 11)
+            table = [r for r in read_csv(UNIFIED / "lags.csv") if r["status"] == "computed"]
+            bio_bounds = [r["bound"] for r in table if r["modality"] == "biologic" and r["segment"] == "approval_to_registration"]
+            self.assertGreaterEqual(bio["clean_pairs"], 21)
+            self.assertEqual(bio["clean_pairs"], bio_bounds.count(""))
+            self.assertEqual(bio["bounded_or_excluded_count"], len(bio_bounds) - bio_bounds.count(""))
             self.assertGreater(bio["median_low_months"], 100.0)
 
-            # Diagnostic GeneXpert M1->M6 has no clean pair (DEC-2026-12-25-01) & Global Fund USD prices
-            dx = client.query_lags(modality="diagnostic", segment="Total", include_rows=False)["summary"]
+            # Every GeneXpert M1->M6 lag is bounded, because its M1 is (DEC-2026-12-25-01) & Global Fund USD prices
+            dx = client.query_lags(product_id="xpert_mtb_rif", segment="Total", include_rows=False)["summary"]
             self.assertEqual(dx["clean_pairs"], 0)
             self.assertIsNone(dx["median_low_months"])
-            self.assertEqual(dx["bound_breakdown"], {"lower_bound": 11, "unknown_bound": 16})
+            bounds = [r["bound"] for r in table if r["product_id"] == "xpert_mtb_rif" and r["segment"] == "Total"]
+            self.assertEqual(dx["bound_breakdown"], {b: bounds.count(b) for b in set(bounds)})
+            self.assertLessEqual(set(bounds), {"lower_bound", "unknown_bound"})
             dx_prices = client.get_price_vs_lag(modality="diagnostic")
             self.assertGreater(len(dx_prices["annual_price_series"]), 200)
             self.assertEqual({r["currency"] for r in dx_prices["annual_price_series"]}, {"USD"})

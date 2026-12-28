@@ -33,14 +33,15 @@ Rules
   * Rows that spill onto a file's second page are not read (one row of the
     rotavirus file in December 2026, not a pilot vaccine).
 
+`python3 -m atlas build` runs step 3 again (join_lags), so the lags and dates in
+pilot_lag_prices.csv always match the milestones. Steps 1 and 2 need the archived files.
+
 Usage: python3 scripts/build_vaccine_prices.py
 """
 from __future__ import annotations
 
 import collections
 import re
-
-import pdfplumber
 
 from build_m4_m5 import EXTRACTED, REPO, read_csv, write_csv
 
@@ -77,6 +78,8 @@ def date_in_name(path) -> str:
 
 def read_file(path) -> list[dict]:
     """The main price table of one file, one row per presentation, supplier, segment and year."""
+    import pdfplumber
+
     with pdfplumber.open(path) as pdf:
         text = "\n".join(page.extract_text() or "" for page in pdf.pages)
         page = pdf.pages[0]
@@ -130,6 +133,8 @@ def read_file(path) -> list[dict]:
 
 
 def main() -> int:
+    import pdfplumber
+
     snaps = sorted(p for p in RAW.iterdir() if p.is_dir()) if RAW.exists() else []
     if not snaps:
         raise SystemExit(f"no snapshot under {RAW}; run fetch_unicef_prices.py first")
@@ -179,8 +184,17 @@ def main() -> int:
                            "file_last_updated": "", "basis": e["note"]})
     picked.sort(key=lambda r: (r["product_id"], r["year"], r["presentation"]))
     write_csv(ANALYSIS / "vaccine_price_by_year.csv", list(picked[0]), picked)
+    out = join_lags()
+    print(f"  {len(picked)} product-year prices for {len({r['product_id'] for r in picked})} pilot vaccines; "
+          f"{sum(1 for r in out if r.get('introduction_price_low', '') != '')} pairs priced at introduction, "
+          f"{sum(1 for r in out if r.get('first_doses_price_low', '') != '')} at first doses")
+    return 0
 
-    # ---- beside each product and country
+
+def join_lags() -> list[dict]:
+    """Set the price of the year beside each product and country, next to the current headline lag."""
+    picked = [{**r, "price_low": float(r["price_low"]), "price_high": float(r["price_high"])}
+              for r in read_csv(ANALYSIS / "vaccine_price_by_year.csv")]
     by_year = collections.defaultdict(list)
     for r in picked:
         by_year[(r["product_id"], r["year"])].append(r)
@@ -240,10 +254,7 @@ def main() -> int:
             line["price_note"] = " ".join(notes)
             out.append(line)
     write_csv(ANALYSIS / "pilot_lag_prices.csv", fields, out)
-    print(f"  {len(picked)} product-year prices for {len(span)} pilot vaccines; "
-          f"{sum(1 for r in out if r.get('introduction_price_low', '') != '')} pairs priced at introduction, "
-          f"{sum(1 for r in out if r.get('first_doses_price_low', '') != '')} at first doses")
-    return 0
+    return out
 
 
 if __name__ == "__main__":

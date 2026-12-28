@@ -3,7 +3,7 @@
   "name": "access-lag-atlas",
   "title": "Access Lag Atlas",
   "version": "1.2.0",
-  "created": "2026-12-28T04:08:08Z",
+  "created": "2026-12-28T06:28:37Z",
   "homepage": "https://accesslagatlas.org",
   "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 28 countries across Africa, Asia, and Latin America.",
   "licenses": [
@@ -221,8 +221,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1299496,
-      "hash": "sha256:bdce6e5d3c95b5f445fb5a02223976c7821bdd59b3881a9b4893ae056c363ebe",
+      "bytes": 1299613,
+      "hash": "sha256:5dce0086bbddcad870b103fef7d2754af09f9e6df1f2fc05b06b8313f205a5ca",
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "schema": {
         "fields": [
@@ -593,8 +593,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 130299,
-      "hash": "sha256:53eff63627dc51908a7207a0f5c143e1f845a3c8a9e4def73975f6c59463ac44",
+      "bytes": 130504,
+      "hash": "sha256:429572036b1672800a45faec3f56b4296e26db94ba03a118de3ee0406be00bd1",
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "schema": {
         "fields": [

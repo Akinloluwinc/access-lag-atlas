@@ -10,6 +10,7 @@ build/
 deploy/cloudflare-worker/node_modules/
 deploy/cloudflare-worker/.wrangler/
 deploy/cloudflare-worker/.dryrun/
+.DS_Store
 # Archived source files belong to their publishers and stay out of this repository
 sources/*
 !sources/README.md

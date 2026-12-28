@@ -2,11 +2,15 @@
 
 Enforces the Epistemic Constitution (METHODOLOGY.md, DECISIONS.jsonl, AGENTS.md §6)
 on every data PR and autonomous agent run:
-  1. Quote Fidelity & Byte Provenance (SHA-256 + verbatim substring check in text archives)
+  1. Quote Fidelity & Byte Provenance (SHA-256, passage found in the archived page, and about this
+     product, country and date: atlas/evidence.py)
   2. Renewal-vs-First-Registration Trap (M3 register forensics + renewal vocabulary)
   3. Ceremony-vs-Rollout & m6_scope Trap (M6 future/pledge screen + scope alignment)
   4. Bound Honesty (upper_bound / exclude caveat enforcement on bounded phrasing/pathways)
   5. Median Regression & Historical Overwrite Guard (collateral shift detection)
+
+A gate is PASS, FAIL (the machine can tell that something is wrong) or REVIEW (the machine cannot
+tell, so a person must check: every PDF, for example). REVIEW never counts as verified.
 
 Classifies changes under DEC-2026-12-22-05:
   - Tier 0: Only new raw snapshots of the bulk feeds in TIER0_SNAPSHOT_PREFIXES (plus the source
@@ -14,7 +18,7 @@ Classifies changes under DEC-2026-12-22-05:
   - Tier 1: Curated not_found -> found additions with archived verbatim quotes -> weekly 1-click batch
     or any other change to data and compiled data files
   - Tier 2: Governance/registry/code changes, any path not listed below, edits to archived sources,
-    historical overwrites, conflicts, or verifier flags -> human PR + ADR
+    historical overwrites, conflicts, a gate at REVIEW, or verifier flags -> human PR + ADR
 """
 from __future__ import annotations
 
@@ -26,11 +30,13 @@ import os
 import pathlib
 import re
 import subprocess
+import urllib.parse
 import urllib.request
 from typing import Any
 
-from atlas import REPO
+from atlas import ARCHIVE_INCLUDED, REPO
 from atlas.build import sha256_file
+from atlas.evidence import check_passage, check_subject
 from atlas.vaccines import read_csv
 
 RENEWAL_RE = re.compile(
@@ -54,7 +60,15 @@ UPPER_BOUND_HINT_RE = re.compile(
     r"collaborative\s+registration|allocation\s+year|iedea)\b",
     re.I,
 )
-TEXT_EXTENSIONS = {".html", ".htm", ".txt", ".xml", ".md"}
+# Registers whose dates can be those of a renewal (registry/countries.json, register.date_meaning).
+RENEWAL_REGISTERS = ("mixed_new_and_renewal", "current_licence_only")
+REGISTER_WORD_RE = re.compile(r"\b(?:greenbook|register|registre|registro|nomenclature)\b", re.I)
+FIRST_GRANT_RE = re.compile(
+    r"\b(?:initial(?:e|ly)?|first\s+(?:regist|grant|author|licen)\w*|press\s+release|gazette|"
+    r"premi[eè]re?\s+(?:amm|autorisation|enregistrement)|primeir[ao]\s+(?:regist|autoriza)\w*)\b",
+    re.I,
+)
+GATES = ("quote_fidelity", "renewal_trap", "ceremony_rollout_trap", "bound_honesty", "median_regression")
 
 TIER2_PATH_PREFIXES = (
     "METHODOLOGY.md",
@@ -106,17 +120,6 @@ CURATED_PATH_PREFIXES = (
 )
 
 
-def _norm_ws(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip().lower()
-
-
-def _strip_html(text: str) -> str:
-    # Remove script/style blocks and HTML tags for resilient verbatim quote matching
-    cleaned = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
-    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
-    return _norm_ws(cleaned)
-
-
 def _read_csv_from_git_head(rel_path: str, repo_root: pathlib.Path) -> list[dict[str, str]]:
     proc = subprocess.run(
         ["git", "-C", str(repo_root), "show", f"HEAD:{rel_path}"],
@@ -158,6 +161,10 @@ def _needs_tier2(path: str) -> bool:
     return path.startswith(TIER2_PATH_PREFIXES) or not path.startswith(TIER1_PATH_PREFIXES)
 
 
+def _host(url: str) -> str:
+    return (urllib.parse.urlparse(url).hostname or "").lower().removeprefix("www.")
+
+
 def screen_milestone_submission(
     *,
     milestone_code: str,
@@ -169,112 +176,92 @@ def screen_milestone_submission(
     caveats: list[str] | None = None,
     country_register_meaning: str = "",
     archived_file: pathlib.Path | None = None,
+    date_precision: str = "",
+    product: dict[str, Any] | None = None,
+    country: dict[str, Any] | None = None,
+    source_url: str = "",
+    vaccine_role: str = "",
+    who_first_year: str = "",
+    who_data_through: str = "",
 ) -> list[dict[str, str]]:
-    """Shared deterministic trap screener used by both `atlas verify` and `atlas intake`."""
+    """Shared deterministic trap screener used by both `atlas verify` and `atlas intake`.
+
+    Returns flags with severity `fail` (wrong, refuse it) or `review` (a person must check).
+    `product` and `country` are registry entries; with a product, the passage must be about it.
+    """
     flags: list[dict[str, str]] = []
+
+    def flag(gate: str, severity: str, code: str, message: str) -> None:
+        flags.append({"gate": gate, "severity": severity, "code": code, "message": message})
+
     cav_set = set(caveats or [])
     code = milestone_code.upper()
     ev = (evidence or "").strip()
     nt = (notes or "").strip()
-    combined = f"{ev} {nt}".strip()
+    modality = (product or {}).get("modality", "")
+    country_name = (country or {}).get("name", "")
 
     # Gate 1: Quote Fidelity
     if len(ev) < 12:
-        flags.append({
-            "gate": "quote_fidelity",
-            "severity": "fail",
-            "code": "evidence_too_short",
-            "message": f"Verbatim evidence quote is missing or too short ({len(ev)} chars; minimum 12).",
-        })
-    elif archived_file is not None and archived_file.is_file():
-        ext = archived_file.suffix.lower()
-        if ext in TEXT_EXTENSIONS:
-            # Support multi-page archived HTML registers anchored at *_start00000.html
-            page_m = re.match(r"^(.+_start)\d+(\.[^.]+)$", archived_file.name)
-            search_files = (
-                sorted(archived_file.parent.glob(f"{page_m.group(1)}*{page_m.group(2)}"))
-                if page_m
-                else [archived_file]
-            )
-            needle = _norm_ws(ev.strip("\"'“”"))
-            # Allow multi-part quotes separated by '...' or ' | '
-            parts = [p.strip() for p in re.split(r"\.\.\.|…|\s\|\s", needle) if len(p.strip()) >= 10]
-            if not parts:
-                parts = [needle]
-            missing_parts = list(parts)
-            for sf in search_files:
-                raw = sf.read_text(encoding="utf-8", errors="replace")
-                haystack_raw = _norm_ws(raw)
-                haystack_txt = _strip_html(raw) if ext in (".html", ".htm", ".xml") else haystack_raw
-                missing_parts = [p for p in missing_parts if p not in haystack_raw and p not in haystack_txt]
-                if not missing_parts:
-                    break
-            if missing_parts:
-                flags.append({
-                    "gate": "quote_fidelity",
-                    "severity": "fail",
-                    "code": "quote_not_in_archive",
-                    "message": f"Verbatim evidence fragment not found in archived file {archived_file.name}: {missing_parts[0][:90]!r}",
-                })
+        flag("quote_fidelity", "fail", "evidence_too_short",
+             f"Verbatim evidence quote is missing or too short ({len(ev)} chars; minimum 12).")
+    else:
+        if archived_file is not None and archived_file.exists():
+            flags += check_passage(ev, archived_file)
+        if product:
+            flags += check_subject(ev, product["product_id"], product["display_name"], (country or {}).get("iso3", ""),
+                                   country_name, date, date_precision)
 
     # Gate 2: Renewal-vs-First-Registration Trap (M3)
     if code == "M3":
         if RENEWAL_RE.search(ev) and "exclude" not in cav_set:
-            flags.append({
-                "gate": "renewal_trap",
-                "severity": "fail",
-                "code": "renewal_date_trap",
-                "message": "M3 evidence mentions renewal/expiry/re-registration/variation; renewals must NEVER be written as M3.",
-            })
+            flag("renewal_trap", "fail", "renewal_date_trap",
+                 "M3 evidence mentions renewal/expiry/re-registration/variation; renewals must NEVER be written as M3.")
+        register_url = ((country or {}).get("register") or {}).get("url", "")
+        from_register = bool(REGISTER_WORD_RE.search(f"{ev} {nt}")) or bool(_host(source_url) and _host(source_url) == _host(register_url))
         if (
-            country_register_meaning in ("renewal_or_unknown", "latest_grant_or_renewal")
+            country_register_meaning in RENEWAL_REGISTERS
             and regulatory_pathway == "national_standard"
-            and "upper_bound" not in cav_set
-            and "exclude" not in cav_set
-            and re.search(r"\b(greenbook|register)\b", combined, re.I)
-            and not re.search(r"\b(initial|first\s+registr|first\s+grant|press\s+release|gazette)\b", combined, re.I)
+            and not cav_set & {"upper_bound", "exclude"}
+            and from_register
+            and not FIRST_GRANT_RE.search(f"{ev} {nt}")
         ):
-            flags.append({
-                "gate": "renewal_trap",
-                "severity": "fail",
-                "code": "register_renewal_semantics",
-                "message": (
-                    f"Country register has date_meaning={country_register_meaning!r}; "
-                    "cannot record clean national_standard M3 from that register without initial-grant corroboration or caveat."
-                ),
-            })
+            flag("renewal_trap", "fail", "register_renewal_semantics",
+                 f"Dates in this country's register can be renewals (date_meaning={country_register_meaning!r}). Quote words that say "
+                 "it is the first registration, or choose the caveat upper_bound.")
 
     # Gate 3: Ceremony-vs-Rollout & m6_scope Trap (M6)
     if code == "M6":
+        gate = "ceremony_rollout_trap"
         if CEREMONY_FUTURE_RE.search(ev):
-            flags.append({
-                "gate": "ceremony_rollout_trap",
-                "severity": "fail",
-                "code": "ceremony_or_future_pledge_trap",
-                "message": "M6 evidence describes a planned, announced, or ceremonial event rather than actual vaccination/patient start.",
-            })
+            flag(gate, "fail", "ceremony_or_future_pledge_trap",
+                 "M6 evidence describes a planned, announced, or ceremonial event rather than actual vaccination/patient start.")
         if m6_scope not in ("national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample"):
-            flags.append({
-                "gate": "ceremony_rollout_trap",
-                "severity": "fail",
-                "code": "missing_or_invalid_m6_scope",
-                "message": f"M6 milestone requires explicit m6_scope (got {m6_scope!r}).",
-            })
+            flag(gate, "fail", "missing_or_invalid_m6_scope", f"M6 milestone requires explicit m6_scope (got {m6_scope!r}).")
         elif m6_scope == "national_programme":
             if PILOT_RE.search(ev) and not re.search(r"\bnational\s+(?:rollout|programme|introduction|scale[- ]up)\b", ev, re.I):
-                flags.append({
-                    "gate": "ceremony_rollout_trap",
-                    "severity": "fail",
-                    "code": "m6_scope_pilot_mismatch",
-                    "message": "M6 evidence describes a pilot/early-adopter site but is tagged national_programme (use ministry_pilot).",
-                })
+                flag(gate, "fail", "m6_scope_pilot_mismatch",
+                     "M6 evidence describes a pilot/early-adopter site but is tagged national_programme (use ministry_pilot).")
             if POLICY_RE.search(ev) and not re.search(r"\b(patients?\s+started|doses?\s+administered|launched|rolled\s+out)\b", ev, re.I):
-                flags.append({
-                    "gate": "ceremony_rollout_trap",
-                    "severity": "fail",
-                    "code": "m6_scope_policy_mismatch",
-                    "message": "M6 evidence describes policy/guideline adoption but is tagged national_programme (use policy_adoption).",
-                })
+                flag(gate, "fail", "m6_scope_policy_mismatch",
+                     "M6 evidence describes policy/guideline adoption but is tagged national_programme (use policy_adoption).")
+        elif modality == "vaccine" and m6_scope == "ministry_pilot":
+            flag(gate, "review", "vaccine_pilot",
+                 "A vaccine pilot is an M6 date only when the programme recorded by WHO began with it (METHODOLOGY.md), and it then counts "
+                 "in the headline. Accept it only if that is so.")
+        elif modality == "vaccine":
+            flag(gate, "fail", "scope_not_for_vaccines",
+                 f"{m6_scope} does not apply to vaccines: their M6 date is the first routine use (METHODOLOGY.md).")
+        elif modality in ("diagnostic", "biologic"):
+            flag(gate, "review", "scope_without_counting_rule",
+                 f"No rule says yet whether a {m6_scope} date counts in the {modality} totals, and it would be counted. Decide that first.")
+        if vaccine_role in ("switch", "addition"):
+            flag(gate, "review", f"vaccine_{vaccine_role}",
+                 f"Recorded as a{'n' if vaccine_role == 'addition' else ''} {vaccine_role}: check that {country_name or 'the country'} already used "
+                 "another brand of this vaccine type, and that the passage says so.")
+        elif vaccine_role == "first_introduction" and not who_first_year and who_data_through and date[:4] <= who_data_through:
+            flag(gate, "review", "not_in_who_data",
+                 f"WHO's introduction data run through {who_data_through} and show no introduction in {country_name or 'this country'}. Find out why before accepting {date}.")
 
     # Gate 4: Bound Honesty
     needs_upper_bound = (
@@ -282,16 +269,10 @@ def screen_milestone_submission(
         or m6_scope == "clinic_network_sample"
         or bool(UPPER_BOUND_HINT_RE.search(ev))
     )
-    if needs_upper_bound and "upper_bound" not in cav_set and "exclude" not in cav_set:
-        flags.append({
-            "gate": "bound_honesty",
-            "severity": "fail",
-            "code": "missing_upper_bound_caveat",
-            "message": (
-                "Milestone phrasing/pathway indicates an upper bound (e.g. 'by YYYY', 'as of', WHO CRP, "
-                "allocation year, or clinic sample) but no upper_bound caveat is attached."
-            ),
-        })
+    if needs_upper_bound and not cav_set & {"upper_bound", "exclude"}:
+        flag("bound_honesty", "fail", "missing_upper_bound_caveat",
+             "Milestone phrasing/pathway indicates an upper bound (e.g. 'by YYYY', 'as of', WHO CRP, "
+             "allocation year, or clinic sample) but no upper_bound caveat is attached.")
 
     return flags
 
@@ -355,7 +336,11 @@ def run_verify(
         base_find = _read_csv_from_git_head("data/unified/findings.csv", repo_root)
 
     countries_doc = json.loads((repo_root / "registry" / "countries.json").read_text(encoding="utf-8"))
-    reg_meaning = {c["iso3"]: c["register"]["date_meaning"] for c in countries_doc["countries"]}
+    products_doc = json.loads((repo_root / "registry" / "products.json").read_text(encoding="utf-8"))
+    country_map = {c["iso3"]: c for c in countries_doc["countries"]}
+    product_map = {p["product_id"]: p for p in products_doc["products"]}
+    who_first = {(r["product_id"], r["iso3"]): r["who_first_year"] for r in read_csv(repo_root / "data" / "extracted" / "m6_roles.csv")}
+    who_through = {r["iso3"]: r["data_through"] for r in read_csv(repo_root / "data" / "extracted" / "who_intro_pilot.csv")}
 
     manifest: dict[str, str] = {}
     m_path = repo_root / "sources" / "manifest.csv"
@@ -423,7 +408,20 @@ def run_verify(
 
         # Audit every newly found or modified found milestone through Gates 1-4
         if cur["status"] == "found":
-            src = cur_src.get(cur["source_id"])
+            settled = ""
+            if old and mod == "vaccine" and code == "M6" and old["role"] == "other_brand" and cur["role"] == "first_introduction":
+                settled = "that the country introduced this vaccine type with another brand"
+            elif old_status == "not_applicable" and not (mod == "vaccine" and code == "M6"):
+                settled = "that this milestone does not apply here"
+            if settled:
+                gate_flags.append({
+                    "key": list(k),
+                    "gate": "median_regression",
+                    "severity": "review",
+                    "code": "undoes_earlier_finding",
+                    "message": f"The Atlas recorded {settled}: {old['notes'] or old['evidence']}",
+                })
+            src = cur_src.get(cur["source_id"], {})
             archived_file: pathlib.Path | None = None
             if not src:
                 gate_flags.append({
@@ -464,7 +462,19 @@ def run_verify(
                                 "code": "sha256_mismatch",
                                 "message": f"SHA-256 mismatch on {rel_copy}.",
                             })
-                    elif not full.is_dir():
+                    elif full.is_dir():
+                        archived_file = full
+                    elif not ARCHIVE_INCLUDED and (
+                        rel_copy in manifest or any(path.startswith(rel_copy.rstrip("/") + "/") for path in manifest)
+                    ):
+                        gate_flags.append({
+                            "key": list(k),
+                            "gate": "quote_fidelity",
+                            "severity": "review",
+                            "code": "archive_not_here",
+                            "message": f"{rel_copy} is kept in the private archive, so the passage was not checked here. Check it there.",
+                        })
+                    else:
                         gate_flags.append({
                             "key": list(k),
                             "gate": "quote_fidelity",
@@ -481,8 +491,15 @@ def run_verify(
                 m6_scope=cur["m6_scope"],
                 regulatory_pathway=cur["regulatory_pathway"],
                 caveats=cav_by_key.get((pid, iso, code), []),
-                country_register_meaning=reg_meaning.get(iso, ""),
+                country_register_meaning=country_map[iso]["register"]["date_meaning"] if iso in country_map else "",
                 archived_file=archived_file,
+                date_precision=cur["date_precision"],
+                product=product_map.get(pid),
+                country=country_map.get(iso),
+                source_url=src.get("url", ""),
+                vaccine_role=cur["role"] if mod == "vaccine" and code == "M6" else "",
+                who_first_year=who_first.get((pid, iso), ""),
+                who_data_through=who_through.get(iso, ""),
             )
             for fl in sub_flags:
                 gate_flags.append({"key": list(k), **fl})
@@ -541,12 +558,10 @@ def run_verify(
     curated_files = [f for f in files if any(f.startswith(p) for p in CURATED_PATH_PREFIXES)]
 
     fail_flags = [f for f in gate_flags if f["severity"] == "fail"]
+    review_flags = [f for f in gate_flags if f["severity"] == "review"]
     gates_status = {
-        "quote_fidelity": "FAIL" if any(f["gate"] == "quote_fidelity" for f in fail_flags) else "PASS",
-        "renewal_trap": "FAIL" if any(f["gate"] == "renewal_trap" for f in fail_flags) else "PASS",
-        "ceremony_rollout_trap": "FAIL" if any(f["gate"] == "ceremony_rollout_trap" for f in fail_flags) else "PASS",
-        "bound_honesty": "FAIL" if any(f["gate"] == "bound_honesty" for f in fail_flags) else "PASS",
-        "median_regression": "FAIL" if any(f["gate"] == "median_regression" for f in fail_flags) else "PASS",
+        gate: "FAIL" if any(f["gate"] == gate for f in fail_flags) else "REVIEW" if any(f["gate"] == gate for f in review_flags) else "PASS"
+        for gate in GATES
     }
 
     # Tiered Autonomy Classification (DEC-2026-12-22-05)
@@ -560,7 +575,7 @@ def run_verify(
             reasons.append(f"atlas check reported {qc_errors} error(s).")
         if fail_flags:
             reasons.append(f"Adversarial Verifier raised {len(fail_flags)} constitutional violation(s).")
-    elif tier2_files or historical_overwrites or edited_archives or changes_unknown:
+    elif tier2_files or historical_overwrites or edited_archives or changes_unknown or review_flags:
         tier = 2
         verdict = "ESCALATE_TIER2"
         auto_merge = False
@@ -573,6 +588,9 @@ def run_verify(
             reasons.append("Git could not list the changed files, so the change cannot be classified.")
         if historical_overwrites:
             reasons.append(f"{len(historical_overwrites)} historical found milestone(s) modified or removed.")
+        if review_flags:
+            cells = {tuple(f["key"]) for f in review_flags}
+            reasons.append(f"{len(cells)} date(s) not verified by machine: a person must check {len(review_flags)} point(s) listed below.")
     elif curated_files or newly_found or tier1_files:
         tier = 1
         verdict = "APPROVE_TIER1_BATCH"
@@ -650,7 +668,7 @@ def run_verify(
         print(
             f"Atlas Adversarial Verifier: verdict={verdict} | Tier {tier} | "
             f"auto_merge={auto_merge} | newly_found={len(newly_found)} | "
-            f"overwrites={len(historical_overwrites)} | flags={len(fail_flags)}"
+            f"overwrites={len(historical_overwrites)} | flags={len(fail_flags)} | to check by a person={len(review_flags)}"
         )
     return report
 
@@ -679,10 +697,11 @@ def format_verifier_markdown(report: dict[str, Any]) -> str:
         for r in report["reasons"]:
             lines.append(f"- {r}")
 
-    if report["flags"]:
-        lines.extend(["", "### Constitutional Violations (Action Required)", ""])
-        for fl in report["flags"]:
-            lines.append(f"- **[`{fl['gate']}` / `{fl['code']}`]** `{fl['key']}`: {fl['message']}")
+    for severity, heading in (("fail", "Constitutional Violations (Action Required)"), ("review", "A Person Must Check (Not Verified by Machine)")):
+        listed = [fl for fl in report["flags"] if fl["severity"] == severity]
+        if listed:
+            lines.extend(["", f"### {heading}", ""])
+            lines.extend(f"- **[`{fl['gate']}` / `{fl['code']}`]** `{fl['key']}`: {fl['message']}" for fl in listed)
 
     if report["newly_found"]:
         lines.extend([

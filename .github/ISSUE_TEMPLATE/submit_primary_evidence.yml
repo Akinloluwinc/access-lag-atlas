@@ -1,17 +1,16 @@
 name: Submit Primary Evidence
-description: Submit a verified primary-source milestone date (M1–M6) for SHA-256 archival and review.
+description: Send a date for one product, country and milestone (M1–M6), with the source that proves it.
 title: "[Evidence]: <product_id> <iso3> <M3-M6>"
 labels: ["evidence-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Submit a primary-source milestone date for Access Lag Atlas. A maintainer archives the source (SHA-256), screens the date against `METHODOLOGY.md` (renewal traps, ceremony traps, quote fidelity, bound honesty) and, if it holds, adds it to the Atlas.
+        Send one date for Access Lag Atlas. A maintainer saves the source, checks the passage against it and against [`METHODOLOGY.md`](https://github.com/Akinloluwinc/access-lag-atlas/blob/main/METHODOLOGY.md), and answers here. Nothing enters the Atlas before a person has approved it. Everything you write here is public.
 
-        **Golden Rules:**
-        - **Never submit a renewal date as M3.**
-        - **Never submit a future pledge or ceremonial announcement as M6.**
-        - **Copy a verbatim quote directly from the primary source.**
+        - **Copy the passage word for word** from the source. The best passage names the product, the country and the date.
+        - **A renewal is not an M3 date.** M3 is the first registration.
+        - **A plan or a ceremony is not an M6 date.** M6 is the first use in patients or children.
 
   - type: dropdown
     id: product_id
@@ -100,7 +99,7 @@ body:
         - M3 — First national regulatory registration
         - M4 — First funding decision / purchase order
         - M5 — First doses delivered in country
-        - M6 — First operational rollout / patient use
+        - M6 — First routine use (rollout)
     validations:
       required: true
 
@@ -153,7 +152,7 @@ body:
     id: evidence
     attributes:
       label: Verbatim Evidence Quote
-      description: Copy an exact verbatim substring directly from the primary source proving the date and milestone.
+      description: Copied word for word, at most 1,000 characters. If you leave words out, put ... in their place and keep to one part of the source.
       placeholder: "Exact quote from source document..."
     validations:
       required: true
@@ -164,10 +163,21 @@ body:
       label: M6 Rollout Scope (if M6)
       options:
         - None
-        - national_programme
-        - ministry_pilot
-        - policy_adoption
-        - clinic_network_sample
+        - national_programme — In use in the national programme
+        - ministry_pilot — A pilot run with the ministry of health
+        - policy_adoption — A policy or guideline was adopted (not for vaccines)
+        - clinic_network_sample — First seen in a group of clinics (not for vaccines)
+
+  - type: dropdown
+    id: vaccine_event
+    attributes:
+      label: What Happened (vaccine M6 only)
+      description: Leave None for medicines, diagnostics and biologics, and for any other milestone.
+      options:
+        - None
+        - first_introduction — The country's first vaccine of this type
+        - switch — It replaced another brand
+        - addition — It is used beside another brand
 
   - type: dropdown
     id: regulatory_pathway
@@ -175,10 +185,10 @@ body:
       label: M3 Regulatory Pathway (if M3)
       options:
         - None
-        - national_standard
-        - who_crp
-        - special_or_emergency_auth
-        - regional_joint_review
+        - national_standard — The country's usual registration
+        - who_crp — WHO collaborative registration
+        - special_or_emergency_auth — Special, conditional or emergency authorisation
+        - regional_joint_review — Regional joint review
 
   - type: dropdown
     id: caveat
@@ -186,8 +196,8 @@ body:
       label: Caveat (if date is an upper bound or excluded)
       options:
         - None
-        - upper_bound
-        - exclude
+        - upper_bound — It may have happened earlier than this date
+        - exclude — Keep the date, but do not count it
 
   - type: dropdown
     id: confidence
@@ -204,4 +214,4 @@ body:
     id: notes
     attributes:
       label: Caveat Reason / Submitter Notes
-      description: Explain register semantics, caveat reason (if applicable), or corroborating context.
+      description: Why the date needs a caveat, or anything else that helps to judge it. At most 1,000 characters.

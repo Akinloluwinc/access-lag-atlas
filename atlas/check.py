@@ -594,6 +594,13 @@ def run_check(strict_sha: bool = False) -> int:
         # Donated vaccine pairs must never carry a first-dose price
         ms_map = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in u_ms}
         for r in read_csv(UNIFIED / "lag_prices.csv"):
+            # The headline lag printed beside a price must be the one in lags.csv
+            lag = u_map.get((r["modality"], r["product_id"], r["iso3"], r["headline_lag_segment"]), {})
+            stale = [f for f, g in (("headline_lag_low_months", "lag_low_months"), ("headline_lag_high_months", "lag_high_months"),
+                                    ("headline_lag_bound", "bound"), ("role", "role")) if r[f] != lag.get(g)]
+            if stale:
+                price_errs += 1
+                add("unified", "prices", "error", f"{', '.join(stale)} differ from lags.csv", r["product_id"], r["iso3"], "PRICE")
             if r["modality"] == "vaccine":
                 m4 = ms_map.get((r["product_id"], r["iso3"], "M4"), {})
                 if m4.get("status") == "not_applicable" and r["first_delivery_price_low"]:

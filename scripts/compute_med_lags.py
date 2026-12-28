@@ -18,9 +18,10 @@ long before any version was prequalified, three that do not pass through M2:
                                         before registering any version
 
 data/medicines/milestone_caveats.csv marks dates that are only the latest
-possible date of the event. A lag that ends on such a date is an upper bound
-("at most"); one that starts on it is a lower bound ("at least"); with both,
-the bound is unknown. The summary keeps the three kinds apart.
+possible date of the event (upper_bound). A lag that ends on such a date is an
+upper bound ("at most"); one that starts on it is a lower bound ("at least");
+with both, the bound is unknown. A date marked exclude is kept but not counted:
+its lags get the bound "excluded". The summary keeps the kinds apart.
 
 Outputs
   data/medicines/analysis/lags.csv          one row per product, country and segment
@@ -46,9 +47,9 @@ def main() -> int:
     ms = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in read_csv(MED / "milestones.csv")}
     caveats = collections.defaultdict(list)
     for r in read_csv(MED / "milestone_caveats.csv"):
-        if r["caveat"] != "upper_bound":
+        if r["caveat"] not in ("upper_bound", "exclude"):
             raise SystemExit(f"milestone_caveats.csv: unknown caveat {r['caveat']!r}")
-        caveats[(r["product_id"], r["iso3"], r["milestone_code"])].append(r["reason"])
+        caveats[(r["product_id"], r["iso3"], r["milestone_code"])].append((r["caveat"], r["reason"]))
 
     def key(pid, iso, code):
         return pid, "" if code in ("M1", "M2") else iso, code
@@ -76,10 +77,12 @@ def main() -> int:
                 if "day" != ra["date_precision"] or "day" != rb["date_precision"]:
                     flags.append("coarse_precision")
                 ca, cb = caveats.get(key(pid, iso, a), []), caveats.get(key(pid, iso, b), [])
+                excluded = "exclude" in {kind for kind, _ in ca + cb}
                 row.update(lag_low_months=low, lag_high_months=high, status="computed", flags=";".join(flags),
                            min_confidence=min((ra["confidence"], rb["confidence"]), key=lambda x: CONFIDENCE_RANK.get(x, 0)),
-                           bound="unknown_bound" if ca and cb else "upper_bound" if cb else "lower_bound" if ca else "",
-                           caveats=" ".join([f"{a}: {x}" for x in ca] + [f"{b}: {x}" for x in cb]))
+                           bound=("excluded" if excluded else "unknown_bound" if ca and cb else
+                                  "upper_bound" if cb else "lower_bound" if ca else ""),
+                           caveats=" ".join([f"{a}: {x}" for _, x in ca] + [f"{b}: {x}" for _, x in cb]))
                 out.append(row)
     write_csv(MED / "analysis" / "lags.csv", list(out[0]), out)
 
@@ -95,11 +98,13 @@ def main() -> int:
             line[name] = len(part)
             line[f"{name}_median_low"] = round(statistics.median(r["lag_low_months"] for r in part), 1) if part else ""
             line[f"{name}_median_high"] = round(statistics.median(r["lag_high_months"] for r in part), 1) if part else ""
+        line["excluded"] = sum(r["bound"] == "excluded" for r in done)
         summary.append(line)
     write_csv(MED / "analysis" / "lag_summary.csv", list(summary[0]), summary)
     for s in summary:
         print(f"  {s['segment']:26} computed {s['computed']:3} of {s['pairs']}  negative {s['negative']:2}  "
-              f"no bound {s['no_bound']:2}  at most {s['upper_bound']:2}  at least {s['lower_bound']:2}  unknown {s['unknown_bound']:2}")
+              f"no bound {s['no_bound']:2}  at most {s['upper_bound']:2}  at least {s['lower_bound']:2}  "
+              f"unknown {s['unknown_bound']:2}  excluded {s['excluded']:2}")
     return 0
 
 

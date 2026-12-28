@@ -24,4 +24,4 @@ tld,SEN,M6,upper_bound,,"National ISAARV TLD switch in 2020; Senegalese guidelin
 len_inj,SWZ,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
 dtg_ped,MWI,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
 tld,CIV,M6,upper_bound,,Earliest use seen at one research-network clinic; clinics outside it could have started earlier.
-as_inj,,M1,upper_bound,,"The clock starts at WHO prequalification (November 2010) because no stringent approval existed; India, Indonesia and Pakistan had already adopted it, so the first approval anywhere was earlier."
+as_inj,,M1,upper_bound,,"The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
