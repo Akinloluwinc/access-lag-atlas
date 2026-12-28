@@ -23,7 +23,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from atlas import ARCHIVE_INCLUDED, BIO, DATA, DIST, DX, MED, UNIFIED
+from atlas import ARCHIVE_INCLUDED, BIO, DATA, DIST, DOI, DX, MED, RELEASE_DATE, UNIFIED
 from atlas.build import interval, months, run_build, sha256_file
 from atlas.check import run_check
 from atlas.compile import EPISTEMIC_VIEWS, TABLE_SPECS
@@ -459,6 +459,40 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout.splitlines()[-1])
+
+    def test_every_citation_has_the_doi_and_the_year_of_the_release(self) -> None:
+        styles = ("apa", "lancet_nature", "investment_memo_footnote", "bibtex")
+
+        class YearsLater(dt.date):
+            @classmethod
+            def today(cls) -> dt.date:
+                return cls(2031, 1, 2)
+
+        with mock.patch("atlas.query.dt", mock.Mock(date=YearsLater)):
+            later = self.client.format_citation()
+        for style in styles:
+            self.assertIn(DOI, later[style], style)
+        for style in ("apa", "lancet_nature"):
+            self.assertIn(f"({RELEASE_DATE[:4]}", later[style], style)
+        self.assertIn(f"year      = {{{RELEASE_DATE[:4]}}}", later["bibtex"])
+        self.assertIn("accessed 2031-01-02", later["lancet_nature"])
+
+        def texts(cites: dict) -> dict:
+            return {style: re.sub(r"accessed [\d-]+", "accessed", cites[style]) for style in styles}
+
+        live = self.ask_live_api([{"path": "/v1/citation"}])["answers"][0]["body"]
+        self.assertEqual(texts(live), texts(later), "live API")
+        website = subprocess.run(
+            [shutil.which("node"), "--no-warnings", "--input-type=module", "-e", """
+                import { readFileSync } from "node:fs";
+                import { AtlasStore } from "./web/js/epistemic.js";
+                const store = new AtlasStore(JSON.parse(readFileSync("dist/atlas_bundle.json", "utf8")));
+                console.log(JSON.stringify(store.formatCitations()));
+            """],
+            capture_output=True, text=True, cwd=REPO, timeout=60,
+        )
+        self.assertEqual(website.returncode, 0, website.stderr)
+        self.assertEqual(texts(json.loads(website.stdout)), texts(later), "website")
 
     def test_live_api_gives_the_headline_and_stops_long_and_large_queries(self) -> None:
         def sql_call(sql: str, **arguments: object) -> dict:
@@ -1231,9 +1265,15 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
 
         changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
         newest, released = re.search(r"^## \[(.+?)\] — (\S+)$", changelog, re.M).groups()
-        self.assertEqual(newest, DATASET_VERSION)
+        self.assertEqual((newest, released), (DATASET_VERSION, RELEASE_DATE))
         self.assertIn(f'date-released: "{released}"', cff)
         self.assertEqual(cm["dateModified"], released)
+
+        self.assertEqual(cff.count(f'doi: "{DOI}"'), 2, "the dataset and its preferred citation")
+        self.assertEqual(cm["identifier"], f"https://doi.org/{DOI}")
+        for rel in ("README.md", "METHODOLOGY.md", "distribution/huggingface/README.md", "web/index.html",
+                    "dist/llms.txt", "dist/llms-full.txt", "dist/datapackage.json", "dist/croissant.json"):
+            self.assertIn(f"https://doi.org/{DOI}", (REPO / rel).read_text(encoding="utf-8"), rel)
 
         zen = json.loads((REPO / ".zenodo.json").read_text(encoding="utf-8"))
         self.assertEqual(zen["version"], "1.2.1")

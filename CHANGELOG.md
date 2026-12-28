@@ -2,6 +2,12 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
+## [Unreleased]
+
+- **DOI.** The Atlas has a DOI for all versions, [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537). It stands in the README, the citation files, the dataset descriptions and every citation that the website, the API and the MCP server give out.
+- **Authors.** These citations named only the contributors. They now name the authors that Zenodo has on record: Akinloluwa, Olaoluwa, and the Access Lag Atlas Contributors.
+- **Year.** They took the year from the day somebody asked, so from January version `1.2.1` would have been cited as a release of 2027. The year now comes from the release date.
+
 ## [1.2.1] — 2026-12-28
 
 Made so that Zenodo can archive the Atlas and give it a DOI. The notes of `1.2.0` opened with the figures for `28` countries, and its citation file gave 23 December 2026 as the release date. This release puts both right. It also corrects three registration dates in Mexico.

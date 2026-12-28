@@ -1,7 +1,7 @@
 {
   "dataset_version": "1.2.1",
   "engine_version": "1.2.1",
-  "built_at_utc": "2026-12-28T10:14:46Z",
+  "built_at_utc": "2026-12-28T10:27:44Z",
   "license": "CC-BY-4.0",
   "duckdb_and_parquet_compiled": true,
   "table_row_counts": {
@@ -22,19 +22,19 @@
   "artifacts": {
     "atlas.duckdb": {
       "bytes": 3682304,
-      "sha256": "641402d9cd6f644ae84aed2ade126d4e65684e270cff466d9228a0b67b249850"
+      "sha256": "cf8fc05767b0858e91f9f36a0970adfd1df086e7c2f6426eaa8757961b87bd9a"
     },
     "atlas.sqlite": {
       "bytes": 5066752,
       "sha256": "23f2b3339a76a9ebe0588c2536a650307ae070d0984e4b6884166d341fcc9404"
     },
     "atlas_bundle.json": {
-      "bytes": 7906461,
-      "sha256": "3b45b97413ccfac4dd7335bf6dd2634e008a900259f82b8886f9e7f77615dfea"
+      "bytes": 7906666,
+      "sha256": "5350b6486a53ffd38c8678b4efa1393f455916b5a32a17ddfcbe9957e25cf2fd"
     },
     "croissant.json": {
-      "bytes": 73842,
-      "sha256": "22b93bd15e860e9b0e3dfc22c3e8dc1bb7690c7ef5b76a1274ea7c59f745d91c"
+      "bytes": 73833,
+      "sha256": "ceb60ea86282ea86698cbe93cdb77119b4a3836f861e6ead93877f8508eec33b"
     },
     "csv/caveats.csv": {
       "bytes": 132350,
@@ -85,12 +85,12 @@
       "sha256": "d363f46bd198c087532c1e06d49a368496d8447dea6c72f300997089e4a0366f"
     },
     "datapackage.json": {
-      "bytes": 22287,
-      "sha256": "292fd85aad356acd67de37a07a7b04d5416c15aa4de2509fafe29e7f5dbb0968"
+      "bytes": 22338,
+      "sha256": "ab9d22b6c50577bf2a5dc9deef5bd8ce003228719f04aef73f5eb7f9f803fb64"
     },
     "index.html": {
-      "bytes": 6804,
-      "sha256": "fca742b2c4d6fa00d9f3e4f3febd02e1a69738243c61d3f9cb71985c60e6d446"
+      "bytes": 6928,
+      "sha256": "255d5bb7b74f66a3f45f45d377c72602b7716544e19e4ce2327c2eed6861f237"
     },
     "js/app.js": {
       "bytes": 88869,
@@ -101,8 +101,8 @@
       "sha256": "9bd4cf4c03f66017037c337bd2ac28982923c539cae362b9351b699da50ece6a"
     },
     "js/epistemic.js": {
-      "bytes": 13163,
-      "sha256": "e8c608a1226efa9f331080ef380454d0d749ededd9207fbda06d30f65f2ceacc"
+      "bytes": 13366,
+      "sha256": "c243b905aabdd39bc2d2cb5d53b2a06dd4afd56710335190bc39f3f8e4b79825"
     },
     "js/sql_lab.js": {
       "bytes": 12469,
@@ -157,12 +157,12 @@
       "sha256": "7f87b2b33c9eb45338cc128d89085e74727808b879663de045ac2b788eb80385"
     },
     "llms-full.txt": {
-      "bytes": 40255,
-      "sha256": "04b3bb39a78b00b5adde44cbbae3b369acdce7ee381751ce369bb91a7bdbabf7"
+      "bytes": 40315,
+      "sha256": "fb8f505f9d54dbf9ee1b6a095620281b51b7931f2b592e117edc06d149869919"
     },
     "llms.txt": {
-      "bytes": 5836,
-      "sha256": "5b176cdc79f20bad2373339aa200efb856c936e3aa25abeaf1ddcd8ad737e609"
+      "bytes": 5898,
+      "sha256": "e3d04304244c5776ca25b1f89cae289162b5ba2090d7395da9589d2f5f0f63ff"
     },
     "openapi.json": {
       "bytes": 27209,

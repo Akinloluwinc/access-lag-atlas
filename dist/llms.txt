@@ -4,6 +4,7 @@
 
 - Canonical URL: https://accesslagatlas.org
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
+- DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)
 - Corpus Coverage: 4020 milestones (1181 found, 100% backed by archived SHA-256 bytes), 226 primary sources, 9306 lag rows (2793 computed).
 - Headline Clean Unbounded Lags:

@@ -3,6 +3,7 @@ message: "If you use Access Lag Atlas data, code, MCP server, or findings in sch
 type: dataset
 title: "Access Lag Atlas: Provenance-Verified Global Health Access Lags and Unit Price Trajectories"
 version: "1.2.1"
+doi: "10.5281/zenodo.25713537"
 date-released: "2026-12-28"
 license: "CC-BY-4.0"
 url: "https://accesslagatlas.org"
@@ -45,6 +46,7 @@ preferred-citation:
     - name: "Access Lag Atlas Contributors"
   year: 2026
   version: "1.2.1"
+  doi: "10.5281/zenodo.25713537"
   url: "https://accesslagatlas.org"
   repository-code: "https://github.com/Akinloluwinc/access-lag-atlas"
   license: "CC-BY-4.0"

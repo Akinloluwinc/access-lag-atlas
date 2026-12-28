@@ -159,4 +159,4 @@ No release or pull request may merge with any `error` severity finding from `atl
 
 - **License:** Data under **CC-BY-4.0**; code under **MIT** (`DEC-2026-12-22-01`).
 - **Semantic Versioning:** `MAJOR.MINOR.PATCH` — `PATCH` for Tier-0/Tier-1 data additions and typo fixes; `MINOR` for new products/countries/modalities; `MAJOR` for breaking schema or methodology changes.
-- **Required Citation Elements:** Dataset version, release date / Zenodo DOI, exact product/country/segment queried, and whether bounded/pilot rows were included.
+- **Required Citation Elements:** Dataset version, release date, Zenodo DOI ([`10.5281/zenodo.25713537`](https://doi.org/10.5281/zenodo.25713537) for all versions), exact product/country/segment queried, and whether bounded/pilot rows were included.

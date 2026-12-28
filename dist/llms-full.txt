@@ -2,6 +2,7 @@
 
 Canonical URL: https://accesslagatlas.org
 Repository: https://github.com/Akinloluwinc/access-lag-atlas
+DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 License: CC-BY-4.0 (data) / MIT (code)
 Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == ''). Dates preserve source precision (day/month/year) as [low, high] month intervals; bounded, excluded, and open lags are counted separately and never silently pooled.
 

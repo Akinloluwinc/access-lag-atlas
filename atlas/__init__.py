@@ -27,6 +27,15 @@ CODE_LICENSE = "MIT"
 CANONICAL_URL = "https://accesslagatlas.org"
 REPO_URL = "https://github.com/Akinloluwinc/access-lag-atlas"
 
+# What a citation needs besides the version. RELEASE_DATE is the day DATASET_VERSION was released.
+# The DOI stands for all versions, and the authors are those Zenodo has on record for it.
+RELEASE_DATE = "2026-12-28"
+DOI = "10.5281/zenodo.25713537"
+CITATION_AUTHORS = {
+    "apa": "Akinloluwa, O., & Access Lag Atlas Contributors",
+    "bibtex": "Akinloluwa, Olaoluwa and {Access Lag Atlas Contributors}",
+}
+
 # The archived source files belong to their publishers and are kept in a separate archive.
 # This repository only lists them (address, date, SHA-256) in sources/manifest.csv.
 ARCHIVE_INCLUDED = False

@@ -16,6 +16,7 @@ from atlas import (
     DATA_LICENSE,
     DATASET_VERSION,
     DIST,
+    DOI,
     REPO_URL,
     __version__,
 )
@@ -59,6 +60,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 
 - Canonical URL: {CANONICAL_URL}
 - Repository: {REPO_URL}
+- DOI (all versions): https://doi.org/{DOI}
 - Data License: {DATA_LICENSE} (Code: MIT)
 - Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found, 100% backed by archived SHA-256 bytes), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
@@ -127,6 +129,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
         "",
         f"Canonical URL: {CANONICAL_URL}",
         f"Repository: {REPO_URL}",
+        f"DOI (all versions): https://doi.org/{DOI}",
         f"License: {DATA_LICENSE} (data) / MIT (code)",
         f"Epistemic Notice: {EPISTEMIC_NOTICE}",
         "",
