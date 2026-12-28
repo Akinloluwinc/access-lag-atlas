@@ -415,7 +415,7 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
     for r in rp_all["breakdown"]:
         pq_cl = f"`n={r['pq_to_reg_clean_pairs']}` ({_fmt_interval(r['pq_to_reg_clean_median_low'], r['pq_to_reg_clean_median_high'])})" if r["pq_to_reg_clean_pairs"] else "`0`"
         pq_ub = f"`n={r['pq_to_reg_upper_bound_pairs']}` (≤ `{r['pq_to_reg_upper_bound_median_low']} mo`)" if r["pq_to_reg_upper_bound_pairs"] else "`0`"
-        ap_cl = f"`n={r['approval_to_reg_clean_pairs']}` (`{r['approval_to_reg_clean_median_low']} mo`)" if r["approval_to_reg_clean_pairs"] else "`0`"
+        ap_cl = f"`n={r['approval_to_reg_clean_pairs']}` ({_fmt_interval(r['approval_to_reg_clean_median_low'], r['approval_to_reg_clean_median_high'])})" if r["approval_to_reg_clean_pairs"] else "`0`"
         md.append(
             f"| `{r['modality']}` | `{r['regulatory_pathway']}` | `{r['found_registrations']}` | {pq_cl} | {pq_ub} | {ap_cl} |"
         )

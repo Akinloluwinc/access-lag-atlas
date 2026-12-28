@@ -1,6 +1,6 @@
 # Access Lag Atlas — Methodology & Epistemic Constitution
 
-**Version:** `1.2.0` (ratified 2026-12-23; headline counting rules ratified 2026-12-25; `DEC-2026-12-23-01`, `DEC-2026-12-25-01`)  
+**Version:** `1.2.1` (ratified 2026-12-23; headline counting rules ratified 2026-12-25; rules for vaccine roles, first use and Mexican registration numbers ratified 2026-12-28; `DEC-2026-12-23-01`, `DEC-2026-12-25-01`, `DEC-2026-12-28-02`, `DEC-2026-12-28-03`)  
 **Scope:** Canonical rules governing milestone dating, precision intervals, caveat/bound algebra, pricing, quality checks, and citation across all modalities in the Access Lag Atlas.  
 **Normative Ledger:** Every rule exception or policy decision is logged as an append-only JSON record in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
@@ -58,6 +58,7 @@ Before extracting M3 from any national register, the register must pass a docume
 - **Cross-edition stability** (e.g., UGA): compare registration dates across two dated editions.
 - **Serial-vs-date rank correlation** (e.g., NGA 6-digit numbers `r=0.89`, RWA `r=0.98`): high rank correlation confirms first-issue dates; near-zero correlation (`r=0.14` on NGA 4-digit numbers) exposes renewals.
 - **Truncated / active-only registers** (RWA starts 2021; KEN starts 2022; ETH starts late 2021; NGA active only): any date for a product approved globally before the register's start date receives an `upper_bound` caveat unless the product was first approved globally after the register floor (e.g., `len_inj` in KEN and ETH).
+- **Official lists of original brands** (MEX): the yearly COFEPRIS lists start in 2001. For a biologic first approved elsewhere before 2001, COFEPRIS's list of reference biotech medicines gives the registration number of the original brand. The year in that number is the year of first registration (`DEC-2026-12-28-03`), so the date needs no `upper_bound` caveat.
 
 Every `found` M3 row is tagged with `regulatory_pathway`:
 - `national_standard`: Routine marketing authorisation recorded in the national register or NRA announcement.

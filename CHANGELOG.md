@@ -2,7 +2,33 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
+## [1.2.1] — 2026-12-28
+
+Made so that Zenodo can archive the Atlas and give it a DOI. The notes of `1.2.0` opened with the figures for `28` countries, and its citation file gave 23 December 2026 as the release date. This release puts both right. It also corrects three registration dates in Mexico.
+
+### The Atlas in this release
+- **Coverage:** `30` products in `33` countries (`990` product-country pairs), with `4,020` milestones (`1,181` found, from `226` sources), `9,306` lag rows (`2,793` computed) and `1,252` annual prices.
+- **Vaccines, first approval to first use (completed first introductions):** `91.7..96.7` months (`n=75`). Another `79` combinations of country and vaccine type are still waiting. Counting them gives an estimated median of `162.8..174.8` months, or `148.1..150.8` without meningococcal A.
+- **Medicines, first approval to first use (national programmes only):** `24.9..36.1` months (`n=50`).
+- **Biologics, approval to national registration:** `56.4..68.4` months (`n=25`, in `7` countries).
+- **GeneXpert:** no median, because all `31` lags are bounded.
+
+### Three registration dates in Mexico corrected (`DEC-2026-12-28-03`)
+- **Trastuzumab `2000`, rituximab `1998`, insulin glargine `2001`.** The Atlas said "no later than" `2019-11-11`, `2010` and `2001`. COFEPRIS's yearly lists start in 2001, and the first two dates belong to later products by other makers. COFEPRIS's list of reference biotech medicines (version 9, February 2020) gives the original brands with their registration numbers: Herceptin `202M2000`, MabThera `248M98` and Lantus `189M2001`. A number keeps the year in which it was first given.
+- **How this was checked.** The list has `45` numbers from 2001 to 2016. `44` of them stand beside the same brand in the yearly list of that year, and one is missing from the list of 2009.
+- **The biologics figure moves:** `98.2` → `56.4..68.4` months (`n=22` → `25`, still in `7` countries), because these three lags are now measured. `11` "no later than" lags are left out instead of `14`. No other headline figure changes.
+
+### Corrected descriptions
+- **Release date.** `CITATION.cff` and `codemeta.json` give 28 December 2026. A test compares them with the first entry of this file.
+- **Citation file.** `CITATION.cff` did not pass the check of its own format, because the preferred citation had the type `dataset`, which that format does not have. The type is now `data`.
+- **Diagnostics.** The citation file and the Zenodo description called all four diagnostics WHO-prequalified. WHO endorsed the first GeneXpert test (`xpert_mtb_rif`) and did not prequalify it.
+- **Ranges in the brief.** Its table of registration pathways gave only the lower end of each median from approval to registration. It now gives both ends, and so does the breakdown by pathway in the API and the MCP server (`approval_to_reg_clean_median_high`).
+- **Source files.** The Zenodo description says that the archived source files are not included, and where they are listed.
+- **Decisions.** The README counted `17` decisions, and there are `20`. The header of `METHODOLOGY.md` names the rules ratified on 28 December (`DEC-2026-12-28-02`, `DEC-2026-12-28-03`).
+
 ## [1.2.0] — 2026-12-27
+
+_Except under "Five more countries" and "Rules corrected", the figures in this section are for `28` countries. The current figures are under `1.2.1`._
 
 Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Africa, Asia, and Latin America), launch of two new product modalities (**Diagnostics** and **Biologics**, scaling from **22 → 30 products** and **440 → 840 product-country pairs**) under Tier 2 ADR `DEC-2026-12-23-01`, and ratified headline counting rules under Tier 2 ADR `DEC-2026-12-25-01`.
 

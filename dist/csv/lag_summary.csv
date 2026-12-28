@@ -1,7 +1,7 @@
 modality,segment,role,computed_pairs,clean_pairs,median_low_months,median_high_months,shortest_low_months,longest_high_months,negative_clean,upper_bound_pairs,lower_bound_pairs,unknown_bound_pairs,excluded_pairs
 biologic,A,biologic_country,132,132,262.4,262.4,156.8,276.5,0,0,0,0,0
-biologic,B,biologic_country,36,22,-129.8,-129.8,-271.5,0.4,21,14,0,0,0
-biologic,approval_to_registration,biologic_country,36,22,98.2,98.2,-0.5,255.2,0,14,0,0,0
+biologic,B,biologic_country,36,25,-154.6,-145.3,-271.5,0.4,24,11,0,0,0
+biologic,approval_to_registration,biologic_country,36,25,56.4,68.4,-0.5,255.2,0,11,0,0,0
 diagnostic,A,diagnostic_country,99,99,48.0,72.0,36.0,94.0,0,0,0,0,0
 diagnostic,B,diagnostic_country,3,3,-45.6,-33.6,-82.4,100.8,2,0,0,0,0
 diagnostic,C,diagnostic_country,60,0,,,,,0,60,0,0,0

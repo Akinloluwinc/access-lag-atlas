@@ -21,7 +21,7 @@ NETLIFY_SITE_ID = "1387c704-dcbb-4dc2-a553-e0849459cca5"
 
 def check_rdap_org(domain: str) -> tuple[str, str]:
     url = f"https://rdap.publicinterestregistry.org/rdap/domain/{domain}"
-    req = urllib.request.Request(url, headers={"Accept": "application/rdap+json", "User-Agent": "AccessLagAtlas/1.2.0"})
+    req = urllib.request.Request(url, headers={"Accept": "application/rdap+json", "User-Agent": "AccessLagAtlas/1.2.1"})
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -46,7 +46,7 @@ def check_dns(host: str) -> tuple[bool, list[str]]:
 
 def check_https_health(host: str) -> tuple[bool, str]:
     url = f"https://{host}/health"
-    req = urllib.request.Request(url, headers={"User-Agent": "AccessLagAtlas/1.2.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "AccessLagAtlas/1.2.1"})
     try:
         with urllib.request.urlopen(req, timeout=10, context=ssl.create_default_context()) as resp:
             body = json.loads(resp.read().decode("utf-8"))

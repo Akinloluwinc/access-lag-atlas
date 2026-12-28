@@ -20,6 +20,7 @@ import re
 import unicodedata
 
 from atlas import REGISTRY
+from atlas.build import sha256_file
 
 PAGE_TYPES = {".html", ".htm", ".xhtml", ".xml"}
 TEXT_TYPES = {".txt", ".md"}
@@ -150,6 +151,33 @@ def _sources(path: pathlib.Path) -> list[pathlib.Path]:
     return sorted(path.parent.glob(f"{many.group(1)}*{many.group(2)}")) if many else [path]
 
 
+def _open(source: pathlib.Path):
+    return gzip.open(source) if source.suffix.lower() == ".gz" else source.open("rb")
+
+
+def _texts(source: pathlib.Path) -> list[str]:
+    out = []
+    for path in _sources(source):
+        with _open(path) as fh:
+            out.append(_decode(fh.read(MAX_UNPACKED_BYTES) if path.suffix.lower() == ".gz" else fh.read()))
+    return out
+
+
+@functools.lru_cache(maxsize=4)
+def _readings(source: pathlib.Path, kind: str, fingerprints: tuple[str, ...]) -> list[str]:
+    """The words of a source, once for each way to read it.
+
+    The last few sources are kept, because many dates come from one large file: the Global Fund's list takes
+    20 seconds to read. The fingerprints are not used here; they make a changed file count as another one.
+    """
+    texts = _texts(source)
+    if kind in PAGE_TYPES:
+        return ["".join(words(t) for t in reading) for reading in zip(*map(_visible_readings, texts))]
+    if kind == ".json":
+        return ["".join(words(_plain_json(t)) for t in texts)]
+    return ["".join(map(words, texts))]
+
+
 def check_passage(passage: str, source: pathlib.Path) -> list[dict[str, str]]:
     """Is the passage in the archived source, word for word?"""
     parts = _parts(passage)
@@ -157,30 +185,21 @@ def check_passage(passage: str, source: pathlib.Path) -> list[dict[str, str]]:
         return [_finding("fail", "evidence_too_short", "The passage has no words in it.")]
     if source.is_dir():
         return [_finding("review", "source_not_readable", "The source is a folder of files, which this check does not read.")]
-    raw = source.read_bytes()
-    kind = source.suffix.lower()
-    if kind == ".gz":
-        with gzip.open(source) as fh:
-            raw = fh.read(MAX_UNPACKED_BYTES)
-        kind = pathlib.Path(source.stem).suffix.lower()
-    if raw[:1024].lstrip().startswith(b"%PDF"):
+    kind = pathlib.Path(source.stem if source.suffix.lower() == ".gz" else source).suffix.lower()
+    with _open(source) as fh:
+        head = fh.read(4096)
+    if head[:1024].lstrip().startswith(b"%PDF"):
         return [_finding("review", "pdf_needs_person", f"The source is a PDF. {_look_in_pdf(parts, source)}")]
-    if kind not in PAGE_TYPES | TEXT_TYPES | DATA_TYPES or b"\0" in raw[:4096] and raw[:2] not in (b"\xff\xfe", b"\xfe\xff"):
+    if kind not in PAGE_TYPES | TEXT_TYPES | DATA_TYPES or b"\0" in head and head[:2] not in (b"\xff\xfe", b"\xfe\xff"):
         return [_finding("review", "source_not_readable", f"The source is a {kind or 'file without a type'}, which this check does not read.")]
 
-    texts = [_decode(raw)] if source.suffix.lower() == ".gz" else [_decode(p.read_bytes()) for p in _sources(source)]
-    if kind in PAGE_TYPES:
-        readings = ["".join(words(t) for t in reading) for reading in zip(*map(_visible_readings, texts))]
-    elif kind == ".json":
-        readings = ["".join(words(_plain_json(t)) for t in texts)]
-    else:
-        readings = ["".join(map(words, texts))]
+    readings = _readings(source, kind, tuple(sha256_file(path) for path in _sources(source)))
     found = next(filter(None, (_locate(parts, text) for text in readings)), None)
 
     if not found:
         if kind in DATA_TYPES:
             return [_finding("review", "passage_not_in_data_file", f"The passage is not in {source.name} word for word. It is a data file, so the passage may describe its rows.")]
-        if kind in PAGE_TYPES and _locate(parts, "".join(words(html.unescape(_plain_json(t))) for t in texts)):
+        if kind in PAGE_TYPES and _locate(parts, "".join(words(html.unescape(_plain_json(t))) for t in _texts(source))):
             return [_finding("review", "passage_only_in_code", f"The passage is in the code of {source.name}, not in the text a reader sees.")]
         missing = next((p for p in parts if not any(f" {p} " in text for text in readings)), "")
         detail = f"these words are not in it: {missing[:120]!r}" if missing else "its parts are there, but in another order"

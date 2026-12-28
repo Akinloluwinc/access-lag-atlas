@@ -73,7 +73,7 @@ configs:
         path: parquet/decisions.parquet
 ---
 
-# Access Lag Atlas (v1.2.0)
+# Access Lag Atlas (v1.2.1)
 
 An open, AI-native, byte-provenance-verified global health database measuring **regulatory, financing, procurement, and country-rollout access lags (`M1–M6`)** and **nominal unit price trajectories** across **30 essential vaccines, medicines, in vitro diagnostics, and biologics in 33 countries across Africa, Asia, and Latin America** (`990` product-country pairs).
 
@@ -119,10 +119,10 @@ GROUP BY modality;
 ## Citation
 
 ```bibtex
-@dataset{access_lag_atlas_1_2_0,
+@dataset{access_lag_atlas_1_2_1,
   title     = {Access Lag Atlas},
   author    = {Akinloluwa, Olaoluwa and Access Lag Atlas Contributors},
-  version   = {1.2.0},
+  version   = {1.2.1},
   year      = {2026},
   url       = {https://accesslagatlas.org},
   note      = {Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0}

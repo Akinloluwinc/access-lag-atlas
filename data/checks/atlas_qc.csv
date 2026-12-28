@@ -1,7 +1,7 @@
 scope,check,severity,product_id,iso3,milestone_code,detail
 biologic,order,review,insulin_glargine,BRA,M2>M3,M3 2000-11-10 precedes M2 2023-05-05 by 269.8 to 269.8 months
 biologic,order,review,insulin_glargine,BWA,M2>M3,M3 2017-06-27 precedes M2 2023-05-05 by 70.2 to 70.2 months
-biologic,order,review,insulin_glargine,MEX,M2>M3,M3 2001 precedes M2 2023-05-05 by 256.1 to 268.1 months (M3 upper_bound)
+biologic,order,review,insulin_glargine,MEX,M2>M3,M3 2001 precedes M2 2023-05-05 by 256.1 to 268.1 months
 biologic,order,review,insulin_glargine,TZA,M2>M3,M3 2005 precedes M2 2023-05-05 by 208.1 to 220.1 months
 biologic,order,review,insulin_glargine,UGA,M2>M3,M3 2018-01-31 precedes M2 2023-05-05 by 63.1 to 63.1 months
 biologic,order,review,insulin_glargine,ZAF,M2>M3,M3 2000-09-18 precedes M2 2023-05-05 by 271.5 to 271.5 months
@@ -9,7 +9,7 @@ biologic,order,review,insulin_glargine,ZWE,M2>M3,M3 2014-07-15 precedes M2 2023-
 biologic,order,review,rituximab,BRA,M2>M3,M3 1998-06-29 precedes M2 2020-05-25 by 262.9 to 262.9 months
 biologic,order,review,rituximab,BWA,M2>M3,M3 2007-07-06 precedes M2 2020-05-25 by 154.6 to 154.6 months
 biologic,order,review,rituximab,KEN,M2>M3,M3 2005 precedes M2 2020-05-25 by 172.8 to 184.7 months (M3 upper_bound)
-biologic,order,review,rituximab,MEX,M2>M3,M3 2010 precedes M2 2020-05-25 by 112.8 to 124.7 months (M3 upper_bound)
+biologic,order,review,rituximab,MEX,M2>M3,M3 1998 precedes M2 2020-05-25 by 256.8 to 268.7 months
 biologic,order,review,rituximab,TZA,M2>M3,M3 2018 precedes M2 2020-05-25 by 16.8 to 28.7 months
 biologic,order,review,rituximab,UGA,M2>M3,M3 2018-09-26 precedes M2 2020-05-25 by 19.9 to 19.9 months
 biologic,order,review,rituximab,ZAF,M2>M3,M3 1999-01-09 precedes M2 2020-05-25 by 256.5 to 256.5 months
@@ -22,7 +22,7 @@ biologic,order,review,tocilizumab,ZAF,M2>M3,M3 2011-04-03 precedes M2 2022-02-10
 biologic,order,review,trastuzumab,BRA,M2>M3,M3 1999-09-16 precedes M2 2019-12-18 by 243.1 to 243.1 months
 biologic,order,review,trastuzumab,BWA,M2>M3,M3 2009-03-13 precedes M2 2019-12-18 by 129.2 to 129.2 months
 biologic,order,review,trastuzumab,KEN,M2>M3,M3 2009 precedes M2 2019-12-18 by 119.6 to 131.5 months (M3 upper_bound)
-biologic,order,review,trastuzumab,MEX,M2>M3,M3 2019-11-11 precedes M2 2019-12-18 by 1.2 to 1.2 months (M3 upper_bound)
+biologic,order,review,trastuzumab,MEX,M2>M3,M3 2000 precedes M2 2019-12-18 by 227.5 to 239.5 months
 biologic,order,review,trastuzumab,UGA,M2>M3,M3 2016 precedes M2 2019-12-18 by 35.5 to 47.5 months
 biologic,order,review,trastuzumab,ZAF,M2>M3,M3 2001-06-04 precedes M2 2019-12-18 by 222.5 to 222.5 months
 biologic,order,review,trastuzumab,ZWE,M2>M3,M3 2014-01-21 precedes M2 2019-12-18 by 70.9 to 70.9 months
@@ -563,23 +563,23 @@ diagnostic,grid,note,,,,all 536 diagnostic milestones validated against 4x33 gri
 medicine,lags,note,,,,2970 of 2970 medicines lag rows match independent recalculation
 schema,schema,note,,,,registry/products.json passed schema validation
 schema,schema,note,,,,registry/countries.json passed schema validation
-schema,schema,note,,,,DECISIONS.jsonl (19 ADRs) passed schema validation
+schema,schema,note,,,,DECISIONS.jsonl (20 ADRs) passed schema validation
 unified,lag_parity,note,,,,6930 vaccine/medicine lags match slice baselines and 2376/2376 diagnostic/biologic lags match independent recalculation
 unified,prices,note,,,,1252 annual price rows and donation exclusions checked (0 errors)
 unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (PDF/unarchived), 0 failed"
 unified,quotes,note,,,,28 quote checks not run: the archived file is not in this repository
 unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validation
 unified,schema,note,,,,data/unified/countries.csv (33 rows) passed schema validation
-unified,schema,note,,,,data/unified/sources.csv (225 rows) passed schema validation
+unified,schema,note,,,,data/unified/sources.csv (226 rows) passed schema validation
 unified,schema,note,,,,data/unified/milestones.csv (4020 rows) passed schema validation
-unified,schema,note,,,,data/unified/caveats.csv (723 rows) passed schema validation
+unified,schema,note,,,,data/unified/caveats.csv (720 rows) passed schema validation
 unified,schema,note,,,,data/unified/lags.csv (9306 rows) passed schema validation
 unified,schema,note,,,,data/unified/prices_annual.csv (1252 rows) passed schema validation
 unified,schema,note,,,,data/unified/lag_prices.csv (990 rows) passed schema validation
 unified,schema,note,,,,data/unified/findings.csv (185 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (33 rows) passed schema validation
 unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,201 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,202 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

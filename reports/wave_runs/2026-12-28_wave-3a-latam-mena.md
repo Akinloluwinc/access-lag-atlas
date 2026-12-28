@@ -1,6 +1,7 @@
 # Wave Run Report: `wave-3a-latam-mena` (2026-12-28)
 
-- **Repository:** `https://github.com/Akinloluwinc/access-lag-atlas` (`/Users/olaoluwaakinloluwa/Documents/GitHub/access-lag-atlas`)
+- **Repository:** `https://github.com/Akinloluwinc/access-lag-atlas`
+- **Figures:** as they were at the end of this run. Some were corrected later; the final ones are in [`CHANGELOG.md`](../../CHANGELOG.md).
 - **Branch:** `wave/wave-3a-latam-mena` (branched from `main` at `d20b607`; **not merged into `main`**)
 - **Autonomy Tier:** **Tier 2** (`ESCALATE_TIER2` — explicit human PR approval required)
 - **Proposed ADR:** `DEC-2026-12-28-01` (`status: "proposed"`, appended to `DECISIONS.jsonl`)

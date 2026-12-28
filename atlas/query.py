@@ -529,6 +529,7 @@ class AtlasClient:
                     "pq_to_reg_upper_bound_median_low": _median_round([r["pq_to_reg_low"] for r in ub_b]),
                     "approval_to_reg_clean_pairs": len(clean_a),
                     "approval_to_reg_clean_median_low": _median_round([r["app_to_reg_low"] for r in clean_a]),
+                    "approval_to_reg_clean_median_high": _median_round([r["app_to_reg_high"] for r in clean_a]),
                     "approval_to_reg_upper_bound_pairs": len(ub_a),
                     "approval_to_reg_upper_bound_median_low": _median_round([r["app_to_reg_low"] for r in ub_a]),
                 })

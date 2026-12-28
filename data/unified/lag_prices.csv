@@ -886,7 +886,7 @@ trastuzumab,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,
 trastuzumab,biologic,BRA,biologic_country,approval_to_registration,11.7,11.7,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
-trastuzumab,biologic,MEX,biologic_country,approval_to_registration,253.5,253.5,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+trastuzumab,biologic,MEX,biologic_country,approval_to_registration,15.2,27.2,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -919,7 +919,7 @@ rituximab,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,,,
 rituximab,biologic,BRA,biologic_country,approval_to_registration,7.1,7.1,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
-rituximab,biologic,MEX,biologic_country,approval_to_registration,145.2,157.1,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+rituximab,biologic,MEX,biologic_country,approval_to_registration,1.2,13.1,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 rituximab,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -952,7 +952,7 @@ insulin_glargine,biologic,VNM,biologic_country,approval_to_registration,,,missin
 insulin_glargine,biologic,BRA,biologic_country,approval_to_registration,6.7,6.7,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
-insulin_glargine,biologic,MEX,biologic_country,approval_to_registration,8.4,20.4,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+insulin_glargine,biologic,MEX,biologic_country,approval_to_registration,8.4,20.4,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 insulin_glargine,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
