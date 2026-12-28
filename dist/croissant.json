@@ -29,9 +29,9 @@
   "url": "https://accesslagatlas.org",
   "sameAs": "https://github.com/Akinloluwinc/access-lag-atlas",
   "version": "1.2.0",
-  "datePublished": "2026-12-27",
+  "datePublished": "2026-12-28",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "citeAs": "Access Lag Atlas (1.2.0, 2026-12-27). https://github.com/Akinloluwinc/access-lag-atlas",
+  "citeAs": "Access Lag Atlas (1.2.0, 2026-12-28). https://github.com/Akinloluwinc/access-lag-atlas",
   "isLiveDataset": true,
   "distribution": [
     {
@@ -146,7 +146,7 @@
       "@type": "cr:FileObject",
       "@id": "lag_summary-csv",
       "name": "lag_summary.csv",
-      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.",
+      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "contentUrl": "csv/lag_summary.csv",
       "encodingFormat": "text/csv",
       "sha256": "0828f4214d0408555aff7af1e31316cee416cd651dbf35ffb81460ed0a3a571a"
@@ -203,7 +203,7 @@
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "contentUrl": "csv/findings.csv",
       "encodingFormat": "text/csv",
-      "sha256": "c3b9b00ca13e99a41c171427e0a8372e77b9d22e75174c0c05202792aac6b1ee"
+      "sha256": "f4c78e49c79589014613da12505b777f2a9fd153955a25e97cd31bc7e085b365"
     },
     {
       "@type": "cr:FileObject",
@@ -212,7 +212,7 @@
       "description": "Parquet columnar export of findings.",
       "contentUrl": "parquet/findings.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "56e93ed9fd5498f28a8bf1f7a152c317303a0c7b59165a7c073673ab502c20a6"
+      "sha256": "06b61c4c880b4876d881deea124c2dcaa5b5be5d51cc017c0f3a1d2a1dc6e825"
     },
     {
       "@type": "cr:FileObject",
@@ -1382,7 +1382,7 @@
       "@type": "cr:RecordSet",
       "@id": "lag_summary",
       "name": "lag_summary",
-      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.",
+      "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "field": [
         {
           "@type": "cr:Field",

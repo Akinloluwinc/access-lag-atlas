@@ -3,7 +3,7 @@
 - **Score:** **20/20 (100.0%)**
 - **Zero misquoted bounded/excluded lags:** PASS
 - **100% SHA-256 byte-provenance traceability:** PASS
-- **Evaluated UTC:** `2026-12-27T21:57:30Z`
+- **Evaluated UTC:** `2026-12-28T03:57:56Z`
 
 | ID | Category | Status | Question | Verified Outcome |
 | :--- | :--- | :---: | :--- | :--- |
@@ -24,6 +24,6 @@
 | Q15 | `investment_context` | PASS | Return Kenya's full country dossier including Gavi transition phase, 0-14 cohort, and all 30 products across 4 modalities. | KEN dossier: 30 products across 4 modalities, Gavi=preparatory_transition, Pop0-14=20,722,869 |
 | Q16 | `investment_context` | PASS | Slice vaccine first-introduction Total lags for initial_self_financing Gavi countries. | initial_self_financing slice: ['BFA', 'COD', 'ETH', 'MOZ', 'MWI', 'RWA', 'UGA'], clean n=23, med=92.5..92.9 mo |
 | Q17 | `cross_modality` | PASS | Query Malaria Total lags across both vaccines and medicines while flagging mixed m6_scope. | Malaria cross-modality Total query covers ['medicine', 'vaccine'] with mixed-m6_scope warning |
-| Q18 | `cohort_analysis` | PASS | Verify 2025 medicine M1 approval cohort speed-up and small-n warning flag. | 2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=60.1..72.1 mo (2019 small_n_warning=True) |
+| Q18 | `cohort_analysis` | PASS | Verify 2025 medicine M1 approval cohort speed-up and small-n warning flag. | 2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=24.1..36.1 mo (2019 small_n_warning=True) |
 | Q19 | `security_sql` | PASS | Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked. | read-only SQL OK (v_clean_lags Total n=148); 4 write/admin SQL attacks blocked |
 | Q20 | `governance_citation` | PASS | Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation. | ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.2.0 |

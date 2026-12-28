@@ -40,7 +40,7 @@
 - **Local HTTP + REST + MCP Server:** `python3 -m atlas serve --port 8787`
 - **Python SDK:** `from atlas import AtlasClient; client = AtlasClient(); client.query_lags(modality="vaccine", segment="Total", role="first_introduction")`
 - **DuckDB Zero-Download Query:**
-  `duckdb -c "SELECT modality, COUNT(*) AS n, MEDIAN(lag_low_months) AS med_lo, MEDIAN(lag_high_months) AS med_hi FROM 'dist/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role = 'first_introduction') GROUP BY modality;"`
+  `duckdb -c "SELECT modality, COUNT(*) AS n, ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo, ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi FROM 'dist/parquet/lags.parquet' WHERE status='computed' AND (bound IS NULL OR bound='') AND segment='Total' AND (modality != 'vaccine' OR role = 'first_introduction') AND (modality != 'medicine' OR m6_scope = 'national_programme') GROUP BY modality;"`
 
 ## Core MCP Tools
 
@@ -52,4 +52,4 @@
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
 - `format_citation`: Pinned APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
-- `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views.
+- `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.

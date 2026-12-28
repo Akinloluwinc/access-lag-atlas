@@ -79,13 +79,14 @@ export const PRESET_QUERIES = [
     id: "clean_medians",
     label: "Headline Clean Lags by Modality",
     sql: `SELECT modality, COUNT(*) AS clean_n,
-       ROUND(MIN(lag_low_months), 1) AS fastest_lo,
-       ROUND(AVG(lag_low_months), 1) AS mean_lo,
-       ROUND(AVG(lag_high_months), 1) AS mean_hi,
-       ROUND(MAX(lag_high_months), 1) AS slowest_hi
+       ROUND_EVEN(MEDIAN(lag_low_months), 1) AS median_lo,
+       ROUND_EVEN(MEDIAN(lag_high_months), 1) AS median_hi,
+       MIN(lag_low_months) AS fastest_lo,
+       MAX(lag_high_months) AS slowest_hi
 FROM v_clean_lags
 WHERE segment = 'Total'
   AND (modality != 'vaccine' OR role = 'first_introduction')
+  AND (modality != 'medicine' OR m6_scope = 'national_programme')
 GROUP BY modality
 ORDER BY modality;`,
   },
@@ -140,7 +141,7 @@ ORDER BY peak_usd DESC;`,
     sql: `SELECT ctx.iso3, ctx.country_name, ctx.who_region, ctx.gavi_transition_phase,
        ctx.gni_per_capita_usd,
        SUM(CASE WHEN l.modality='vaccine' AND l.role='first_introduction' THEN 1 ELSE 0 END) AS clean_vax,
-       SUM(CASE WHEN l.modality='medicine' THEN 1 ELSE 0 END) AS clean_med,
+       SUM(CASE WHEN l.modality='medicine' AND l.m6_scope='national_programme' THEN 1 ELSE 0 END) AS clean_med,
        SUM(CASE WHEN l.modality='diagnostic' THEN 1 ELSE 0 END) AS clean_dx
 FROM context_country ctx
 LEFT JOIN v_clean_lags l ON l.iso3 = ctx.iso3 AND l.segment = 'Total'
@@ -272,6 +273,7 @@ export class BrowserSqlEngine {
           params: { name: "run_sql", arguments: { sql: cleaned, limit } },
         }),
       });
+      if (resp.status === 429) throw new Error("Too many requests from this address. Try again in a minute.");
       const out = await resp.json();
       if (out?.result?.isError) {
         const errObj = JSON.parse(out.result.content[0].text);
@@ -281,7 +283,7 @@ export class BrowserSqlEngine {
       return {
         engine: "SQLite Read-Only (/mcp)",
         elapsedMs: Math.round(performance.now() - t0),
-        totalRows: sc.row_count,
+        totalRows: sc.truncated ? `more than ${sc.row_count}` : sc.row_count,
         rows: sc.results,
       };
     }

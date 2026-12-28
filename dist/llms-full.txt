@@ -72,7 +72,7 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
   - Columns: `product_id` (TEXT), `modality` (TEXT), `iso3` (TEXT), `milestone_code` (TEXT), `caveat` (TEXT), `segments` (TEXT), `reason` (TEXT)
 - **`lags`**: Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.
   - Columns: `product_id` (TEXT), `modality` (TEXT), `iso3` (TEXT), `role` (TEXT), `m6_scope` (TEXT), `segment` (TEXT), `kind` (TEXT), `from_code` (TEXT), `to_code` (TEXT), `from_date` (TEXT), `from_precision` (TEXT), `to_date` (TEXT), `to_precision` (TEXT), `lag_low_months` (REAL), `lag_high_months` (REAL), `status` (TEXT), `bound` (TEXT), `flags` (TEXT), `min_confidence` (TEXT), `caveats` (TEXT)
-- **`lag_summary`**: Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role.
+- **`lag_summary`**: Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.
   - Columns: `modality` (TEXT), `segment` (TEXT), `role` (TEXT), `computed_pairs` (INTEGER), `clean_pairs` (INTEGER), `median_low_months` (REAL), `median_high_months` (REAL), `shortest_low_months` (REAL), `longest_high_months` (REAL), `negative_clean` (INTEGER), `upper_bound_pairs` (INTEGER), `lower_bound_pairs` (INTEGER), `unknown_bound_pairs` (INTEGER), `excluded_pairs` (INTEGER)
 - **`prices_annual`**: Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).
   - Columns: `product_id` (TEXT), `modality` (TEXT), `scope` (TEXT), `iso3` (TEXT), `year` (INTEGER), `presentation` (TEXT), `unit` (TEXT), `currency` (TEXT), `price_low` (REAL), `price_high` (REAL), `median_price` (REAL), `volume_weighted_price` (REAL), `transactions` (INTEGER), `flagged` (INTEGER), `supplier_or_segment` (TEXT), `source` (TEXT), `basis` (TEXT)
@@ -178,11 +178,12 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `B`: clean n=54, median=3.5..6.4 mo, bounded/excluded=50 ({'upper_bound': 50})
 - Segment `C`: clean n=0, median=None..None mo, bounded/excluded=140 ({'upper_bound': 140})
 - Segment `D`: clean n=0, median=None..None mo, bounded/excluded=146 ({'unknown_bound': 146})
-- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=98 ({'lower_bound': 52, 'unknown_bound': 45, 'upper_bound': 1})
-- Segment `Total`: clean n=56, median=33.9..36.4 mo, bounded/excluded=80 ({'lower_bound': 17, 'unknown_bound': 9, 'upper_bound': 54})
+- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=67 ({'lower_bound': 33, 'unknown_bound': 33, 'upper_bound': 1})
+- Segment `Total`: clean n=46, median=24.2..36.1 mo, bounded/excluded=45 ({'upper_bound': 45})
 - Segment `approval_to_delivery`: clean n=6, median=12.9..13.4 mo, bounded/excluded=155 ({'unknown_bound': 17, 'upper_bound': 138})
 - Segment `approval_to_registration`: clean n=51, median=20.5..21.8 mo, bounded/excluded=58 ({'lower_bound': 6, 'unknown_bound': 8, 'upper_bound': 44})
 - Segment `registration_to_delivery`: clean n=4, median=8.1..8.5 mo, bounded/excluded=73 ({'lower_bound': 1, 'unknown_bound': 39, 'upper_bound': 33})
+- `E` and `Total` count national programmes only (DEC-2026-12-25-01); the other scopes are listed by `m6_scope` below.
 
 ### Diagnostics (28 Countries)
 - Segment `A`: clean n=84, median=48.0..72.0 mo, bounded/excluded=0 ({})
@@ -218,13 +219,17 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 
 ## 7. Canonical Query Examples
 
+`MEDIAN` and `ROUND_EVEN` work in DuckDB and in the `run_sql` tool; plain SQLite has neither.
+
 ```sql
--- 1. Clean unbounded Total lags by modality
+-- 1. Headline clean Total lags by modality
 SELECT modality, COUNT(*) AS clean_n,
-       ROUND(MIN(lag_low_months), 1) AS min_lo,
-       ROUND(MAX(lag_high_months), 1) AS max_hi
+       ROUND_EVEN(MEDIAN(lag_low_months), 1) AS med_lo,
+       ROUND_EVEN(MEDIAN(lag_high_months), 1) AS med_hi,
+       MIN(lag_low_months) AS min_lo, MAX(lag_high_months) AS max_hi
 FROM v_clean_lags
 WHERE segment = 'Total' AND (modality != 'vaccine' OR role = 'first_introduction')
+  AND (modality != 'medicine' OR m6_scope = 'national_programme')
 GROUP BY modality;
 
 -- 2. Trace exact byte provenance for Lenacapavir Kenya M6

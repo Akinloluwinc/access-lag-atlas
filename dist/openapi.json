@@ -101,7 +101,7 @@
       "post": {
         "operationId": "postMcp",
         "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
-        "description": "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read.",
+        "description": "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read. On the production API, SQL in one request may run for 5 seconds in all and a batch may hold 20 messages.",
         "requestBody": {
           "required": true,
           "content": {
@@ -154,6 +154,9 @@
           },
           "202": {
             "description": "Notification accepted"
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -365,6 +368,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -438,7 +444,7 @@
             "name": "m6_scope",
             "in": "query",
             "required": false,
-            "description": "Optional M6 scope filter",
+            "description": "Optional M6 scope filter. Without it, medicine medians by segment, country or cohort count national_programme only.",
             "schema": {
               "type": "string"
             }
@@ -474,6 +480,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -558,6 +567,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -625,6 +637,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -698,6 +713,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -809,6 +827,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
