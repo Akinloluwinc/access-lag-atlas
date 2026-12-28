@@ -27,7 +27,7 @@ Five core findings stand out for global health investors, multilateral procurers
 | Primary Sources Archived | **223 / 225** | Address, retrieval time and SHA-256 of every file in `sources/manifest.csv` |
 | Computed Lag Rows / Total | **2793 / 9306** | Formal bound algebra separates clean vs. bounded/excluded/open |
 | Annual Price Series | **1252** annual rows | Original nominal currency (USD/EUR, zero FX conversion; `DEC-2026-12-22-02`) |
-| Ratified Decisions (ADRs) | **17** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
+| Ratified Decisions (ADRs) | **19** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
 
 ---
 
