@@ -411,6 +411,14 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
         for group_by in ("country", "cohort"):
             rows = self.client.get_bottleneck_breakdown(modality="medicine", group_by=group_by)["breakdown"]
             self.assertEqual(sum(r["clean_pairs"] for r in rows), self.headline["medicine"][0], group_by)
+        # Figures about one product count every rollout, and must say so.
+        by_product = self.client.get_bottleneck_breakdown(modality="medicine", group_by="product")
+        self.assertIn("count every m6_scope", " ".join(by_product["warnings"]))
+        for product in load_products("medicine"):
+            dossier = self.client.get_product_dossier(product["product_id"])
+            scopes = set(dossier["total_lag_summary"]["m6_scope_breakdown"])
+            if scopes - {"national_programme"}:
+                self.assertRegex(" ".join(dossier["warnings"]), "multiple m6_scope|not a national programme", product["product_id"])
 
     def test_local_sql_tool_stops_long_and_large_queries(self) -> None:
         slow_rows = "SELECT COUNT(*) FROM lags a, lags b WHERE hex(zeroblob(40000)) || a.iso3 LIKE '%' || hex(zeroblob(490)) || '1'"

@@ -118,6 +118,8 @@ def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[st
         warnings.append(
             f"Results span multiple m6_scope categories ({scope_counts}); filter by m6_scope for strict apples-to-apples comparison."
         )
+    elif scope_counts and "national_programme" not in scope_counts:
+        warnings.append(f"Every rollout here is {next(iter(scope_counts))}, not a national programme.")
     if neg_clean:
         warnings.append(
             f"{len(neg_clean)} clean lag(s) are negative (real system findings such as pre-PQ rollout or pre-registration delivery)."
@@ -597,6 +599,10 @@ class AtlasClient:
         if group_by in ("segment", "country", "cohort") and not (m6_scope or product_id):
             target_rows, scope_w = _headline_scope(target_rows)
             warnings.extend(scope_w)
+        elif not m6_scope and group_by != "m6_scope" and _headline_scope(target_rows)[1]:
+            warnings.append(
+                "Medicine medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01); filter by m6_scope to compare with the headline."
+            )
         grouped: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
         for r in target_rows:
             grouped[key_fn(r)].append(r)

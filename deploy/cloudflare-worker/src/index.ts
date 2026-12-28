@@ -165,6 +165,8 @@ function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warning
     warnings.push(
       `Results span multiple m6_scope categories (${JSON.stringify(scopeCounts)}); filter by m6_scope for strict apples-to-apples comparison.`
     );
+  } else if (Object.keys(scopeCounts).length === 1 && !scopeCounts.national_programme) {
+    warnings.push(`Every rollout here is ${Object.keys(scopeCounts)[0]}, not a national programme.`);
   }
   if (negClean.length > 0) {
     warnings.push(
@@ -734,6 +736,10 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
     const scoped = headlineScope(target);
     target = scoped.rows;
     warnings.push(...scoped.warnings);
+  } else if (!m6Scope && groupBy !== "m6_scope" && headlineScope(target).warnings.length > 0) {
+    warnings.push(
+      "Medicine medians here count every m6_scope, not national programmes only (DEC-2026-12-25-01); filter by m6_scope to compare with the headline."
+    );
   }
 
   const grouped = new Map<string, Row[]>();

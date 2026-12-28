@@ -83,6 +83,8 @@ export function summarizeLags(rows) {
     warnings.push(
       `Results span multiple m6_scope categories (${Object.keys(scopeCounts).join(", ")}); filter by m6_scope for strict apples-to-apples comparisons.`
     );
+  } else if (Object.keys(scopeCounts).length === 1 && !scopeCounts.national_programme) {
+    warnings.push(`Every rollout here is ${Object.keys(scopeCounts)[0]}, not a national programme.`);
   }
 
   return {
