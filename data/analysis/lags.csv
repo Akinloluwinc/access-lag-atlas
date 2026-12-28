@@ -30,23 +30,23 @@ prevenar13,RWA,switch,reg_to_rollout,supplementary,M3,M6,,,2011-08,month,,,missi
 prevenar13,RWA,switch,to_first_doses,supplementary,M1,M5,2009-12-09,day,,,,,missing_M5,,,,
 prevenar13,RWA,switch,PQ_to_first_doses,supplementary,M2,M5,2010-08-20,day,,,,,missing_M5,,,,
 prevenar13,ZWE,first_introduction,A,core,M1,M2,2009-12-09,day,2010-08-20,day,8.3,8.3,computed,,,high,
-prevenar13,ZWE,first_introduction,B,core,M2,M3,2010-08-20,day,2014-02-28,day,42.3,42.3,computed,,,high,
+prevenar13,ZWE,first_introduction,B,core,M2,M3,2010-08-20,day,2014-02-28,day,42.3,42.3,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 prevenar13,ZWE,first_introduction,C,core,M2,M4,2010-08-20,day,,,,,missing_M4,,,,
 prevenar13,ZWE,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 prevenar13,ZWE,first_introduction,E,core,M5,M6,,,2012-07-26,day,,,missing_M5,,,,
 prevenar13,ZWE,first_introduction,Total,core,M1,M6,2009-12-09,day,2012-07-26,day,31.5,31.5,computed,,,medium,
 prevenar13,ZWE,first_introduction,PQ_to_rollout,supplementary,M2,M6,2010-08-20,day,2012-07-26,day,23.2,23.2,computed,,,medium,
-prevenar13,ZWE,first_introduction,reg_to_rollout,supplementary,M3,M6,2014-02-28,day,2012-07-26,day,-19.1,-19.1,computed,,negative,medium,
+prevenar13,ZWE,first_introduction,reg_to_rollout,supplementary,M3,M6,2014-02-28,day,2012-07-26,day,-19.1,-19.1,computed,lower_bound,negative,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 prevenar13,ZWE,first_introduction,to_first_doses,supplementary,M1,M5,2009-12-09,day,,,,,missing_M5,,,,
 prevenar13,ZWE,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2010-08-20,day,,,,,missing_M5,,,,
 prevenar13,TZA,first_introduction,A,core,M1,M2,2009-12-09,day,2010-08-20,day,8.3,8.3,computed,,,high,
-prevenar13,TZA,first_introduction,B,core,M2,M3,2010-08-20,day,2012,year,16.4,28.4,computed,,year_precision,medium,
+prevenar13,TZA,first_introduction,B,core,M2,M3,2010-08-20,day,2012,year,16.4,28.4,computed,upper_bound,year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 prevenar13,TZA,first_introduction,C,core,M2,M4,2010-08-20,day,,,,,missing_M4,,,,
 prevenar13,TZA,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 prevenar13,TZA,first_introduction,E,core,M5,M6,,,2012-12-06,day,,,missing_M5,,,,
 prevenar13,TZA,first_introduction,Total,core,M1,M6,2009-12-09,day,2012-12-06,day,35.9,35.9,computed,,,medium,
 prevenar13,TZA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2010-08-20,day,2012-12-06,day,27.6,27.6,computed,,,medium,
-prevenar13,TZA,first_introduction,reg_to_rollout,supplementary,M3,M6,2012,year,2012-12-06,day,-0.8,11.2,computed,,order_uncertain;year_precision,medium,
+prevenar13,TZA,first_introduction,reg_to_rollout,supplementary,M3,M6,2012,year,2012-12-06,day,-0.8,11.2,computed,lower_bound,order_uncertain;year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 prevenar13,TZA,first_introduction,to_first_doses,supplementary,M1,M5,2009-12-09,day,,,,,missing_M5,,,,
 prevenar13,TZA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2010-08-20,day,,,,,missing_M5,,,,
 prevenar13,UGA,other_brand,A,core,M1,M2,2009-12-09,day,2010-08-20,day,,,excluded_other_brand,,,,
@@ -380,13 +380,13 @@ synflorix,TZA,other_brand,reg_to_rollout,supplementary,M3,M6,,,,,,,excluded_othe
 synflorix,TZA,other_brand,to_first_doses,supplementary,M1,M5,2009-03-30,day,,,,,excluded_other_brand,,,,
 synflorix,TZA,other_brand,PQ_to_first_doses,supplementary,M2,M5,2009-10-30,day,,,,,excluded_other_brand,,,,
 synflorix,UGA,first_introduction,A,core,M1,M2,2009-03-30,day,2009-10-30,day,7.0,7.0,computed,,,medium,
-synflorix,UGA,first_introduction,B,core,M2,M3,2009-10-30,day,2010,year,2.1,14.0,computed,,year_precision,high,
+synflorix,UGA,first_introduction,B,core,M2,M3,2009-10-30,day,2010,year,2.1,14.0,computed,upper_bound,year_precision,high,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 synflorix,UGA,first_introduction,C,core,M2,M4,2009-10-30,day,,,,,missing_M4,,,,
 synflorix,UGA,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 synflorix,UGA,first_introduction,E,core,M5,M6,,,2013-04-27,day,,,missing_M5,,,,
 synflorix,UGA,first_introduction,Total,core,M1,M6,2009-03-30,day,2013-04-27,day,48.9,48.9,computed,,,medium,
 synflorix,UGA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2009-10-30,day,2013-04-27,day,41.9,41.9,computed,,,medium,
-synflorix,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2010,year,2013-04-27,day,27.9,39.8,computed,,year_precision,medium,
+synflorix,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2010,year,2013-04-27,day,27.9,39.8,computed,lower_bound,year_precision,medium,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 synflorix,UGA,first_introduction,to_first_doses,supplementary,M1,M5,2009-03-30,day,,,,,missing_M5,,,,
 synflorix,UGA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2009-10-30,day,,,,,missing_M5,,,,
 synflorix,COD,other_brand,A,core,M1,M2,2009-03-30,day,2009-10-30,day,,,excluded_other_brand,,,,
@@ -690,33 +690,33 @@ rotarix,RWA,switch,reg_to_rollout,supplementary,M3,M6,2024-05-18,day,2017,year,-
 rotarix,RWA,switch,to_first_doses,supplementary,M1,M5,2006-02-21,day,2017-07-13,day,136.7,136.7,computed,,,medium,
 rotarix,RWA,switch,PQ_to_first_doses,supplementary,M2,M5,2007-01-29,day,2017-07-13,day,125.4,125.4,computed,,,medium,
 rotarix,ZWE,first_introduction,A,core,M1,M2,2006-02-21,day,2007-01-29,day,11.2,11.2,computed,,,high,
-rotarix,ZWE,first_introduction,B,core,M2,M3,2007-01-29,day,2013-06-26,day,76.9,76.9,computed,,,high,
+rotarix,ZWE,first_introduction,B,core,M2,M3,2007-01-29,day,2013-06-26,day,76.9,76.9,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotarix,ZWE,first_introduction,C,core,M2,M4,2007-01-29,day,,,,,missing_M4,,,,
 rotarix,ZWE,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 rotarix,ZWE,first_introduction,E,core,M5,M6,,,2014-05,month,,,missing_M5,,,,
 rotarix,ZWE,first_introduction,Total,core,M1,M6,2006-02-21,day,2014-05,month,98.3,99.3,computed,,,medium,
 rotarix,ZWE,first_introduction,PQ_to_rollout,supplementary,M2,M6,2007-01-29,day,2014-05,month,87.0,88.0,computed,,,medium,
-rotarix,ZWE,first_introduction,reg_to_rollout,supplementary,M3,M6,2013-06-26,day,2014-05,month,10.2,11.1,computed,,,medium,
+rotarix,ZWE,first_introduction,reg_to_rollout,supplementary,M3,M6,2013-06-26,day,2014-05,month,10.2,11.1,computed,lower_bound,,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotarix,ZWE,first_introduction,to_first_doses,supplementary,M1,M5,2006-02-21,day,,,,,missing_M5,,,,
 rotarix,ZWE,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2007-01-29,day,,,,,missing_M5,,,,
 rotarix,TZA,first_introduction,A,core,M1,M2,2006-02-21,day,2007-01-29,day,11.2,11.2,computed,,,high,
-rotarix,TZA,first_introduction,B,core,M2,M3,2007-01-29,day,2012,year,59.1,71.1,computed,,year_precision,medium,
+rotarix,TZA,first_introduction,B,core,M2,M3,2007-01-29,day,2012,year,59.1,71.1,computed,upper_bound,year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotarix,TZA,first_introduction,C,core,M2,M4,2007-01-29,day,,,,,missing_M4,,,,
 rotarix,TZA,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 rotarix,TZA,first_introduction,E,core,M5,M6,,,2012-12-06,day,,,missing_M5,,,,
 rotarix,TZA,first_introduction,Total,core,M1,M6,2006-02-21,day,2012-12-06,day,81.5,81.5,computed,,,medium,
 rotarix,TZA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2007-01-29,day,2012-12-06,day,70.2,70.2,computed,,,medium,
-rotarix,TZA,first_introduction,reg_to_rollout,supplementary,M3,M6,2012,year,2012-12-06,day,-0.8,11.2,computed,,order_uncertain;year_precision,medium,
+rotarix,TZA,first_introduction,reg_to_rollout,supplementary,M3,M6,2012,year,2012-12-06,day,-0.8,11.2,computed,lower_bound,order_uncertain;year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotarix,TZA,first_introduction,to_first_doses,supplementary,M1,M5,2006-02-21,day,,,,,missing_M5,,,,
 rotarix,TZA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2007-01-29,day,,,,,missing_M5,,,,
 rotarix,UGA,first_introduction,A,core,M1,M2,2006-02-21,day,2007-01-29,day,11.2,11.2,computed,,,high,
-rotarix,UGA,first_introduction,B,core,M2,M3,2007-01-29,day,2009,year,23.1,35.1,computed,,year_precision,medium,
+rotarix,UGA,first_introduction,B,core,M2,M3,2007-01-29,day,2009,year,23.1,35.1,computed,excluded,year_precision,medium,M3: The two editions of Uganda's register give different years for the same registration number (NDA/MAL/HDP/2185): 2009 in the April 2024 edition and 2013 in the February 2022 edition. The date is kept out of the figures until the National Drug Authority's records settle it (DEC-2026-12-28-07).
 rotarix,UGA,first_introduction,C,core,M2,M4,2007-01-29,day,2018,year,131.1,143.0,computed,upper_bound,year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2018): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public. Here the delivery (10 December 2017) came before the allocation year began."
 rotarix,UGA,first_introduction,D,core,M4,M5,2018,year,2017-12-10,day,-12.7,-0.7,computed,lower_bound,negative;year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2018): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public. Here the delivery (10 December 2017) came before the allocation year began."
 rotarix,UGA,first_introduction,E,core,M5,M6,2017-12-10,day,2018-06-26,day,6.5,6.5,computed,,,medium,
 rotarix,UGA,first_introduction,Total,core,M1,M6,2006-02-21,day,2018-06-26,day,148.1,148.1,computed,,,medium,
 rotarix,UGA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2007-01-29,day,2018-06-26,day,136.9,136.9,computed,,,medium,
-rotarix,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2009,year,2018-06-26,day,101.8,113.8,computed,,year_precision,medium,
+rotarix,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2009,year,2018-06-26,day,101.8,113.8,computed,excluded,year_precision,medium,M3: The two editions of Uganda's register give different years for the same registration number (NDA/MAL/HDP/2185): 2009 in the April 2024 edition and 2013 in the February 2022 edition. The date is kept out of the figures until the National Drug Authority's records settle it (DEC-2026-12-28-07).
 rotarix,UGA,first_introduction,to_first_doses,supplementary,M1,M5,2006-02-21,day,2017-12-10,day,141.6,141.6,computed,,,medium,
 rotarix,UGA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2007-01-29,day,2017-12-10,day,130.4,130.4,computed,,,medium,
 rotarix,COD,switch,A,core,M1,M2,2006-02-21,day,2007-01-29,day,11.2,11.2,computed,,,high,
@@ -924,7 +924,7 @@ rotarix,BRA,first_introduction,B,core,M2,M3,2007-01-29,day,2005-07-11,day,-18.6,
 rotarix,BRA,first_introduction,C,core,M2,M4,2007-01-29,day,,,,,missing_M4,,,,
 rotarix,BRA,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 rotarix,BRA,first_introduction,E,core,M5,M6,,,2006,year,,,missing_M5,,,,
-rotarix,BRA,first_introduction,Total,core,M1,M6,2006-02-21,day,2006,year,-1.7,10.3,computed,,order_uncertain;year_precision,medium,
+rotarix,BRA,first_introduction,Total,core,M1,M6,2006-02-21,day,2006,year,-1.7,10.3,computed,excluded,order_uncertain;year_precision,medium,"M6: Brazil registered Rotarix on 11 July 2005 (ANVISA 101070243), before the European approval of 21 February 2006 that starts the vaccine's clock, and introduced it in 2006. The time from that approval to rollout does not measure this country's wait, so it is kept out of the figures (DEC-2026-12-28-09)."
 rotarix,BRA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2007-01-29,day,2006,year,-12.9,-1.0,computed,,negative;year_precision,medium,
 rotarix,BRA,first_introduction,reg_to_rollout,supplementary,M3,M6,2005-07-11,day,2006,year,5.7,17.7,computed,,year_precision,medium,
 rotarix,BRA,first_introduction,to_first_doses,supplementary,M1,M5,2006-02-21,day,,,,,missing_M5,,,,
@@ -954,7 +954,7 @@ rotarix,MEX,first_introduction,B,core,M2,M3,2007-01-29,day,2004,year,-36.9,-24.9
 rotarix,MEX,first_introduction,C,core,M2,M4,2007-01-29,day,,,,,missing_M4,,,,
 rotarix,MEX,first_introduction,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 rotarix,MEX,first_introduction,E,core,M5,M6,,,2006,year,,,missing_M5,,,,
-rotarix,MEX,first_introduction,Total,core,M1,M6,2006-02-21,day,2006,year,-1.7,10.3,computed,,order_uncertain;year_precision,high,
+rotarix,MEX,first_introduction,Total,core,M1,M6,2006-02-21,day,2006,year,-1.7,10.3,computed,excluded,order_uncertain;year_precision,high,"M6: Mexico registered Rotarix in 2004 (COFEPRIS number 373M2004), before the European approval of 21 February 2006 that starts the vaccine's clock, and introduced it in 2006. The time from that approval to rollout does not measure this country's wait, so it is kept out of the figures (DEC-2026-12-28-09)."
 rotarix,MEX,first_introduction,PQ_to_rollout,supplementary,M2,M6,2007-01-29,day,2006,year,-12.9,-1.0,computed,,negative;year_precision,high,
 rotarix,MEX,first_introduction,reg_to_rollout,supplementary,M3,M6,2004,year,2006,year,12.0,36.0,computed,,year_precision,medium,
 rotarix,MEX,first_introduction,to_first_doses,supplementary,M1,M5,2006-02-21,day,,,,,missing_M5,,,,
@@ -1360,23 +1360,23 @@ gardasil4,ZWE,other_brand,reg_to_rollout,supplementary,M3,M6,2014-12-11,day,,,,,
 gardasil4,ZWE,other_brand,to_first_doses,supplementary,M1,M5,2006-06-08,day,,,,,excluded_other_brand,,,,
 gardasil4,ZWE,other_brand,PQ_to_first_doses,supplementary,M2,M5,2009-05-20,day,,,,,excluded_other_brand,,,,
 gardasil4,TZA,first_introduction,A,core,M1,M2,2006-06-08,day,2009-05-20,day,35.4,35.4,computed,,,high,
-gardasil4,TZA,first_introduction,B,core,M2,M3,2009-05-20,day,2009,year,-4.6,7.4,computed,,order_uncertain;year_precision,medium,
+gardasil4,TZA,first_introduction,B,core,M2,M3,2009-05-20,day,2009,year,-4.6,7.4,computed,upper_bound,order_uncertain;year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 gardasil4,TZA,first_introduction,C,core,M2,M4,2009-05-20,day,2013-02-04,day,44.6,44.6,computed,upper_bound,low_confidence,low,M4: Day Gavi announced its approval of the HPV demonstration programmes (4 February 2013); the decision came on or before that day.
 gardasil4,TZA,first_introduction,D,core,M4,M5,2013-02-04,day,2014-05,month,14.8,15.8,computed,unknown_bound,low_confidence,low,M4: Day Gavi announced its approval of the HPV demonstration programmes (4 February 2013); the decision came on or before that day. M5: Start of vaccination in the Gavi HPV demonstration in Kilimanjaro (May 2014); the delivery date is not public.
 gardasil4,TZA,first_introduction,E,core,M5,M6,2014-05,month,2018-04-10,day,46.3,47.3,computed,lower_bound,low_confidence,low,M5: Start of vaccination in the Gavi HPV demonstration in Kilimanjaro (May 2014); the delivery date is not public.
 gardasil4,TZA,first_introduction,Total,core,M1,M6,2006-06-08,day,2018-04-10,day,142.1,142.1,computed,,,medium,
 gardasil4,TZA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2009-05-20,day,2018-04-10,day,106.7,106.7,computed,,,medium,
-gardasil4,TZA,first_introduction,reg_to_rollout,supplementary,M3,M6,2009,year,2018-04-10,day,99.3,111.2,computed,,year_precision,medium,
+gardasil4,TZA,first_introduction,reg_to_rollout,supplementary,M3,M6,2009,year,2018-04-10,day,99.3,111.2,computed,lower_bound,year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 gardasil4,TZA,first_introduction,to_first_doses,supplementary,M1,M5,2006-06-08,day,2014-05,month,94.8,95.7,computed,upper_bound,low_confidence,low,M5: Start of vaccination in the Gavi HPV demonstration in Kilimanjaro (May 2014); the delivery date is not public.
 gardasil4,TZA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2009-05-20,day,2014-05,month,59.4,60.4,computed,upper_bound,low_confidence,low,M5: Start of vaccination in the Gavi HPV demonstration in Kilimanjaro (May 2014); the delivery date is not public.
 gardasil4,UGA,first_introduction,A,core,M1,M2,2006-06-08,day,2009-05-20,day,35.4,35.4,computed,,,high,
-gardasil4,UGA,first_introduction,B,core,M2,M3,2009-05-20,day,2007,year,-28.6,-16.6,computed,,negative;year_precision,high,
+gardasil4,UGA,first_introduction,B,core,M2,M3,2009-05-20,day,2007,year,-28.6,-16.6,computed,upper_bound,negative;year_precision,high,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 gardasil4,UGA,first_introduction,C,core,M2,M4,2009-05-20,day,,,,,missing_M4,,,,
 gardasil4,UGA,first_introduction,D,core,M4,M5,,,2012-09,month,,,missing_M4,,,,
 gardasil4,UGA,first_introduction,E,core,M5,M6,2012-09,month,2015-11-26,day,37.8,38.8,computed,lower_bound,low_confidence,low,"M5: Launch of the Merck-donated 12-district programme (September 2012); the delivery date is not public, and a smaller Merck donation for HIV-positive girls is undated."
 gardasil4,UGA,first_introduction,Total,core,M1,M6,2006-06-08,day,2015-11-26,day,113.6,113.6,computed,,,medium,
 gardasil4,UGA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2009-05-20,day,2015-11-26,day,78.2,78.2,computed,,,medium,
-gardasil4,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2007,year,2015-11-26,day,94.9,106.8,computed,,year_precision,medium,
+gardasil4,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2007,year,2015-11-26,day,94.9,106.8,computed,lower_bound,year_precision,medium,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 gardasil4,UGA,first_introduction,to_first_doses,supplementary,M1,M5,2006-06-08,day,2012-09,month,74.8,75.8,computed,upper_bound,low_confidence,low,"M5: Launch of the Merck-donated 12-district programme (September 2012); the delivery date is not public, and a smaller Merck donation for HIV-positive girls is undated."
 gardasil4,UGA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2009-05-20,day,2012-09,month,39.4,40.4,computed,upper_bound,low_confidence,low,"M5: Launch of the Merck-donated 12-district programme (September 2012); the delivery date is not public, and a smaller Merck donation for HIV-positive girls is undated."
 gardasil4,COD,not_introduced,A,core,M1,M2,2006-06-08,day,2009-05-20,day,35.4,35.4,computed,,,high,
@@ -1700,7 +1700,7 @@ menafrivac,TZA,not_introduced,reg_to_rollout,supplementary,M3,M6,,,,,,,missing_M
 menafrivac,TZA,not_introduced,to_first_doses,supplementary,M1,M5,2009-12-24,day,,,,,missing_M5,,,,
 menafrivac,TZA,not_introduced,PQ_to_first_doses,supplementary,M2,M5,2010-06-23,day,,,,,missing_M5,,,,
 menafrivac,UGA,not_introduced,A,core,M1,M2,2009-12-24,day,2010-06-23,day,5.9,5.9,computed,,,medium,
-menafrivac,UGA,not_introduced,B,core,M2,M3,2010-06-23,day,2011,year,6.3,18.3,computed,,year_precision,medium,
+menafrivac,UGA,not_introduced,B,core,M2,M3,2010-06-23,day,2011,year,6.3,18.3,computed,upper_bound,year_precision,medium,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 menafrivac,UGA,not_introduced,C,core,M2,M4,2010-06-23,day,2016,year,66.3,78.3,computed,upper_bound,year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2016): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 menafrivac,UGA,not_introduced,D,core,M4,M5,2016,year,2016-10-06,day,-2.8,9.2,computed,lower_bound,order_uncertain;year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2016): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 menafrivac,UGA,not_introduced,E,core,M5,M6,2016-10-06,day,,,110.8,,open,,not_introduced_through_2025,medium,
@@ -2340,7 +2340,7 @@ r21,RWA,not_introduced,reg_to_rollout,supplementary,M3,M6,2025-02-04,day,,,10.8,
 r21,RWA,not_introduced,to_first_doses,supplementary,M1,M5,2023-12-26,day,,,,,missing_M5,,,,
 r21,RWA,not_introduced,PQ_to_first_doses,supplementary,M2,M5,2023-12-19,day,,,,,missing_M5,,,,
 r21,ZWE,not_introduced,A,core,M1,M2,2023-12-26,day,2023-12-19,day,-0.2,-0.2,computed,lower_bound,negative;low_confidence,low,M1: Earliest CDSCO approval found is the manufacturing licence of 26 Dec 2023 (Form 28D/28DA list); the new drug permission it rests on may be earlier.
-r21,ZWE,not_introduced,B,core,M2,M3,2023-12-19,day,2024-09-30,day,9.4,9.4,computed,,,high,
+r21,ZWE,not_introduced,B,core,M2,M3,2023-12-19,day,2024-09-30,day,9.4,9.4,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 r21,ZWE,not_introduced,C,core,M2,M4,2023-12-19,day,,,,,missing_M4,,,,
 r21,ZWE,not_introduced,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 r21,ZWE,not_introduced,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
@@ -2350,7 +2350,7 @@ r21,ZWE,not_introduced,reg_to_rollout,supplementary,M3,M6,2024-09-30,day,,,15.0,
 r21,ZWE,not_introduced,to_first_doses,supplementary,M1,M5,2023-12-26,day,,,,,missing_M5,,,,
 r21,ZWE,not_introduced,PQ_to_first_doses,supplementary,M2,M5,2023-12-19,day,,,,,missing_M5,,,,
 r21,TZA,not_introduced,A,core,M1,M2,2023-12-26,day,2023-12-19,day,-0.2,-0.2,computed,lower_bound,negative;low_confidence,low,M1: Earliest CDSCO approval found is the manufacturing licence of 26 Dec 2023 (Form 28D/28DA list); the new drug permission it rests on may be earlier.
-r21,TZA,not_introduced,B,core,M2,M3,2023-12-19,day,2024-05-31,day,5.4,5.4,computed,,,high,
+r21,TZA,not_introduced,B,core,M2,M3,2023-12-19,day,2024-05-31,day,5.4,5.4,computed,upper_bound,,high,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 r21,TZA,not_introduced,C,core,M2,M4,2023-12-19,day,,,,,missing_M4,,,,
 r21,TZA,not_introduced,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 r21,TZA,not_introduced,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
@@ -2360,13 +2360,13 @@ r21,TZA,not_introduced,reg_to_rollout,supplementary,M3,M6,2024-05-31,day,,,19.0,
 r21,TZA,not_introduced,to_first_doses,supplementary,M1,M5,2023-12-26,day,,,,,missing_M5,,,,
 r21,TZA,not_introduced,PQ_to_first_doses,supplementary,M2,M5,2023-12-19,day,,,,,missing_M5,,,,
 r21,UGA,first_introduction,A,core,M1,M2,2023-12-26,day,2023-12-19,day,-0.2,-0.2,computed,lower_bound,negative;low_confidence,low,M1: Earliest CDSCO approval found is the manufacturing licence of 26 Dec 2023 (Form 28D/28DA list); the new drug permission it rests on may be earlier.
-r21,UGA,first_introduction,B,core,M2,M3,2023-12-19,day,2024-03-22,day,3.1,3.1,computed,,,medium,
+r21,UGA,first_introduction,B,core,M2,M3,2023-12-19,day,2024-03-22,day,3.1,3.1,computed,upper_bound,,medium,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 r21,UGA,first_introduction,C,core,M2,M4,2023-12-19,day,2024,year,0.4,12.4,computed,upper_bound,year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2024): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 r21,UGA,first_introduction,D,core,M4,M5,2024,year,2025-01-13,day,0.4,12.4,computed,lower_bound,year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2024): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 r21,UGA,first_introduction,E,core,M5,M6,2025-01-13,day,2025-04-02,day,2.6,2.6,computed,,,medium,
 r21,UGA,first_introduction,Total,core,M1,M6,2023-12-26,day,2025-04-02,day,15.2,15.2,computed,lower_bound,low_confidence,low,M1: Earliest CDSCO approval found is the manufacturing licence of 26 Dec 2023 (Form 28D/28DA list); the new drug permission it rests on may be earlier.
 r21,UGA,first_introduction,PQ_to_rollout,supplementary,M2,M6,2023-12-19,day,2025-04-02,day,15.4,15.4,computed,,,medium,
-r21,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2024-03-22,day,2025-04-02,day,12.4,12.4,computed,,,medium,
+r21,UGA,first_introduction,reg_to_rollout,supplementary,M3,M6,2024-03-22,day,2025-04-02,day,12.4,12.4,computed,lower_bound,,medium,"M3: Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 r21,UGA,first_introduction,to_first_doses,supplementary,M1,M5,2023-12-26,day,2025-01-13,day,12.6,12.6,computed,lower_bound,low_confidence,low,M1: Earliest CDSCO approval found is the manufacturing licence of 26 Dec 2023 (Form 28D/28DA list); the new drug permission it rests on may be earlier.
 r21,UGA,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2023-12-19,day,2025-01-13,day,12.8,12.8,computed,,,high,
 r21,COD,first_introduction,A,core,M1,M2,2023-12-26,day,2023-12-19,day,-0.2,-0.2,computed,lower_bound,negative;low_confidence,low,M1: Earliest CDSCO approval found is the manufacturing licence of 26 Dec 2023 (Form 28D/28DA list); the new drug permission it rests on may be earlier.
@@ -3000,23 +3000,23 @@ rotavac,RWA,other_brand,reg_to_rollout,supplementary,M3,M6,,,,,,,excluded_other_
 rotavac,RWA,other_brand,to_first_doses,supplementary,M1,M5,2014,year,,,,,excluded_other_brand,,,,
 rotavac,RWA,other_brand,PQ_to_first_doses,supplementary,M2,M5,2018-01-05,day,,,,,excluded_other_brand,,,,
 rotavac,ZWE,switch,A,core,M1,M2,2014,year,2018-01-05,day,36.2,48.1,computed,,year_precision,medium,
-rotavac,ZWE,switch,B,core,M2,M3,2018-01-05,day,2023-03-17,day,62.3,62.3,computed,,,high,
+rotavac,ZWE,switch,B,core,M2,M3,2018-01-05,day,2023-03-17,day,62.3,62.3,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotavac,ZWE,switch,C,core,M2,M4,2018-01-05,day,2022,year,47.9,59.8,computed,upper_bound,year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2022): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 rotavac,ZWE,switch,D,core,M4,M5,2022,year,2022-09-30,day,-3.0,8.9,computed,lower_bound,order_uncertain;year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2022): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 rotavac,ZWE,switch,E,core,M5,M6,2022-09-30,day,2022,year,-8.9,3.0,computed,excluded,order_uncertain;year_precision;low_confidence,low,"M6: The switch year is inferred from the first Rotavac delivery, so the gap from that delivery to the switch is circular."
 rotavac,ZWE,switch,Total,core,M1,M6,2014,year,2022,year,84.0,108.0,computed,,year_precision;low_confidence,low,
 rotavac,ZWE,switch,PQ_to_rollout,supplementary,M2,M6,2018-01-05,day,2022,year,47.9,59.8,computed,,year_precision;low_confidence,low,
-rotavac,ZWE,switch,reg_to_rollout,supplementary,M3,M6,2023-03-17,day,2022,year,-14.5,-2.5,computed,,negative;year_precision;low_confidence,low,
+rotavac,ZWE,switch,reg_to_rollout,supplementary,M3,M6,2023-03-17,day,2022,year,-14.5,-2.5,computed,lower_bound,negative;year_precision;low_confidence,low,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotavac,ZWE,switch,to_first_doses,supplementary,M1,M5,2014,year,2022-09-30,day,93.0,104.9,computed,,year_precision,medium,
 rotavac,ZWE,switch,PQ_to_first_doses,supplementary,M2,M5,2018-01-05,day,2022-09-30,day,56.8,56.8,computed,,,medium,
 rotavac,TZA,switch,A,core,M1,M2,2014,year,2018-01-05,day,36.2,48.1,computed,,year_precision,medium,
-rotavac,TZA,switch,B,core,M2,M3,2018-01-05,day,2022-07-19,day,54.4,54.4,computed,,,high,
+rotavac,TZA,switch,B,core,M2,M3,2018-01-05,day,2022-07-19,day,54.4,54.4,computed,upper_bound,,high,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotavac,TZA,switch,C,core,M2,M4,2018-01-05,day,2021,year,35.9,47.8,computed,upper_bound,year_precision,medium,"M4: Earliest Gavi approval year printed on a Rotavac delivery in the UNICEF shipment reports (2021, on a delivery of January 2023; the first delivery, October 2022, carries 2022): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 rotavac,TZA,switch,D,core,M4,M5,2021,year,2022-10-14,day,9.4,21.4,computed,lower_bound,year_precision,medium,"M4: Earliest Gavi approval year printed on a Rotavac delivery in the UNICEF shipment reports (2021, on a delivery of January 2023; the first delivery, October 2022, carries 2022): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public."
 rotavac,TZA,switch,E,core,M5,M6,2022-10-14,day,2022-10,month,-0.4,0.6,computed,,order_uncertain,medium,
 rotavac,TZA,switch,Total,core,M1,M6,2014,year,2022-10,month,93.0,106.0,computed,,year_precision,medium,
 rotavac,TZA,switch,PQ_to_rollout,supplementary,M2,M6,2018-01-05,day,2022-10,month,56.8,57.8,computed,,,medium,
-rotavac,TZA,switch,reg_to_rollout,supplementary,M3,M6,2022-07-19,day,2022-10,month,2.4,3.4,computed,,,medium,
+rotavac,TZA,switch,reg_to_rollout,supplementary,M3,M6,2022-07-19,day,2022-10,month,2.4,3.4,computed,lower_bound,,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotavac,TZA,switch,to_first_doses,supplementary,M1,M5,2014,year,2022-10-14,day,93.4,105.4,computed,,year_precision,medium,
 rotavac,TZA,switch,PQ_to_first_doses,supplementary,M2,M5,2018-01-05,day,2022-10-14,day,57.3,57.3,computed,,,medium,
 rotavac,UGA,other_brand,A,core,M1,M2,2014,year,2018-01-05,day,,,excluded_other_brand,,,,
@@ -3660,17 +3660,17 @@ typbar_tcv,RWA,not_introduced,reg_to_rollout,supplementary,M3,M6,,,,,,,missing_M
 typbar_tcv,RWA,not_introduced,to_first_doses,supplementary,M1,M5,2013,year,,,,,missing_M5,,,,
 typbar_tcv,RWA,not_introduced,PQ_to_first_doses,supplementary,M2,M5,2017-12-22,day,,,,,missing_M5,,,,
 typbar_tcv,ZWE,first_introduction,A,core,M1,M2,2013,year,2017-12-22,day,47.7,59.7,computed,,year_precision,medium,
-typbar_tcv,ZWE,first_introduction,B,core,M2,M3,2017-12-22,day,2022-01-20,day,49.0,49.0,computed,,,high,
+typbar_tcv,ZWE,first_introduction,B,core,M2,M3,2017-12-22,day,2022-01-20,day,49.0,49.0,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 typbar_tcv,ZWE,first_introduction,C,core,M2,M4,2017-12-22,day,2019,year,12.3,24.3,computed,upper_bound,year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2019): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public. The doses were for the outbreak response campaign in Harare."
 typbar_tcv,ZWE,first_introduction,D,core,M4,M5,2019,year,2019-01-07,day,-11.8,0.2,computed,lower_bound,order_uncertain;year_precision,medium,"M4: Gavi approval year printed on the first delivery in the UNICEF shipment reports (2019): the year of the allocation the doses were shipped under, so Gavi's decision came in or before that year and its date is not public. The doses were for the outbreak response campaign in Harare."
 typbar_tcv,ZWE,first_introduction,E,core,M5,M6,2019-01-07,day,2021-05-24,day,28.5,28.5,computed,,,medium,
 typbar_tcv,ZWE,first_introduction,Total,core,M1,M6,2013,year,2021-05-24,day,88.7,100.7,computed,,year_precision,medium,
 typbar_tcv,ZWE,first_introduction,PQ_to_rollout,supplementary,M2,M6,2017-12-22,day,2021-05-24,day,41.0,41.0,computed,,,medium,
-typbar_tcv,ZWE,first_introduction,reg_to_rollout,supplementary,M3,M6,2022-01-20,day,2021-05-24,day,-7.9,-7.9,computed,,negative,medium,
+typbar_tcv,ZWE,first_introduction,reg_to_rollout,supplementary,M3,M6,2022-01-20,day,2021-05-24,day,-7.9,-7.9,computed,lower_bound,negative,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 typbar_tcv,ZWE,first_introduction,to_first_doses,supplementary,M1,M5,2013,year,2019-01-07,day,60.2,72.2,computed,,year_precision,medium,
 typbar_tcv,ZWE,first_introduction,PQ_to_first_doses,supplementary,M2,M5,2017-12-22,day,2019-01-07,day,12.5,12.5,computed,,,high,
 typbar_tcv,TZA,not_introduced,A,core,M1,M2,2013,year,2017-12-22,day,47.7,59.7,computed,,year_precision,medium,
-typbar_tcv,TZA,not_introduced,B,core,M2,M3,2017-12-22,day,2019,year,12.3,24.3,computed,,year_precision,medium,
+typbar_tcv,TZA,not_introduced,B,core,M2,M3,2017-12-22,day,2019,year,12.3,24.3,computed,upper_bound,year_precision,medium,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 typbar_tcv,TZA,not_introduced,C,core,M2,M4,2017-12-22,day,,,,,missing_M4,,,,
 typbar_tcv,TZA,not_introduced,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 typbar_tcv,TZA,not_introduced,E,core,M5,M6,,,,,,,missing_M5_M6,,,,

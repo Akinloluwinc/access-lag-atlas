@@ -120,9 +120,9 @@ CURATED_PATH_PREFIXES = (
 )
 
 
-def _read_csv_from_git_head(rel_path: str, repo_root: pathlib.Path) -> list[dict[str, str]]:
+def _read_csv_from_git_head(rel_path: str, repo_root: pathlib.Path, ref: str = "HEAD") -> list[dict[str, str]]:
     proc = subprocess.run(
-        ["git", "-C", str(repo_root), "show", f"HEAD:{rel_path}"],
+        ["git", "-C", str(repo_root), "show", f"{ref}:{rel_path}"],
         capture_output=True,
         text=True,
     )
@@ -331,6 +331,11 @@ def run_verify(
     else:
         base_ms = _read_csv_from_git_head("data/unified/milestones.csv", repo_root)
         base_find = _read_csv_from_git_head("data/unified/findings.csv", repo_root)
+    # Caveats decide which lags are clean, so a change of caveats moves medians with no date changing.
+    if baseline_dir and (baseline_dir / "caveats.csv").is_file():
+        base_cav = read_csv(baseline_dir / "caveats.csv")
+    else:
+        base_cav = _read_csv_from_git_head("data/unified/caveats.csv", repo_root, ref=base_ref or "HEAD")
 
     countries_doc = json.loads((repo_root / "registry" / "countries.json").read_text(encoding="utf-8"))
     products_doc = json.loads((repo_root / "registry" / "products.json").read_text(encoding="utf-8"))
@@ -359,6 +364,9 @@ def run_verify(
     other_changes: list[dict[str, Any]] = []
     gate_flags: list[dict[str, Any]] = []
     touched_modalities: set[str] = set()
+    cav_fn = lambda c: (c["modality"], c["product_id"], c["iso3"], c["milestone_code"], c["caveat"], c["segments"])
+    # With no readable baseline the comparison says nothing, and every shift below is judged as before.
+    caveat_modalities = {k[0] for k in set(map(cav_fn, cur_cav)) ^ set(map(cav_fn, base_cav))} if base_cav else set()
     touched_products: set[str] = set()
     touched_countries: set[str] = set()
 
@@ -526,7 +534,19 @@ def run_verify(
                 "new": f"n={cf['pairs']} {cf['median_low_months']}..{cf['median_high_months']}",
             }
             median_shifts.append(shift)
-            if touched_modalities and fk[0] not in touched_modalities:
+            if fk[0] in touched_modalities:
+                continue
+            if fk[0] in caveat_modalities:
+                # No date changed, but a caveat did: a rule or a judgement moved the median, so a person decides.
+                gate_flags.append({
+                    "key": list(fk),
+                    "gate": "median_regression",
+                    "severity": "review",
+                    "code": "caveat_driven_shift",
+                    "message": f"Median shift in {fk[0]} follows a change of caveats, not of dates: {shift['old']} -> {shift['new']}. "
+                               "Check it against the decision that changed the caveats.",
+                })
+            elif touched_modalities or caveat_modalities:
                 collateral_shifts.append(shift)
                 gate_flags.append({
                     "key": list(fk),

@@ -1,10 +1,11 @@
-# Access Lag Atlas — Week 5 Autonomous Agent Fire Drills (`1.3.0`)
+# Access Lag Atlas — Week 5 Autonomous Agent Fire Drills (`1.3.1`)
 
 - **Result:** **2/2 Fire Drills PASSED** (zero manual terminal edits; isolated sandboxes)
-- **Executed UTC:** `2026-12-28T15:05:47Z`
+- **Executed UTC:** `2026-12-28T16:38:42Z`
 
 ## FIRE_DRILL_1: Autonomous Tier 0 Watcher Refresh + Tier 1 Public Evidence Intake Pipeline — PASS
 
+- `watcher_feed`: `stand-in (archive not included)`
 - `watcher_sha256_change_detected`: `True`
 - `tier0_automerge_verified`: `True`
 - `intake_issue_parsed_and_archived`: `True`

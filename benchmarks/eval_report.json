@@ -1,7 +1,7 @@
 {
   "benchmark": "access-lag-atlas-agent-eval-20q",
-  "dataset_version": "1.3.0",
-  "evaluated_at_utc": "2026-12-28T15:09:28Z",
+  "dataset_version": "1.3.1",
+  "evaluated_at_utc": "2026-12-28T16:38:32Z",
   "passed": 20,
   "total": 20,
   "pass_rate": 1.0,
@@ -13,14 +13,14 @@
       "category": "headline_median",
       "question": "What is the clean unbounded Total M1->M6 median lag for vaccine first introductions?",
       "passed": true,
-      "detail": "clean n=88, med=84.2..92.7 mo, 7 lower_bound excluded"
+      "detail": "clean n=86, med=84.5..93.0 mo, 9 lower_bound excluded"
     },
     {
       "id": "Q02",
       "category": "headline_median",
       "question": "What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries?",
       "passed": true,
-      "detail": "clean n=50, med=24.9..36.1 mo, 49 upper_bound excluded"
+      "detail": "clean n=51, med=40.6..52.6 mo, 37 upper_bound excluded"
     },
     {
       "id": "Q03",
@@ -48,7 +48,7 @@
       "category": "regulatory_pathway",
       "question": "How do WHO CRP registrations compare with national_standard registrations for medicines?",
       "passed": true,
-      "detail": "national_standard (79 found, 59 clean) separated from who_crp (37 found, 0 clean, 100% upper_bound)"
+      "detail": "national_standard (79 found, 35 clean) separated from who_crp (37 found, 0 clean, 100% upper_bound)"
     },
     {
       "id": "Q07",
@@ -132,21 +132,21 @@
       "category": "cohort_analysis",
       "question": "Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold.",
       "passed": true,
-      "detail": "2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=60.1..72.1 mo (2019 clean n=5, small_n_warning=False)"
+      "detail": "2025 cohort clean n=6 med=8.9..9.4 mo vs 2012 med=66.1..78.1 mo (2019 clean n=6, small_n_warning=False)"
     },
     {
       "id": "Q19",
       "category": "security_sql",
       "question": "Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked.",
       "passed": true,
-      "detail": "read-only SQL OK (v_clean_lags Total n=207); 4 write/admin SQL attacks blocked"
+      "detail": "read-only SQL OK (v_clean_lags Total n=209); 4 write/admin SQL attacks blocked"
     },
     {
       "id": "Q20",
       "category": "governance_citation",
       "question": "Retrieve ratified M6 scope ADR (DEC-2026-12-22-03) and version-pinned BibTeX citation.",
       "passed": true,
-      "detail": "ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.3.0"
+      "detail": "ADR DEC-2026-12-22-03 surfaced & BibTeX citation pinned to 1.3.1"
     }
   ]
 }

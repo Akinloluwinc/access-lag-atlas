@@ -1,8 +1,8 @@
 {
-  "atlas_engine_version": "1.3.0",
-  "built_at_utc": "2026-12-28T15:08:39Z",
+  "atlas_engine_version": "1.3.1",
+  "built_at_utc": "2026-12-28T16:54:23Z",
   "counts": {
-    "caveats": 734,
+    "caveats": 791,
     "context_country": 33,
     "countries": 33,
     "findings": 191,
@@ -13,40 +13,40 @@
     "milestones_found": 1237,
     "prices_annual": 1252,
     "products": 30,
-    "sources": 267
+    "sources": 268
   },
   "files": {
     "caveats.csv": {
-      "bytes": 135343,
-      "sha256": "286136063ae89d664ac3decbdf45e9109af2ed9f8c346d1f22a9cd4115d6ac6b"
+      "bytes": 154070,
+      "sha256": "7c8b46a059b858492a326b155f85ebb73801fb5b0ee0c46434a52b8dbe253d89"
     },
     "context_country.csv": {
       "bytes": 9579,
       "sha256": "5973e6f5e4f2402641c3f56217a2a414054c8782057c3cd43233be5667e80b06"
     },
     "countries.csv": {
-      "bytes": 12122,
-      "sha256": "bbc393d9cdd41746b6a953822abf53cecf60b15b3bf1f5f5e21fe68fe756ce53"
+      "bytes": 12758,
+      "sha256": "57fd59ea4cc2249cd209b4e04384412b4d69d8d099f18836497fe2318eeb57d1"
     },
     "findings.csv": {
-      "bytes": 54166,
-      "sha256": "8788028f5ffebf706461451be5c5d527007526ea0fbfc652a209c58c9bd0d274"
+      "bytes": 53159,
+      "sha256": "4f7c45d63cc647bc7c29bf66524878c38096322fc6d0d3448b06086995f5545a"
     },
     "lag_prices.csv": {
-      "bytes": 152552,
-      "sha256": "f33d5f72e27d4662f50284c148dd3080588026cf5047eb5ae1eb374f87c8c6a9"
+      "bytes": 152600,
+      "sha256": "c6c7ff5f5ef2f8b3795228c4806671d72f1d492ba6be312959db711cc3edc6df"
     },
     "lag_summary.csv": {
-      "bytes": 4111,
-      "sha256": "26fe78858e294a34f450bde5ead7b363b0fd04a82a81e757625735a024c2be98"
+      "bytes": 4115,
+      "sha256": "52945c34bc307753a3271a8992794ed2204414881d6fab826884129ba3d3bdf3"
     },
     "lags.csv": {
-      "bytes": 1280494,
-      "sha256": "3bea01a1d99c249b234e578aa77d2a58af1735ce52989ff4b6f78c0e7ed01c03"
+      "bytes": 1313679,
+      "sha256": "5d22a268e72c153aa554f20d1b3729bdf04b5ab275f70da296a27a880a0ea70a"
     },
     "milestones.csv": {
-      "bytes": 1516184,
-      "sha256": "8630733647019cd2432a8121499bc86baad914df551ac41c3673366c8e758162"
+      "bytes": 1524443,
+      "sha256": "213c404b23108bcedceba67f23dbc91dd139509d3198df9d59bb279fde3b4cfc"
     },
     "prices_annual.csv": {
       "bytes": 319587,
@@ -57,8 +57,8 @@
       "sha256": "c68f11ed6df9f19c4b4919f3c5957d3bef484e4cfa48957cb80f9f1a8e4f6bf5"
     },
     "sources.csv": {
-      "bytes": 117167,
-      "sha256": "79360467da0416a25a3346e079e93891bcd19a4c713d742ced41acac774c25a7"
+      "bytes": 117604,
+      "sha256": "140f8ecc5308b95deccbcc030bfe95f1feb76965d098a63e535f1d91c34e970c"
     }
   },
   "schema_version": "1.0.0"

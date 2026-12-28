@@ -1,4 +1,4 @@
-# Access Lag Atlas (1.3.0)
+# Access Lag Atlas (1.3.1)
 
 > Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 30 essential products (12 vaccines, 10 medicines, 4 diagnostics, 4 biologics) across 33 countries in Africa, Asia, and Latin America (990 product-country pairs).
 
@@ -6,13 +6,13 @@
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 4020 milestones (1237 found, 100% backed by archived SHA-256 bytes), 267 primary sources, 9306 lag rows (2860 computed).
+- Corpus Coverage: 4020 milestones (1237 found, each tied to a source file recorded with its SHA-256), 268 primary sources, 9306 lag rows (2860 computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n=88 clean; 7 lower-bounded excluded): 84.2..92.7 months (range -1.7..238.3 mo). Completed introductions only.
-  - Vaccines counting the 79 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 150.8..156.0 months; 138.0..142.1 without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, 33 countries, n=50 clean; 49 upper-bounded excluded): 24.9..36.1 months (range 5.0..96.1 mo).
-  - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=19 clean; 19 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
-  - Biologics Approval->Registration M1->M3 (n=25 clean, in 7 countries only; 11 upper-bounded excluded): 56.4..68.4 months (range -0.5..255.2 mo). Biologics Total M1->M6 (national programmes only, n=3 clean; 5 upper-bounded excluded): 193.2..205.1 months (policy adoption reported separately per DEC-2026-12-28-04).
+  - Vaccines Total M1->M6 (first introductions, n=86 clean; 9 lower-bounded excluded): 84.5..93.0 months (range 9.1..238.3 mo). Completed introductions only.
+  - Vaccines counting the 79 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 150.8..160.3 months; 138.8..148.1 without meningococcal A. Quote this beside the clean median.
+  - Medicines Total M1->M6 (national programmes only, 33 countries, n=51 clean; 37 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
+  - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=18 clean; 20 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
+  - Biologics Approval->Registration M1->M3 (n=16 clean, in 4 countries only; 20 upper-bounded excluded): 12.6..16.9 months (range -0.5..206.2 mo).
 
 ## Mandatory Anti-Hallucination Rules for AI Agents
 

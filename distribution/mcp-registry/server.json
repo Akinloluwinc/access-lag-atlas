@@ -3,7 +3,7 @@
   "name": "io.github.Akinloluwinc/access-lag-atlas",
   "title": "Access Lag Atlas MCP Server",
   "description": "Provenance-verified global health access lags & prices across 30 products in 33 countries.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "websiteUrl": "https://accesslagatlas.org",
   "repository": {
     "url": "https://github.com/Akinloluwinc/access-lag-atlas",
@@ -19,7 +19,7 @@
     {
       "registryType": "pypi",
       "identifier": "lag-atlas",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -63,7 +63,7 @@
         "intervalPrecisionPreserved": true,
         "sha256ByteProvenance": true,
         "readOnlySqlGuard": true,
-        "evalBenchmarkScore": "20/20"
+        "scriptedQueryCheckScore": "20/20"
       }
     }
   }

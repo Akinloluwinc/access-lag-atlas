@@ -1,6 +1,6 @@
 # Custom Domain (`accesslagatlas.org`) & Hugging Face Datasets Launch Guide
 
-Access Lag Atlas `v1.3.0` is live today on Netlify (`https://access-lag-atlas.netlify.app`) with all code, citations, OpenAPI specs, Croissant 1.0 metadata, and MCP manifests already pre-configured for **`https://accesslagatlas.org`** and **Hugging Face Datasets**.
+Access Lag Atlas `v1.3.1` is live today on Netlify (`https://access-lag-atlas.netlify.app`) with all code, citations, OpenAPI specs, Croissant 1.0 metadata, and MCP manifests already pre-configured for **`https://accesslagatlas.org`** and **Hugging Face Datasets**.
 
 Because domain registration involves billing checkout and Hugging Face publishing requires an authenticated write token, completing both takes **~2 minutes** using the steps below.
 
@@ -48,7 +48,7 @@ The dataset card ([`distribution/huggingface/README.md`](../distribution/hugging
 # 1. Offline SHA-256, Croissant 1.0, DataPackage & YAML config parity dry-run (no token needed)
 python3 scripts/publish_hf.py --dry-run
 
-# 2. Live upload + v1.3.0 tag to your personal Hugging Face account (<your-hf-username>/lag-atlas auto-detected from HF_TOKEN)
+# 2. Live upload + v1.3.1 tag to your personal Hugging Face account (<your-hf-username>/lag-atlas auto-detected from HF_TOKEN)
 HF_TOKEN="hf_your_token_here" \
   uv run --no-project --with huggingface_hub \
   python3 scripts/publish_hf.py

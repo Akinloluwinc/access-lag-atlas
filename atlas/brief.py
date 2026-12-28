@@ -84,7 +84,24 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
                 "SELECT * FROM findings WHERE figure = 'total_M1_to_M6_counting_waiting'"
             )["results"]
         }
-        dx_tot = client.query_lags(modality="diagnostic", segment="Total", include_rows=False)
+        dx_tot = client.query_lags(modality="diagnostic", segment="Total", m6_scope="national_programme", include_rows=False)
+        dx_m6 = client.get_bottleneck_breakdown(modality="diagnostic", group_by="m6_scope")
+        bio_m6 = client.get_bottleneck_breakdown(modality="biologic", group_by="m6_scope")
+        coverage = client.run_sql(
+            """
+            SELECT
+              (SELECT COUNT(*) FROM (SELECT DISTINCT product_id, iso3 FROM milestones
+                 WHERE status='found' AND iso3 IS NOT NULL AND iso3 != '')) AS pairs_any,
+              (SELECT COUNT(*) FROM (SELECT product_id, iso3 FROM milestones
+                 WHERE status='found' AND iso3 IS NOT NULL AND iso3 != '' AND milestone_code IN ('M3','M6')
+                 GROUP BY product_id, iso3 HAVING COUNT(DISTINCT milestone_code)=2)) AS pairs_m3_m6,
+              (SELECT COUNT(*) FROM milestones
+                 WHERE status='found' AND iso3 IS NOT NULL AND iso3 != '') AS country_dates,
+              (SELECT COUNT(*) FROM milestones
+                 WHERE status='found' AND iso3 IS NOT NULL AND iso3 != ''
+                   AND source_id LIKE '%gf_pqr%') AS country_dates_gf
+            """
+        )["results"][0]
         bio_reg = client.query_lags(modality="biologic", segment="approval_to_registration")
         vax_seg = client.get_bottleneck_breakdown(modality="vaccine", group_by="segment")
         med_seg = client.get_bottleneck_breakdown(modality="medicine", group_by="segment")
@@ -95,28 +112,6 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         rp_all = client.get_bottleneck_breakdown(group_by="regulatory_pathway")
         r21_dos = client.get_product_dossier("r21")
         len_dos = client.get_product_dossier("len_inj")
-
-        fastest = client.run_sql(
-            """
-            SELECT modality, product_id, display_name, iso3, country_name,
-                   lag_low_months, lag_high_months, m6_scope
-            FROM v_clean_lags
-            WHERE segment='Total' AND (modality != 'vaccine' OR role='first_introduction')
-            ORDER BY lag_low_months ASC
-            LIMIT 8
-            """
-        )["results"]
-
-        slowest = client.run_sql(
-            """
-            SELECT modality, product_id, display_name, iso3, country_name,
-                   lag_low_months, lag_high_months, m6_scope
-            FROM v_clean_lags
-            WHERE segment='Total' AND (modality != 'vaccine' OR role='first_introduction')
-            ORDER BY lag_high_months DESC
-            LIMIT 8
-            """
-        )["results"]
 
         med_prices = client.run_sql(
             """
@@ -189,7 +184,7 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
             client.trace_provenance("len_inj", "M6", "ZMB"),
             client.trace_provenance("len_inj", "M6", "KEN"),
             client.trace_provenance("r21", "M1", ""),
-            client.trace_provenance("bdq", "M6", "KEN"),
+            client.trace_provenance("prevenar13", "M6", "MWI"),
         ]
 
         citations = client.format_citation("all", "Launch Investment & Research Brief")
@@ -215,6 +210,22 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
     med_nat = med_m6_map.get("national_programme", {})
     med_pol = med_m6_map.get("policy_adoption", {})
     med_pil = med_m6_map.get("ministry_pilot", {})
+    dx_m6_map = {b["group"]: b for b in dx_m6["breakdown"]}
+    dx_pil = dx_m6_map.get("ministry_pilot", {})
+    gf_pct = int(round(coverage["country_dates_gf"] / coverage["country_dates"] * 100))
+    if ds["clean_pairs"]:
+        dx_sentence = (
+            f"Diagnostics in national TB laboratory programmes took **{_fmt_interval(ds['median_low_months'], ds['median_high_months'])}** "
+            f"(`n={ds['clean_pairs']}` clean; `{ds['bounded_or_excluded_count']}` bounded excluded)"
+        )
+    else:
+        dx_sentence = f"Diagnostics have no clean median, because all `{ds['bounded_or_excluded_count']}` computed lags are bounded"
+    dx_pilot_note = (
+        f" HIV self-testing pilots (`n={dx_pil.get('clean_pairs', 0)}` clean, "
+        f"{_fmt_interval(dx_pil.get('median_low_months'), dx_pil.get('median_high_months'))}) are reported separately (`DEC-2026-12-28-05`)."
+        if dx_pil.get("clean_pairs")
+        else ""
+    )
     rp_map = {(b["modality"], b["regulatory_pathway"]): b for b in rp_all["breakdown"]}
     med_ns = rp_map.get(("medicine", "national_standard"), {})
     med_crp = rp_map.get(("medicine", "who_crp"), {})
@@ -242,21 +253,24 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "",
         "## Executive Summary",
         "",
-        f"Global health capital allocation often optimizes for regulatory approval (`M1`) while treating downstream country access (`M6`) as an unmeasured black box. **Access Lag Atlas `v{DATASET_VERSION}`** closes that gap with a byte-provenance-verified database spanning **{counts['products']} essential health products** ({counts['vaccines']} vaccines, {counts['medicines']} HIV/TB/malaria medicines, {counts['diagnostics']} in vitro diagnostics, {counts['biologics']} WHO-prequalified biologics) across **{counts['countries']} countries** in Africa, Asia, and Latin America (**{pairs} product-country pairs**), built from **{counts['milestones']} milestones** ({counts['milestones_found']} `found`, **{archived_pct}% backed by SHA-256 archived raw bytes** across {counts['sources']} primary sources) and **{counts['prices_annual']} annual unit price observations**.",
+        f"Global health capital allocation often optimizes for regulatory approval (`M1`) while treating downstream country access (`M6`) as an unmeasured black box. **Access Lag Atlas `v{DATASET_VERSION}`** closes that gap with a byte-provenance-verified database spanning **{counts['products']} essential health products** ({counts['vaccines']} vaccines, {counts['medicines']} HIV/TB/malaria medicines, {counts['diagnostics']} in vitro diagnostics, {counts['biologics']} WHO-prequalified biologics) across **{counts['countries']} countries** in Africa, Asia, and Latin America (**{pairs} product-country pairs**), built from **{counts['milestones']} milestones** ({counts['milestones_found']} `found`, **{archived_pct}% tied to a source file saved with its SHA-256** across {counts['sources']} primary sources) and **{counts['prices_annual']} annual unit price observations**.",
         "",
         "Five core findings stand out for global health investors, multilateral procurers, manufacturers, and researchers:",
         "",
-        f"1. **Most of the measured vaccine lag falls after WHO prequalification.** Completed vaccine introductions (`n={vs['clean_pairs']}` clean; `{vs['bounded_or_excluded_count']}` lower-bounded excluded) took a median of **{_fmt_interval(vs['median_low_months'], vs['median_high_months'])}** from first approval (`M1 → M6`), **{pct(vax_post, 'low')}%–{pct(vax_post, 'high')}%** of it after WHO PQ. Counting the `{wait_all['waiting']}` country and vaccine-type combinations still waiting raises the estimated median to **{_fmt_interval(wait_all['median_low_months'], wait_all['median_high_months'])}** (**{_fmt_interval(wait_no_mena['median_low_months'], wait_no_mena['median_high_months'])}** without meningococcal A). National medicine rollouts (`n={ms['clean_pairs']}` clean; `{ms['bounded_or_excluded_count']}` bounded excluded) took **{_fmt_interval(ms['median_low_months'], ms['median_high_months'])}**; for medicines the share after WHO PQ is smaller, **{pct(med_post, 'low')}%–{pct(med_post, 'high')}%** across all rollout scopes (`n={med_post['pairs']}`). WHO-prequalified biologics took **{_fmt_interval(bs['median_low_months'], bs['median_high_months'])}** from approval to national registration (`n={bs['clean_pairs']}` clean, in only {bio_countries} countries with usable registers). Diagnostics have no clean median, because every Xpert MTB/RIF date is bounded.",
+        f"1. **Most of the measured vaccine lag falls after WHO prequalification.** Completed vaccine introductions (`n={vs['clean_pairs']}` clean; `{vs['bounded_or_excluded_count']}` lower-bounded excluded) took a median of **{_fmt_interval(vs['median_low_months'], vs['median_high_months'])}** from first approval (`M1 → M6`), **{pct(vax_post, 'low')}%–{pct(vax_post, 'high')}%** of it after WHO PQ. Counting the `{wait_all['waiting']}` country and vaccine-type combinations still waiting raises the estimated median to **{_fmt_interval(wait_all['median_low_months'], wait_all['median_high_months'])}** (**{_fmt_interval(wait_no_mena['median_low_months'], wait_no_mena['median_high_months'])}** without meningococcal A). National medicine rollouts (`n={ms['clean_pairs']}` clean; `{ms['bounded_or_excluded_count']}` bounded excluded) took **{_fmt_interval(ms['median_low_months'], ms['median_high_months'])}**; for medicines the share after WHO PQ is smaller, **{pct(med_post, 'low')}%–{pct(med_post, 'high')}%** across all rollout scopes (`n={med_post['pairs']}`). WHO-prequalified biologics took **{_fmt_interval(bs['median_low_months'], bs['median_high_months'])}** from approval to national registration (`n={bs['clean_pairs']}` clean, in only {bio_countries} countries with usable registers). {dx_sentence}.{dx_pilot_note}",
         f"2. **Recent launches have been faster, but unevenly.** Clean 2025-approved medicine rollouts (`Lenacapavir injection` for HIV PrEP, `n={len_sum['clean_pairs']}` clean) reached national programme launch in **{_fmt_interval(len_sum['median_low_months'], len_sum['median_high_months'])}** (fastest: **{len_fastest[0]} months** in {len_fastest[1]}), compared with **{_fmt_interval(med_2012.get('median_low_months'), med_2012.get('median_high_months'))}** for national rollouts of the 2012 medicine cohort (`n={med_2012.get('clean_pairs', 0)}`). The lenacapavir figure counts only countries that have already launched. `R21/Matrix-M` has no clean median: all `{r21_sum['bounded_or_excluded_count']}` computed country pairs carry `lower_bound` caveats (due to an `upper_bound` on CDSCO India `M1`) and `{r21_sum['open_count']}` remain `open`.",
         f"3. **Rollout definitions (`m6_scope`) materially shift observed lags.** Under ratified rule `DEC-2026-12-22-03`, national programme rollouts, ministry pilots, guideline policy adoption years, and clinic research networks are strictly separated. Mixing medicine `national_programme` (`{_fmt_interval(med_nat.get('median_low_months'), med_nat.get('median_high_months'))}`, `n={med_nat.get('clean_pairs', 0)}`) with `policy_adoption` (`{_fmt_interval(med_pol.get('median_low_months'), med_pol.get('median_high_months'))}`, `n={med_pol.get('clean_pairs', 0)}`) or `ministry_pilot` (`{_fmt_interval(med_pil.get('median_low_months'), med_pil.get('median_high_months'))}`, `n={med_pil.get('clean_pairs', 0)}`) distorts cross-disease comparisons.",
-        f"4. **National registration forensics expose major data traps.** Across `{m3_found_all}` found `M3` registrations across all 4 modalities, `national_standard` medicine registrations show a clean `PQ → M3` median of `{_fmt_interval(med_ns.get('pq_to_reg_clean_median_low'), med_ns.get('pq_to_reg_clean_median_high'))}` (`n={med_ns.get('pq_to_reg_clean_pairs', 0)}`), whereas all `{med_crp.get('found_registrations', 0)}` `who_crp` registrations carry mandatory `upper_bound` caveats (`≤ {med_crp.get('pq_to_reg_upper_bound_median_low')} mo`) because an earlier non-CRP national filing cannot be excluded. Renewal-cycle registers (e.g., NAFDAC Greenbook, Ghana 3-year cycles, Botswana BOMRA renewals) must never be read as initial approval dates.",
+        f"4. **What a register's date means differs from one regulator to the next.** Across `{m3_found_all}` found `M3` registrations across all 4 modalities, `national_standard` medicine registrations show a clean `PQ → M3` median of `{_fmt_interval(med_ns.get('pq_to_reg_clean_median_low'), med_ns.get('pq_to_reg_clean_median_high'))}` (`n={med_ns.get('pq_to_reg_clean_pairs', 0)}`), whereas all `{med_crp.get('found_registrations', 0)}` `who_crp` registrations carry mandatory `upper_bound` caveats (`≤ {med_crp.get('pq_to_reg_upper_bound_median_low')} mo`) because an earlier non-CRP national filing cannot be excluded. Several public registers show the date of the current licence cycle (for example Nigeria's Greenbook, Ghana's three-year cycle and renewed entries in Botswana's register); the Atlas does not read those dates as first registrations. Other registers list only licences in force (Uganda, Zimbabwe, Tanzania, Kenya, Ethiopia), so an earlier registration that lapsed cannot be seen, and their dates are latest-possible dates (`DEC-2026-12-28-07`).",
         "5. **Generic entry and market shaping drive 50%–99% nominal price collapses.** Global Fund nominal USD median prices fell sharply for Dolutegravir 50 mg and Bedaquiline while UNICEF Gavi awarded vaccine prices show competitive entry across PCV (`Pneumosil` vs `Prevenar 13`), rotavirus (`Rotavac` vs `Rotarix`), malaria (`R21` vs `Mosquirix`), typhoid (`Typbar-TCV`), and Global Fund diagnostic procurement (`Xpert` cartridges & `OraQuick HIV Self-Test`).",
         "",
         f"| Corpus Dimension | Verified v{DATASET_VERSION} Metric | Epistemic Safeguard |",
         "| :--- | :--- | :--- |",
         f"| Tracked Products × Countries | **{counts['products']} × {counts['countries']} = {pairs} pairs** | Locked in `registry/products.json` & `registry/countries.json` (`DEC-2026-12-22-04`, `06`, `07`) |",
-        f"| Milestones (`found` / total) | **{counts['milestones_found']} / {counts['milestones']}** (`{archived_pct}%` archived bytes) | Every `found` milestone verified against `sources/manifest.csv` SHA-256 |",
+        f"| Milestones (`found` / total) | **{counts['milestones_found']} / {counts['milestones']}** (`{archived_pct}%` archived bytes) | Each `found` milestone names a source whose SHA-256 is in `sources/manifest.csv`; the saved files are kept outside this repository |",
         f"| Primary Sources Archived | **{counts['sources_archived']} / {counts['sources']}** | Address, retrieval time and SHA-256 of every file in `sources/manifest.csv` |",
+        f"| Pairs with any country-level date | **{coverage['pairs_any']} / {pairs}** | The other pairs have only global dates (`M1`, `M2`) or none |",
+        f"| Pairs with both registration (`M3`) and rollout (`M6`) | **{coverage['pairs_m3_m6']} / {pairs}** | Needed to split a lag at national registration |",
+        f"| Country-level dates from Global Fund orders and deliveries | **{coverage['country_dates_gf']} / {coverage['country_dates']}** (`{gf_pct}%`) | Latest-possible dates (`upper_bound`): other buyers may have supplied earlier |",
         f"| Computed Lag Rows / Total | **{counts['lags_computed']} / {counts['lags_total']}** | Formal bound algebra separates clean vs. bounded/excluded/open |",
         f"| Annual Price Series | **{counts['prices_annual']}** annual rows | Original nominal currency (USD/EUR, zero FX conversion; `DEC-2026-12-22-02`) |",
         f"| Ratified Decisions (ADRs) | **{counts['decisions']}** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |",
@@ -273,12 +287,12 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
         f"| **Vaccines (completed first introductions)** | `{vs['clean_pairs']}` | **{_fmt_interval(vs['median_low_months'], vs['median_high_months'])}** | `{vs['shortest_low_months']}..{vs['longest_high_months']} mo` | `{vs['bounded_or_excluded_count']}` (`{vs['bound_breakdown']}`) | `{vs['not_introduced_count']}` | `{int(round(vax_post['median_share_after_pq_low']*100))}%..{int(round(vax_post['median_share_after_pq_high']*100))}%` (`n={vax_post['pairs']}`) |",
         f"| **Medicines (national programmes, {counts['countries']} countries)** | `{ms['clean_pairs']}` | **{_fmt_interval(ms['median_low_months'], ms['median_high_months'])}** | `{ms['shortest_low_months']}..{ms['longest_high_months']} mo` | `{ms['bounded_or_excluded_count']}` (`{ms['bound_breakdown']}`) | `{ms['open_count']}` | `{int(round(med_post['median_share_after_pq_low']*100))}%..{int(round(med_post['median_share_after_pq_high']*100))}%` (all rollout scopes, `n={med_post['pairs']}`) |",
-        f"| **Diagnostics (TB GeneXpert M1 → M6)** | `{ds['clean_pairs']}` | {_clean_or_none(ds)} | `{ds['bounded_or_excluded_count']}` (`{ds['bound_breakdown']}`) | `{ds['open_count']}` | `n/a (WHO endorsement)` |",
+        f"| **Diagnostics (national TB laboratory programmes)** | `{ds['clean_pairs']}` | {_clean_or_none(ds)} | `{ds['bounded_or_excluded_count']}` (`{ds['bound_breakdown']}`) | `{ds['open_count']}` | `n/a` |",
         f"| **Biologics (Approval → Reg M1 → M3, {bio_countries} countries)** | `{bs['clean_pairs']}` | **{_fmt_interval(bs['median_low_months'], bs['median_high_months'])}** | `{bs['shortest_low_months']}..{bs['longest_high_months']} mo` | `{bs['bounded_or_excluded_count']}` (`{bs['bound_breakdown']}`) | `{bs['open_count']}` | `13–23 yr M1 → M2 PQ` |",
         "",
         f"**Counting countries still waiting.** The vaccine median above covers completed introductions only. `{wait_all['waiting']}` country and vaccine-type combinations have no introduction yet. A Kaplan-Meier estimate that counts them gives **{_fmt_interval(wait_all['median_low_months'], wait_all['median_high_months'])}**, or **{_fmt_interval(wait_no_mena['median_low_months'], wait_no_mena['median_high_months'])}** without meningococcal A, whose vaccine was made for the African meningitis belt. Both assume every listed country intends to introduce the vaccine.",
         "",
-        f"**Diagnostics have no headline median.** All `{ds['bounded_or_excluded_count']}` Xpert MTB/RIF lags are bounded: the start date (WHO endorsement, December 2010) is later than European CE-IVD marking, and WHO's laboratory file has no Xpert figures before 2011.",
+        f"**Diagnostics count national programmes only.** {dx_sentence}.{dx_pilot_note} The bounded lags are left out because their rollout date is only a latest-possible date, in most cases because WHO's laboratory file has no Xpert figures before 2011, so a first year of 2011 may hide an earlier start. Xpert MTB/RIF is timed from its European CE-IVD marking in April 2009 (`DEC-2026-12-28-06`); timed from WHO's endorsement in December 2010 instead, each of its lags would be 20 months shorter.",
         "",
         "### 1.2 Decomposition by Rollout Scope (`m6_scope` — `DEC-2026-12-22-03`)",
         "",
@@ -291,10 +305,10 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
     scope_defs = {
         "national_programme": "Routine national rollout, national switch/addition, or national TB programme patient starts",
         "ministry_pilot": "Sub-national pilot or early-adopter sites run with the Ministry of Health",
-        "policy_adoption": "National treatment guideline/policy adoption year (WHO WMR); clinic use may lag",
+        "policy_adoption": "National guideline, formulary or reimbursement decision (for example a WHO malaria policy year); use in clinics may lag",
         "clinic_network_sample": "Earliest use observed in research-network clinics (IeDEA); low confidence + upper_bound",
     }
-    for mod_label, bn in (("vaccine", vax_m6), ("medicine", med_m6)):
+    for mod_label, bn in (("vaccine", vax_m6), ("medicine", med_m6), ("diagnostic", dx_m6), ("biologic", bio_m6)):
         for b in bn["breakdown"]:
             md.append(
                 f"| `{mod_label}` | `{b['group']}` | `{b['clean_pairs']}` | **{_fmt_interval(b['median_low_months'], b['median_high_months'])}** "
@@ -360,9 +374,9 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "",
         "---",
         "",
-        "## 3. Cohort Acceleration (`2006 → 2025`), Extremes & Flagship Case Studies",
+        "## 3. Lags by Approval-Year Cohort and Two Recent Launches",
         "",
-        "Grouping products by `M1` first-approval year tests whether global health architecture has accelerated over the past two decades. Medicine cohorts count national programmes only (`DEC-2026-12-25-01`).",
+        "Grouping products by the year of first approval (`M1`) shows whether later products arrived sooner. The vaccine cohorts do not show a steady shortening, and a recent cohort holds only the countries that have already introduced the product, so its median will rise as slower countries follow. Medicine cohorts count national programmes only (`DEC-2026-12-25-01`).",
         "",
         "### 3.1 Clean Total Lag by `M1` Approval Year Cohort",
         "",
@@ -380,21 +394,26 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
 
     md.extend([
         "",
-        "### 3.2 Fastest vs. Longest Clean Unbounded Introductions (`M1 → M6`)",
+        "### 3.2 Spread of Clean Lags (`M1 → M6`)",
         "",
-        "| Rank / Pole | Modality | Product | Country | Clean Interval | `m6_scope` |",
-        "| :--- | :--- | :--- | :--- | :---: | :--- |",
+        "Single product and country pairs are not ranked here. A pair's lag depends on which brand a country chose, on how precisely its dates are known and on what its sources happen to record, so the shortest and longest pairs say little about a country. The table gives the spread per group; every pair is in `lags.csv` with its caveats.",
+        "",
+        "| Modality | Clean `n` | Shortest | Longest |",
+        "| :--- | :---: | :---: | :---: |",
     ])
-    for i, r in enumerate(fastest[:5], 1):
-        md.append(
-            f"| Fastest #{i} | `{r['modality']}` | {r['display_name']} | {r['country_name']} (`{r['iso3']}`) "
-            f"| **{_fmt_interval(r['lag_low_months'], r['lag_high_months'])}** | `{r['m6_scope']}` |"
-        )
-    for i, r in enumerate(slowest[:5], 1):
-        md.append(
-            f"| Longest #{i} | `{r['modality']}` | {r['display_name']} | {r['country_name']} (`{r['iso3']}`) "
-            f"| **{_fmt_interval(r['lag_low_months'], r['lag_high_months'])}** | `{r['m6_scope']}` |"
-        )
+    for label, summ in (
+        ("Vaccines (completed first introductions)", vs),
+        ("Medicines (national programmes)", ms),
+        ("Diagnostics (national TB laboratory programmes)", ds),
+    ):
+        if summ["clean_pairs"]:
+            md.append(
+                f"| {label} | `{summ['clean_pairs']}` | `{summ['shortest_low_months']} mo` | `{summ['longest_high_months']} mo` |"
+            )
+    md.extend([
+        "",
+        "A lag whose lower end is below zero is not a rollout before approval. It comes from a date known only to the year. Where a country registered a product before the approval the clock starts from, the pair is kept out of these figures: Rotarix was registered in Mexico in 2004 and in Brazil in 2005, before its European approval in February 2006 (`DEC-2026-12-28-09`).",
+    ])
 
     md.extend([
         "",
@@ -407,7 +426,7 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "",
         "## 4. National Regulatory Pathways (`M3`) & Register Forensics",
         "",
-        "National regulatory registration (`M3`) is the single most error-prone milestone in global health literature because many public African drug registers publish **current renewal dates** rather than initial marketing authorization dates (`METHODOLOGY.md` §3). Access Lag Atlas audits each regulator's register semantics before recording `M3` and tags every found registration with its `regulatory_pathway`.",
+        "National registration (`M3`) is the milestone most easily misread, because many public registers show the date of the **current licence cycle** and not the first marketing authorisation (`METHODOLOGY.md` §3). Access Lag Atlas audits each regulator's register semantics before recording `M3` and tags every found registration with its `regulatory_pathway`.",
         "",
         "| Modality | Regulatory Pathway | Found `M3` | `PQ → M3` Clean `n` & Median | `PQ → M3` Upper-Bound `n` & Median | `M1 → M3` Clean `n` & Median |",
         "| :--- | :--- | :---: | :---: | :---: | :---: |",
@@ -422,7 +441,13 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
 
     md.extend([
         "",
-        f"> **Policy Insight:** Across medicines, `national_standard` registrations with verifiable initial-grant dates take a clean median of **{_fmt_interval(med_ns.get('pq_to_reg_clean_median_low'), med_ns.get('pq_to_reg_clean_median_high'))}** after WHO PQ (`n={med_ns.get('pq_to_reg_clean_pairs', 0)}`), whereas all **{med_crp.get('found_registrations', 0)} `who_crp` registrations** carry `upper_bound` caveats (`≤ {med_crp.get('pq_to_reg_upper_bound_median_low')}` mo post-PQ). Investing in transparent, initial-date-preserving digital registers across NRAs (and regional joint reviews via AMA/EAC/ZAZIBONA) is as critical to market intelligence as review-clock speed itself.",
+        f"> **Policy Insight:** Across medicines, `national_standard` registrations with verifiable initial-grant dates take a clean median of **{_fmt_interval(med_ns.get('pq_to_reg_clean_median_low'), med_ns.get('pq_to_reg_clean_median_high'))}** after WHO PQ (`n={med_ns.get('pq_to_reg_clean_pairs', 0)}`), whereas all **{med_crp.get('found_registrations', 0)} `who_crp` registrations** carry `upper_bound` caveats (`≤ {med_crp.get('pq_to_reg_upper_bound_median_low')}` mo post-PQ). Where a register keeps the date of first registration, as Brazil's and South Africa's do, the time to registration can be measured; where it does not, the Atlas can only give a latest-possible date. `PQ → M3` also includes the time before a company applies, so it is not a measure of how long a regulator took.",
+        "",
+        "### 4.1 Related Work on Approval Delays",
+        "",
+        "Wang R, Chen J, Huang Y and Xu M measured the delay from a vaccine's first approval anywhere to each later national approval, for 416 new prophylactic vaccines in 123 countries, territories and areas, using the commercial Pharmaprojects database (Global disparities in regulatory approval of prophylactic vaccines, 2005–2024. *J Glob Health* 2026;16:04145; doi:10.7189/jogh.16.04145). They report a median delay of 213 days overall, 307 days in the WHO African region (55 approvals) and 471 days in low-income countries (9 approvals). Their study covers approval only: it does not follow WHO prequalification, funding, delivery or rollout, which are the steps the Atlas adds for a smaller set of products, from public sources.",
+        "",
+        "The two sets of figures are not like for like. That study counts every new brand, including updated formulations, and its medians cover approvals that took place; it does not say how countries with no approval yet were handled. Its dates rest on manufacturers' voluntary reports, which the authors say may be incomplete for low- and middle-income countries, and a launch date stands in for the approval date in 6.7% of cases. The Atlas reads national registers and regulators' announcements for 12 vaccines chosen for their place in immunisation programmes, and treats a register date as a latest-possible date wherever an earlier registration could be hidden.",
         "",
         "---",
         "",
@@ -480,9 +505,9 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "",
         f"## 6. Country Investment Profiles ({counts['countries']} Markets Across Africa, Asia & Latin America)",
         "",
-        "Strictly separated context data (`data/unified/context_country.csv`) combines World Bank 2025 income/population cohorts, Gavi 2026 co-financing transition phases, Global Fund tracked delivery volumes, and national register forensics alongside clean Total lag medians.",
+        "Context data (`data/unified/context_country.csv`) combines World Bank 2025 income and population figures, Gavi 2026 co-financing transition phases, Global Fund tracked delivery volumes and what each national register's dates mean. The last two columns count the clean Total lags the Atlas has for each country. Country medians are not shown and countries are not ranked: no country has more than a handful of clean pairs, and which pairs are clean depends on the sources available, not on the country's performance.",
         "",
-        "| Country | Gavi 2026 Transition Phase | WB Income & GNI/Cap | Pop `0–14` | GF Deliveries | Register Semantics | Vaccine Clean Median | Medicine Clean Median (national programmes) |",
+        "| Country | Gavi 2026 Transition Phase | WB Income & GNI/Cap | Pop `0–14` | GF Deliveries | Register Semantics | Clean vaccine lags (`n`) | Clean medicine lags, national programmes (`n`) |",
         "| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :---: |",
     ])
     for cr in country_rows:
@@ -493,7 +518,7 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         md.append(
             f"| **{cr['name']}** (`{iso}`) | `{cr['gavi_transition_phase']}` | {cr['world_bank_income_group']} ({gni}) "
             f"| `{pop014}` | `{cr['global_fund_tracked_deliveries']}` | `{cr['register_date_meaning']}` "
-            f"| {v_med} (`n={v_n}`) | {m_med} (`n={m_n}`) |"
+            f"| `{v_n}` | `{m_n}` |"
         )
 
     prep_ctrys = [cr for cr in country_rows if cr["gavi_transition_phase"] == "preparatory_transition"]
@@ -509,19 +534,19 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "",
         "## 7. Actionable Capital Allocation & Policy Playbook",
         "",
-        "Synthesizing the empirical lags, bottlenecks, price curves, and country transition tiers yields five high-leverage recommendations for global health investors and policymakers:",
+        "The five suggestions below are the authors' reading of the figures above. The Atlas measures when each step happened; it does not show what caused a delay or what a given investment would change.",
         "",
         f"1. **Shift marginal grant and guarantee capital post-WHO-PQ.** For vaccines, {pct(vax_post, 'low')}%–{pct(vax_post, 'high')}% of the lag falls *after* `M2` (for medicines, {pct(med_post, 'low')}%–{pct(med_post, 'high')}%), so pre-positioning country introduction grants, cold-chain readiness, and national procurement bridge financing acts on the longest part of the vaccine lag.",
         "2. **Study the Lenacapavir parallel-access approach.** FDA/EMA review alongside WHO PQ and guidelines, early generic voluntary licensing, and early PEPFAR/Global Fund allocation accompanied national rollouts within 10 months of approval in several African markets (`5.5` mo in Zambia; `8.3` mo in Kenya).",
         f"3. **Fund Gavi `preparatory_transition` & `accelerated_transition` co-financing bridges.** `{len(prep_ctrys)}` tracked countries ({prep_isos}, ~`{prep_u14_m}M` children ages 0–14) are in `preparatory_transition` alongside `{len(accel_ctrys)}` in `accelerated_transition` ({accel_isos}, ~`{accel_u14_m}M` children ages 0–14). Multi-year volume guarantees and tiered pricing cushions (as demonstrated by `Pneumosil`, `Rotavac`, and `Typbar-TCV` market entry) prevent multi-year financing stalls during transition.",
-        "4. **Accelerate transparent NRA digitalization & regional joint reviews.** Replacing opaque renewal-cycle portals with public, initial-grant-dated open-data registers (exemplified by Brazil ANVISA and South Africa SAHPRA) and expanding AMA/EAC/ZAZIBONA/WHO-CRP reliance cuts registration uncertainty and eliminates multi-year duplicate dossier reviews—especially for WHO-prequalified biologics.",
+        "4. **Support registers that keep first-registration dates.** Registers that publish the date of first registration, as Brazil's ANVISA and South Africa's SAHPRA do, make registration timing measurable. The Atlas does not measure what reliance and joint-review routes (AMA, EAC, ZAZIBONA, WHO CRP) save: every `who_crp` date here is a latest-possible date.",
         "5. **Mandate epistemic data standards in AI-assisted investment memos.** Investors using AI agents for diligence should require anti-hallucination MCP/Parquet interfaces that refuse to pool bounded/excluded dates, preserve precision intervals, and link every milestone to an immutable SHA-256 primary archive.",
         "",
         "---",
         "",
         "## 8. Epistemic Governance, Byte-Provenance Exemplars & Verification Audit",
         "",
-        f"Access Lag Atlas `v{DATASET_VERSION}` is built to be **maintained autonomously by AI agents under a human-ratified constitution** (`METHODOLOGY.md`, `DECISIONS.jsonl`, `AGENTS.md`). Every update passes `python3 -m atlas check` (0 errors), a 5-gate Adversarial Verifier (`quote_fidelity`, `renewal_trap`, `ceremony_rollout_trap`, `bound_honesty`, `median_regression`), a 20-question AI Agent Epistemic Evaluation Benchmark (`20/20 PASS`, 0 misquoted bounded lags, 100% SHA-256 provenance), two isolated autonomous fire drills (`2/2 PASS`), and an 8-persona Red-Team Domain Audit.",
+        f"Access Lag Atlas `v{DATASET_VERSION}` is built to be **maintained autonomously by AI agents under a human-ratified constitution** (`METHODOLOGY.md`, `DECISIONS.jsonl`, `AGENTS.md`). Each release runs `python3 -m atlas check` (0 errors), a five-part verifier on changed rows (`quote_fidelity`, `renewal_trap`, `ceremony_rollout_trap`, `bound_honesty`, `median_regression`), 20 scripted queries against the MCP server (`benchmarks/agent_eval_20q.py`), two scripted pipeline drills and eight scripted consistency checks (`benchmarks/red_team_audit.py`). All of these are automated tests of the Atlas against its own rules. No reviewer outside the project has yet audited the data, and corrections are welcome through the evidence form.",
         "",
         "### 8.1 Sample Byte-Provenance Audit Trail",
         "",

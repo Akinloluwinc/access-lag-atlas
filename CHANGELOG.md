@@ -2,9 +2,68 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
-## [Unreleased]
+## [1.3.1] — 2026-12-28
 
-- **ORCID iD:** the author's ORCID iD, [0000-0002-8825-2629](https://orcid.org/0000-0002-8825-2629), stands beside their name in the website's footer, the README, the Hugging Face card, `CITATION.cff`, `codemeta.json` and `.zenodo.json`. From the next release on, Zenodo shows it by itself.
+A corrective release. It fixes figures and claims in `v1.3.0` that did not match the data or the sources, corrects two dates, and applies four method decisions taken in review (`DEC-2026-12-28-07` to `DEC-2026-12-28-10`). The method decisions move several headline medians; the table below gives each one before and after.
+
+### The Atlas in this release
+- **Coverage:** `30` products in `33` countries (`990` product-country pairs), `4,020` milestones (`1,237` found, from `268` sources), `9,306` lag rows (`2,860` computed), `1,252` annual prices, and `27` ratified ADRs. One source and four ADRs are new.
+- **Headline medians:** changed by the method decisions, as follows. Months, clean pairs only.
+
+| Figure | `v1.3.0` | `v1.3.1` | Why |
+| :--- | :---: | :---: | :--- |
+| Vaccines, approval to rollout (`M1 → M6`), completed first introductions | `84.2..92.7` (`n=88`) | `84.5..93.0` (`n=86`) | Rotarix in Mexico and Brazil set aside |
+| Vaccines, counting countries still waiting | `150.8..156.0` | `150.8..160.3` | same |
+| Vaccines, counting waiting, without meningococcal A | `138.0..142.1` | `138.8..148.1` | same |
+| Vaccines, WHO PQ to registration (`M2 → M3`) | `3.1..7.4` (`n=27`) | `-8.1..-4.6` (`n=17`) | Uganda, Zimbabwe and Tanzania register dates are latest-possible |
+| Vaccines, registration to rollout (`M3 → M6`) | `11.2..17.7` (`n=27`) | `11.2..18.3` (`n=17`) | same |
+| Vaccines, pairs with every date from approval to rollout, `M1 → M6` | `73.2..77.8` (`n=24`) | `72.2..74.1` (`n=13`) | same |
+| Medicines, national programmes (`M1 → M6`) | `24.9..36.1` (`n=50`; `49` bounded) | `40.6..52.6` (`n=51`; `37` bounded) | TB rollout needs 10 patients in a year |
+| Medicines, ministry pilots (`M1 → M6`) | `46.6..47.6` (`n=6`) | `44.2..56.1` (`n=13`) | TB starts below 10 patients are counted here |
+| Medicines, all rollout scopes (`M1 → M6`) | `37.4..38.3` (`n=63`) | `44.2..52.6` (`n=71`) | same two |
+| Medicines, approval to registration (`M1 → M3`) | `21.1..22.8` (`n=56`) | `19.1` (`n=33`) | register dates in the three countries |
+| Medicines, WHO PQ to registration (`M2 → M3`) | `3.6..6.4` (`n=59`) | `6.4` (`n=35`) | same |
+| Medicines, share of the lag after WHO PQ, all rollout scopes | `9%..34%` (`n=58`) | `9%..31%` (`n=66`) | TB threshold and the paediatric dolutegravir date |
+| Diagnostics, national TB laboratory programmes (`M1 → M6`) | `32.1..45.0` (`n=19`) | `32.1..45.0` (`n=18`) | Xpert MTB/RIF Ultra in Botswana is latest-possible |
+| Xpert MTB/RIF Ultra (`M1 → M6`) | `18.1..25.5` (`n=4`) | `15.0..17.0` (`n=3`) | same |
+| Biologics, approval to registration (`M1 → M3`) | `56.4..68.4` (`n=25`, `7` countries) | `12.6..16.9` (`n=16`, `4` countries) | register dates in the three countries |
+| Biologics, national programmes (`M1 → M6`) | `193.2..205.1` (`n=3`) | no clean median (`8` bounded) | the three rollout years are latest-possible |
+
+The share of the vaccine lag that falls after WHO prequalification is unchanged (`77%..79%`). `51` of the `191` rows in `findings.csv` change; `atlas diff` lists them.
+
+### Method decisions applied
+- **Registers that list only licences in force (`DEC-2026-12-28-07`).** Every registration date read from the registers of Uganda, Zimbabwe and Tanzania is now a latest-possible date (`upper_bound`), as dates from Kenya's and Ethiopia's registers already were: `22%` of the registration numbers in Uganda's February 2022 edition are gone from the April 2024 edition, and every entry in the other two registers on 10 December 2026 is a current licence. `58` registration dates that were clean are now bounded (`26` medicines, `23` vaccines, `9` biologics), and Rotarix in Uganda is excluded as below. `registry/countries.json` says so, and `scripts/check_in_force_registers.py` recomputes the counts from the saved registers.
+- **Rotarix in Uganda (`DEC-2026-12-28-07`).** The two editions of Uganda's register give 2009 and 2013 for the same registration number. The date is marked `exclude` until the National Drug Authority's records settle it.
+- **TB medicines: rollout needs 10 patients in a year (`DEC-2026-12-28-08`).** For bedaquiline, delamanid and pretomanid, rollout is the first year a national programme told WHO that at least 10 patients were started. One patient used to be enough: Kenya's bedaquiline rollout moves from 2015 (one patient) to 2017. `25` of the `75` TB rollout dates move later, and `11` pairs that never reach 10 patients keep their date but count as `ministry_pilot`.
+- **Rotarix in Mexico and Brazil (`DEC-2026-12-28-09`).** Both countries registered Rotarix before the European approval that starts its clock, so their approval-to-rollout lags (`-1.7..10.3` months) did not measure a wait. The clock is unchanged; the two pairs are kept out of the clean median.
+- **Rollout years from coverage starts, regimen changes and study periods (`DEC-2026-12-28-10`).** Trastuzumab in Indonesia (2010), rituximab in Indonesia and Botswana (2014) and Xpert MTB/RIF Ultra in Botswana (2019) are now latest-possible dates. The three biologic rows were the whole biologic national-programme figure, so that figure is no longer quoted.
+- **Xpert MTB/RIF clock.** The clock still starts at the April 2009 CE-IVD marking (`DEC-2026-12-28-06`). The README, the brief and the methodology now give beside it the figure timed from WHO's endorsement in December 2010, which is 20 months shorter.
+
+### Corrected
+- **Launch brief, diagnostics.** The brief said diagnostics had no clean median while its own table gave `36.0..53.0` months over `23` pairs. That table pooled `4` HIV self-testing pilots with national programmes, against `DEC-2026-12-28-05`. The brief now gives the national-programme figure the data and the README already gave, `32.1..45.0` months (`n=19` clean; `19` upper-bounded excluded), and reports the pilots separately.
+- **Citation in `DEC-2026-12-28-06`.** The paper behind the April 2009 CE-IVD date for `Xpert MTB/RIF` (PMID `25373876`, PMC `PMC5875728`) is Shinnick TM, Starks AM, Alexander HL, Castro KG. *Expert Rev Mol Diagn* 2015 ([doi:10.1586/14737159.2015.976556](https://doi.org/10.1586/14737159.2015.976556)). The decision named other authors. The quoted sentence and the date are unchanged. The ledger entry was corrected in place because the error was in the citation, not in the decision.
+- **`xpert_mtb_ultra` / Bangladesh / `M4`: `2014-06-27` → `2022-10-03`.** The Global Fund file dates two orders (`BGD/IH/24/25158`, `BGD/IH/24/25163`) 27 June 2014, three years before `Xpert MTB/RIF Ultra` existed; their order numbers and their deliveries in November 2024 and March 2025 point to 2024. The first order with a plausible date is `BGD/IH/22/12994` of 3 October 2022. The date is an upper bound, so no clean median used it. Two bounded lag rows change (`C`: `-126.2..-114.2` → `-26.9..-14.9` months; `D`: `109.2` → `10.0` months). The correction is a curated row in `data/diagnostics/reference/extra_milestones.csv`. A scan of all `99,347` transactions in the file found no other implausible order date behind a date in the Atlas.
+
+- **Paediatric dolutegravir (`dtg_ped`) / `M2`: `2021-03-16` → `2020-11-19`.** The milestone is the earlier of WHO prequalification and US FDA tentative approval. The FDA's list of antiretrovirals approved for the PEPFAR programme gives 19 November 2020 for dolutegravir 10 mg tablets for oral suspension (NDA `214521`, Mylan); the Drugs@FDA download the build reads does not carry that application, so the build took the next one (NDA `214566`, 16 March 2021). The FDA list is archived and the date is a curated row in `data/medicines/reference/extra_milestones.csv`. No headline median moves.
+
+### Added
+- **Related work cited in the launch brief:** Wang R, Chen J, Huang Y, Xu M. Global disparities in regulatory approval of prophylactic vaccines, 2005–2024. *J Glob Health* 2026;16:04145 ([doi:10.7189/jogh.16.04145](https://doi.org/10.7189/jogh.16.04145)), with what it measures and why its figures and the Atlas's are not like for like.
+- **ORCID iD:** the author's ORCID iD, [0000-0002-8825-2629](https://orcid.org/0000-0002-8825-2629), stands beside their name in the website's footer, the README, the Hugging Face card, `CITATION.cff`, `codemeta.json` and `.zenodo.json`. From this release on, Zenodo shows it by itself.
+
+### Claims brought into line with what was done
+- **Self-checks are called self-checks.** `benchmarks/red_team_audit.py` and `benchmarks/agent_eval_20q.py` are scripted assertions the project runs on its own data. Their reports and the README described them as an "External Domain Reviewer Red-Team Audit" by "8 personas" and an "AI Agent Evaluation Benchmark". No outside reviewer and no AI model takes part in either. They are now labelled as an automated consistency audit and a scripted query check of the MCP interface, and the README, the brief and [`audit/red_team_protocol.md`](audit/red_team_protocol.md) say that no reviewer outside the project has audited the Atlas yet. File names and JSON keys are unchanged.
+- **Coverage is stated.** The README and the brief now say how much of the `990`-pair grid has dates: `544` pairs have at least one dated country milestone, `120` have both registration (`M3`) and rollout (`M6`), and `468` of the `1,179` dated country milestones (`40%`) are Global Fund order and delivery records, which are upper bounds.
+- **Provenance wording.** "100% backed by archived SHA-256 bytes" becomes "tied to a source file recorded with its SHA-256". `atlas check` compares recorded hashes and re-reads quotes for `28` registration findings; it does not re-read every quote.
+- **Launch brief, countries.** The brief no longer lists the five "fastest" and five "longest" introductions by named country, and no longer gives a median per country, which rested on `1` to `6` pairs each. It gives the spread of clean lags and the number of clean pairs per country, and says countries are not ranked. The negative lower ends (`Rotarix` in Mexico and Brazil, registered before the European approval that starts its clock) are explained where they appear.
+- **Launch brief, regulators.** Registers are no longer called "opaque". The brief says what each register's date means, and that the time from WHO prequalification to national registration includes the time before a company applies, so it does not measure how fast a regulator works. The policy suggestions are marked as the authors' reading; the Atlas measures intervals, not causes.
+- **Launch brief, cohorts.** The section is no longer headed "Cohort Acceleration": the vaccine cohort table does not show a steady shortening, and recent cohorts hold only the countries that have already introduced.
+
+### Verifier
+- **A change of caveats counts as a change.** `atlas verify` compared dates only, so a median moved by a new caveat looked like an unexplained shift in an untouched modality and was refused. It now compares caveats with the base as well. A median shift that follows a caveat change is sent to a person (`caveat_driven_shift`, Tier 2); a shift with no change of dates or caveats behind it is still refused.
+
+### Still open
+- CE-IVD marking is kept as the approval that starts the Xpert MTB/RIF clock. Whether a CE-IVD marking of that period counts as a stringent approval is a judgement, which is why the figure timed from WHO's endorsement is given beside it.
+- No reviewer outside the project has audited the data yet.
 
 ## [1.3.0] — 2026-12-28
 

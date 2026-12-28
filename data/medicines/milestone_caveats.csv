@@ -2,6 +2,9 @@ product_id,iso3,milestone_code,caveat,segments,reason
 dtg50,NGA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg50,GHA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg50,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+dtg50,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+dtg50,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+dtg50,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 dtg50,COD,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg50,ZMB,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg50,MOZ,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
@@ -13,6 +16,9 @@ dtg50,PHL,M3,upper_bound,,Earliest registration made through WHO's collaborative
 tld,NGA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 tld,GHA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 tld,RWA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
+tld,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+tld,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+tld,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 tld,COD,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 tld,ZMB,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 tld,MOZ,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
@@ -24,32 +30,52 @@ tld,NAM,M3,upper_bound,,Earliest registration made through WHO's collaborative p
 tld,PHL,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg_ped,NGA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg_ped,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+dtg_ped,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+dtg_ped,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+dtg_ped,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 dtg_ped,MOZ,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg_ped,ETH,M3,upper_bound,,"Ethiopia's register lists only licences in force (five years; its earliest date is 2021-12-27), so a version registered earlier and since lapsed or renewed cannot be dated, and a new-registration number can stay on a licence that has been re-issued."
 dtg_ped,MWI,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg_ped,NAM,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 cab_la,NGA,M3,upper_bound,,Date the current NAFDAC number was issued; an earlier registration under an older number or holder cannot be ruled out (the Greenbook shows current licences only).
 cab_la,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+cab_la,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+cab_la,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+cab_la,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+len_inj,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+len_inj,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 bdq,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+bdq,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+bdq,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+bdq,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 bdq,ZMB,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 bdq,MOZ,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 bdq,KEN,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 bdq,ETH,M3,upper_bound,,"Ethiopia's register lists only licences in force (five years; its earliest date is 2021-12-27), so a version registered earlier and since lapsed or renewed cannot be dated, and a new-registration number can stay on a licence that has been re-issued."
 dlm,GHA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
+dlm,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+dlm,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 dlm,ZMB,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dlm,ETH,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 pa,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+pa,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+pa,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 pa,ZMB,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 pa,ETH,M3,upper_bound,,"Ethiopia's register lists only licences in force (five years; its earliest date is 2021-12-27), so a version registered earlier and since lapsed or renewed cannot be dated, and a new-registration number can stay on a licence that has been re-issued."
 as_inj,NGA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 as_inj,GHA,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 as_inj,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+as_inj,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+as_inj,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+as_inj,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 as_inj,MOZ,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 as_inj,KEN,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 as_inj,ETH,M3,upper_bound,,"Ethiopia's register lists only licences in force (five years; its earliest date is 2021-12-27), so a version registered earlier and since lapsed or renewed cannot be dated, and a new-registration number can stay on a licence that has been re-issued."
 as_inj,MWI,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 as_inj,CIV,M3,upper_bound,,Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 pyras,RWA,M3,upper_bound,,"Registration by Rwanda FDA, whose register starts in 2021; the medicine was approved elsewhere before that, so an earlier approval in Rwanda cannot be ruled out."
+pyras,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
+pyras,UGA,M3,upper_bound,,"Uganda's register lists only licences in force: 787 of the 3,513 registration numbers in the February 2022 edition (22%) are no longer in the April 2024 edition. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 pyras,ETH,M3,upper_bound,,"Ethiopia's register lists only licences in force (five years; its earliest date is 2021-12-27), so a version registered earlier and since lapsed or renewed cannot be dated, and a new-registration number can stay on a licence that has been re-issued."
 dtg50,NGA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dtg50,NGA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -359,51 +385,43 @@ pyras,CIV,M4,upper_bound,,"The Global Fund file shows only orders it financed; a
 pyras,CIV,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pyras,PHL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pyras,PHL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-bdq,NGA,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,ZWE,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,COD,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,BFA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,MOZ,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,ETH,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,SEN,M6,upper_bound,,"No answer for 2015 to 2016: the last 'no' is for 2014, so the first patients could have been started as early as 2015."
-bdq,ZAF,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,BWA,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,NAM,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,SWZ,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,PHL,M6,upper_bound,,"No answer for 2015 to 2016: the last 'no' is for 2014, so the first patients could have been started as early as 2015."
-bdq,BGD,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,PAK,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,BRA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,PER,M6,upper_bound,,"2013 is the first year with an answer to WHO's question, so patients could have been started earlier."
-bdq,MEX,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-bdq,ARG,M6,upper_bound,,"No answer for 2016 to 2017: the last answer of 0 patients is for 2015, so the first patients could have been started as early as 2016."
-dlm,NGA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,MOZ,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,KEN,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,ETH,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,ZAF,M6,upper_bound,,"2015 is the first year with an answer to WHO's question, so patients could have been started earlier."
+bdq,NGA,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,TZA,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,COD,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,MOZ,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,KEN,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,ETH,M6,upper_bound,,"The programme answered 'yes' for 2014 without a number, so 10 patients could have been reached then. No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,ZAF,M6,upper_bound,,"2013 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+bdq,NAM,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,SWZ,M6,upper_bound,,"2013 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+bdq,PHL,M6,upper_bound,,"No answer for 2015 to 2016: the last year known to be below 10 patients is 2014, so the threshold could have been reached as early as 2015."
+bdq,BGD,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,PAK,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,VNM,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,BRA,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+bdq,PER,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+dlm,MOZ,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+dlm,ETH,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+dlm,ZAF,M6,upper_bound,,"The programme answered 'yes' for 2015 without a number, so 10 patients could have been reached then. 2017 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
 dlm,CMR,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,NAM,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,SWZ,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,IND,M6,upper_bound,,"2015 is the first year with an answer to WHO's question, so patients could have been started earlier."
-dlm,BGD,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,PAK,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
+dlm,SWZ,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+dlm,IND,M6,upper_bound,,"The programme answered 'yes' for 2015 without a number, so 10 patients could have been reached then. 2017 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+dlm,BGD,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+dlm,PAK,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
 dlm,PER,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 dlm,MEX,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-dlm,MAR,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
-pa,NGA,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,GHA,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,COD,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
+dlm,MAR,M6,upper_bound,,"No answer for 2016: the last year known to be below 10 patients is 2015, so the threshold could have been reached as early as 2016."
+pa,NGA,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
 pa,BFA,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,ZAF,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,BWA,M6,upper_bound,,"2023 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,NAM,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,IND,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,IDN,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,PHL,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,BGD,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,PAK,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
-pa,VNM,M6,upper_bound,,"2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
+pa,ZAF,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,BWA,M6,upper_bound,,"2023 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,NAM,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,IND,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,IDN,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,PHL,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,BGD,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,PAK,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
+pa,VNM,M6,upper_bound,,"2022 is the first year with a number in answer to WHO's question, so 10 patients could have been reached earlier."
 as_inj,GHA,M6,upper_bound,,The 2014 report lists the policy without a year; it was adopted by 2014 at the latest.
 as_inj,ZWE,M6,upper_bound,,"Also listed for 2017 but not for the year after, and in every year from 2019: adopted by 2019 at the latest, possibly in 2017."
 as_inj,BFA,M6,upper_bound,,The 2014 report lists the policy without a year; it was adopted by 2014 at the latest.

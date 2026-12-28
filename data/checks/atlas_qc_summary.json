@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-28T15:09:06Z",
+  "checked_at_utc": "2026-12-28T16:54:50Z",
   "passed": true,
   "totals": {
     "error": 0,
-    "review": 604,
+    "review": 590,
     "note": 87
   },
   "by_scope": {
@@ -19,7 +19,7 @@
     },
     "medicine": {
       "error": 0,
-      "review": 346,
+      "review": 332,
       "note": 1
     },
     "diagnostic": {

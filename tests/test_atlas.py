@@ -380,7 +380,10 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
 
     def assert_headline(self, rows: list[dict], where: str) -> None:
         found = {r["modality"]: tuple(r.values())[1:4] for r in rows}
-        self.assertEqual({m: found[m] for m in self.headline}, self.headline, where)
+        # A modality with no clean pair has no row in a published query and no median in the engine (DEC-2026-12-28-10).
+        expected = {m: figures for m, figures in self.headline.items() if figures[0]}
+        self.assertEqual({m: found.get(m) for m in expected}, expected, where)
+        self.assertFalse(set(found) & (set(self.headline) - set(expected)), where)
 
     def test_published_queries_give_the_headline(self) -> None:
         for page in self.PAGES:
@@ -1239,8 +1242,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
     def test_v1_academic_metadata_licenses_and_distribution_manifests(self) -> None:
         from atlas import DATASET_VERSION, __version__
 
-        self.assertEqual(__version__, "1.3.0")
-        self.assertEqual(DATASET_VERSION, "1.3.0")
+        self.assertEqual(__version__, "1.3.1")
+        self.assertEqual(DATASET_VERSION, "1.3.1")
 
         for rel in (
             "LICENSE",
@@ -1259,11 +1262,11 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertGreater(len(p.read_text(encoding="utf-8")), 200)
 
         cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertIn('version: "1.3.0"', cff)
+        self.assertIn('version: "1.3.1"', cff)
         self.assertIn('license: "CC-BY-4.0"', cff)
 
         cm = json.loads((REPO / "codemeta.json").read_text(encoding="utf-8"))
-        self.assertEqual(cm["version"], "1.3.0")
+        self.assertEqual(cm["version"], "1.3.1")
 
         changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
         newest, released = re.search(r"^## \[(.+?)\] — (\S+)$", changelog, re.M).groups()
@@ -1278,7 +1281,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertIn(f"https://doi.org/{DOI}", (REPO / rel).read_text(encoding="utf-8"), rel)
 
         zen = json.loads((REPO / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(zen["version"], "1.3.0")
+        self.assertEqual(zen["version"], "1.3.1")
         self.assertEqual(zen["license"], "cc-by-4.0")
 
         orcid = f"https://orcid.org/{zen['creators'][0]['orcid']}"
@@ -1288,15 +1291,15 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertIn(orcid, (REPO / rel).read_text(encoding="utf-8"), rel)
 
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp_reg["version"], "1.3.0")
+        self.assertEqual(mcp_reg["version"], "1.3.1")
         self.assertEqual(mcp_reg["name"], "io.github.Akinloluwinc/access-lag-atlas")
         self.assertLessEqual(len(mcp_reg["description"]), 100)
         self.assertEqual(len(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["tools"]), 9)
 
         manifest = json.loads((DIST / "release_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["dataset_version"], "1.3.0")
+        self.assertEqual(manifest["dataset_version"], "1.3.1")
         openapi = json.loads((DIST / "openapi.json").read_text(encoding="utf-8"))
-        self.assertEqual(openapi["info"]["version"], "1.3.0")
+        self.assertEqual(openapi["info"]["version"], "1.3.1")
 
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
@@ -1305,7 +1308,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         md = md_path.read_text(encoding="utf-8")
         self.assertGreater(len(md), 18_000)
-        for expected_tok in ("v1.3.0", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
+        for expected_tok in ("v1.3.1", "33 countries", "Diagnostics", "Biologics", "Lenacapavir", "R21/Matrix-M", "Typbar-TCV", "@dataset"):
             self.assertIn(expected_tok, md)
 
         bench_dir = str(REPO / "benchmarks")
@@ -1363,10 +1366,10 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             bio = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
             table = [r for r in read_csv(UNIFIED / "lags.csv") if r["status"] == "computed"]
             bio_bounds = [r["bound"] for r in table if r["modality"] == "biologic" and r["segment"] == "approval_to_registration"]
-            self.assertGreaterEqual(bio["clean_pairs"], 25)
+            self.assertGreaterEqual(bio["clean_pairs"], 16)  # Uganda, Zimbabwe and Tanzania are bounded (DEC-2026-12-28-07)
             self.assertEqual(bio["clean_pairs"], bio_bounds.count(""))
             self.assertEqual(bio["bounded_or_excluded_count"], len(bio_bounds) - bio_bounds.count(""))
-            self.assertGreater(bio["median_low_months"], 48.0)  # still more than four years
+            self.assertGreater(bio["median_low_months"], 12.0)  # more than a year where the register keeps first-registration dates
 
             # Xpert MTB/RIF M1 anchored to April 2009 European CE-IVD (DEC-2026-12-28-06): 15 post-2011 clean, 18 year-2011 upper_bound
             xpert_m1 = client.trace_provenance("xpert_mtb_rif", "M1")
@@ -1541,9 +1544,75 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
         for key, r in rows.items():
             self.assertNotIn(f"{r['date']}:yes(0 started)", r["evidence"], key)
-        self.assertEqual(rows[("bdq", "ARG")]["date"], "2018")
-        self.assertIn(("bdq", "ARG", "M6", "upper_bound"),
-                      {(c["product_id"], c["iso3"], c["milestone_code"], c["caveat"]) for c in read_csv(UNIFIED / "caveats.csv")})
+
+    def test_tb_rollout_needs_ten_patients_in_a_year(self) -> None:
+        """DEC-2026-12-28-08: one patient is not a national rollout."""
+        rows = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
+                if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
+        bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
+                   if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
+        for key, r in rows.items():
+            counts = {y: int(n) for y, n in re.findall(r"(\d{4}):yes\((\d+) started\)", r["evidence"])}
+            if r["m6_scope"] == "national_programme" and counts:
+                self.assertGreaterEqual(counts.get(r["date"], 10), 10, key)
+            if counts and max(counts.values()) < 10:
+                self.assertEqual(r["m6_scope"], "ministry_pilot", key)
+        # Argentina: 1 patient in 2018, 15 in 2019. Kenya: 1 in 2015, no answer for 2016, 10 in 2017.
+        self.assertEqual((rows[("bdq", "ARG")]["date"], ("bdq", "ARG") in bounded), ("2019", False))
+        self.assertEqual((rows[("bdq", "KEN")]["date"], ("bdq", "KEN") in bounded), ("2017", True))
+        self.assertEqual((rows[("dlm", "CMR")]["date"], rows[("dlm", "CMR")]["m6_scope"]), ("2017", "ministry_pilot"))
+
+    def test_a_median_moved_by_a_caveat_goes_to_a_person(self) -> None:
+        """A caveat decides which lags are clean. A shift that follows one is for a person; one with no cause is refused."""
+        import contextlib
+
+        from atlas import verifier
+
+        def write(path: pathlib.Path, rows: list[dict]) -> None:
+            with path.open("w", newline="", encoding="utf-8") as fh:
+                writer = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+
+        def flags(drop_caveat_of: str) -> tuple[str, set[str]]:
+            with tempfile.TemporaryDirectory() as tmp:
+                base = pathlib.Path(tmp)
+                shutil.copy(UNIFIED / "milestones.csv", base / "milestones.csv")
+                findings = read_csv(UNIFIED / "findings.csv")
+                row = next(f for f in findings if f["modality"] == "biologic" and f["figure"] == "approval_to_registration_M1_to_M3")
+                row["pairs"] = str(int(row["pairs"]) + 1)  # the baseline had one more clean biologic pair
+                write(base / "findings.csv", findings)
+                caveats = read_csv(UNIFIED / "caveats.csv")
+                gone = next(c for c in caveats if c["modality"] == drop_caveat_of and c["milestone_code"] == "M3")
+                write(base / "caveats.csv", [c for c in caveats if c is not gone])
+                with contextlib.redirect_stdout(io.StringIO()):
+                    report = verifier.run_verify(baseline_dir=base, changed_files=["data/unified/caveats.csv"])
+            return report["verdict"], {f["code"] for f in report["flags"] if f["gate"] == "median_regression"}
+
+        self.assertEqual(flags("biologic"), ("ESCALATE_TIER2", {"caveat_driven_shift"}))
+        self.assertEqual(flags("vaccine"), ("REQUEST_CHANGES", {"collateral_modality_shift"}))
+
+    def test_registers_that_list_only_licences_in_force_give_latest_possible_dates(self) -> None:
+        """DEC-2026-12-28-07, with the pairs set aside by DEC-2026-12-28-09 and DEC-2026-12-28-10."""
+        caveats = {(c["product_id"], c["iso3"], c["milestone_code"]): c for c in read_csv(UNIFIED / "caveats.csv")}
+        m3 = [r for r in read_csv(UNIFIED / "milestones.csv")
+              if r["milestone_code"] == "M3" and r["status"] == "found" and r["iso3"] in ("UGA", "ZWE", "TZA")]
+        self.assertGreaterEqual(len(m3), 59)
+        for r in m3:
+            self.assertIn((r["product_id"], r["iso3"], "M3"), caveats, r["source_id"])
+        self.assertEqual(caveats[("rotarix", "UGA", "M3")]["caveat"], "exclude")
+        registers = {c["iso3"]: c["register_lapsed_dropped"] for c in read_csv(UNIFIED / "countries.csv")}
+        self.assertEqual([registers[iso3] for iso3 in ("UGA", "ZWE", "TZA", "KEN", "ETH")], ["yes"] * 5)
+        lags = {(r["product_id"], r["iso3"], r["segment"]): r for r in read_csv(UNIFIED / "lags.csv")}
+        for iso3 in ("MEX", "BRA"):  # registered before the approval that starts the clock
+            self.assertEqual(lags[("rotarix", iso3, "Total")]["bound"], "excluded")
+            self.assertEqual(lags[("rotarix", iso3, "reg_to_rollout")]["bound"], "")
+        for key in (("rituximab", "BWA"), ("rituximab", "IDN"), ("trastuzumab", "IDN"), ("xpert_mtb_ultra", "BWA")):
+            self.assertEqual(caveats[key + ("M6",)]["caveat"], "upper_bound", key)
+        with AtlasClient() as client:
+            bio = client.query_lags(modality="biologic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
+            self.assertEqual((bio["clean_pairs"], bio["median_low_months"]), (0, None))
+            self.assertEqual(client.trace_provenance("dtg_ped", "M2")["milestone"]["date"], "2020-11-19")
 
     def test_track1_depth_milestones_and_standalone_packaging(self) -> None:
         from atlas.cache import resolve_db_path
@@ -1580,7 +1649,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(rwa_ultra["milestone"]["date"], "2021-12")
             self.assertTrue(any(c["caveat"] == "upper_bound" for c in rwa_ultra["caveats"]))
             ultra_tot = client.query_lags(product_id="xpert_mtb_ultra", segment="Total", include_rows=False)["summary"]
-            self.assertEqual(ultra_tot["clean_pairs"], 4)
+            self.assertEqual(ultra_tot["clean_pairs"], 3)  # Botswana is a latest-possible date (DEC-2026-12-28-10)
 
             # Xpert MTB/RIF M6 now covers all 33/33 countries including EGY (2015) and PER (2018) from WHO TB labs xpert column
             self.assertEqual(client.trace_provenance("xpert_mtb_rif", "M6", "EGY")["milestone"]["date"], "2015")
@@ -1602,22 +1671,22 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 self.assertEqual((tr["milestone"]["date"], tr["milestone"]["m6_scope"]), (expected_date, "ministry_pilot"), iso)
                 self.assertEqual(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), is_ub, iso)
 
-            # DEC-2026-12-28-05 & DEC-2026-12-28-06: diagnostic Total headline counts national_programme only (15 Xpert MTB/RIF + 4 Xpert Ultra = 19 clean), separating ministry_pilot (4 clean + 3 bounded OraQuick)
+            # DEC-2026-12-28-05 & DEC-2026-12-28-06: diagnostic Total headline counts national_programme only (15 Xpert MTB/RIF + 3 Xpert Ultra = 18 clean; Ultra in Botswana is bounded under DEC-2026-12-28-10), separating ministry_pilot (4 clean + 3 bounded OraQuick)
             dx_findings = {r["group"]: r for r in client.list_findings(modality="diagnostic", figure="total_M1_to_M6")["findings"]}
-            self.assertEqual(dx_findings["all diagnostics (33 countries)"]["pairs"], 19)
-            self.assertEqual(dx_findings["m6_scope: national_programme"]["pairs"], 19)
+            self.assertEqual(dx_findings["all diagnostics (33 countries)"]["pairs"], 18)
+            self.assertEqual(dx_findings["m6_scope: national_programme"]["pairs"], 18)
             self.assertEqual(dx_findings["m6_scope: ministry_pilot"]["pairs"], 4)
             self.assertEqual(dx_findings["m6_scope: ministry_pilot"]["bounded_or_excluded"], 3)
             dx_bn = client.get_bottleneck_breakdown(modality="diagnostic", group_by="segment")
             dx_tot_seg = next(b for b in dx_bn["breakdown"] if b["group"] == "Total")
-            self.assertEqual(dx_tot_seg["clean_pairs"], 19)
+            self.assertEqual(dx_tot_seg["clean_pairs"], 18)
             self.assertTrue(any("DEC-2026-12-28-05" in w for w in dx_bn["warnings"]), dx_bn["warnings"])
 
-            # DEC-2026-12-28-04: biologic Total headline counts national_programme only (IDN trastuzumab/rituximab + BWA rituximab = 3 clean; MEX/ZAF/BWA = 5 upper_bound), separating policy_adoption (6 clean + 2 upper_bound)
+            # DEC-2026-12-28-04: biologic Total headline counts national_programme only (all 8 are upper_bound: DEC-2026-12-28-10 bounds IDN trastuzumab/rituximab and BWA rituximab, so no median is quoted), separating policy_adoption (6 clean + 2 upper_bound)
             for pid, iso, expected_date, expected_scope, bounded in (
-                ("trastuzumab", "IDN", "2010", "national_programme", False),
-                ("rituximab", "IDN", "2014", "national_programme", False),
-                ("rituximab", "BWA", "2014", "national_programme", False),
+                ("trastuzumab", "IDN", "2010", "national_programme", True),
+                ("rituximab", "IDN", "2014", "national_programme", True),
+                ("rituximab", "BWA", "2014", "national_programme", True),
                 ("trastuzumab", "MEX", "2007", "national_programme", True),
                 ("rituximab", "MEX", "2010", "national_programme", True),
                 ("rituximab", "ZAF", "2012", "national_programme", True),
@@ -1634,23 +1703,23 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 self.assertEqual(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), bounded, (pid, iso))
 
             bio_findings = {r["group"]: r for r in client.list_findings(modality="biologic", figure="total_M1_to_M6")["findings"]}
-            self.assertEqual(bio_findings["all biologics (33 countries)"]["pairs"], 3)
-            self.assertEqual(bio_findings["all biologics (33 countries)"]["bounded_or_excluded"], 5)
-            self.assertEqual(bio_findings["m6_scope: national_programme"]["pairs"], 3)
+            self.assertEqual(bio_findings["all biologics (33 countries)"]["pairs"], 0)
+            self.assertEqual(bio_findings["all biologics (33 countries)"]["bounded_or_excluded"], 8)
+            self.assertEqual(bio_findings["m6_scope: national_programme"]["pairs"], 0)
             self.assertEqual(bio_findings["m6_scope: policy_adoption"]["pairs"], 6)
             self.assertEqual(bio_findings["m6_scope: policy_adoption"]["bounded_or_excluded"], 2)
             bio_bn = client.get_bottleneck_breakdown(modality="biologic", group_by="segment")
             bio_tot_seg = next(b for b in bio_bn["breakdown"] if b["group"] == "Total")
-            self.assertEqual(bio_tot_seg["clean_pairs"], 3)
+            self.assertEqual(bio_tot_seg["clean_pairs"], 0)
             self.assertTrue(any("DEC-2026-12-28-04" in w for w in bio_bn["warnings"]), bio_bn["warnings"])
 
         # 2. Standalone PyPI cache resolution & packaging/registry parity
         self.assertEqual(resolve_db_path(), DIST / "atlas.sqlite")
         pyproj = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('version = "1.3.0"', pyproj)
+        self.assertIn('version = "1.3.1"', pyproj)
         self.assertIn("10.5281/zenodo.25713537", pyproj)
         mcp_reg = json.loads((REPO / "distribution" / "mcp-registry" / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp_reg["version"], "1.3.0")
+        self.assertEqual(mcp_reg["version"], "1.3.1")
         self.assertEqual(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["doi"], "10.5281/zenodo.25713537")
         self.assertIn("mcp-name: io.github.Akinloluwinc/access-lag-atlas", (REPO / "README.md").read_text(encoding="utf-8"))
         self.assertTrue((REPO / ".github" / "workflows" / "publish-pypi.yml").is_file())

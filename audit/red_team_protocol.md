@@ -1,6 +1,8 @@
-# Access Lag Atlas `v1.0.0` — External Domain Reviewer Red-Team Audit Protocol
+# Access Lag Atlas — External Domain Reviewer Red-Team Audit Protocol
 
-This protocol guides **5–10 independent external domain reviewers** (global health economists, African NRA regulatory scientists, WHO prequalification specialists, vaccine financing analysts, and AI safety auditors) in red-teaming Access Lag Atlas `v1.0.0`.
+> **Status:** no reviewer outside the project has yet run this protocol. [`red_team_audit_report.md`](red_team_audit_report.md) is the output of `benchmarks/red_team_audit.py`, a set of scripted self-checks modelled on the lenses below. It is not an external review. Reviewers are invited: see section 2.
+
+This protocol guides **5–10 independent external domain reviewers** (global health economists, African NRA regulatory scientists, WHO prequalification specialists, vaccine financing analysts, and AI safety auditors) in red-teaming Access Lag Atlas.
 
 Every audit finding that identifies a factual correction, renewal-date trap, bound omission, or methodology tension should be logged via GitHub Issues (using the **Submit Primary Evidence** form for data fixes or a Tier 2 issue for `DECISIONS.jsonl` amendments).
 
@@ -36,7 +38,7 @@ Every audit finding that identifies a factual correction, renewal-date trap, bou
 
 ## 3. Pass / Sign-Off Rubric for v1.0.x Public Releases
 
-- **Zero Critical Provenance Defects:** 100% of `found` milestones link to archived bytes with verified SHA-256 digests.
+- **Zero Critical Provenance Defects:** every `found` milestone names a source file recorded with its SHA-256, and the quote or record can be found in that file.
 - **Zero Renewal-Trap Contamination:** 0 un-caveated renewal-register dates in clean `M3` medians.
 - **Zero Bound Leakage:** 0 `upper_bound`, `lower_bound`, `unknown_bound`, or `excluded` lags inside `v_clean_lags` or headline medians.
 - **Zero Currency Conflation:** 0 cross-currency (`USD`/`EUR`) averages or silent FX conversions.
