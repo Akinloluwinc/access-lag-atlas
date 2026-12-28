@@ -17,6 +17,7 @@ import pathlib
 import re
 import sqlite3
 import statistics
+import threading
 from typing import Any
 
 from atlas import CANONICAL_URL, DATA_LICENSE, DATASET_VERSION, DIST, REPO_URL
@@ -26,6 +27,39 @@ EPISTEMIC_NOTICE = (
     "Dates preserve source precision (day/month/year) as [low, high] month intervals; "
     "bounded, excluded, and open lags are counted separately and never silently pooled."
 )
+
+
+# Limits on one run_sql query. The tool can be public, so no query may hold the server.
+# SQLite can only be stopped between two rows, so the length limits keep the work on one row short.
+SQL_TIME_LIMIT_S = 5.0
+SQL_MAX_VALUE_BYTES = 100_000
+SQL_MAX_LIKE_PATTERN = 1_000
+SQL_MAX_RESULT_BYTES = 2_000_000
+SQL_MAX_MEDIAN_VALUES = 1_000_000
+
+
+class _SqlMedian:
+    """MEDIAN for SQLite, which has none, so a published query gives the same answer here as in DuckDB."""
+
+    def __init__(self) -> None:
+        self.values: list[float] = []
+
+    def step(self, value: float | None) -> None:
+        if len(self.values) >= SQL_MAX_MEDIAN_VALUES:
+            raise ValueError("Too many values for MEDIAN")
+        if value is not None:
+            self.values.append(value)
+
+    def finalize(self) -> float | None:
+        return statistics.median(self.values) if self.values else None
+
+
+def _sql_round_even(value: float | None, digits: int) -> float | None:
+    """ROUND_EVEN as DuckDB has it: 91.25 becomes 91.2, as in the published headline, where ROUND gives 91.3."""
+    if value is None:
+        return None
+    scale = 10.0 ** int(digits)
+    return round(value * scale) / scale
 
 
 def _median_round(vals: list[float]) -> float | None:
@@ -926,12 +960,39 @@ class AtlasClient:
             raise ValueError("Only read-only SELECT / WITH queries are permitted.")
         if re.search(r"\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|ATTACH|PRAGMA|CREATE|REPLACE)\b", cleaned, re.I):
             raise ValueError("Write or administrative SQL keywords are not permitted.")
-        rows = self._fetchall(cleaned)
-        truncated = len(rows) > limit
-        warnings = [f"Returned {limit} of {len(rows)} rows."] if truncated else []
+        rows: list[dict[str, Any]] = []
+        truncated = False
+        size = 0
+        conn = self._connect()
+        timer = threading.Timer(SQL_TIME_LIMIT_S, conn.interrupt)
+        timer.start()
+        try:
+            conn.create_aggregate("median", 1, _SqlMedian)
+            conn.create_function("round_even", 2, _sql_round_even, deterministic=True)
+            if hasattr(conn, "setlimit"):  # Python 3.11 and later
+                conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, SQL_MAX_VALUE_BYTES)
+                conn.setlimit(sqlite3.SQLITE_LIMIT_LIKE_PATTERN_LENGTH, SQL_MAX_LIKE_PATTERN)
+            for row in conn.execute(cleaned):
+                if len(rows) >= limit:
+                    truncated = True
+                    break
+                size += sum(len(v) for v in row if isinstance(v, (str, bytes)))
+                if size > SQL_MAX_RESULT_BYTES:
+                    raise ValueError(f"The result is larger than {SQL_MAX_RESULT_BYTES // 1_000_000} MB. Select fewer rows or columns.")
+                rows.append(dict(row))
+        except sqlite3.Error as exc:
+            if str(exc) == "interrupted":
+                raise ValueError(
+                    f"The query was stopped after {SQL_TIME_LIMIT_S:g} seconds. Filter the rows or join fewer tables."
+                ) from exc
+            raise ValueError(f"SQL error: {exc}") from exc
+        finally:
+            timer.cancel()
+            conn.close()
+        warnings = [f"Result set truncated to limit={limit} rows."] if truncated else []
         return self._envelope(
             {"tool": "run_sql", "sql": cleaned, "limit": limit},
-            {"row_count": len(rows), "truncated": truncated, "results": rows[:limit]},
+            {"row_count": len(rows), "truncated": truncated, "results": rows},
             warnings=warnings,
             cite_context="custom SQL query",
         )

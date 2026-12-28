@@ -7,6 +7,7 @@
  * directly from compiled `dist/atlas_bundle.json` and `dist/atlas.sqlite`.
  */
 
+import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -890,26 +891,133 @@ function materializeViewOrTable(bundle: AtlasBundle, name: string): Row[] {
   throw new Error(`Unknown table or epistemic view: '${name}'`);
 }
 
-function evalSimpleWhere(rows: Row[], whereClause: string): Row[] {
-  if (!whereClause.trim()) return rows;
-  const parts = whereClause.split(/\s+AND\s+/i);
-  return rows.filter((row) =>
-    parts.every((cond) => {
-      const c = cond.trim().replace(/^\(+|\)+$/g, "");
-      const eq = c.match(/^([a-zA-Z0-9_]+)\s*=\s*'([^']*)'$/);
-      if (eq) return String(row[eq[1]] ?? "") === eq[2];
-      const neq = c.match(/^([a-zA-Z0-9_]+)\s*!=\s*'([^']*)'$/);
-      if (neq) return String(row[neq[1]] ?? "") !== neq[2];
-      const isNull = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+NULL$/i);
-      if (isNull) return row[isNull[1]] === null || row[isNull[1]] === "";
-      const notNull = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+NOT\s+NULL$/i);
-      if (notNull) return row[notNull[1]] !== null && row[notNull[1]] !== "";
-      return true;
-    })
-  );
+const UNSUPPORTED_SQL = "Complex SQL requires DuckDB-WASM in /sql or local `python3 -m atlas mcp`.";
+
+/** Refuse a column that the table does not have: a blank in its place would look like an answer. */
+function requireColumn(rows: Row[], column: string): string {
+  if (rows.length && !Object.hasOwn(rows[0], column)) throw new Error(UNSUPPORTED_SQL);
+  return column;
 }
 
-async function runReadOnlySql(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200): Promise<Record<string, unknown>> {
+/** Filter on simple conditions joined by AND. All of them are read first, so none is silently ignored. */
+function evalSimpleWhere(rows: Row[], whereClause: string): Row[] {
+  if (!whereClause.trim()) return rows;
+  const tests = whereClause.split(/\s+AND\s+/i).map((cond): ((row: Row) => boolean) => {
+    const c = cond.trim().replace(/^\(+|\)+$/g, "");
+    const compare = c.match(/^([a-zA-Z0-9_]+)\s*(!?=)\s*'([^']*)'$/);
+    if (compare) {
+      const column = requireColumn(rows, compare[1]);
+      return (row) => (String(row[column] ?? "") === compare[3]) === (compare[2] === "=");
+    }
+    const blank = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+(NOT\s+)?NULL$/i);
+    if (blank) {
+      const column = requireColumn(rows, blank[1]);
+      return (row) => (row[column] === null || row[column] === "") === !blank[2];
+    }
+    throw new Error(UNSUPPORTED_SQL);
+  });
+  return rows.filter((row) => tests.every((test) => test(row)));
+}
+
+// Limits on run_sql, which anyone can call. Node cannot interrupt a running SQLite query, so each one
+// runs in a helper process that is ended when it takes too long or uses too much memory.
+const SQL_TIME_LIMIT_MS = 5_000;
+const SQL_MEMORY_LIMIT_MB = 256;
+const SQL_RESULT_LIMIT_MB = 2;
+const MAX_BATCH_MESSAGES = 20;
+const SQL_TIME_MESSAGE = `The query was stopped. SQL in one request may run for ${SQL_TIME_LIMIT_MS / 1000} seconds in all. Filter the rows or join fewer tables.`;
+const SQL_MEMORY_MESSAGE = `The query was stopped because it used more than ${SQL_MEMORY_LIMIT_MB} MB of memory. Filter the rows or join fewer tables.`;
+
+// Reads one query from standard input and answers in JSON. MEDIAN and ROUND_EVEN match DuckDB, so a
+// published query gives the same answer in both. Temporary data stays in memory, where it is limited.
+const SQL_HELPER = `
+const { DatabaseSync } = require("node:sqlite");
+let input = "";
+process.stdin.setEncoding("utf8").on("data", (part) => { input += part; }).on("end", () => {
+  let answer;
+  try {
+    const { file, sql, limit, maxLength } = JSON.parse(input);
+    const db = new DatabaseSync(file, { readOnly: true });
+    db.exec("PRAGMA temp_store = MEMORY");
+    db.aggregate?.("median", {
+      start: () => [],
+      step: (seen, value) => { if (value !== null) seen.push(value); return seen; },
+      result: (seen) => {
+        if (seen.length === 0) return null;
+        seen.sort((a, b) => a - b);
+        const mid = Math.floor(seen.length / 2);
+        return seen.length % 2 === 1 ? seen[mid] : (seen[mid - 1] + seen[mid]) / 2;
+      },
+    });
+    db.function("round_even", { deterministic: true }, (value, digits) => {
+      if (value === null) return null;
+      const scaled = value * 10 ** digits;
+      const below = Math.floor(scaled);
+      const nearest = scaled - below === 0.5 ? below + (below % 2 === 0 ? 0 : 1) : Math.round(scaled);
+      return nearest / 10 ** digits;
+    });
+    const rows = [];
+    let truncated = false;
+    for (const row of db.prepare(sql).iterate()) {
+      if (rows.length === limit) { truncated = true; break; }
+      rows.push(row);
+    }
+    answer = JSON.stringify({ rows, truncated });
+    if (answer.length > maxLength) throw new Error("The result is larger than " + maxLength / 1e6 + " MB. Select fewer rows or columns.");
+  } catch (err) {
+    answer = JSON.stringify({ error: err.message });
+  }
+  process.stdout.write(answer);
+});
+`;
+
+interface SqlAnswer {
+  rows: Row[];
+  truncated: boolean;
+}
+
+/** Resolves to null when the helper cannot start or has no SQLite, so the caller can use its fallback. */
+function runSqlHelper(file: string, sql: string, limit: number, timeLimitMs: number): Promise<SqlAnswer | null> {
+  return new Promise((resolve, reject) => {
+    let stopped = "";
+    const helper = execFile(
+      process.execPath,
+      ["--no-warnings", `--max-old-space-size=${SQL_MEMORY_LIMIT_MB / 2}`, "-e", SQL_HELPER],
+      { env: { ...process.env, NODE_OPTIONS: "" }, maxBuffer: SQL_RESULT_LIMIT_MB * 4e6 },
+      (err, stdout) => {
+        clearTimeout(timer);
+        clearInterval(memoryCheck);
+        if (stopped || err?.signal) return reject(new Error(stopped || SQL_MEMORY_MESSAGE));
+        if (err) return resolve(null);
+        const answer = JSON.parse(stdout) as SqlAnswer & { error?: string };
+        if (answer.error) return reject(new Error(answer.error));
+        resolve(answer);
+      }
+    );
+    const stop = (why: string): void => {
+      stopped = why;
+      helper.kill("SIGKILL");
+    };
+    const timer = setTimeout(() => stop(SQL_TIME_MESSAGE), timeLimitMs);
+    const memoryCheck = setInterval(() => {
+      try {
+        const status = fs.readFileSync(`/proc/${helper.pid}/status`, "utf-8");
+        if (Number(status.match(/VmRSS:\s+(\d+) kB/)?.[1] ?? 0) > SQL_MEMORY_LIMIT_MB * 1000) stop(SQL_MEMORY_MESSAGE);
+      } catch {
+        // The helper has ended, or this is not Linux.
+      }
+    }, 20);
+    helper.stdin?.on("error", () => {}); // The helper may end before it has read the query.
+    helper.stdin?.end(JSON.stringify({ file, sql, limit, maxLength: SQL_RESULT_LIMIT_MB * 1e6 }));
+  });
+}
+
+async function runReadOnlySql(
+  bundle: AtlasBundle,
+  sqlRaw: string,
+  limitRaw: unknown,
+  sqlTime: { leftMs: number }
+): Promise<Record<string, unknown>> {
   const cleaned = String(sqlRaw ?? "").trim().replace(/;+$/, "").trim();
   if (!cleaned) throw new Error("Empty SQL query.");
   if (cleaned.includes(";")) throw new Error("Multiple SQL statements are not allowed.");
@@ -919,34 +1027,22 @@ async function runReadOnlySql(bundle: AtlasBundle, sqlRaw: string, limitRaw = 20
   if (/\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|ATTACH|DETACH|PRAGMA|VACUUM|REINDEX)\b/i.test(cleaned)) {
     throw new Error("Disallowed SQL keyword in read-only query.");
   }
-  const limit = Math.max(1, Math.min(Number(limitRaw || 200), 500));
+  const limit = Math.max(1, Math.min(Math.floor(Number(limitRaw)) || 200, 500));
 
-  // Primary engine: Node 22.5+/24 built-in read-only SQLite over bundled dist/atlas.sqlite
+  // Primary engine: Node's built-in read-only SQLite over bundled dist/atlas.sqlite, in a helper process
   const sqlitePath = resolveBundledPath("dist/atlas.sqlite", "atlas.sqlite");
   if (sqlitePath) {
+    if (sqlTime.leftMs <= 0) throw new Error(SQL_TIME_MESSAGE);
+    const started = Date.now();
     try {
-      const modName = "node:" + "sqlite";
-      const sqliteMod = (await import(modName)) as {
-        DatabaseSync: new (p: string, opts: { open?: boolean; readOnly?: boolean }) => {
-          prepare: (q: string) => { all: () => Row[] };
-          close: () => void;
-        };
-      };
-      const db = new sqliteMod.DatabaseSync(sqlitePath, { open: true, readOnly: true });
-      try {
-        const allRows = db.prepare(cleaned).all();
-        const truncated = allRows.length > limit;
-        const results = allRows.slice(0, limit);
+      const answer = await runSqlHelper(sqlitePath, cleaned, limit, sqlTime.leftMs);
+      if (answer) {
+        const { rows: results, truncated } = answer;
         const warnings = truncated ? [`Result set truncated to limit=${limit} rows.`] : [];
         return envelope(bundle, { tool: "run_sql", sql: cleaned, limit }, { row_count: results.length, truncated, results }, warnings, "custom_sql_query");
-      } finally {
-        db.close();
       }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (!msg.includes("Cannot find module") && !msg.includes("ERR_UNKNOWN_BUILTIN_MODULE")) {
-        throw err;
-      }
+    } finally {
+      sqlTime.leftMs -= Date.now() - started;
     }
   }
 
@@ -966,17 +1062,18 @@ async function runReadOnlySql(bundle: AtlasBundle, sqlRaw: string, limitRaw = 20
     const colsRaw = selMatch[1].trim();
     const effLim = selMatch[4] ? Math.min(limit, Number(selMatch[4])) : limit;
     const rows = evalSimpleWhere(materializeViewOrTable(bundle, selMatch[2]), selMatch[3] || "");
+    const columns = colsRaw === "*" ? [] : colsRaw.split(",").map((x) => requireColumn(rows, x.trim()));
     const projected =
       colsRaw === "*"
         ? rows.slice(0, effLim)
         : rows.slice(0, effLim).map((r) => {
             const out: Row = {};
-            for (const c of colsRaw.split(",").map((x) => x.trim())) out[c] = r[c] ?? null;
+            for (const c of columns) out[c] = r[c] ?? null;
             return out;
           });
     return envelope(bundle, { tool: "run_sql", sql: cleaned, limit }, { row_count: projected.length, truncated: rows.length > effLim, results: projected }, [], "custom_sql_query");
   }
-  throw new Error("Complex SQL requires DuckDB-WASM in /sql or local `python3 -m atlas mcp`.");
+  throw new Error(UNSUPPORTED_SQL);
 }
 
 const MCP_RESOURCES = [
@@ -1056,10 +1153,15 @@ const MCP_TOOLS = [
   { name: "get_price_vs_lag", description: "Annual UNICEF/Global Fund unit prices paired with access lags.", inputSchema: { type: "object", properties: { product_id: { type: "string" }, iso3: { type: "string" }, modality: { type: "string", enum: MODALITY_ENUM } } } },
   { name: "trace_provenance", description: "Exact verbatim quote, source URL, and SHA-256 hash for a milestone.", inputSchema: { type: "object", required: ["product_id", "milestone_code"], properties: { product_id: { type: "string" }, milestone_code: { type: "string" }, iso3: { type: "string" } } } },
   { name: "format_citation", description: "Generate pinned APA, Lancet/Nature, BibTeX, or investment-memo citations.", inputSchema: { type: "object", properties: { style: { type: "string" }, context: { type: "string" } } } },
-  { name: "run_sql", description: "Execute a read-only SELECT/WITH SQL query against the compiled SQLite database (12 tables + 6 epistemic views).", inputSchema: { type: "object", required: ["sql"], properties: { sql: { type: "string" }, limit: { type: "integer" } } } },
+  { name: "run_sql", description: "Execute a read-only SELECT/WITH SQL query against the compiled SQLite database (12 tables + 6 epistemic views). A query may run for 5 seconds and return 500 rows. MEDIAN(x) and ROUND_EVEN(x, digits) are available.", inputSchema: { type: "object", required: ["sql"], properties: { sql: { type: "string" }, limit: { type: "integer" } } } },
 ];
 
-async function dispatchMcpRpc(bundle: AtlasBundle, origin: string, msg: Record<string, unknown>): Promise<Record<string, unknown> | null> {
+async function dispatchMcpRpc(
+  bundle: AtlasBundle,
+  origin: string,
+  msg: Record<string, unknown>,
+  sqlTime: { leftMs: number }
+): Promise<Record<string, unknown> | null> {
   const id = msg.id ?? null;
   const method = String(msg.method ?? "");
   const params = (msg.params ?? {}) as Record<string, unknown>;
@@ -1110,7 +1212,7 @@ async function dispatchMcpRpc(bundle: AtlasBundle, origin: string, msg: Record<s
       else if (name === "get_price_vs_lag") payload = getPriceVsLag(bundle, args);
       else if (name === "trace_provenance") payload = traceProvenance(bundle, String(args.product_id ?? ""), String(args.milestone_code ?? ""), String(args.iso3 ?? ""));
       else if (name === "format_citation") payload = formatCitation(bundle, String(args.style ?? "all"), args.context ? String(args.context) : undefined);
-      else if (name === "run_sql") payload = await runReadOnlySql(bundle, String(args.sql ?? ""), Number(args.limit ?? 200));
+      else if (name === "run_sql") payload = await runReadOnlySql(bundle, String(args.sql ?? ""), args.limit, sqlTime);
       else throw new Error(`Unknown MCP tool '${name}'`);
       return {
         jsonrpc: "2.0",
@@ -1142,11 +1244,20 @@ export default async function handler(req: Request): Promise<Response> {
 
     if (req.method === "POST" && reqPath === "/mcp") {
       const rpc = await req.json();
+      const sqlTime = { leftMs: SQL_TIME_LIMIT_MS };
       if (Array.isArray(rpc)) {
-        const outs = (await Promise.all(rpc.map((item) => dispatchMcpRpc(bundle, url.origin, item as Record<string, unknown>)))).filter(Boolean);
+        if (rpc.length > MAX_BATCH_MESSAGES) {
+          const error = { code: -32600, message: `Send at most ${MAX_BATCH_MESSAGES} messages in one batch.` };
+          return jsonResponse({ jsonrpc: "2.0", id: null, error }, 400, v);
+        }
+        const outs: Record<string, unknown>[] = [];
+        for (const item of rpc) {
+          const out = await dispatchMcpRpc(bundle, url.origin, item as Record<string, unknown>, sqlTime);
+          if (out) outs.push(out);
+        }
         return outs.length === 0 ? new Response(null, { status: 202, headers: CORS_HEADERS }) : jsonResponse(outs, 200, v);
       }
-      const out = await dispatchMcpRpc(bundle, url.origin, rpc as Record<string, unknown>);
+      const out = await dispatchMcpRpc(bundle, url.origin, rpc as Record<string, unknown>, sqlTime);
       return out === null ? new Response(null, { status: 202, headers: CORS_HEADERS }) : jsonResponse(out, 200, v);
     }
 
@@ -1242,4 +1353,6 @@ export default async function handler(req: Request): Promise<Response> {
 
 export const config = {
   path: ["/v1/*", "/mcp", "/health", "/api"],
+  // One address gets 100 requests a minute; Netlify answers the rest with 429.
+  rateLimit: { windowLimit: 100, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };

@@ -13,6 +13,11 @@ Phase 2 Wave 2 cross-continental expansion (**20 → 28 countries** across Afric
 - **Biologics (`Approval → Registration M1 → M3`):** `115.3` months (`9.6` years; `n=21` clean across `6` countries with usable registers; `11` upper-bound excluded).
 - Exact tie rounding (`91.2`, matching Python `round(med, 1)`) aligned across Python, Netlify Edge API, Cloudflare Worker, and Web Atlas.
 
+### Corrections of 28 December 2026
+- **Pooled medicine figures count national programmes only (`DEC-2026-12-25-01`).** The published SQL and Python examples, SQL Lab, the first notebook, `atlas stats`, the launch brief, the API's country and bottleneck summaries, and the website's waterfall and cohort charts still mixed in pilots and policy years (`33.9..36.4` months, `n=56`). They now give the headline (`24.2..36.1` months, `n=46`). Figures for a single product still count every rollout, with a warning. In the brief, the 2012 medicine cohort changes from `60.1..72.1` to `24.1..36.1` months. No date or lag changed.
+- **Published queries round as the headline does.** `ROUND_EVEN` gives `91.2` and `24.2` where `ROUND` gave `91.3` and `24.3`.
+- **Limits on `run_sql`.** A query is stopped after 5 seconds, or at 256 MB of memory on the public API, and returns at most 500 rows and 2 MB. A batch may hold 20 messages, and one address may send 100 requests a minute. `run_sql` now has `MEDIAN` and `ROUND_EVEN`.
+
 ### Cross-Continental Expansion (Asia & Latin America)
 - Added 8 global anchor countries across 4 WHO regions: **India (`IND`)**, **Indonesia (`IDN`)**, **Philippines (`PHL`)**, **Bangladesh (`BGD`)**, **Pakistan (`PAK`)**, **Viet Nam (`VNM`)**, **Brazil (`BRA`)**, and **Peru (`PER`)** (`20` AFRO, `3` SEARO, `2` WPRO, `1` EMRO, `2` PAHO).
 - Archived and parsed **Brazil ANVISA** open regulatory registers (`scripts/registers_wave2.py`):

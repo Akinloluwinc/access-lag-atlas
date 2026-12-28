@@ -8,12 +8,16 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
@@ -332,6 +336,158 @@ class TestWeek3QueryEngineMcpAndRest(unittest.TestCase):
             for cell in nb["cells"]:
                 if cell["cell_type"] == "code":
                     exec(compile("".join(cell["source"]), nb_path.name, "exec"), ns)
+
+
+class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
+    """What people copy gives the headline, and no SQL query can hold a server."""
+
+    PAGES = (
+        "README.md",
+        "distribution/huggingface/README.md",
+        "deploy/cloudflare-worker/README.md",
+        "dist/llms.txt",
+        "dist/llms-full.txt",
+        "web/js/app.js",
+        "web/js/sql_lab.js",
+    )
+    HEADLINE_QUERY = re.compile(r"SELECT modality, COUNT\(\*\).*?GROUP BY modality", re.S)
+    AVERAGE = re.compile(r"\b(?:AVG|MEDIAN)\(")
+    ENDLESS = "WITH c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT COUNT(*) FROM c"
+    HUGE_JOIN = "SELECT a.product_id FROM lags a, lags b, lags c"
+
+    @staticmethod
+    def figures(summary: dict) -> tuple:
+        return summary["clean_pairs"], summary["median_low_months"], summary["median_high_months"]
+
+    def setUp(self) -> None:
+        self.client = AtlasClient()
+        self.addCleanup(self.client.close)
+        total = {"segment": "Total", "include_rows": False}
+        self.headline = {
+            "vaccine": self.figures(self.client.query_lags(modality="vaccine", role="first_introduction", **total)["summary"]),
+            "medicine": self.figures(self.client.query_lags(modality="medicine", m6_scope="national_programme", **total)["summary"]),
+        }
+
+    def assert_headline(self, rows: list[dict], where: str) -> None:
+        found = {r["modality"]: tuple(r.values())[1:4] for r in rows}
+        self.assertEqual({m: found[m] for m in self.headline}, self.headline, where)
+
+    def test_published_queries_give_the_headline(self) -> None:
+        for page in self.PAGES:
+            text = (REPO / page).read_text(encoding="utf-8")
+            queries = self.HEADLINE_QUERY.findall(text)
+            self.assertTrue(queries, page)
+            averages = len(self.AVERAGE.findall(text))
+            self.assertEqual(averages, len(self.AVERAGE.findall(" ".join(queries))), f"{page} has an average that this test does not check")
+            for query in queries:
+                self.assert_headline(self.client.run_sql(re.sub(r"'[^']*/lags\.parquet'", "lags", query))["results"], page)
+        for path in [REPO / page for page in self.PAGES] + sorted((REPO / "notebooks").glob("*.ipynb")):
+            for call in re.findall(r"query_lags\(([^)]*)\)", path.read_text(encoding="utf-8")):
+                if "medicine" in call and "Total" in call:
+                    self.assertIn("national_programme", call, path.name)
+
+    def test_country_coverage_queries_count_the_headline_pairs(self) -> None:
+        page = (REPO / "web/js/sql_lab.js").read_text(encoding="utf-8")
+        presets = dict(re.findall(r'id: "(\w+)",\s+label: "[^"]+",\s+sql: `([^`]+)`', page))
+        self.assertEqual(len(presets), page.count(" sql: `"))
+        results = {name: self.client.run_sql(sql)["results"] for name, sql in presets.items()}
+        self.assertEqual([name for name, rows in results.items() if not rows], [])
+        notebook = json.loads((REPO / "notebooks/03_price_vs_lag_analysis.ipynb").read_text(encoding="utf-8"))
+        code = "\n".join("".join(cell["source"]) for cell in notebook["cells"])
+        context = self.client.run_sql(re.search(r"SELECT ctx\.iso3.*?(?=''')", code, re.S).group())["results"]
+        for rows, vaccines, medicines in ((results["country_readiness"], "clean_vax", "clean_med"), (context, "vax_clean_n", "med_clean_n")):
+            self.assertEqual(sum(r[vaccines] for r in rows), self.headline["vaccine"][0])
+            self.assertEqual(sum(r[medicines] for r in rows), self.headline["medicine"][0])
+
+    def test_medicine_summaries_count_national_programmes_only(self) -> None:
+        for country in load_countries():
+            iso3 = country["iso3"]
+            own = self.client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme", iso3=iso3, include_rows=False)
+            dossier = self.client.get_country_dossier(iso3)
+            self.assertEqual(self.figures(dossier["medicine_total_lag_summary"]), self.figures(own["summary"]), iso3)
+        segments = self.client.get_bottleneck_breakdown(modality="medicine", group_by="segment")
+        self.assertEqual(self.figures({r["group"]: r for r in segments["breakdown"]}["Total"]), self.headline["medicine"])
+        self.assertIn("national programmes only", " ".join(segments["warnings"]))
+        for group_by in ("country", "cohort"):
+            rows = self.client.get_bottleneck_breakdown(modality="medicine", group_by=group_by)["breakdown"]
+            self.assertEqual(sum(r["clean_pairs"] for r in rows), self.headline["medicine"][0], group_by)
+
+    def test_local_sql_tool_stops_long_and_large_queries(self) -> None:
+        slow_rows = "SELECT COUNT(*) FROM lags a, lags b WHERE hex(zeroblob(40000)) || a.iso3 LIKE '%' || hex(zeroblob(490)) || '1'"
+        with mock.patch("atlas.query.SQL_TIME_LIMIT_S", 0.5):
+            for sql in (self.ENDLESS, slow_rows):
+                started = time.monotonic()
+                with self.assertRaisesRegex(ValueError, "stopped after 0.5 seconds"):
+                    self.client.run_sql(sql)
+                self.assertLess(time.monotonic() - started, 3)
+        first = self.client.run_sql(self.HUGE_JOIN, limit=3)
+        self.assertEqual((first["row_count"], first["truncated"]), (3, True))
+        whole = self.client.run_sql("SELECT iso3 FROM countries", limit=len(load_countries()))
+        self.assertEqual((whole["row_count"], whole["truncated"]), (len(load_countries()), False))
+        with self.assertRaisesRegex(ValueError, "larger than 2 MB"):
+            self.client.run_sql("SELECT hex(zeroblob(40000)) FROM lags")
+        with self.assertRaisesRegex(ValueError, "no such column: nope"):
+            self.client.run_sql("SELECT nope FROM lags")
+
+    def ask_live_api(self, requests: list[dict]) -> dict:
+        """Send requests to the Netlify function. Node runs its TypeScript directly from version 22.18."""
+        node = shutil.which("node")
+        version = subprocess.run([node, "--version"], capture_output=True, text=True, check=True).stdout.strip() if node else "none"
+        if [int(part) for part in re.findall(r"\d+", version)[:2]] < [22, 18]:
+            reason = f"testing the live API needs Node 22.18 or later, found {version}"
+            self.assertNotIn("GITHUB_ACTIONS", os.environ, reason)
+            self.skipTest(reason)
+        proc = subprocess.run(
+            [node, "--no-warnings", str(REPO / "tests" / "netlify_client.mjs")],
+            input=json.dumps(requests), capture_output=True, text=True, cwd=REPO, timeout=120,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout.splitlines()[-1])
+
+    def test_live_api_gives_the_headline_and_stops_long_and_large_queries(self) -> None:
+        def sql_call(sql: str, **arguments: object) -> dict:
+            return {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "run_sql", "arguments": {"sql": sql, **arguments}}}
+
+        def error(answer: dict) -> str:
+            self.assertTrue(answer["result"]["isError"], answer)
+            return json.loads(answer["result"]["content"][0]["text"])["error"]
+
+        countries = [c["iso3"] for c in load_countries()]
+        headline_query = next(q for q in self.HEADLINE_QUERY.findall((REPO / "web/js/sql_lab.js").read_text(encoding="utf-8")))
+        ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
+        requests = {
+            "headline": {"path": "/mcp", "body": sql_call(headline_query)},
+            "first rows": {"path": "/mcp", "body": sql_call(self.HUGE_JOIN, limit=3)},
+            "bad limit": {"path": "/mcp", "body": sql_call("SELECT iso3 FROM lags", limit="many")},
+            "endless batch": {"path": "/mcp", "body": [sql_call(self.ENDLESS)] * 3},
+            "large value": {"path": "/mcp", "body": sql_call("SELECT length(hex(zeroblob(900000000)))")},
+            "large result": {"path": "/mcp", "body": sql_call("SELECT hex(zeroblob(10000)) FROM lags", limit=500)},
+            "misspelt": {"path": "/mcp", "body": sql_call("SELECT nope FROM lags")},
+            "long batch": {"path": "/mcp", "body": [ping] * 21},
+            "segments": {"path": "/v1/bottlenecks?modality=medicine&group_by=segment"},
+            **{iso3: {"path": f"/v1/countries/{iso3}"} for iso3 in countries},
+        }
+        live = self.ask_live_api(list(requests.values()))
+        answers = dict(zip(requests, live["answers"]))
+        body = {name: answer["body"] for name, answer in answers.items()}
+
+        self.assert_headline(body["headline"]["result"]["structuredContent"]["results"], "live API")
+        self.assertEqual(self.figures({r["group"]: r for r in body["segments"]["breakdown"]}["Total"]), self.headline["medicine"])
+        for iso3 in countries:
+            local = self.client.get_country_dossier(iso3)["medicine_total_lag_summary"]
+            self.assertEqual(self.figures(body[iso3]["medicine_total_lag_summary"]), self.figures(local), iso3)
+
+        first = body["first rows"]["result"]["structuredContent"]
+        self.assertEqual((first["row_count"], first["truncated"]), (3, True))
+        self.assertEqual(body["bad limit"]["result"]["structuredContent"]["row_count"], 200)
+        self.assertEqual(["5 seconds" in error(answer) for answer in body["endless batch"]], [True] * 3)
+        self.assertLess(answers["endless batch"]["seconds"], 8, "one batch shares one time allowance")
+        if sys.platform == "linux":
+            self.assertIn("256 MB of memory", error(body["large value"]))
+        self.assertIn("larger than 2 MB", error(body["large result"]))
+        self.assertIn("no such column: nope", error(body["misspelt"]))
+        self.assertEqual(answers["long batch"]["status"], 400)
+        self.assertEqual(live["config"]["rateLimit"]["windowLimit"], 100)
 
 
 class TestWeek4InteractiveWebAtlas(unittest.TestCase):

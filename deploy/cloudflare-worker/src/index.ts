@@ -898,23 +898,32 @@ function materializeViewOrTable(bundle: AtlasBundle, name: string): Row[] {
   throw new Error(`Unknown table or epistemic view: '${name}'`);
 }
 
+const UNSUPPORTED_SQL = "Complex SQL joins/aggregations are supported in browser DuckDB-WASM (/sql) or local `python3 -m atlas mcp`.";
+
+/** Refuse a column that the table does not have: a blank in its place would look like an answer. */
+function requireColumn(rows: Row[], column: string): string {
+  if (rows.length && !Object.hasOwn(rows[0], column)) throw new Error(UNSUPPORTED_SQL);
+  return column;
+}
+
+/** Filter on simple conditions joined by AND. All of them are read first, so none is silently ignored. */
 function evalSimpleWhere(rows: Row[], whereClause: string): Row[] {
   if (!whereClause.trim()) return rows;
-  const parts = whereClause.split(/\s+AND\s+/i);
-  return rows.filter((row) =>
-    parts.every((cond) => {
-      const c = cond.trim().replace(/^\(+|\)+$/g, "");
-      const eq = c.match(/^([a-zA-Z0-9_]+)\s*=\s*'([^']*)'$/);
-      if (eq) return String(row[eq[1]] ?? "") === eq[2];
-      const neq = c.match(/^([a-zA-Z0-9_]+)\s*!=\s*'([^']*)'$/);
-      if (neq) return String(row[neq[1]] ?? "") !== neq[2];
-      const isNull = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+NULL$/i);
-      if (isNull) return row[isNull[1]] === null || row[isNull[1]] === "";
-      const notNull = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+NOT\s+NULL$/i);
-      if (notNull) return row[notNull[1]] !== null && row[notNull[1]] !== "";
-      return true;
-    })
-  );
+  const tests = whereClause.split(/\s+AND\s+/i).map((cond): ((row: Row) => boolean) => {
+    const c = cond.trim().replace(/^\(+|\)+$/g, "");
+    const compare = c.match(/^([a-zA-Z0-9_]+)\s*(!?=)\s*'([^']*)'$/);
+    if (compare) {
+      const column = requireColumn(rows, compare[1]);
+      return (row) => (String(row[column] ?? "") === compare[3]) === (compare[2] === "=");
+    }
+    const blank = c.match(/^([a-zA-Z0-9_]+)\s+IS\s+(NOT\s+)?NULL$/i);
+    if (blank) {
+      const column = requireColumn(rows, blank[1]);
+      return (row) => (row[column] === null || row[column] === "") === !blank[2];
+    }
+    throw new Error(UNSUPPORTED_SQL);
+  });
+  return rows.filter((row) => tests.every((test) => test(row)));
 }
 
 function runReadOnlySqlEdge(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200): Record<string, unknown> {
@@ -927,7 +936,7 @@ function runReadOnlySqlEdge(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200)
   if (/\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|ATTACH|DETACH|PRAGMA|VACUUM|REINDEX)\b/i.test(cleaned)) {
     throw new Error("Disallowed SQL keyword in read-only query.");
   }
-  const limit = Math.max(1, Math.min(Number(limitRaw || 200), 500));
+  const limit = Math.max(1, Math.min(Math.floor(limitRaw) || 200, 500));
 
   if (/^SELECT\s+1(?:\s+AS\s+([a-zA-Z0-9_]+))?$/i.test(cleaned)) {
     const alias = cleaned.match(/AS\s+([a-zA-Z0-9_]+)$/i)?.[1] ?? "1";
@@ -944,17 +953,18 @@ function runReadOnlySqlEdge(bundle: AtlasBundle, sqlRaw: string, limitRaw = 200)
     const colsRaw = selMatch[1].trim();
     const effLim = selMatch[4] ? Math.min(limit, Number(selMatch[4])) : limit;
     const rows = evalSimpleWhere(materializeViewOrTable(bundle, selMatch[2]), selMatch[3] || "");
+    const columns = colsRaw === "*" ? [] : colsRaw.split(",").map((x) => requireColumn(rows, x.trim()));
     const projected =
       colsRaw === "*"
         ? rows.slice(0, effLim)
         : rows.slice(0, effLim).map((r) => {
             const out: Row = {};
-            for (const c of colsRaw.split(",").map((x) => x.trim())) out[c] = r[c] ?? null;
+            for (const c of columns) out[c] = r[c] ?? null;
             return out;
           });
     return envelope(bundle, { tool: "run_sql", sql: cleaned, limit }, { row_count: projected.length, truncated: rows.length > effLim, results: projected }, [], "custom_sql_query");
   }
-  throw new Error("Complex SQL joins/aggregations are supported in browser DuckDB-WASM (/sql) or local `python3 -m atlas mcp`.");
+  throw new Error(UNSUPPORTED_SQL);
 }
 
 const EDGE_MCP_RESOURCES = [

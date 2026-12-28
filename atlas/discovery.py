@@ -107,7 +107,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
 - `format_citation`: Pinned APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
-- `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views.
+- `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
 """
 
 
@@ -291,6 +291,7 @@ def generate_openapi_spec() -> dict[str, Any]:
     def pparam(name: str, desc: str) -> dict[str, Any]:
         return {"name": name, "in": "path", "required": True, "description": desc, "schema": {"type": "string"}}
 
+    too_many = {"description": "More than 100 requests in a minute from one address (production API only)."}
     json_resp = {
         "200": {
             "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
@@ -298,6 +299,7 @@ def generate_openapi_spec() -> dict[str, Any]:
         },
         "400": {"description": "Invalid query parameter.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
         "404": {"description": "Requested product, country, or milestone not found.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+        "429": too_many,
     }
 
     return {
@@ -347,7 +349,10 @@ def generate_openapi_spec() -> dict[str, Any]:
                 "post": {
                     "operationId": "postMcp",
                     "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
-                    "description": "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read.",
+                    "description": (
+                        "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read. "
+                        "On the production API, SQL in one request may run for 5 seconds in all and a batch may hold 20 messages."
+                    ),
                     "requestBody": {
                         "required": True,
                         "content": {
@@ -368,6 +373,7 @@ def generate_openapi_spec() -> dict[str, Any]:
                     "responses": {
                         "200": {"description": "JSON-RPC 2.0 response payload", "content": {"application/json": {"schema": {"type": "object"}}}},
                         "202": {"description": "Notification accepted"},
+                        "429": too_many,
                     },
                 }
             },
