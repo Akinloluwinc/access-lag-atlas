@@ -1145,6 +1145,10 @@ def compile_context() -> list[dict[str, str]]:
         "ARG": "Argentina",
         "EGY": "Egypt",
         "MAR": "Morocco",
+        "THA": "Thailand",
+        "NPL": "Nepal",
+        "KHM": "Cambodia",
+        "LKA": "Sri Lanka",
     }
     who_regions = {
         "IND": "SEARO",
@@ -1160,6 +1164,10 @@ def compile_context() -> list[dict[str, str]]:
         "ARG": "PAHO",
         "EGY": "EMRO",
         "MAR": "EMRO",
+        "THA": "SEARO",
+        "NPL": "SEARO",
+        "KHM": "WPRO",
+        "LKA": "SEARO",
     }
 
     gf_counts = collections.Counter(

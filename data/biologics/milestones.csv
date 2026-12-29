@@ -535,3 +535,67 @@ tocilizumab,MAR,M3,,,not_found,,,low,No machine-readable dated register archived
 tocilizumab,MAR,M4,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,MAR,M5,,,not_applicable,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,MAR,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary ministry/HTA records.
+trastuzumab,THA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+trastuzumab,THA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,THA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,THA,M6,2014,year,found,pmc12924373_tha_trastuzumab,"In Thailand, trastuzumab was added to the National List of Essential Medicines (NLEM) in 2014 based on evidence of clinical efficacy and cost-effectiveness in patients with node-positive disease.",high,Added to Thailand's National List of Essential Medicines (NLEM) in 2014 for HER2-positive early-stage breast cancer (m6_scope=policy_adoption per DEC-2026-12-28-04).
+trastuzumab,NPL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+trastuzumab,NPL,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,NPL,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,NPL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+trastuzumab,KHM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+trastuzumab,KHM,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,KHM,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,KHM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+trastuzumab,LKA,M3,,,not_found,lka_nmra_valid_reg_2026_12_29,,low,Sri Lanka NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls shows current 5-year licence cycle dates only (2021-12-16 to 2026-12-04); never written as M3. Not in WHO WLA-CRP.
+trastuzumab,LKA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,LKA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+trastuzumab,LKA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+rituximab,THA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+rituximab,THA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,THA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,THA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+rituximab,NPL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+rituximab,NPL,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,NPL,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,NPL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+rituximab,KHM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+rituximab,KHM,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,KHM,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,KHM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+rituximab,LKA,M3,,,not_found,lka_nmra_valid_reg_2026_12_29,,low,Sri Lanka NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls shows current 5-year licence cycle dates only (2021-12-16 to 2026-12-04); never written as M3. Not in WHO WLA-CRP.
+rituximab,LKA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,LKA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+rituximab,LKA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+insulin_glargine,THA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+insulin_glargine,THA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,THA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,THA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+insulin_glargine,NPL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+insulin_glargine,NPL,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,NPL,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,NPL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+insulin_glargine,KHM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+insulin_glargine,KHM,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,KHM,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,KHM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+insulin_glargine,LKA,M3,,,not_found,lka_nmra_valid_reg_2026_12_29,,low,Sri Lanka NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls shows current 5-year licence cycle dates only (2021-12-16 to 2026-12-04); never written as M3. Not in WHO WLA-CRP.
+insulin_glargine,LKA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,LKA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+insulin_glargine,LKA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+tocilizumab,THA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+tocilizumab,THA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,THA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,THA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+tocilizumab,NPL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+tocilizumab,NPL,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,NPL,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,NPL,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+tocilizumab,KHM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-agent biologic registration in WHO WLA-CRP or accessible public NRA register.
+tocilizumab,KHM,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,KHM,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,KHM,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+tocilizumab,LKA,M3,,,not_found,lka_nmra_valid_reg_2026_12_29,,low,Sri Lanka NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls shows current 5-year licence cycle dates only (2021-12-16 to 2026-12-04); never written as M3. Not in WHO WLA-CRP.
+tocilizumab,LKA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,LKA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
+tocilizumab,LKA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.

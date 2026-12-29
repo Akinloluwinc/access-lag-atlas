@@ -430,17 +430,22 @@ def rows_expanded(iso: str, products: list[dict], kes_rows: list[dict]) -> list[
         "ARG": "vax_register_unavailable_2026_12_22",
         "EGY": "vax_register_unavailable_2026_12_22",
         "MAR": "vax_register_unavailable_2026_12_22",
+        "THA": "tha_fda_vaccine_spc_2026_12_29",
+        "NPL": "vax_register_unavailable_2026_12_22",
+        "KHM": "vax_register_unavailable_2026_12_22",
+        "LKA": "lka_nmra_valid_reg_2026_12_29",
     }
     sid = source_map[iso]
 
-    # Wave 1, 2 & 3A live-archived national registers (ZAF SAHPRA, BWA BOMRA, CMR DPML, BRA ANVISA, MEX COFEPRIS)
-    if iso in ("ZAF", "BWA", "CMR", "BRA", "MEX"):
+    # Wave 1, 2, 3A & 3B live-archived national registers (ZAF, BWA, CMR, BRA, MEX, THA)
+    if iso in ("ZAF", "BWA", "CMR", "BRA", "MEX", "THA"):
         import registers_wave1 as w1reg
         import registers_wave2 as w2reg
         import registers_wave3a as w3areg
+        import registers_wave3b as w3breg
         from check_registers import BRANDS
         snaps = sorted(p for p in (REGISTERS / iso).iterdir() if p.is_dir())
-        loader = {"ZAF": w1reg.load_zaf, "BWA": w1reg.load_bwa, "CMR": w1reg.load_cmr, "BRA": w2reg.load_bra, "MEX": w3areg.load_mex}[iso]
+        loader = {"ZAF": w1reg.load_zaf, "BWA": w1reg.load_bwa, "CMR": w1reg.load_cmr, "BRA": w2reg.load_bra, "MEX": w3areg.load_mex, "THA": w3breg.load_tha_vaccines}[iso]
         entries = loader(snaps[-1])
         for p in products:
             pid = p["product_id"]
@@ -481,6 +486,8 @@ def rows_expanded(iso: str, products: list[dict], kes_rows: list[dict]) -> list[
                 if prec == "year":
                     if iso == "MEX":
                         note += " Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day)."
+                    elif iso == "THA":
+                        note += " Year converted from Thai FDA Buddhist Era '/YY' suffix (CE = 1957 + YY); active-only vaccine SPC list so row carries upper_bound."
                     else:
                         note += " Year read from registration/AMM number because displayed date is a renewal."
                 row.update(date=h["date"], date_precision=prec, status="found", evidence=ev, confidence=conf, notes=note)

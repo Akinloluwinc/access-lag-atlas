@@ -176,7 +176,14 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
             else:
                 intro_brands = [b for _, b in sorted(firsts)]
                 intro_year = min(d for d, _ in firsts)[:4] if firsts else first_year
-                if brand[pid] in got and first_year:
+                if (pid, iso3) == ("typbar_tcv", "NPL"):
+                    # Post-2020 generic 'TCV Mono 5 ds vial' label actually delivered TyphiBEV (PMC12851488), not Typbar-TCV.
+                    role = "other_brand"
+                    row.update(date="", date_precision="", status="not_applicable", source_id="pmc12851488_npl_tcv",
+                               evidence="introduced TyphiBEV (Vi-CRM197), a typhoid conjugate vaccine, into its national immunization program on April 13, 2022.",
+                               confidence="high",
+                               notes=f"Not used: Nepal introduced TyphiBEV (Vi-CRM197), not {brand[pid]}, on 2022-04-13 (PMC12851488). {who_text}")
+                elif brand[pid] in got and first_year:
                     role = "needs_review"
                     row.update(date="", date_precision="", status="not_found", source_id="who_intro_raw",
                                evidence=who_text, confidence="low",
