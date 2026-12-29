@@ -4,9 +4,9 @@
   "id": "https://doi.org/10.5281/zenodo.25713537",
   "title": "Access Lag Atlas",
   "version": "1.3.1",
-  "created": "2026-12-28T16:54:23Z",
+  "created": "2026-12-29T03:01:13Z",
   "homepage": "https://accesslagatlas.org",
-  "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 33 countries across Africa, Asia, and Latin America.",
+  "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 37 countries across Africa, Asia, and Latin America.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -94,8 +94,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 12758,
-      "hash": "sha256:57fd59ea4cc2249cd209b4e04384412b4d69d8d099f18836497fe2318eeb57d1",
+      "bytes": 15167,
+      "hash": "sha256:924b50e3112c60a238af3979f2c5a0e6c0b92e37be468068209303e320820107",
       "description": "Tracked countries with national regulatory authority metadata and register forensic semantics.",
       "schema": {
         "fields": [
@@ -157,7 +157,7 @@
           }
         ]
       },
-      "rowCount": 33
+      "rowCount": 37
     },
     {
       "profile": "tabular-data-resource",
@@ -166,8 +166,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 117604,
-      "hash": "sha256:140f8ecc5308b95deccbcc030bfe95f1feb76965d098a63e535f1d91c34e970c",
+      "bytes": 123919,
+      "hash": "sha256:c30e56c42d22751e85e74933403cc8391417ff66acf1264493a8a71394cd9f15",
       "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
       "schema": {
         "fields": [
@@ -213,7 +213,7 @@
           }
         ]
       },
-      "rowCount": 268
+      "rowCount": 283
     },
     {
       "profile": "tabular-data-resource",
@@ -222,8 +222,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1524443,
-      "hash": "sha256:213c404b23108bcedceba67f23dbc91dd139509d3198df9d59bb279fde3b4cfc",
+      "bytes": 1685934,
+      "hash": "sha256:0b6dd212c9bf66badad71c2f59f0333ac64e6b4a010f361af048622f0f1a9ecd",
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "schema": {
         "fields": [
@@ -289,7 +289,7 @@
           }
         ]
       },
-      "rowCount": 4020
+      "rowCount": 4500
     },
     {
       "profile": "tabular-data-resource",
@@ -298,8 +298,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 154070,
-      "hash": "sha256:7c8b46a059b858492a326b155f85ebb73801fb5b0ee0c46434a52b8dbe253d89",
+      "bytes": 170844,
+      "hash": "sha256:78b8f315a4fd8267e98fafcf57d00a8c86ddc0450f934a6f5bf2a5cbaa76f950",
       "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
       "schema": {
         "fields": [
@@ -333,7 +333,7 @@
           }
         ]
       },
-      "rowCount": 791
+      "rowCount": 880
     },
     {
       "profile": "tabular-data-resource",
@@ -342,8 +342,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1313679,
-      "hash": "sha256:5d22a268e72c153aa554f20d1b3729bdf04b5ab275f70da296a27a880a0ea70a",
+      "bytes": 1461797,
+      "hash": "sha256:4c3495c49920280dc6114d3e8152af8ae934c25a614c59e34793d380aa2be950",
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "schema": {
         "fields": [
@@ -429,7 +429,7 @@
           }
         ]
       },
-      "rowCount": 9306
+      "rowCount": 10434
     },
     {
       "profile": "tabular-data-resource",
@@ -438,8 +438,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 4115,
-      "hash": "sha256:52945c34bc307753a3271a8992794ed2204414881d6fab826884129ba3d3bdf3",
+      "bytes": 4120,
+      "hash": "sha256:e7920069a4f1b79a633f3693e7d058663a8a3effca502de98069361e7280d323",
       "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "schema": {
         "fields": [
@@ -510,8 +510,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 319587,
-      "hash": "sha256:6d09787fbde8d15c7f77a103dd6a6f86d1216cd10965cd671e6b7167b56d13a0",
+      "bytes": 355862,
+      "hash": "sha256:831d9e913be05b9d0d68a2ff5a449e0590298c50ca08278883b681713947fcc5",
       "description": "Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).",
       "schema": {
         "fields": [
@@ -585,7 +585,7 @@
           }
         ]
       },
-      "rowCount": 1252
+      "rowCount": 1403
     },
     {
       "profile": "tabular-data-resource",
@@ -594,8 +594,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 152600,
-      "hash": "sha256:c6c7ff5f5ef2f8b3795228c4806671d72f1d492ba6be312959db711cc3edc6df",
+      "bytes": 171677,
+      "hash": "sha256:448a0d40698fed14c666fdb463863f2f02b25c54a863a5c46d4ac8c714d643e5",
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "schema": {
         "fields": [
@@ -689,7 +689,7 @@
           }
         ]
       },
-      "rowCount": 990
+      "rowCount": 1110
     },
     {
       "profile": "tabular-data-resource",
@@ -698,8 +698,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 53159,
-      "hash": "sha256:4f7c45d63cc647bc7c29bf66524878c38096322fc6d0d3448b06086995f5545a",
+      "bytes": 56522,
+      "hash": "sha256:2be148dbead8be5bd286766fe4b6a12fb43921f73f920e9e177f1b6c529f2311",
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "schema": {
         "fields": [
@@ -769,7 +769,7 @@
           }
         ]
       },
-      "rowCount": 191
+      "rowCount": 199
     },
     {
       "profile": "tabular-data-resource",
@@ -778,8 +778,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 9579,
-      "hash": "sha256:5973e6f5e4f2402641c3f56217a2a414054c8782057c3cd43233be5667e80b06",
+      "bytes": 10719,
+      "hash": "sha256:93cfc47215865c25c90b9a87266a6f566dc3f25d2337d2e6d26c63b4a60ba706",
       "description": "Strictly separated World Bank income/population cohorts, Gavi transition phases, and Global Fund volume.",
       "schema": {
         "fields": [
@@ -837,7 +837,7 @@
           }
         ]
       },
-      "rowCount": 33
+      "rowCount": 37
     },
     {
       "profile": "tabular-data-resource",
@@ -846,8 +846,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 23651,
-      "hash": "sha256:c88579239221ad9c03c52eb029d01065d9b5ed1336242173ddb5f1fd379803c2",
+      "bytes": 25360,
+      "hash": "sha256:7fc21a1b106c2d279ea200855f9ffa33a3c63cd86a998aefecb0bfa79e35abab",
       "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
       "schema": {
         "fields": [
@@ -889,7 +889,7 @@
           }
         ]
       },
-      "rowCount": 27
+      "rowCount": 28
     }
   ]
 }

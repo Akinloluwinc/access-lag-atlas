@@ -296,6 +296,42 @@ dtg50,MAR,Total,M1,M6,2013-08-12,,,,missing_M6,,,,
 dtg50,MAR,approval_to_registration,M1,M3,2013-08-12,,,,missing_M3,,,,
 dtg50,MAR,approval_to_delivery,M1,M5,2013-08-12,2018-05-13,57.0,57.0,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dtg50,MAR,registration_to_delivery,M3,M5,,2018-05-13,,,missing_M3,,,,
+dtg50,THA,A,M1,M2,2013-08-12,2014-10-14,14.1,14.1,computed,,,high,
+dtg50,THA,B,M2,M3,2014-10-14,2019-12-04,61.7,61.7,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
+dtg50,THA,C,M2,M4,2014-10-14,2021-03-23,77.3,77.3,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,THA,D,M4,M5,2021-03-23,2021-06-15,2.8,2.8,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,THA,E,M5,M6,2021-06-15,,,,missing_M6,,,,
+dtg50,THA,Total,M1,M6,2013-08-12,,,,missing_M6,,,,
+dtg50,THA,approval_to_registration,M1,M3,2013-08-12,2019-12-04,75.7,75.7,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
+dtg50,THA,approval_to_delivery,M1,M5,2013-08-12,2021-06-15,94.1,94.1,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,THA,registration_to_delivery,M3,M5,2019-12-04,2021-06-15,18.4,18.4,computed,unknown_bound,,medium,"M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,NPL,A,M1,M2,2013-08-12,2014-10-14,14.1,14.1,computed,,,high,
+dtg50,NPL,B,M2,M3,2014-10-14,,,,missing_M3,,,,
+dtg50,NPL,C,M2,M4,2014-10-14,2017-09-12,35.0,35.0,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,NPL,D,M4,M5,2017-09-12,2018-11-02,13.7,13.7,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,NPL,E,M5,M6,2018-11-02,,,,missing_M6,,,,
+dtg50,NPL,Total,M1,M6,2013-08-12,,,,missing_M6,,,,
+dtg50,NPL,approval_to_registration,M1,M3,2013-08-12,,,,missing_M3,,,,
+dtg50,NPL,approval_to_delivery,M1,M5,2013-08-12,2018-11-02,62.7,62.7,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,NPL,registration_to_delivery,M3,M5,,2018-11-02,,,missing_M3,,,,
+dtg50,KHM,A,M1,M2,2013-08-12,2014-10-14,14.1,14.1,computed,,,high,
+dtg50,KHM,B,M2,M3,2014-10-14,,,,missing_M3,,,,
+dtg50,KHM,C,M2,M4,2014-10-14,2017-03-20,29.2,29.2,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,KHM,D,M4,M5,2017-03-20,2017-07-05,3.5,3.5,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,KHM,E,M5,M6,2017-07-05,,,,missing_M6,,,,
+dtg50,KHM,Total,M1,M6,2013-08-12,,,,missing_M6,,,,
+dtg50,KHM,approval_to_registration,M1,M3,2013-08-12,,,,missing_M3,,,,
+dtg50,KHM,approval_to_delivery,M1,M5,2013-08-12,2017-07-05,46.8,46.8,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,KHM,registration_to_delivery,M3,M5,,2017-07-05,,,missing_M3,,,,
+dtg50,LKA,A,M1,M2,2013-08-12,2014-10-14,14.1,14.1,computed,,,high,
+dtg50,LKA,B,M2,M3,2014-10-14,,,,missing_M3,,,,
+dtg50,LKA,C,M2,M4,2014-10-14,2020-05-18,67.1,67.1,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,LKA,D,M4,M5,2020-05-18,2021-04-01,10.4,10.4,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,LKA,E,M5,M6,2021-04-01,,,,missing_M6,,,,
+dtg50,LKA,Total,M1,M6,2013-08-12,,,,missing_M6,,,,
+dtg50,LKA,approval_to_registration,M1,M3,2013-08-12,,,,missing_M3,,,,
+dtg50,LKA,approval_to_delivery,M1,M5,2013-08-12,2021-04-01,91.6,91.6,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,LKA,registration_to_delivery,M3,M5,,2021-04-01,,,missing_M3,,,,
 tld,NGA,A,M1,M2,2017-08-02,2017-08-02,0.0,0.0,computed,,,high,
 tld,NGA,B,M2,M3,2017-08-02,2020-01-30,29.9,29.9,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 tld,NGA,C,M2,M4,2017-08-02,2018-08-22,12.6,12.6,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -593,6 +629,42 @@ tld,MAR,Total,M1,M6,2017-08-02,,,,missing_M6,,,,
 tld,MAR,approval_to_registration,M1,M3,2017-08-02,,,,missing_M3,,,,
 tld,MAR,approval_to_delivery,M1,M5,2017-08-02,2020-11-29,39.9,39.9,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 tld,MAR,registration_to_delivery,M3,M5,,2020-11-29,,,missing_M3,,,,
+tld,THA,A,M1,M2,2017-08-02,2017-08-02,0.0,0.0,computed,,,high,
+tld,THA,B,M2,M3,2017-08-02,2019-12-27,28.8,28.8,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
+tld,THA,C,M2,M4,2017-08-02,2020-03-25,31.7,31.7,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,THA,D,M4,M5,2020-03-25,2020-10-02,6.3,6.3,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,THA,E,M5,M6,2020-10-02,,,,missing_M6,,,,
+tld,THA,Total,M1,M6,2017-08-02,,,,missing_M6,,,,
+tld,THA,approval_to_registration,M1,M3,2017-08-02,2019-12-27,28.8,28.8,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
+tld,THA,approval_to_delivery,M1,M5,2017-08-02,2020-10-02,38.0,38.0,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,THA,registration_to_delivery,M3,M5,2019-12-27,2020-10-02,9.2,9.2,computed,unknown_bound,,medium,"M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,NPL,A,M1,M2,2017-08-02,2017-08-02,0.0,0.0,computed,,,high,
+tld,NPL,B,M2,M3,2017-08-02,,,,missing_M3,,,,
+tld,NPL,C,M2,M4,2017-08-02,2020-01-20,29.6,29.6,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,NPL,D,M4,M5,2020-01-20,2020-05-14,3.8,3.8,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,NPL,E,M5,M6,2020-05-14,,,,missing_M6,,,,
+tld,NPL,Total,M1,M6,2017-08-02,,,,missing_M6,,,,
+tld,NPL,approval_to_registration,M1,M3,2017-08-02,,,,missing_M3,,,,
+tld,NPL,approval_to_delivery,M1,M5,2017-08-02,2020-05-14,33.4,33.4,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,NPL,registration_to_delivery,M3,M5,,2020-05-14,,,missing_M3,,,,
+tld,KHM,A,M1,M2,2017-08-02,2017-08-02,0.0,0.0,computed,,,high,
+tld,KHM,B,M2,M3,2017-08-02,,,,missing_M3,,,,
+tld,KHM,C,M2,M4,2017-08-02,2018-08-29,12.9,12.9,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,KHM,D,M4,M5,2018-08-29,2018-12-11,3.4,3.4,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,KHM,E,M5,M6,2018-12-11,,,,missing_M6,,,,
+tld,KHM,Total,M1,M6,2017-08-02,,,,missing_M6,,,,
+tld,KHM,approval_to_registration,M1,M3,2017-08-02,,,,missing_M3,,,,
+tld,KHM,approval_to_delivery,M1,M5,2017-08-02,2018-12-11,16.3,16.3,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,KHM,registration_to_delivery,M3,M5,,2018-12-11,,,missing_M3,,,,
+tld,LKA,A,M1,M2,2017-08-02,2017-08-02,0.0,0.0,computed,,,high,
+tld,LKA,B,M2,M3,2017-08-02,,,,missing_M3,,,,
+tld,LKA,C,M2,M4,2017-08-02,2024-02-26,78.8,78.8,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,LKA,D,M4,M5,2024-02-26,2024-09-08,6.4,6.4,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,LKA,E,M5,M6,2024-09-08,,,,missing_M6,,,,
+tld,LKA,Total,M1,M6,2017-08-02,,,,missing_M6,,,,
+tld,LKA,approval_to_registration,M1,M3,2017-08-02,,,,missing_M3,,,,
+tld,LKA,approval_to_delivery,M1,M5,2017-08-02,2024-09-08,85.2,85.2,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,LKA,registration_to_delivery,M3,M5,,2024-09-08,,,missing_M3,,,,
 dtg_ped,NGA,A,M1,M2,2020-06-12,2020-11-19,5.3,5.3,computed,,,high,
 dtg_ped,NGA,B,M2,M3,2020-11-19,2024-06-27,43.2,43.2,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 dtg_ped,NGA,C,M2,M4,2020-11-19,2022-01-10,13.7,13.7,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -890,6 +962,42 @@ dtg_ped,MAR,Total,M1,M6,2020-06-12,,,,missing_M6,,,,
 dtg_ped,MAR,approval_to_registration,M1,M3,2020-06-12,,,,missing_M3,,,,
 dtg_ped,MAR,approval_to_delivery,M1,M5,2020-06-12,2023-06-27,36.5,36.5,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dtg_ped,MAR,registration_to_delivery,M3,M5,,2023-06-27,,,missing_M3,,,,
+dtg_ped,THA,A,M1,M2,2020-06-12,2020-11-19,5.3,5.3,computed,,,high,
+dtg_ped,THA,B,M2,M3,2020-11-19,,,,missing_M3,,,,
+dtg_ped,THA,C,M2,M4,2020-11-19,2022-10-27,23.2,23.2,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,THA,D,M4,M5,2022-10-27,2023-04-07,5.3,5.3,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,THA,E,M5,M6,2023-04-07,,,,missing_M6,,,,
+dtg_ped,THA,Total,M1,M6,2020-06-12,,,,missing_M6,,,,
+dtg_ped,THA,approval_to_registration,M1,M3,2020-06-12,,,,missing_M3,,,,
+dtg_ped,THA,approval_to_delivery,M1,M5,2020-06-12,2023-04-07,33.8,33.8,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,THA,registration_to_delivery,M3,M5,,2023-04-07,,,missing_M3,,,,
+dtg_ped,NPL,A,M1,M2,2020-06-12,2020-11-19,5.3,5.3,computed,,,high,
+dtg_ped,NPL,B,M2,M3,2020-11-19,,,,missing_M3,,,,
+dtg_ped,NPL,C,M2,M4,2020-11-19,2023-10-18,34.9,34.9,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,NPL,D,M4,M5,2023-10-18,2024-02-14,3.9,3.9,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,NPL,E,M5,M6,2024-02-14,,,,missing_M6,,,,
+dtg_ped,NPL,Total,M1,M6,2020-06-12,,,,missing_M6,,,,
+dtg_ped,NPL,approval_to_registration,M1,M3,2020-06-12,,,,missing_M3,,,,
+dtg_ped,NPL,approval_to_delivery,M1,M5,2020-06-12,2024-02-14,44.1,44.1,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,NPL,registration_to_delivery,M3,M5,,2024-02-14,,,missing_M3,,,,
+dtg_ped,KHM,A,M1,M2,2020-06-12,2020-11-19,5.3,5.3,computed,,,high,
+dtg_ped,KHM,B,M2,M3,2020-11-19,,,,missing_M3,,,,
+dtg_ped,KHM,C,M2,M4,2020-11-19,2022-05-10,17.6,17.6,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,KHM,D,M4,M5,2022-05-10,2022-06-29,1.6,1.6,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,KHM,E,M5,M6,2022-06-29,,,,missing_M6,,,,
+dtg_ped,KHM,Total,M1,M6,2020-06-12,,,,missing_M6,,,,
+dtg_ped,KHM,approval_to_registration,M1,M3,2020-06-12,,,,missing_M3,,,,
+dtg_ped,KHM,approval_to_delivery,M1,M5,2020-06-12,2022-06-29,24.5,24.5,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,KHM,registration_to_delivery,M3,M5,,2022-06-29,,,missing_M3,,,,
+dtg_ped,LKA,A,M1,M2,2020-06-12,2020-11-19,5.3,5.3,computed,,,high,
+dtg_ped,LKA,B,M2,M3,2020-11-19,,,,missing_M3,,,,
+dtg_ped,LKA,C,M2,M4,2020-11-19,2022-10-06,22.5,22.5,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,LKA,D,M4,M5,2022-10-06,2023-08-24,10.6,10.6,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,LKA,E,M5,M6,2023-08-24,,,,missing_M6,,,,
+dtg_ped,LKA,Total,M1,M6,2020-06-12,,,,missing_M6,,,,
+dtg_ped,LKA,approval_to_registration,M1,M3,2020-06-12,,,,missing_M3,,,,
+dtg_ped,LKA,approval_to_delivery,M1,M5,2020-06-12,2023-08-24,38.4,38.4,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,LKA,registration_to_delivery,M3,M5,,2023-08-24,,,missing_M3,,,,
 cab_la,NGA,A,M1,M2,2021-12-20,2023-12-22,24.0,24.0,computed,,,high,
 cab_la,NGA,B,M2,M3,2023-12-22,2023-09-28,-2.8,-2.8,computed,upper_bound,negative,medium,M3: Date the current NAFDAC number was issued; an earlier registration under an older number or holder cannot be ruled out (the Greenbook shows current licences only).
 cab_la,NGA,C,M2,M4,2023-12-22,,,,missing_M4,,,,
@@ -1187,6 +1295,42 @@ cab_la,MAR,Total,M1,M6,2021-12-20,,,,missing_M6,,,,
 cab_la,MAR,approval_to_registration,M1,M3,2021-12-20,,,,missing_M3,,,,
 cab_la,MAR,approval_to_delivery,M1,M5,2021-12-20,,,,missing_M5,,,,
 cab_la,MAR,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+cab_la,THA,A,M1,M2,2021-12-20,2023-12-22,24.0,24.0,computed,,,high,
+cab_la,THA,B,M2,M3,2023-12-22,,,,missing_M3,,,,
+cab_la,THA,C,M2,M4,2023-12-22,,,,missing_M4,,,,
+cab_la,THA,D,M4,M5,,,,,missing_M4_M5,,,,
+cab_la,THA,E,M5,M6,,,,,missing_M5_M6,,,,
+cab_la,THA,Total,M1,M6,2021-12-20,,,,missing_M6,,,,
+cab_la,THA,approval_to_registration,M1,M3,2021-12-20,,,,missing_M3,,,,
+cab_la,THA,approval_to_delivery,M1,M5,2021-12-20,,,,missing_M5,,,,
+cab_la,THA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+cab_la,NPL,A,M1,M2,2021-12-20,2023-12-22,24.0,24.0,computed,,,high,
+cab_la,NPL,B,M2,M3,2023-12-22,,,,missing_M3,,,,
+cab_la,NPL,C,M2,M4,2023-12-22,,,,missing_M4,,,,
+cab_la,NPL,D,M4,M5,,,,,missing_M4_M5,,,,
+cab_la,NPL,E,M5,M6,,,,,missing_M5_M6,,,,
+cab_la,NPL,Total,M1,M6,2021-12-20,,,,missing_M6,,,,
+cab_la,NPL,approval_to_registration,M1,M3,2021-12-20,,,,missing_M3,,,,
+cab_la,NPL,approval_to_delivery,M1,M5,2021-12-20,,,,missing_M5,,,,
+cab_la,NPL,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+cab_la,KHM,A,M1,M2,2021-12-20,2023-12-22,24.0,24.0,computed,,,high,
+cab_la,KHM,B,M2,M3,2023-12-22,,,,missing_M3,,,,
+cab_la,KHM,C,M2,M4,2023-12-22,,,,missing_M4,,,,
+cab_la,KHM,D,M4,M5,,,,,missing_M4_M5,,,,
+cab_la,KHM,E,M5,M6,,,,,missing_M5_M6,,,,
+cab_la,KHM,Total,M1,M6,2021-12-20,,,,missing_M6,,,,
+cab_la,KHM,approval_to_registration,M1,M3,2021-12-20,,,,missing_M3,,,,
+cab_la,KHM,approval_to_delivery,M1,M5,2021-12-20,,,,missing_M5,,,,
+cab_la,KHM,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+cab_la,LKA,A,M1,M2,2021-12-20,2023-12-22,24.0,24.0,computed,,,high,
+cab_la,LKA,B,M2,M3,2023-12-22,,,,missing_M3,,,,
+cab_la,LKA,C,M2,M4,2023-12-22,,,,missing_M4,,,,
+cab_la,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
+cab_la,LKA,E,M5,M6,,,,,missing_M5_M6,,,,
+cab_la,LKA,Total,M1,M6,2021-12-20,,,,missing_M6,,,,
+cab_la,LKA,approval_to_registration,M1,M3,2021-12-20,,,,missing_M3,,,,
+cab_la,LKA,approval_to_delivery,M1,M5,2021-12-20,,,,missing_M5,,,,
+cab_la,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 len_inj,NGA,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,NGA,B,M2,M3,2025-10-06,,,,missing_M3,,,,
 len_inj,NGA,C,M2,M4,2025-10-06,,,,missing_M4,,,,
@@ -1484,6 +1628,42 @@ len_inj,MAR,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
 len_inj,MAR,approval_to_registration,M1,M3,2025-06-18,,,,missing_M3,,,,
 len_inj,MAR,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
 len_inj,MAR,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+len_inj,THA,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
+len_inj,THA,B,M2,M3,2025-10-06,,,,missing_M3,,,,
+len_inj,THA,C,M2,M4,2025-10-06,,,,missing_M4,,,,
+len_inj,THA,D,M4,M5,,,,,missing_M4_M5,,,,
+len_inj,THA,E,M5,M6,,,,,missing_M5_M6,,,,
+len_inj,THA,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
+len_inj,THA,approval_to_registration,M1,M3,2025-06-18,,,,missing_M3,,,,
+len_inj,THA,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
+len_inj,THA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+len_inj,NPL,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
+len_inj,NPL,B,M2,M3,2025-10-06,,,,missing_M3,,,,
+len_inj,NPL,C,M2,M4,2025-10-06,,,,missing_M4,,,,
+len_inj,NPL,D,M4,M5,,,,,missing_M4_M5,,,,
+len_inj,NPL,E,M5,M6,,,,,missing_M5_M6,,,,
+len_inj,NPL,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
+len_inj,NPL,approval_to_registration,M1,M3,2025-06-18,,,,missing_M3,,,,
+len_inj,NPL,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
+len_inj,NPL,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+len_inj,KHM,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
+len_inj,KHM,B,M2,M3,2025-10-06,,,,missing_M3,,,,
+len_inj,KHM,C,M2,M4,2025-10-06,,,,missing_M4,,,,
+len_inj,KHM,D,M4,M5,,,,,missing_M4_M5,,,,
+len_inj,KHM,E,M5,M6,,,,,missing_M5_M6,,,,
+len_inj,KHM,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
+len_inj,KHM,approval_to_registration,M1,M3,2025-06-18,,,,missing_M3,,,,
+len_inj,KHM,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
+len_inj,KHM,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+len_inj,LKA,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
+len_inj,LKA,B,M2,M3,2025-10-06,,,,missing_M3,,,,
+len_inj,LKA,C,M2,M4,2025-10-06,,,,missing_M4,,,,
+len_inj,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
+len_inj,LKA,E,M5,M6,,,,,missing_M5_M6,,,,
+len_inj,LKA,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
+len_inj,LKA,approval_to_registration,M1,M3,2025-06-18,,,,missing_M3,,,,
+len_inj,LKA,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
+len_inj,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 bdq,NGA,A,M1,M2,2012-12-28,2023-11-16,130.6,130.6,computed,,,high,
 bdq,NGA,B,M2,M3,2023-11-16,,,,missing_M3,,,,
 bdq,NGA,C,M2,M4,2023-11-16,2014-12-12,-107.1,-107.1,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -1781,6 +1961,42 @@ bdq,MAR,Total,M1,M6,2012-12-28,2019,72.1,84.1,computed,,coarse_precision,medium,
 bdq,MAR,approval_to_registration,M1,M3,2012-12-28,,,,missing_M3,,,,
 bdq,MAR,approval_to_delivery,M1,M5,2012-12-28,2019-04-15,75.5,75.5,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bdq,MAR,registration_to_delivery,M3,M5,,2019-04-15,,,missing_M3,,,,
+bdq,THA,A,M1,M2,2012-12-28,2023-11-16,130.6,130.6,computed,,,high,
+bdq,THA,B,M2,M3,2023-11-16,,,,missing_M3,,,,
+bdq,THA,C,M2,M4,2023-11-16,2018-10-24,-60.7,-60.7,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,THA,D,M4,M5,2018-10-24,2019-05-07,6.4,6.4,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,THA,E,M5,M6,2019-05-07,2017,-28.1,-16.2,computed,unknown_bound,negative;coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M6: No answer for [2016]: the last year known below 10 patients is 2015, and the first at or above is 2017."
+bdq,THA,Total,M1,M6,2012-12-28,2017,48.1,60.1,computed,upper_bound,coarse_precision,high,"M6: No answer for [2016]: the last year known below 10 patients is 2015, and the first at or above is 2017."
+bdq,THA,approval_to_registration,M1,M3,2012-12-28,,,,missing_M3,,,,
+bdq,THA,approval_to_delivery,M1,M5,2012-12-28,2019-05-07,76.3,76.3,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,THA,registration_to_delivery,M3,M5,,2019-05-07,,,missing_M3,,,,
+bdq,NPL,A,M1,M2,2012-12-28,2023-11-16,130.6,130.6,computed,,,high,
+bdq,NPL,B,M2,M3,2023-11-16,,,,missing_M3,,,,
+bdq,NPL,C,M2,M4,2023-11-16,2019-08-19,-50.9,-50.9,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,NPL,D,M4,M5,2019-08-19,2019-12-10,3.7,3.7,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,NPL,E,M5,M6,2019-12-10,2019,-11.3,0.7,computed,lower_bound,order_uncertain;coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,NPL,Total,M1,M6,2012-12-28,2019,72.1,84.1,computed,,coarse_precision,high,
+bdq,NPL,approval_to_registration,M1,M3,2012-12-28,,,,missing_M3,,,,
+bdq,NPL,approval_to_delivery,M1,M5,2012-12-28,2019-12-10,83.4,83.4,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,NPL,registration_to_delivery,M3,M5,,2019-12-10,,,missing_M3,,,,
+bdq,KHM,A,M1,M2,2012-12-28,2023-11-16,130.6,130.6,computed,,,high,
+bdq,KHM,B,M2,M3,2023-11-16,,,,missing_M3,,,,
+bdq,KHM,C,M2,M4,2023-11-16,2021-04-27,-30.7,-30.7,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,KHM,D,M4,M5,2021-04-27,2021-08-01,3.2,3.2,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,KHM,E,M5,M6,2021-08-01,2018,-43.0,-31.0,computed,lower_bound,negative;coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,KHM,Total,M1,M6,2012-12-28,2018,60.1,72.1,computed,,coarse_precision,high,
+bdq,KHM,approval_to_registration,M1,M3,2012-12-28,,,,missing_M3,,,,
+bdq,KHM,approval_to_delivery,M1,M5,2012-12-28,2021-08-01,103.1,103.1,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,KHM,registration_to_delivery,M3,M5,,2021-08-01,,,missing_M3,,,,
+bdq,LKA,A,M1,M2,2012-12-28,2023-11-16,130.6,130.6,computed,,,high,
+bdq,LKA,B,M2,M3,2023-11-16,,,,missing_M3,,,,
+bdq,LKA,C,M2,M4,2023-11-16,,,,missing_M4,,,,
+bdq,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
+bdq,LKA,E,M5,M6,,2019,,,missing_M5,,,,
+bdq,LKA,Total,M1,M6,2012-12-28,2019,72.1,84.1,computed,,coarse_precision,high,
+bdq,LKA,approval_to_registration,M1,M3,2012-12-28,,,,missing_M3,,,,
+bdq,LKA,approval_to_delivery,M1,M5,2012-12-28,,,,missing_M5,,,,
+bdq,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 dlm,NGA,A,M1,M2,2014-04-27,2022-11-24,102.9,102.9,computed,,,high,
 dlm,NGA,B,M2,M3,2022-11-24,,,,missing_M3,,,,
 dlm,NGA,C,M2,M4,2022-11-24,2017-04-25,-67.0,-67.0,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -2078,6 +2294,42 @@ dlm,MAR,Total,M1,M6,2014-04-27,2017,32.2,44.2,computed,upper_bound,coarse_precis
 dlm,MAR,approval_to_registration,M1,M3,2014-04-27,,,,missing_M3,,,,
 dlm,MAR,approval_to_delivery,M1,M5,2014-04-27,2017-07-11,38.5,38.5,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dlm,MAR,registration_to_delivery,M3,M5,,2017-07-11,,,missing_M3,,,,
+dlm,THA,A,M1,M2,2014-04-27,2022-11-24,102.9,102.9,computed,,,high,
+dlm,THA,B,M2,M3,2022-11-24,,,,missing_M3,,,,
+dlm,THA,C,M2,M4,2022-11-24,2018-10-24,-49.0,-49.0,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,THA,D,M4,M5,2018-10-24,2019-02-19,3.9,3.9,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,THA,E,M5,M6,2019-02-19,,,,missing_M6,,,,
+dlm,THA,Total,M1,M6,2014-04-27,,,,missing_M6,,,,
+dlm,THA,approval_to_registration,M1,M3,2014-04-27,,,,missing_M3,,,,
+dlm,THA,approval_to_delivery,M1,M5,2014-04-27,2019-02-19,57.8,57.8,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,THA,registration_to_delivery,M3,M5,,2019-02-19,,,missing_M3,,,,
+dlm,NPL,A,M1,M2,2014-04-27,2022-11-24,102.9,102.9,computed,,,high,
+dlm,NPL,B,M2,M3,2022-11-24,,,,missing_M3,,,,
+dlm,NPL,C,M2,M4,2022-11-24,2019-08-19,-39.2,-39.2,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,NPL,D,M4,M5,2019-08-19,2019-12-19,4.0,4.0,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,NPL,E,M5,M6,2019-12-19,,,,missing_M6,,,,
+dlm,NPL,Total,M1,M6,2014-04-27,,,,missing_M6,,,,
+dlm,NPL,approval_to_registration,M1,M3,2014-04-27,,,,missing_M3,,,,
+dlm,NPL,approval_to_delivery,M1,M5,2014-04-27,2019-12-19,67.7,67.7,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,NPL,registration_to_delivery,M3,M5,,2019-12-19,,,missing_M3,,,,
+dlm,KHM,A,M1,M2,2014-04-27,2022-11-24,102.9,102.9,computed,,,high,
+dlm,KHM,B,M2,M3,2022-11-24,,,,missing_M3,,,,
+dlm,KHM,C,M2,M4,2022-11-24,2018-08-29,-50.9,-50.9,computed,upper_bound,negative,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,KHM,D,M4,M5,2018-08-29,2018-12-07,3.3,3.3,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,KHM,E,M5,M6,2018-12-07,,,,missing_M6,,,,
+dlm,KHM,Total,M1,M6,2014-04-27,,,,missing_M6,,,,
+dlm,KHM,approval_to_registration,M1,M3,2014-04-27,,,,missing_M3,,,,
+dlm,KHM,approval_to_delivery,M1,M5,2014-04-27,2018-12-07,55.4,55.4,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,KHM,registration_to_delivery,M3,M5,,2018-12-07,,,missing_M3,,,,
+dlm,LKA,A,M1,M2,2014-04-27,2022-11-24,102.9,102.9,computed,,,high,
+dlm,LKA,B,M2,M3,2022-11-24,,,,missing_M3,,,,
+dlm,LKA,C,M2,M4,2022-11-24,,,,missing_M4,,,,
+dlm,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
+dlm,LKA,E,M5,M6,,2017,,,missing_M5,,,,
+dlm,LKA,Total,M1,M6,2014-04-27,2017,32.2,44.2,computed,,coarse_precision,medium,
+dlm,LKA,approval_to_registration,M1,M3,2014-04-27,,,,missing_M3,,,,
+dlm,LKA,approval_to_delivery,M1,M5,2014-04-27,,,,missing_M5,,,,
+dlm,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 pa,NGA,A,M1,M2,2019-08-14,2020-11-25,15.4,15.4,computed,,,high,
 pa,NGA,B,M2,M3,2020-11-25,,,,missing_M3,,,,
 pa,NGA,C,M2,M4,2020-11-25,2022-06-17,18.7,18.7,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -2375,6 +2627,42 @@ pa,MAR,Total,M1,M6,2019-08-14,,,,missing_M6,,,,
 pa,MAR,approval_to_registration,M1,M3,2019-08-14,,,,missing_M3,,,,
 pa,MAR,approval_to_delivery,M1,M5,2019-08-14,2024-09-13,61.0,61.0,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pa,MAR,registration_to_delivery,M3,M5,,2024-09-13,,,missing_M3,,,,
+pa,THA,A,M1,M2,2019-08-14,2020-11-25,15.4,15.4,computed,,,high,
+pa,THA,B,M2,M3,2020-11-25,,,,missing_M3,,,,
+pa,THA,C,M2,M4,2020-11-25,2021-09-27,10.1,10.1,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,THA,D,M4,M5,2021-09-27,2022-02-18,4.7,4.7,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,THA,E,M5,M6,2022-02-18,2023,10.4,22.4,computed,lower_bound,coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,THA,Total,M1,M6,2019-08-14,2023,40.6,52.6,computed,,coarse_precision,high,
+pa,THA,approval_to_registration,M1,M3,2019-08-14,,,,missing_M3,,,,
+pa,THA,approval_to_delivery,M1,M5,2019-08-14,2022-02-18,30.2,30.2,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,THA,registration_to_delivery,M3,M5,,2022-02-18,,,missing_M3,,,,
+pa,NPL,A,M1,M2,2019-08-14,2020-11-25,15.4,15.4,computed,,,high,
+pa,NPL,B,M2,M3,2020-11-25,,,,missing_M3,,,,
+pa,NPL,C,M2,M4,2020-11-25,2024-01-05,37.3,37.3,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,NPL,D,M4,M5,2024-01-05,2024-04-12,3.2,3.2,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,NPL,E,M5,M6,2024-04-12,,,,missing_M6,,,,
+pa,NPL,Total,M1,M6,2019-08-14,,,,missing_M6,,,,
+pa,NPL,approval_to_registration,M1,M3,2019-08-14,,,,missing_M3,,,,
+pa,NPL,approval_to_delivery,M1,M5,2019-08-14,2024-04-12,56.0,56.0,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,NPL,registration_to_delivery,M3,M5,,2024-04-12,,,missing_M3,,,,
+pa,KHM,A,M1,M2,2019-08-14,2020-11-25,15.4,15.4,computed,,,high,
+pa,KHM,B,M2,M3,2020-11-25,,,,missing_M3,,,,
+pa,KHM,C,M2,M4,2020-11-25,2023-04-27,29.0,29.0,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,KHM,D,M4,M5,2023-04-27,2023-11-01,6.2,6.2,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,KHM,E,M5,M6,2023-11-01,,,,missing_M6,,,,
+pa,KHM,Total,M1,M6,2019-08-14,,,,missing_M6,,,,
+pa,KHM,approval_to_registration,M1,M3,2019-08-14,,,,missing_M3,,,,
+pa,KHM,approval_to_delivery,M1,M5,2019-08-14,2023-11-01,50.6,50.6,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,KHM,registration_to_delivery,M3,M5,,2023-11-01,,,missing_M3,,,,
+pa,LKA,A,M1,M2,2019-08-14,2020-11-25,15.4,15.4,computed,,,high,
+pa,LKA,B,M2,M3,2020-11-25,,,,missing_M3,,,,
+pa,LKA,C,M2,M4,2020-11-25,,,,missing_M4,,,,
+pa,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
+pa,LKA,E,M5,M6,,,,,missing_M5_M6,,,,
+pa,LKA,Total,M1,M6,2019-08-14,,,,missing_M6,,,,
+pa,LKA,approval_to_registration,M1,M3,2019-08-14,,,,missing_M3,,,,
+pa,LKA,approval_to_delivery,M1,M5,2019-08-14,,,,missing_M5,,,,
+pa,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 as_inj,NGA,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
 as_inj,NGA,B,M2,M3,2010-11-05,2022-06-17,139.4,139.4,computed,upper_bound,,medium,M3: Earliest registration made through WHO's collaborative procedure; a version registered outside that procedure could be earlier.
 as_inj,NGA,C,M2,M4,2010-11-05,2015-03-04,51.9,51.9,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -2672,6 +2960,42 @@ as_inj,MAR,Total,M1,M6,2010-11-05,,,,missing_M6,,,,
 as_inj,MAR,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
 as_inj,MAR,approval_to_delivery,M1,M5,2010-11-05,,,,missing_M5,,,,
 as_inj,MAR,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+as_inj,THA,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
+as_inj,THA,B,M2,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,THA,C,M2,M4,2010-11-05,2014-08-28,45.7,45.7,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,THA,D,M4,M5,2014-08-28,2014-09-01,0.1,0.1,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,THA,E,M5,M6,2014-09-01,2018,40.0,52.0,computed,lower_bound,coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,THA,Total,M1,M6,2010-11-05,2018,85.9,97.8,computed,lower_bound,coarse_precision,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
+as_inj,THA,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,THA,approval_to_delivery,M1,M5,2010-11-05,2014-09-01,45.9,45.9,computed,unknown_bound,,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,THA,registration_to_delivery,M3,M5,,2014-09-01,,,missing_M3,,,,
+as_inj,NPL,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
+as_inj,NPL,B,M2,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,NPL,C,M2,M4,2010-11-05,2012-09-10,22.2,22.2,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,NPL,D,M4,M5,2012-09-10,2012-10-31,1.7,1.7,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,NPL,E,M5,M6,2012-10-31,2013,2.0,14.0,computed,unknown_bound,coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M6: Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier."
+as_inj,NPL,Total,M1,M6,2010-11-05,2013,25.9,37.8,computed,unknown_bound,coarse_precision,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M6: Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier."
+as_inj,NPL,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,NPL,approval_to_delivery,M1,M5,2010-11-05,2012-10-31,23.9,23.9,computed,unknown_bound,,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,NPL,registration_to_delivery,M3,M5,,2012-10-31,,,missing_M3,,,,
+as_inj,KHM,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
+as_inj,KHM,B,M2,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,KHM,C,M2,M4,2010-11-05,,,,missing_M4,,,,
+as_inj,KHM,D,M4,M5,,,,,missing_M4_M5,,,,
+as_inj,KHM,E,M5,M6,,2015,,,missing_M5,,,,
+as_inj,KHM,Total,M1,M6,2010-11-05,2015,49.9,61.8,computed,unknown_bound,coarse_precision,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M6: Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier."
+as_inj,KHM,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,KHM,approval_to_delivery,M1,M5,2010-11-05,,,,missing_M5,,,,
+as_inj,KHM,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+as_inj,LKA,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
+as_inj,LKA,B,M2,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,LKA,C,M2,M4,2010-11-05,2015-12-02,60.9,60.9,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,LKA,D,M4,M5,2015-12-02,2016-09-09,9.3,9.3,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,LKA,E,M5,M6,2016-09-09,,,,missing_M6,,,,
+as_inj,LKA,Total,M1,M6,2010-11-05,,,,missing_M6,,,,
+as_inj,LKA,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
+as_inj,LKA,approval_to_delivery,M1,M5,2010-11-05,2016-09-09,70.1,70.1,computed,unknown_bound,,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,LKA,registration_to_delivery,M3,M5,,2016-09-09,,,missing_M3,,,,
 pyras,NGA,A,M1,M2,2012-02,,,,missing_M2,,,,
 pyras,NGA,B,M2,M3,,,,,missing_M2_M3,,,,
 pyras,NGA,C,M2,M4,,,,,missing_M2_M4,,,,
@@ -2969,3 +3293,39 @@ pyras,MAR,Total,M1,M6,2012-02,,,,missing_M6,,,,
 pyras,MAR,approval_to_registration,M1,M3,2012-02,,,,missing_M3,,,,
 pyras,MAR,approval_to_delivery,M1,M5,2012-02,,,,missing_M5,,,,
 pyras,MAR,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+pyras,THA,A,M1,M2,2012-02,,,,missing_M2,,,,
+pyras,THA,B,M2,M3,,,,,missing_M2_M3,,,,
+pyras,THA,C,M2,M4,,,,,missing_M2_M4,,,,
+pyras,THA,D,M4,M5,,,,,missing_M4_M5,,,,
+pyras,THA,E,M5,M6,,2019,,,missing_M5,,,,
+pyras,THA,Total,M1,M6,2012-02,2019,82.1,94.9,computed,,coarse_precision,medium,
+pyras,THA,approval_to_registration,M1,M3,2012-02,,,,missing_M3,,,,
+pyras,THA,approval_to_delivery,M1,M5,2012-02,,,,missing_M5,,,,
+pyras,THA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+pyras,NPL,A,M1,M2,2012-02,,,,missing_M2,,,,
+pyras,NPL,B,M2,M3,,,,,missing_M2_M3,,,,
+pyras,NPL,C,M2,M4,,,,,missing_M2_M4,,,,
+pyras,NPL,D,M4,M5,,,,,missing_M4_M5,,,,
+pyras,NPL,E,M5,M6,,,,,missing_M5_M6,,,,
+pyras,NPL,Total,M1,M6,2012-02,,,,missing_M6,,,,
+pyras,NPL,approval_to_registration,M1,M3,2012-02,,,,missing_M3,,,,
+pyras,NPL,approval_to_delivery,M1,M5,2012-02,,,,missing_M5,,,,
+pyras,NPL,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+pyras,KHM,A,M1,M2,2012-02,,,,missing_M2,,,,
+pyras,KHM,B,M2,M3,,,,,missing_M2_M3,,,,
+pyras,KHM,C,M2,M4,,,,,missing_M2_M4,,,,
+pyras,KHM,D,M4,M5,,,,,missing_M4_M5,,,,
+pyras,KHM,E,M5,M6,,,,,missing_M5_M6,,,,
+pyras,KHM,Total,M1,M6,2012-02,,,,missing_M6,,,,
+pyras,KHM,approval_to_registration,M1,M3,2012-02,,,,missing_M3,,,,
+pyras,KHM,approval_to_delivery,M1,M5,2012-02,,,,missing_M5,,,,
+pyras,KHM,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+pyras,LKA,A,M1,M2,2012-02,,,,missing_M2,,,,
+pyras,LKA,B,M2,M3,,,,,missing_M2_M3,,,,
+pyras,LKA,C,M2,M4,,,,,missing_M2_M4,,,,
+pyras,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
+pyras,LKA,E,M5,M6,,,,,missing_M5_M6,,,,
+pyras,LKA,Total,M1,M6,2012-02,,,,missing_M6,,,,
+pyras,LKA,approval_to_registration,M1,M3,2012-02,,,,missing_M3,,,,
+pyras,LKA,approval_to_delivery,M1,M5,2012-02,,,,missing_M5,,,,
+pyras,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,

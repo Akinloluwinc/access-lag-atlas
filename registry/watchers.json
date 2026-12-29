@@ -195,10 +195,10 @@
           "label": "World Bank country indicators",
           "compare": "json_rows",
           "urls": [
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR?format=json&per_page=100",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=200",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=200",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=200"
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA?format=json&per_page=100",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=250",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=250",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=250"
           ],
           "key": "1"
         },
@@ -1014,6 +1014,86 @@
       "never_bypass_bot_gate": true,
       "notes": "Public active list omits AMM numbers and registration dates; monitor for addition of AMM grant dates.",
       "manual_check": "Current archived HTML pages omit AMM numbers and registration dates; check periodically for dated AMM exports."
+    },
+    {
+      "watcher_id": "nra_tha_fda",
+      "name": "Thailand Thai FDA Open Data — Registered Vaccines (CKAN vaccine_spc-name)",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "vaccine",
+      "iso3": "THA",
+      "url": "https://catalog.fda.moph.go.th/dataset/vaccine_spc-name",
+      "fetcher_script": "scripts/registers_wave3b.py",
+      "archive_subdir": "sources/registers/THA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Open CKAN XLSX (vaccine_spc-name_0.xlsx, 98 active human vaccines) with Buddhist Era '/YY' original registration years (CE = 1957 + YY); active-only so all M3 rows carry upper_bound. General drug search (pertento.fda.moph.go.th/fda_search_drug/) returns HTTP 403 Forbidden (never bypassed).",
+      "tracks": [
+        {
+          "label": "Registered human vaccines (XLSX)",
+          "compare": "xlsx_rows",
+          "urls": [
+            "https://catalog.fda.moph.go.th/dataset/2136d98f-017a-47b9-9f12-ded4ae0fae66/resource/aecb9ffc-d092-4ce9-9da9-f2c023d3dade/download/-summary-product-characteristic.xlsx"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_npl_dda",
+      "name": "Nepal DDA DAMS Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "NPL",
+      "url": "https://dams.dda.gov.np/login",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/NPL",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "www.dda.gov.np timed out; dams.dda.gov.np requires login with no public registered-medicines export.",
+      "manual_check": "Portal requires login; monitor periodically for launch of a public registered-medicines export."
+    },
+    {
+      "watcher_id": "nra_khm_ddf",
+      "name": "Cambodia DDF Drug Registration Bureau",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "KHM",
+      "url": "https://ddfcambodia.com/home/index.php/category/drug-registration-bureaus/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/KHM",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Public site publishes EML PDFs and policy notices only; CamPORS (campors.moh.gov.kh) did not resolve in DNS.",
+      "manual_check": "Monitor DDF category page for publication of a dated registered-products list."
+    },
+    {
+      "watcher_id": "nra_lka_nmra",
+      "name": "Sri Lanka NMRA Valid Registrations & Medical Devices",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "LKA",
+      "url": "https://www.nmra.gov.lk/pages/medicines",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/LKA",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Archived XLS (MEDICINE VALID REGISTRATIONS 16.12.2026.xls) covers only currently valid 5-year cycles (2021-12-16 to 2026-12-04); PDF devices list shows 5-year validity periods without assay names. Both are evidence-only; never written as M3.",
+      "manual_check": "Monitor NMRA medicines page for an archive including expired registrations or original first-registration dates."
     }
   ]
 }

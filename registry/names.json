@@ -67,6 +67,10 @@
     "MEX": ["Mexico", "Mexique"],
     "ARG": ["Argentina", "Argentine"],
     "EGY": ["Egypt", "Egypte", "Egipto"],
-    "MAR": ["Morocco", "Maroc", "Marruecos"]
+    "MAR": ["Morocco", "Maroc", "Marruecos"],
+    "THA": ["Thailand", "Thaïlande", "Tailandia"],
+    "NPL": ["Nepal", "Népal"],
+    "KHM": ["Cambodia", "Cambodge", "Camboya"],
+    "LKA": ["Sri Lanka"]
   }
 }

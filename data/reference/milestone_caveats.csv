@@ -30,7 +30,7 @@ rotavac,NGA,M3,upper_bound,,"Date the current NAFDAC number was issued (December
 rotavac,ZWE,M6,exclude,E,"The switch year is inferred from the first Rotavac delivery, so the gap from that delivery to the switch is circular."
 pneumosil,NGA,M6,exclude,E,"The switch year is inferred from the first Pneumosil delivery, so the gap from that delivery to the switch is circular."
 typbar_tcv,ETH,M3,upper_bound,,"Ethiopia EFDA eRIS register lists only licences in force (earliest date 2021-12-27), so an earlier registration that lapsed or another presentation cannot be ruled out."
-mosquirix,KEN,M5,upper_bound,,"First day of vaccination in Kenya's 2019 MVIP pilot (13 September 2019); the delivery date of the GSK-donated doses is not public."
+mosquirix,KEN,M5,upper_bound,,First day of vaccination in Kenya's 2019 MVIP pilot (13 September 2019); the delivery date of the GSK-donated doses is not public.
 prevenar13,ETH,M4,upper_bound,,"Gavi approval year printed on the first Prevenar 13 delivery in UNICEF shipment reports (2020): allocation year, so Gavi's decision came in or before that year."
 prevenar13,MOZ,M4,upper_bound,,"Gavi approval year printed on the first Prevenar 13 delivery in UNICEF shipment reports (2017): allocation year, so Gavi's decision came in or before that year."
 rotarix,COD,M4,upper_bound,,"Gavi approval year printed on the first Rotarix delivery in UNICEF shipment reports (2025): allocation year, so Gavi's decision came in or before that year."
@@ -62,7 +62,7 @@ r21,KEN,M6,exclude,E,"The addition year is inferred from the first R21 delivery,
 prevenar13,MOZ,M6,exclude,E,"The switch year is inferred from the first Prevenar 13 delivery, so the gap from that delivery to the switch is circular."
 rotavac,SEN,M6,exclude,E,"The switch year is inferred from the first Rotavac delivery, so the gap from that delivery to the switch is circular."
 rotavac,ZMB,M6,exclude,E,"The switch year is inferred from the first Rotavac delivery, so the gap from that delivery to the switch is circular."
-mosquirix,MWI,M5,upper_bound,,"First day of vaccination in Malawi's MVIP pilot (2019-04-23): GSK-donated doses arrived on or before that day."
+mosquirix,MWI,M5,upper_bound,,First day of vaccination in Malawi's MVIP pilot (2019-04-23): GSK-donated doses arrived on or before that day.
 rotarix,CIV,M4,upper_bound,,"Gavi approval year printed on the first Rotarix delivery in UNICEF shipment reports (2018): allocation year, so Gavi's decision came in or before that year."
 rotateq,CIV,M4,upper_bound,,"Gavi approval year printed on the first RotaTeq delivery in UNICEF shipment reports (2017): allocation year, so Gavi's decision came in or before that year."
 gardasil4,CMR,M4,upper_bound,,"Gavi approval year printed on the first Gardasil delivery in UNICEF shipment reports (2019): allocation year, so Gavi's decision came in or before that year."
@@ -113,3 +113,11 @@ typbar_tcv,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences i
 typbar_tcv,TZA,M3,upper_bound,,"Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 rotarix,MEX,M6,exclude,Total,"Mexico registered Rotarix in 2004 (COFEPRIS number 373M2004), before the European approval of 21 February 2006 that starts the vaccine's clock, and introduced it in 2006. The time from that approval to rollout does not measure this country's wait, so it is kept out of the figures (DEC-2026-12-28-09)."
 rotarix,BRA,M6,exclude,Total,"Brazil registered Rotarix on 11 July 2005 (ANVISA 101070243), before the European approval of 21 February 2006 that starts the vaccine's clock, and introduced it in 2006. The time from that approval to rollout does not measure this country's wait, so it is kept out of the figures (DEC-2026-12-28-09)."
+prevenar13,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently active vaccines only (lapsed earlier registrations could be absent); treated as upper_bound consistent with DEC-2026-12-28-07.
+rotarix,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently active vaccines only (lapsed earlier registrations could be absent); treated as upper_bound consistent with DEC-2026-12-28-07.
+rotateq,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently active vaccines only (lapsed earlier registrations could be absent); treated as upper_bound consistent with DEC-2026-12-28-07.
+gardasil4,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently active vaccines only (lapsed earlier registrations could be absent); treated as upper_bound consistent with DEC-2026-12-28-07.
+gardasil9,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently active vaccines only (lapsed earlier registrations could be absent); treated as upper_bound consistent with DEC-2026-12-28-07.
+rotarix,NPL,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+rotarix,KHM,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+gardasil4,LKA,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).

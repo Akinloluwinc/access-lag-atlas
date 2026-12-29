@@ -32,3 +32,7 @@ MEX,Mexico,no,Mexico,Mexico,"COFEPRIS annual issued-registration PDFs (EXPEDIDOS
 ARG,Argentina,no,Argentina,Argentina,"2018 VNM CSV snapshots (archived 2026-12-28) lack registration dates; interactive ANMAT/PAMI portals timed out."
 EGY,Egypt,no,Egypt,Egypt,"EDA SearchRegDrugs.aspx requires image CAPTCHA (CImage.aspx / txtimgcode) on 2026-12-28 (never bypassed)."
 MAR,Morocco,no,Morocco,Morocco,"AMMPS active medicines list (archived sample 2026-12-28) omits AMM numbers and registration dates."
+THA,Thailand,no,Thailand,Thailand,"Thai FDA pertento drug search returned HTTP 403 on 2026-12-29 (never bypassed); medicine M3 from WHO PQ CRP (dtg50, tld; both upper_bound)."
+NPL,Nepal,no,Nepal,Nepal,"www.dda.gov.np timed out and dams.dda.gov.np requires login on 2026-12-29; no public bulk register."
+KHM,Cambodia,no,Cambodia,Cambodia,"DDF site publishes EML PDFs only and CamPORS did not resolve on 2026-12-29; no public bulk register."
+LKA,Sri Lanka,no,Sri Lanka,Sri Lanka,"NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls (archived 2026-12-29, 6,653 rows) covers current 5-year licence cycles only (2021-12-16 to 2026-12-04); evidence-only, never written as M3."
