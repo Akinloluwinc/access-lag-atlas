@@ -2,7 +2,7 @@
 
 # Access Lag Atlas
 
-An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **30 essential vaccines, medicines, diagnostics, and biologics across 33 countries in Africa, Asia, and Latin America** (`990` product-country pairs).
+An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **30 essential vaccines, medicines, diagnostics, and biologics across 37 countries in Africa, Asia, and Latin America** (`990` product-country pairs).
 
 Every lag is deterministically computed from primary-source milestones (`M1–M6`) with exact precision intervals (`day`/`month`/`year`), formal bound propagation (`upper_bound`, `lower_bound`, `unknown_bound`, `excluded`), explicit rollout scopes (`m6_scope`), regulatory pathways (`regulatory_pathway`), and SHA-256-archived source files. The archived files belong to their publishers and are not in this repository; [`sources/manifest.csv`](sources/manifest.csv) lists each one with its address, retrieval time and SHA-256.
 
