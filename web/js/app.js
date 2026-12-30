@@ -2,12 +2,12 @@
  * Access Lag Atlas — Single-Page Application Controller (`app.js`)
  *
  * Canonical routes:
- *   /                     Overview, KPI strip, M1–M6 Investor Waterfall, 30×33 Heatmap
+ *   /                     Overview, KPI strip, M1–M6 Investor Waterfall, Product × Country Heatmap
  *   /cohorts              Cohort Acceleration Curves, Regulatory Pathways, m6_scope splits
  *   /prices               Annual Unit Price Trajectories & Price-vs-Lag Scatter
  *   /products             30-Product Directory (4 Modalities)
- *   /products/:productId  Canonical Product Dossier (33-country swimlane + pricing + citations)
- *   /countries            33-Country Directory (Africa, Asia & Latin America)
+ *   /products/:productId  Canonical Product Dossier (country swimlane + pricing + citations)
+ *   /countries            Country Directory (Africa, Asia & Latin America)
  *   /countries/:iso3      Canonical Country Dossier (Register forensics + WB/Gavi context)
  *   /sql                  Browser DuckDB-WASM SQL Explorer (with read-only fallback)
  *   /methodology          Epistemic Constitution & Ratified ADRs (DECISIONS.jsonl)
