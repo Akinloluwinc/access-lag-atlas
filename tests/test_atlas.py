@@ -1329,6 +1329,12 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             if rel in with_pairs:
                 self.assertIn(pairs, text, rel)
 
+    def test_price_summary_covers_every_country_with_a_price(self) -> None:
+        """Four countries once joined lag_prices.csv while this table stayed at 33 countries."""
+        priced = [r["product_id"] for r in read_csv(MED / "analysis" / "lag_prices.csv") if r["unit_price_first_delivery_usd"]]
+        for r in read_csv(MED / "analysis" / "price_summary.csv"):
+            self.assertEqual(int(r["pairs_with_price"]), priced.count(r["product_id"]), r["product_id"])
+
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
         html_path = REPO / "reports" / "launch_investment_research_brief.html"

@@ -13,6 +13,7 @@ All notable releases and epistemic milestones of **Access Lag Atlas** are docume
   - Pretomanid in Sri Lanka: 2023, from a "yes" with no number of patients, as in Zimbabwe. It was `not_found`.
 - **Figures that move with them:** vaccines, counting countries still waiting, `172.3..173.3` → `162.8..172.3` months (`93` → `92` waiting); medicines, ministry pilots, `44.2..54.4` (`n=14`) → `44.2..56.1` (`n=13`); medicines, share of the lag after WHO PQ, all rollout scopes, `2%..15%` → `6%..28%` (`n=71`). Medicines in national programmes stay at `40.6..52.6` months, with one more pair (`n=56`).
 - **Scripts:** a dated source folder that holds only some of the files is no longer read as the newest complete one.
+- **Medicine price summary:** `data/medicines/analysis/price_summary.csv` still described `33` countries. It now covers every country in `lag_prices.csv`, and `atlas build` renews it.
 
 ## [1.3.1] — 2026-12-28
 
