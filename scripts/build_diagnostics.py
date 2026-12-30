@@ -2,7 +2,7 @@
 ANVISA IVD, Global Fund PQR diagnostic transactions, and primary FDA/Europe PMC sources.
 
 Products (4 flagship global health In Vitro Diagnostics):
-  - xpert_mtb_rif    (Cepheid Xpert MTB/RIF; M1=2010-12 WHO endorsement, M2=not_applicable, M4/M5+prices=GF PQR, M6=WHO TB lab_xpert 31/33 countries!)
+  - xpert_mtb_rif    (Cepheid Xpert MTB/RIF; M1=2010-12 WHO endorsement, M2=not_applicable, M4/M5+prices=GF PQR, M6=WHO TB lab_xpert, every country)
   - xpert_mtb_ultra  (Cepheid Xpert MTB/RIF Ultra; M1=2017-03 WHO rec, M2=2024 WHO PQ IVD 10295-070-00, M3=ANVISA, M4/M5+prices=GF PQR)
   - xpert_mtb_xdr    (Cepheid Xpert MTB/XDR; M1=2021 global launch, M2=2025 WHO PQ IVD 10308-070-00, M3=ANVISA, M4/M5+prices=GF PQR)
   - oraquick_hiv_st  (OraSure OraQuick HIV Self-Test; M1=2012 US FDA PMA BP120001, M2=2017 WHO PQ IVD 0159-055-01, M3=ANVISA, M4/M5+prices=GF PQR)

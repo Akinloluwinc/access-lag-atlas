@@ -1318,6 +1318,17 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         openapi = json.loads((DIST / "openapi.json").read_text(encoding="utf-8"))
         self.assertEqual(openapi["info"]["version"], "1.3.1")
 
+    def test_public_texts_name_the_present_number_of_countries(self) -> None:
+        """A new country also changes the texts that readers, search engines and registries see."""
+        countries = len(load_countries())
+        pairs = f"{countries * len(load_products()):,}"
+        with_pairs = ("README.md", "CITATION.cff", ".zenodo.json", "distribution/huggingface/README.md", "notebooks/01_headline_findings.ipynb")
+        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "web/index.html"):
+            text = (REPO / rel).read_text(encoding="utf-8")
+            self.assertEqual({int(n) for n in re.findall(r"\b(\d\d)\W{0,2}(?:-country|countries)\b", text)}, {countries}, rel)
+            if rel in with_pairs:
+                self.assertIn(pairs, text, rel)
+
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
         html_path = REPO / "reports" / "launch_investment_research_brief.html"
