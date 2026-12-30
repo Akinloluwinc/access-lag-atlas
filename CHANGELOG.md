@@ -2,6 +2,18 @@
 
 All notable releases and epistemic milestones of **Access Lag Atlas** are documented here. Methodological and governance rulings are recorded permanently in [`DECISIONS.jsonl`](DECISIONS.jsonl).
 
+## [Unreleased]
+
+- **Thailand, Nepal, Cambodia and Sri Lanka (`DEC-2026-12-29-01`):** the Atlas now covers `37` countries.
+- **Five records of these countries corrected** against WHO's files:
+  - MenAfriVac in Thailand: WHO lists a meningococcal vaccine for risk groups, "Yes (R)", from 2005 to 2025. The pair is `brand_unknown` instead of `not_introduced`, as in Argentina and Brazil, and no longer counts as waiting.
+  - Injectable artesunate in Sri Lanka: in the national policy by 2018 at the latest. It was `not_found`.
+  - Injectable artesunate in Thailand: 2018 is a latest-possible date, because WHO's 2013 report already listed the medicine.
+  - Delamanid in Sri Lanka: 2017 is a latest-possible date, because WHO's file has no answer for 2016.
+  - Pretomanid in Sri Lanka: 2023, from a "yes" with no number of patients, as in Zimbabwe. It was `not_found`.
+- **Figures that move with them:** vaccines, counting countries still waiting, `172.3..173.3` → `162.8..172.3` months (`93` → `92` waiting); medicines, ministry pilots, `44.2..54.4` (`n=14`) → `44.2..56.1` (`n=13`); medicines, share of the lag after WHO PQ, all rollout scopes, `2%..15%` → `6%..28%` (`n=71`). Medicines in national programmes stay at `40.6..52.6` months, with one more pair (`n=56`).
+- **Scripts:** a dated source folder that holds only some of the files is no longer read as the newest complete one.
+
 ## [1.3.1] — 2026-12-28
 
 A corrective release. It fixes figures and claims in `v1.3.0` that did not match the data or the sources, corrects two dates, and applies four method decisions taken in review (`DEC-2026-12-28-07` to `DEC-2026-12-28-10`). The method decisions move several headline medians; the table below gives each one before and after.

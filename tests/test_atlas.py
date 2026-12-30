@@ -108,6 +108,23 @@ class TestSchemasAndRegistries(unittest.TestCase):
         self.assertEqual(set(build_m4_m5.WHO_INTRO_NAME), {p["product_id"] for p in load_products("vaccine")})
         self.assertEqual(build_m4_m5.TYPE_WITHOUT_LABEL, {"gardasil9": "hpv"})
 
+    def test_a_partly_filled_source_folder_is_not_read_as_the_latest(self) -> None:
+        """A wave for a few countries saves only the files it used. The builders must keep to the last complete folder."""
+        scripts_dir = str(REPO / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import med_products
+
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = pathlib.Path(tmp)
+            for name in ("2026-12-12/who.csv", "2026-12-12/orders.csv", "2026-12-29/orders.csv"):
+                (raw / name).parent.mkdir(exist_ok=True)
+                (raw / name).write_text("x", encoding="utf-8")
+            self.assertEqual(med_products.latest_snapshot(raw).name, "2026-12-29")
+            self.assertEqual(med_products.latest_snapshot(raw, "who.csv", "orders.csv").name, "2026-12-12")
+            with self.assertRaises(SystemExit):
+                med_products.latest_snapshot(raw, "absent.csv")
+
 
 class TestIntervalMathAndPureBuild(unittest.TestCase):
     def test_interval_boundaries(self) -> None:
@@ -1519,6 +1536,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         # Archived primary articles now resolve MEX Rotarix (PMC6783135) & MAR Prevenar 13 (PMC9838000); unresolved non-Gavi pairs stay brand_unknown.
         self.assertEqual([roles[k]["role"] for k in (("rotarix", "MEX"), ("prevenar13", "MAR"))], ["first_introduction"] * 2)
         self.assertEqual([roles[k]["role"] for k in (("prevenar13", "NAM"), ("gardasil4", "ZAF"))], ["brand_unknown"] * 2)
+        # WHO's "Yes (R)", for risk groups, is a yes: these countries give a meningococcal vaccine of unknown brand.
+        self.assertEqual([roles[("menafrivac", iso3)]["role"] for iso3 in ("ARG", "BRA", "THA")], ["brand_unknown"] * 3)
 
     def test_countries_without_malaria_do_not_wait_for_a_malaria_vaccine(self) -> None:
         listed = read_csv(DATA / "reference" / "vaccine_not_needed.csv")
@@ -1561,6 +1580,23 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual((rows[("bdq", "ARG")]["date"], ("bdq", "ARG") in bounded), ("2019", False))
         self.assertEqual((rows[("bdq", "KEN")]["date"], ("bdq", "KEN") in bounded), ("2017", True))
         self.assertEqual((rows[("dlm", "CMR")]["date"], rows[("dlm", "CMR")]["m6_scope"]), ("2017", "ministry_pilot"))
+
+    def test_who_tb_answers_are_read_alike_in_every_country(self) -> None:
+        """A "yes" is a start unless WHO's file gives 0 patients. A date after a year without an answer is a latest-possible one."""
+        bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
+                   if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
+        rows = [r for r in read_csv(UNIFIED / "milestones.csv")
+                if r["milestone_code"] == "M6" and r["source_id"].startswith("med_who_tb")]
+        self.assertGreater(len(rows), 100)
+        for r in rows:
+            key = (r["product_id"], r["iso3"])
+            answers = {y: (a, n) for y, a, n in re.findall(r"(\d{4}):(yes|no|unknown)(?: ?\((\d+) started\))?", r["evidence"])}
+            started = any(a == "yes" and n != "0" for a, n in answers.values())
+            self.assertEqual(r["status"], "found" if started else "not_found", key)
+            if started:
+                answer, number = answers.get(str(int(r["date"]) - 1), ("", ""))
+                not_yet = answer == "no" or (number != "" and int(number) < 10)
+                self.assertEqual(key in bounded, not not_yet, key)
 
     def test_a_median_moved_by_a_caveat_goes_to_a_person(self) -> None:
         """A caveat decides which lags are clean. A shift that follows one is for a person; one with no cause is refused."""
@@ -1763,7 +1799,11 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(client.get_country_dossier("LKA")["investment_context"]["who_region"], "SEARO")
             self.assertEqual(client.get_country_dossier("KHM")["investment_context"]["who_region"], "WPRO")
             # WMR & Xpert M6 checks
-            self.assertEqual(client.trace_provenance("as_inj", "M6", "THA")["milestone"]["date"], "2018")
+            # Injectable artesunate: WHO's reports do not show the year of the change, so each date is a latest-possible one
+            for iso, yr in (("THA", "2018"), ("KHM", "2015"), ("NPL", "2013"), ("LKA", "2018")):
+                tr = client.trace_provenance("as_inj", "M6", iso)
+                self.assertEqual(tr["milestone"]["date"], yr, iso)
+                self.assertTrue(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), iso)
             self.assertEqual(client.trace_provenance("pyras", "M6", "THA")["milestone"]["date"], "2019")
             for iso, yr, is_ub in (("THA", "2011", True), ("KHM", "2011", True), ("NPL", "2012", False), ("LKA", "2012", False)):
                 tr = client.trace_provenance("xpert_mtb_rif", "M6", iso)

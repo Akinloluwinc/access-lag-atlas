@@ -165,7 +165,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--snapshot", help="snapshot folder under sources/unicef_gavi (default: latest)")
     args = parser.parse_args()
-    snapshots = sorted(p for p in RAW_ROOT.iterdir() if p.is_dir()) if RAW_ROOT.exists() else []
+    # A wave can save the list page alone, so a folder counts only if it holds the PDFs.
+    snapshots = sorted(p for p in RAW_ROOT.iterdir() if any(p.glob("*.pdf"))) if RAW_ROOT.exists() else []
     if not snapshots:
         print("No shipment PDFs found. Run scripts/fetch_unicef_gavi.py first.")
         return 2

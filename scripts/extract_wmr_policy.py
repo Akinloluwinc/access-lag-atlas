@@ -19,7 +19,7 @@ import re
 
 import pdfplumber
 
-from med_products import EXTRACTED, RAW, countries, latest_snapshot, write_csv
+from med_products import EXTRACTED, countries, full_snapshot, write_csv
 
 EDITIONS = {"2013": "who_wmr_2013.pdf", "2014": "who_wmr_2014.pdf"}
 # Profile titles that differ from the slice's country names (or changed across editions).
@@ -33,7 +33,7 @@ LINE = re.compile(r"Treatment of severe malaria\s+([A-Z+; ]+?)\s+(\d{4}|–|-)(?
 
 
 def main() -> int:
-    snap = latest_snapshot(RAW)
+    snap = full_snapshot()
     wanted = {c["iso3"]: TITLES.get(c["iso3"], [c["name"]]) for c in countries()}
     rows = []
     for edition, filename in EDITIONS.items():

@@ -131,7 +131,7 @@ def register_sources() -> None:
     text = path.read_text(encoding="utf-8")
     header = text.split("\n")[0].split(",")
     have = {r["source_id"] for r in csv.DictReader(text.splitlines())}
-    gavi_dir = sorted(p for p in (REPO / "sources" / "unicef_gavi").iterdir() if p.is_dir())[-1]
+    gavi_dir = sorted(p for p in (REPO / "sources" / "unicef_gavi").iterdir() if any(p.glob("*.pdf")))[-1]
     intro_dir = sorted(p for p in (REPO / "sources" / "who_intro").iterdir() if p.is_dir())[-1]
     new = []
     for name, sid in SOURCE_IDS.items():
