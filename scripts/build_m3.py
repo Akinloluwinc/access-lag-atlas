@@ -434,18 +434,24 @@ def rows_expanded(iso: str, products: list[dict], kes_rows: list[dict]) -> list[
         "NPL": "vax_register_unavailable_2026_12_22",
         "KHM": "vax_register_unavailable_2026_12_22",
         "LKA": "lka_nmra_valid_reg_2026_12_29",
+        "AGO": "vax_register_unavailable_2026_12_22",
+        "BEN": "ben_abmed_register_2026_12_30",
+        "MLI": "mli_dpm_nomenclature_2026_12_30",
+        "NER": "vax_register_unavailable_2026_12_22",
+        "SLE": "sle_pbsl_regprods_2026_12_30",
     }
     sid = source_map[iso]
 
-    # Wave 1, 2, 3A & 3B live-archived national registers (ZAF, BWA, CMR, BRA, MEX, THA)
-    if iso in ("ZAF", "BWA", "CMR", "BRA", "MEX", "THA"):
+    # Wave 1, 2, 3A, 3B & 3C live-archived national registers (ZAF, BWA, CMR, BRA, MEX, THA, BEN, MLI, SLE)
+    if iso in ("ZAF", "BWA", "CMR", "BRA", "MEX", "THA", "BEN", "MLI", "SLE"):
         import registers_wave1 as w1reg
         import registers_wave2 as w2reg
         import registers_wave3a as w3areg
         import registers_wave3b as w3breg
+        import registers_wave3c as w3creg
         from check_registers import BRANDS
         snaps = sorted(p for p in (REGISTERS / iso).iterdir() if p.is_dir())
-        loader = {"ZAF": w1reg.load_zaf, "BWA": w1reg.load_bwa, "CMR": w1reg.load_cmr, "BRA": w2reg.load_bra, "MEX": w3areg.load_mex, "THA": w3breg.load_tha_vaccines}[iso]
+        loader = {"ZAF": w1reg.load_zaf, "BWA": w1reg.load_bwa, "CMR": w1reg.load_cmr, "BRA": w2reg.load_bra, "MEX": w3areg.load_mex, "THA": w3breg.load_tha_vaccines, "BEN": w3creg.load_ben, "MLI": w3creg.load_mli, "SLE": w3creg.load_sle}[iso]
         entries = loader(snaps[-1])
         for p in products:
             pid = p["product_id"]
@@ -488,6 +494,10 @@ def rows_expanded(iso: str, products: list[dict], kes_rows: list[dict]) -> list[
                         note += " Year read from COFEPRIS registration number M<YYYY> (2001-2013 PDFs and index listing omit Vigencia day)."
                     elif iso == "THA":
                         note += " Year converted from Thai FDA Buddhist Era '/YY' suffix (CE = 1957 + YY); active-only vaccine SPC list so row carries upper_bound."
+                    elif iso == "BEN":
+                        note += " Year read from ABMed N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189; expired entries retained)."
+                    elif iso == "MLI":
+                        note += " Year read from DPM N° VISA (99.2% multiples of 5; lapsed_dropped=true so row carries upper_bound)."
                     else:
                         note += " Year read from registration/AMM number because displayed date is a renewal."
                 row.update(date=h["date"], date_precision=prec, status="found", evidence=ev, confidence=conf, notes=note)

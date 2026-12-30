@@ -121,3 +121,13 @@ gardasil9,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently a
 rotarix,NPL,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
 rotarix,KHM,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
 gardasil4,LKA,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+rotarix,SLE,M3,upper_bound,,"PBSL registered-products PDFs cover 2021-2022 only (floor_year=2021); Sierra Leone introduced Rotarix in March 2014, so an earlier registration existed."
+gardasil4,SLE,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+menafrivac,BEN,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+menafrivac,NER,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+mosquirix,BEN,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+mosquirix,NER,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+mosquirix,SLE,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+r21,MLI,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+rotavac,BEN,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+typbar_tcv,NER,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).

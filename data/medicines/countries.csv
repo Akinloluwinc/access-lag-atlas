@@ -29,10 +29,15 @@ BRA,Brazil,no,Brazil,Brazil,"ANVISA Open Data bulk CSVs (saved 2026-12-23): DADO
 PER,Peru,no,Peru,Peru,DIGEMID portal returned HTTP 403 to non-browser clients on 2026-12-23 (never bypassed); monitored by dedicated JS watcher.
 COL,Colombia,no,Colombia,Colombia,"datos.gov.co Socrata API (i7cb-raxc, vwwf-4ftk) returned HTTP 403 (nginx WAF) on 2026-12-28 (never bypassed); INVIMA query portal is CAPTCHA-gated."
 MEX,Mexico,no,Mexico,Mexico,"COFEPRIS annual issued-registration PDFs (EXPEDIDOS 2001-2026, archived 2026-12-28): Vigencia - 5y day precision where diff==5 (99.8% of 4,415 dated rows), else year from M<YYYY>. Floor 2001; renewals/prórrogas live in separate PDFs."
-ARG,Argentina,no,Argentina,Argentina,"2018 VNM CSV snapshots (archived 2026-12-28) lack registration dates; interactive ANMAT/PAMI portals timed out."
-EGY,Egypt,no,Egypt,Egypt,"EDA SearchRegDrugs.aspx requires image CAPTCHA (CImage.aspx / txtimgcode) on 2026-12-28 (never bypassed)."
-MAR,Morocco,no,Morocco,Morocco,"AMMPS active medicines list (archived sample 2026-12-28) omits AMM numbers and registration dates."
+ARG,Argentina,no,Argentina,Argentina,2018 VNM CSV snapshots (archived 2026-12-28) lack registration dates; interactive ANMAT/PAMI portals timed out.
+EGY,Egypt,no,Egypt,Egypt,EDA SearchRegDrugs.aspx requires image CAPTCHA (CImage.aspx / txtimgcode) on 2026-12-28 (never bypassed).
+MAR,Morocco,no,Morocco,Morocco,AMMPS active medicines list (archived sample 2026-12-28) omits AMM numbers and registration dates.
 THA,Thailand,no,Thailand,Thailand,"Thai FDA pertento drug search returned HTTP 403 on 2026-12-29 (never bypassed); medicine M3 from WHO PQ CRP (dtg50, tld; both upper_bound)."
-NPL,Nepal,no,Nepal,Nepal,"www.dda.gov.np timed out and dams.dda.gov.np requires login on 2026-12-29; no public bulk register."
-KHM,Cambodia,no,Cambodia,Cambodia,"DDF site publishes EML PDFs only and CamPORS did not resolve on 2026-12-29; no public bulk register."
+NPL,Nepal,no,Nepal,Nepal,www.dda.gov.np timed out and dams.dda.gov.np requires login on 2026-12-29; no public bulk register.
+KHM,Cambodia,no,Cambodia,Cambodia,DDF site publishes EML PDFs only and CamPORS did not resolve on 2026-12-29; no public bulk register.
 LKA,Sri Lanka,no,Sri Lanka,Sri Lanka,"NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls (archived 2026-12-29, 6,653 rows) covers current 5-year licence cycles only (2021-12-16 to 2026-12-04); evidence-only, never written as M3."
+AGO,Angola,no,Angola,Angola,
+BEN,Benin,no,Benin,Benin,
+MLI,Mali,no,Mali,Mali,
+NER,Niger,no,Niger,Niger,
+SLE,Sierra Leone,no,Sierra Leone,Sierra Leone,

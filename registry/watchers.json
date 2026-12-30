@@ -195,10 +195,10 @@
           "label": "World Bank country indicators",
           "compare": "json_rows",
           "urls": [
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA?format=json&per_page=100",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=250",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=250",
-            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=250"
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA;AGO;BEN;MLI;NER;SLE?format=json&per_page=100",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA;AGO;BEN;MLI;NER;SLE/indicator/SP.POP.TOTL?format=json&mrv=3&per_page=250",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA;AGO;BEN;MLI;NER;SLE/indicator/NY.GNP.PCAP.CD?format=json&mrv=3&per_page=250",
+            "https://api.worldbank.org/v2/country/GHA;NGA;RWA;TZA;UGA;ZWE;KEN;ETH;MOZ;SEN;ZMB;BFA;COD;ZAF;MWI;CIV;CMR;BWA;NAM;SWZ;IND;IDN;PHL;BGD;PAK;VNM;BRA;PER;COL;MEX;ARG;EGY;MAR;THA;NPL;KHM;LKA;AGO;BEN;MLI;NER;SLE/indicator/SP.POP.0014.TO?format=json&mrv=3&per_page=250"
           ],
           "key": "1"
         },
@@ -1094,6 +1094,122 @@
       "never_bypass_bot_gate": true,
       "notes": "Archived XLS (MEDICINE VALID REGISTRATIONS 16.12.2026.xls) covers only currently valid 5-year cycles (2021-12-16 to 2026-12-04); PDF devices list shows 5-year validity periods without assay names. Both are evidence-only; never written as M3.",
       "manual_check": "Monitor NMRA medicines page for an archive including expired registrations or original first-registration dates."
+    },
+    {
+      "watcher_id": "nra_ago_armed",
+      "name": "Angola ARMED Medicine Portal",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "AGO",
+      "url": "https://www.armed.gov.ao/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/AGO",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "React SPA backed by armed-production-server.up.railway.app returning HTTP 401 Unauthorized without bearer token (never bypassed).",
+      "manual_check": "Monitor ARMED portal for an unauthenticated public registered-medicines export (PDF/CSV)."
+    },
+    {
+      "watcher_id": "nra_ben_abmed",
+      "name": "Benin ABMed Répertoire des Produits Homologués",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "BEN",
+      "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue",
+      "fetcher_script": "scripts/registers_wave3c.py",
+      "archive_subdir": "sources/registers/BEN",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Live HTML register (530 pp) + separate withdrawn list (18 pp). Permanent original year in N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189); expired rows retained.",
+      "tracks": [
+        {
+          "label": "ABMed registered products directory (page 1)",
+          "compare": "html_text",
+          "pattern": "AMM_\\d{4}_\\d+",
+          "urls": [
+            "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_mli_dpm",
+      "name": "Mali DPM Nomenclature Nationale des Médicaments (CSV)",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "MLI",
+      "url": "https://www.dirpharma.ml/index.php/fr/medicaments/nomenclature",
+      "fetcher_script": "scripts/registers_wave3c.py",
+      "archive_subdir": "sources/registers/MLI",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Official semicolon-delimited CSV (Nomenclature_2024.csv, 2,758 rows). Visa year preserved across 5y renewals (99.2% multiples of 5); lapsed_dropped=true -> upper_bound.",
+      "tracks": [
+        {
+          "label": "Nomenclature Nationale CSV export",
+          "compare": "csv_lines",
+          "urls": [
+            "https://www.dirpharma.ml/images/2026/11/Nomenclature_2024.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "watcher_id": "nra_ner_anrp",
+      "name": "Niger ANRP Nomenclature des Médicaments",
+      "group": "dedicated_js_nra_portals",
+      "schedule": "0 8 1 * *",
+      "modality": "all",
+      "iso3": "NER",
+      "url": "https://anrp.ne/nomenclature_des_medicaments/",
+      "fetcher_script": "",
+      "archive_subdir": "sources/registers/NER",
+      "expected_tier": 1,
+      "requires_js_renderer": true,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "ANRP replaced DPH/MT (Decree 2022-539). Nomenclature-2024.pdf (74.2 MB, 86 pp) is scanned image-only (0 extractable text chars via pypdf); wpDataTables page has no CSV export.",
+      "manual_check": "Monitor ANRP site for a machine-readable (text PDF / CSV / XLSX) nomenclature export."
+    },
+    {
+      "watcher_id": "nra_sle_pbsl",
+      "name": "Sierra Leone PBSL Registered Products (PDFs)",
+      "group": "monthly_nra_registers",
+      "schedule": "0 7 1 * *",
+      "modality": "all",
+      "iso3": "SLE",
+      "url": "https://www.pharmacyboard.gov.sl/RegisteredProducts.html",
+      "fetcher_script": "scripts/registers_wave3c.py",
+      "archive_subdir": "sources/registers/SLE",
+      "expected_tier": 1,
+      "requires_js_renderer": false,
+      "non_standard_port": false,
+      "tls_strict": true,
+      "never_bypass_bot_gate": true,
+      "notes": "Official PDFs (biologicals, allopathics, devices). Truncated 2021-2022 floor -> all M3 carry upper_bound. Excludes Herceptin 600mg/5ml SC and TYPHIBEV.",
+      "tracks": [
+        {
+          "label": "PBSL registered products page",
+          "compare": "html_links",
+          "urls": [
+            "https://www.pharmacyboard.gov.sl/RegisteredProducts.html"
+          ],
+          "pattern": "downloads/products/pb-regprods-.*\\.pdf"
+        }
+      ]
     }
   ]
 }

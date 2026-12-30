@@ -232,7 +232,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         )
         assert not err
         isos = {r["iso3"] for r in data["results"]}
-        assert isos == {"BFA", "COD", "ETH", "MOZ", "MWI", "RWA", "UGA"}, isos
+        assert isos == {"BFA", "COD", "ETH", "MLI", "MOZ", "MWI", "NER", "RWA", "SLE", "UGA"}, isos
         assert all(len(r["interval_months"]) == 2 for r in data["results"])
         return f"initial_self_financing slice: {sorted(isos)}, clean n={data['summary']['clean_pairs']}, med={data['summary']['median_low_months']}..{data['summary']['median_high_months']} mo"
 

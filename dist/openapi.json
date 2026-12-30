@@ -579,7 +579,7 @@
     "/v1/countries": {
       "get": {
         "operationId": "listCountries",
-        "summary": "List all 37 tracked countries with regulator metadata and World Bank/Gavi context",
+        "summary": "List all 42 tracked countries with regulator metadata and World Bank/Gavi context",
         "responses": {
           "200": {
             "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",

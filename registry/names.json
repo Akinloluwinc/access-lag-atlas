@@ -71,6 +71,11 @@
     "THA": ["Thailand", "Thaïlande", "Tailandia"],
     "NPL": ["Nepal", "Népal"],
     "KHM": ["Cambodia", "Cambodge", "Camboya"],
-    "LKA": ["Sri Lanka"]
+    "LKA": ["Sri Lanka"],
+    "AGO": ["Angola"],
+    "BEN": ["Benin", "Bénin"],
+    "MLI": ["Mali"],
+    "NER": ["Niger"],
+    "SLE": ["Sierra Leone"]
   }
 }

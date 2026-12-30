@@ -25,7 +25,7 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Access Lag Atlas",
-  "description": "AI-native, byte-provenance-verified database of regulatory, financing, procurement, and country-rollout access lags (M1-M6) and unit price trajectories for 30 essential health products (vaccines, medicines, diagnostics, biologics) across 37 countries in Africa, Asia, and Latin America.",
+  "description": "AI-native, byte-provenance-verified database of regulatory, financing, procurement, and country-rollout access lags (M1-M6) and unit price trajectories for 30 essential health products (vaccines, medicines, diagnostics, biologics) across 42 countries in Africa, Asia, and Latin America.",
   "url": "https://accesslagatlas.org",
   "sameAs": "https://github.com/Akinloluwinc/access-lag-atlas",
   "version": "1.3.1",
@@ -59,7 +59,7 @@
       "description": "Tracked countries with national regulatory authority metadata and register forensic semantics.",
       "contentUrl": "csv/countries.csv",
       "encodingFormat": "text/csv",
-      "sha256": "924b50e3112c60a238af3979f2c5a0e6c0b92e37be468068209303e320820107"
+      "sha256": "72e4c6722927b3905230351e6c29e726eef19b9d647fc9bfd191f6cbda690a4f"
     },
     {
       "@type": "cr:FileObject",
@@ -68,7 +68,7 @@
       "description": "Parquet columnar export of countries.",
       "contentUrl": "parquet/countries.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "bd77ce48f150b4f10e80166dc55b4c2b632059c9fcc21087f74d1470e63d54ca"
+      "sha256": "e19ae8c9a1d2e6f16e14ac7f8727e8cd2c64c1df5c814e25c2196c6a694d6173"
     },
     {
       "@type": "cr:FileObject",
@@ -77,7 +77,7 @@
       "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
       "contentUrl": "csv/sources.csv",
       "encodingFormat": "text/csv",
-      "sha256": "c30e56c42d22751e85e74933403cc8391417ff66acf1264493a8a71394cd9f15"
+      "sha256": "c2260a2516ae0929588668af33a833e8f3bdfd30a45d851096b72f38a3c21b85"
     },
     {
       "@type": "cr:FileObject",
@@ -86,7 +86,7 @@
       "description": "Parquet columnar export of sources.",
       "contentUrl": "parquet/sources.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "9f3ceb558f81c002422349f5cc86f0943ba158a57ad23f68b084fd43a7e1cd16"
+      "sha256": "f0fd73aa63170656d81e1703a426aa59344f3841d572cb0a5e45f079c1a1c4c1"
     },
     {
       "@type": "cr:FileObject",
@@ -95,7 +95,7 @@
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "contentUrl": "csv/milestones.csv",
       "encodingFormat": "text/csv",
-      "sha256": "0b6dd212c9bf66badad71c2f59f0333ac64e6b4a010f361af048622f0f1a9ecd"
+      "sha256": "ea7d1dc6f9846a3fd7df14d4eeb1f2945ad0eeb38f06a21150ff1268c236de65"
     },
     {
       "@type": "cr:FileObject",
@@ -104,7 +104,7 @@
       "description": "Parquet columnar export of milestones.",
       "contentUrl": "parquet/milestones.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "3ca249c8e499786ef298a0c2fc839fde596d7982d3429a02cb9ee0c2e38b0e5f"
+      "sha256": "277766fe2857aa9f33010a690998be0a3889cbcbbc614e6f35c64225985d3c97"
     },
     {
       "@type": "cr:FileObject",
@@ -113,7 +113,7 @@
       "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
       "contentUrl": "csv/caveats.csv",
       "encodingFormat": "text/csv",
-      "sha256": "78b8f315a4fd8267e98fafcf57d00a8c86ddc0450f934a6f5bf2a5cbaa76f950"
+      "sha256": "a638d3211fe84c85287084ad73feb2fb45297884e0a12aa45041bfdf9fc7a437"
     },
     {
       "@type": "cr:FileObject",
@@ -122,7 +122,7 @@
       "description": "Parquet columnar export of caveats.",
       "contentUrl": "parquet/caveats.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "01c36d455a48da11085f0cde6af89c278fb81046c1258c8d05ca777632641c88"
+      "sha256": "177f079493793ff2200c13370545c02616a15b918285e976ef13b4d72dd4993e"
     },
     {
       "@type": "cr:FileObject",
@@ -131,7 +131,7 @@
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "contentUrl": "csv/lags.csv",
       "encodingFormat": "text/csv",
-      "sha256": "4c3495c49920280dc6114d3e8152af8ae934c25a614c59e34793d380aa2be950"
+      "sha256": "0a898f85765648b1931c5464eacd66fb909ec8d1f452f59fd70fadd8938c8a99"
     },
     {
       "@type": "cr:FileObject",
@@ -140,7 +140,7 @@
       "description": "Parquet columnar export of lags.",
       "contentUrl": "parquet/lags.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "452ae47b9257921621946d716d05a99a9177edb22642bba99d601fc18e97a875"
+      "sha256": "098a138a82e2978bb2f33e3b2a81aa0ccf323763e0e66db4124d44a27fd5186e"
     },
     {
       "@type": "cr:FileObject",
@@ -149,7 +149,7 @@
       "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "contentUrl": "csv/lag_summary.csv",
       "encodingFormat": "text/csv",
-      "sha256": "e7920069a4f1b79a633f3693e7d058663a8a3effca502de98069361e7280d323"
+      "sha256": "1f2cf34ab17c066618e5d65827df7a0475f92ff54d888c922791bc04090421d7"
     },
     {
       "@type": "cr:FileObject",
@@ -158,7 +158,7 @@
       "description": "Parquet columnar export of lag_summary.",
       "contentUrl": "parquet/lag_summary.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "e45cc411fb9f8e63433c50ca9ec867e86698d8b2a257026ce8afb6d749c3c9b4"
+      "sha256": "de32a54295b8fce84ece20a3d9ca03e13e051c64076d859c2a9bc824aeabe6f1"
     },
     {
       "@type": "cr:FileObject",
@@ -167,7 +167,7 @@
       "description": "Annual awarded vaccine prices (UNICEF Gavi) and delivery-year medicine and diagnostic prices (Global Fund PQR).",
       "contentUrl": "csv/prices_annual.csv",
       "encodingFormat": "text/csv",
-      "sha256": "831d9e913be05b9d0d68a2ff5a449e0590298c50ca08278883b681713947fcc5"
+      "sha256": "6b8f5c14c687bf0d0581c6eb92377a0311a84dbec850a1f3717b138df110fd6a"
     },
     {
       "@type": "cr:FileObject",
@@ -176,7 +176,7 @@
       "description": "Parquet columnar export of prices_annual.",
       "contentUrl": "parquet/prices_annual.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "f93ab1288b76f29cec1abad0214dfe52202262f3e042dcedc2a6d8806c6fd378"
+      "sha256": "535a14bafb4fb0b1981869fdfb12a830d136b720406b4e1be0732177d95b50d6"
     },
     {
       "@type": "cr:FileObject",
@@ -185,7 +185,7 @@
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "contentUrl": "csv/lag_prices.csv",
       "encodingFormat": "text/csv",
-      "sha256": "448a0d40698fed14c666fdb463863f2f02b25c54a863a5c46d4ac8c714d643e5"
+      "sha256": "50676bc45611d87748b0a07d7548c1fe568e3cd821009e8040724906cc22160a"
     },
     {
       "@type": "cr:FileObject",
@@ -194,7 +194,7 @@
       "description": "Parquet columnar export of lag_prices.",
       "contentUrl": "parquet/lag_prices.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "a1cc5edd1107b6ec4bbcf560d23335d28b964ad66bfef7708a1e2335c6814835"
+      "sha256": "04ab9d81dbbb89abb0d965e885eb1595e044161b18d7c16b7ae304a14b2a458e"
     },
     {
       "@type": "cr:FileObject",
@@ -203,7 +203,7 @@
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "contentUrl": "csv/findings.csv",
       "encodingFormat": "text/csv",
-      "sha256": "2be148dbead8be5bd286766fe4b6a12fb43921f73f920e9e177f1b6c529f2311"
+      "sha256": "fcd2e404321a04c9c66d7394b7dfcf77adcd92177ed2a5fb3907525e89ef2042"
     },
     {
       "@type": "cr:FileObject",
@@ -212,7 +212,7 @@
       "description": "Parquet columnar export of findings.",
       "contentUrl": "parquet/findings.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "2a2d7a1f10ed6a655003613078f59a264c7325e6e5179913ed741194310f4381"
+      "sha256": "6f93e5176b1cf0a8b9325cccb8e566d9d348f38ceb218ba040078c3a1a702322"
     },
     {
       "@type": "cr:FileObject",
@@ -221,7 +221,7 @@
       "description": "Strictly separated World Bank income/population cohorts, Gavi transition phases, and Global Fund volume.",
       "contentUrl": "csv/context_country.csv",
       "encodingFormat": "text/csv",
-      "sha256": "93cfc47215865c25c90b9a87266a6f566dc3f25d2337d2e6d26c63b4a60ba706"
+      "sha256": "224caa8b132a43f5354618aa60588c2e8ae3ff672b5364d94a0e00276cee701d"
     },
     {
       "@type": "cr:FileObject",
@@ -230,7 +230,7 @@
       "description": "Parquet columnar export of context_country.",
       "contentUrl": "parquet/context_country.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "7139908cbb2567d5aa002798e16757dae4006286f9f716d8418c6906a56fc5bf"
+      "sha256": "1d9808e0538838576403e838d42f0b8cccc8f8cbe03f82b04ae2576360c5547f"
     },
     {
       "@type": "cr:FileObject",
@@ -239,7 +239,7 @@
       "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
       "contentUrl": "csv/decisions.csv",
       "encodingFormat": "text/csv",
-      "sha256": "7fc21a1b106c2d279ea200855f9ffa33a3c63cd86a998aefecb0bfa79e35abab"
+      "sha256": "e2dd98db07f63789af71d716ae785d2e86f80a6e421d4c2137b54a6d702d9960"
     },
     {
       "@type": "cr:FileObject",
@@ -248,7 +248,7 @@
       "description": "Parquet columnar export of decisions.",
       "contentUrl": "parquet/decisions.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "69fd988e0ed4d227ae0d9db87478cfe766a5679f1c029ce6eb1ae532b5912167"
+      "sha256": "7abe1edc747a2eff9a31fd73faef3dce57e3a23bcaa183171663dd28ad04c581"
     }
   ],
   "recordSet": [

@@ -165,7 +165,7 @@ def classify_regulatory_pathway(modality: str, row: dict[str, str]) -> str:
     if row["milestone_code"] != "M3" or row["status"] != "found":
         return ""
     pid, iso, sid = row["product_id"], row["iso3"], row["source_id"]
-    if sid.startswith(("med_who_crp", "who_wla_crp", "who_crp_ivd")):
+    if sid.startswith(("med_who_crp", "who_wla_crp", "bio_who_wla_crp", "who_crp_ivd", "dx_who_crp_ivd")):
         return "who_crp"
     if (pid, iso) in {("mosquirix", "GHA"), ("r21", "GHA"), ("mosquirix", "MWI")}:
         return "special_or_emergency_auth"
@@ -1149,6 +1149,11 @@ def compile_context() -> list[dict[str, str]]:
         "NPL": "Nepal",
         "KHM": "Cambodia",
         "LKA": "Sri Lanka",
+        "AGO": "Angola",
+        "BEN": "Benin",
+        "MLI": "Mali",
+        "NER": "Niger",
+        "SLE": "Sierra Leone",
     }
     who_regions = {
         "IND": "SEARO",
