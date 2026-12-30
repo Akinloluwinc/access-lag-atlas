@@ -239,6 +239,7 @@ def rebuild_slices() -> None:
         _overlay_slice_extras(slice_dir)
     compute_med_lags.main()
     build_med_prices.refresh_lags()
+    build_med_prices.refresh_summary()
 
 
 def compile_products() -> list[dict[str, str]]:

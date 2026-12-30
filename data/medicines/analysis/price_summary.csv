@@ -1,11 +1,11 @@
 product_id,main_presentation,unit,first_year,first_year_median_usd,latest_year,latest_year_median_usd,change_pct,pairs_with_price,pairs_main_presentation,first_delivery_price_median_usd,first_delivery_price_lowest_usd,first_delivery_price_highest_usd,earliest_country,earliest_country_date,earliest_country_price_usd,latest_country,latest_country_date,latest_country_price_usd
-dtg50,50mg | tablet,tablet,2016,5.43333,2026,0.02967,-99.5,25,25,0.11667,0.03,0.18033,CMR,2018-03-23,0.12233,BGD,2025-07-21,0.03
-tld,50mg+300mg+300mg | tablet,tablet,2018,0.2,2026,0.09178,-54.1,26,26,0.188,0.10333,0.21333,KEN,2018-04-20,0.21333,COL,2025-02-11,0.10731
-dtg_ped,10mg | dispersible tablet,tablet,2021,0.05,2026,0.04167,-16.7,22,22,0.05,0.04167,0.07733,NAM,2021-10-21,0.07733,CIV,2026-04-22,0.04167
+dtg50,50mg | tablet,tablet,2016,5.43333,2026,0.02967,-99.5,29,29,0.11667,0.03,0.18033,KHM,2017-07-05,0.16667,BGD,2025-07-21,0.03
+tld,50mg+300mg+300mg | tablet,tablet,2018,0.2,2026,0.09178,-54.1,30,30,0.18598,0.10333,0.21333,KEN,2018-04-20,0.21333,COL,2025-02-11,0.10731
+dtg_ped,10mg | dispersible tablet,tablet,2021,0.05,2026,0.04167,-16.7,26,26,0.05,0.04167,0.07733,NAM,2021-10-21,0.07733,CIV,2026-04-22,0.04167
 cab_la,,,,,,,,0,,,,,,,,,,
 len_inj,,,,,,,,0,,,,,,,,,,
-bdq,100mg | tablet,tablet,2015,4.78723,2026,0.4444,-90.7,22,22,4.78723,0.65,4.78723,NGA,2015-05-24,4.78723,PER,2024-03-19,0.65
-dlm,50mg | tablet,tablet,2016,2.52976,2026,1.77083,-30.0,20,20,2.52976,0.03514,2.52976,SWZ,2016-10-14,2.52976,COD,2026-03-02,1.19042
-pa,200mg | tablet,tablet,2021,2.0,2026,1.23077,-38.5,18,18,1.72811,1.213,2.0,MOZ,2021-08-14,2.0,COD,2026-06-29,1.213
-as_inj,60mg | powder for inj,vial,2011,1.35,2026,1.35,0.0,17,17,1.42,1.35,6.6901,KEN,2011-03-25,6.6901,ZWE,2019-05-29,1.45
+bdq,100mg | tablet,tablet,2015,4.78723,2026,0.4444,-90.7,25,25,4.78723,0.65,4.78723,NGA,2015-05-24,4.78723,PER,2024-03-19,0.65
+dlm,50mg | tablet,tablet,2016,2.52976,2026,1.77083,-30.0,23,23,2.52976,0.03514,2.52976,SWZ,2016-10-14,2.52976,COD,2026-03-02,1.19042
+pa,200mg | tablet,tablet,2021,2.0,2026,1.23077,-38.5,21,21,1.45623,1.213,2.0,MOZ,2021-08-14,2.0,COD,2026-06-29,1.213
+as_inj,60mg | powder for inj,vial,2011,1.35,2026,1.35,0.0,20,20,1.435,1.35,6.6901,KEN,2011-03-25,6.6901,ZWE,2019-05-29,1.45
 pyras,60mg+180mg | tablet,tablet,2018,0.22767,2026,0.193,-15.2,6,5,0.22711,0.193,0.22711,CIV,2020-11-26,0.22711,BFA,2025-11-15,0.193
