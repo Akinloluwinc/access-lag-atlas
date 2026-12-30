@@ -212,7 +212,7 @@ order,review,dlm,KEN,M2>M5,M5 2018-03-20 precedes M2 2022-11-24 by 56.2 to 56.2 
 order,review,dlm,KEN,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
 order,review,dlm,KHM,M2>M4,M4 2018-08-29 precedes M2 2022-11-24 by 50.9 to 50.9 months (M4 upper_bound)
 order,review,dlm,KHM,M2>M5,M5 2018-12-07 precedes M2 2022-11-24 by 47.6 to 47.6 months (M5 upper_bound)
-order,review,dlm,LKA,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months
+order,review,dlm,LKA,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
 order,review,dlm,MAR,M2>M4,M4 2017-05-24 precedes M2 2022-11-24 by 66.0 to 66.0 months (M4 upper_bound)
 order,review,dlm,MAR,M2>M5,M5 2017-07-11 precedes M2 2022-11-24 by 64.5 to 64.5 months (M5 upper_bound)
 order,review,dlm,MAR,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)

@@ -622,6 +622,7 @@ dlm,medicine,NPL,M4,upper_bound,,"The Global Fund file shows only orders it fina
 dlm,medicine,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dlm,medicine,KHM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dlm,medicine,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,medicine,LKA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 pa,medicine,THA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pa,medicine,THA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pa,medicine,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -630,12 +631,14 @@ pa,medicine,KHM,M4,upper_bound,,"The Global Fund file shows only orders it finan
 pa,medicine,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,medicine,THA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,medicine,THA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,medicine,THA,M6,upper_bound,,"WHO's World Malaria Report 2013 (p.215 and p.235) lists AS; QN with the adoption year 2004. The 2014 report and the tables for 2015 to 2017 list QN+D. So artesunate was in the policy before, and was back by 2018 at the latest."
 as_inj,medicine,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,medicine,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,medicine,NPL,M6,upper_bound,,Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier.
 as_inj,medicine,KHM,M6,upper_bound,,Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier.
 as_inj,medicine,LKA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,medicine,LKA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,medicine,LKA,M6,upper_bound,,"WHO's tables for 2016 and 2017 have no row for Sri Lanka, so artesunate was adopted by 2018 at the latest, possibly in 2016."
 xpert_mtb_rif,diagnostic,NGA,M6,upper_bound,,"2011 is the first year with any Xpert figures in the WHO laboratory file, so use may have started earlier."
 xpert_mtb_rif,diagnostic,RWA,M4,upper_bound,,"Global Fund PQR records Global Fund-financed orders only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
 xpert_mtb_rif,diagnostic,RWA,M5,upper_bound,,"Global Fund PQR records Global Fund-financed deliveries only; earlier PEPFAR, Unitaid, or domestic deliveries may exist."

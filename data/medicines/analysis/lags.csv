@@ -2326,7 +2326,7 @@ dlm,LKA,B,M2,M3,2022-11-24,,,,missing_M3,,,,
 dlm,LKA,C,M2,M4,2022-11-24,,,,missing_M4,,,,
 dlm,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
 dlm,LKA,E,M5,M6,,2017,,,missing_M5,,,,
-dlm,LKA,Total,M1,M6,2014-04-27,2017,32.2,44.2,computed,,coarse_precision,medium,
+dlm,LKA,Total,M1,M6,2014-04-27,2017,32.2,44.2,computed,upper_bound,coarse_precision,medium,"M6: No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 dlm,LKA,approval_to_registration,M1,M3,2014-04-27,,,,missing_M3,,,,
 dlm,LKA,approval_to_delivery,M1,M5,2014-04-27,,,,missing_M5,,,,
 dlm,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
@@ -2658,8 +2658,8 @@ pa,LKA,A,M1,M2,2019-08-14,2020-11-25,15.4,15.4,computed,,,high,
 pa,LKA,B,M2,M3,2020-11-25,,,,missing_M3,,,,
 pa,LKA,C,M2,M4,2020-11-25,,,,missing_M4,,,,
 pa,LKA,D,M4,M5,,,,,missing_M4_M5,,,,
-pa,LKA,E,M5,M6,,,,,missing_M5_M6,,,,
-pa,LKA,Total,M1,M6,2019-08-14,,,,missing_M6,,,,
+pa,LKA,E,M5,M6,,2023,,,missing_M5,,,,
+pa,LKA,Total,M1,M6,2019-08-14,2023,40.6,52.6,computed,,coarse_precision,medium,
 pa,LKA,approval_to_registration,M1,M3,2019-08-14,,,,missing_M3,,,,
 pa,LKA,approval_to_delivery,M1,M5,2019-08-14,,,,missing_M5,,,,
 pa,LKA,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
@@ -2964,8 +2964,8 @@ as_inj,THA,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1:
 as_inj,THA,B,M2,M3,2010-11-05,,,,missing_M3,,,,
 as_inj,THA,C,M2,M4,2010-11-05,2014-08-28,45.7,45.7,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,THA,D,M4,M5,2014-08-28,2014-09-01,0.1,0.1,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,THA,E,M5,M6,2014-09-01,2018,40.0,52.0,computed,lower_bound,coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,THA,Total,M1,M6,2010-11-05,2018,85.9,97.8,computed,lower_bound,coarse_precision,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
+as_inj,THA,E,M5,M6,2014-09-01,2018,40.0,52.0,computed,unknown_bound,coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M6: WHO's World Malaria Report 2013 (p.215 and p.235) lists AS; QN with the adoption year 2004. The 2014 report and the tables for 2015 to 2017 list QN+D. So artesunate was in the policy before, and was back by 2018 at the latest."
+as_inj,THA,Total,M1,M6,2010-11-05,2018,85.9,97.8,computed,unknown_bound,coarse_precision,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M6: WHO's World Malaria Report 2013 (p.215 and p.235) lists AS; QN with the adoption year 2004. The 2014 report and the tables for 2015 to 2017 list QN+D. So artesunate was in the policy before, and was back by 2018 at the latest."
 as_inj,THA,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
 as_inj,THA,approval_to_delivery,M1,M5,2010-11-05,2014-09-01,45.9,45.9,computed,unknown_bound,,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,THA,registration_to_delivery,M3,M5,,2014-09-01,,,missing_M3,,,,
@@ -2991,8 +2991,8 @@ as_inj,LKA,A,M1,M2,2010-11-05,2010-11-05,0.0,0.0,computed,lower_bound,,high,"M1:
 as_inj,LKA,B,M2,M3,2010-11-05,,,,missing_M3,,,,
 as_inj,LKA,C,M2,M4,2010-11-05,2015-12-02,60.9,60.9,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,LKA,D,M4,M5,2015-12-02,2016-09-09,9.3,9.3,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,LKA,E,M5,M6,2016-09-09,,,,missing_M6,,,,
-as_inj,LKA,Total,M1,M6,2010-11-05,,,,missing_M6,,,,
+as_inj,LKA,E,M5,M6,2016-09-09,2018,15.7,27.7,computed,unknown_bound,coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M6: WHO's tables for 2016 and 2017 have no row for Sri Lanka, so artesunate was adopted by 2018 at the latest, possibly in 2016."
+as_inj,LKA,Total,M1,M6,2010-11-05,2018,85.9,97.8,computed,unknown_bound,coarse_precision,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M6: WHO's tables for 2016 and 2017 have no row for Sri Lanka, so artesunate was adopted by 2018 at the latest, possibly in 2016."
 as_inj,LKA,approval_to_registration,M1,M3,2010-11-05,,,,missing_M3,,,,
 as_inj,LKA,approval_to_delivery,M1,M5,2010-11-05,2016-09-09,70.1,70.1,computed,unknown_bound,,medium,"M1: The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,LKA,registration_to_delivery,M3,M5,,2016-09-09,,,missing_M3,,,,

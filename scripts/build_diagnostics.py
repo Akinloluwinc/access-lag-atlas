@@ -31,7 +31,7 @@ if str(REPO / "scripts") not in sys.path:
 
 import registers_wave2 as w2reg
 from atlas.registry import load_countries, load_products
-from med_products import RAW as MED_RAW, REGISTERS, latest_snapshot, write_csv
+from med_products import REGISTERS, full_snapshot, latest_snapshot, write_csv
 
 DX = REPO / "data" / "diagnostics"
 DX_RAW = REPO / "sources" / "diagnostics" / "2026-12-23"
@@ -133,7 +133,7 @@ def extract_who_pq_ivd() -> dict[str, dict[str, str]]:
 def extract_gf_diagnostics(ctrys: list[dict[str, str]]) -> tuple[dict, list[dict], list[dict]]:
     """Extract M4/M5 first PO/delivery dates + nominal USD unit prices from Global Fund PQR."""
     gf_to_iso = {c["global_fund_name"]: c["iso3"] for c in ctrys}
-    med_snap = latest_snapshot(MED_RAW)
+    med_snap = full_snapshot()
     pqr_gz = med_snap / "gf_pqr_transactions.csv.gz"
 
     # Pivot by Primary Key (each transaction appears in 3 rows: Pack quantity, Product pack (USD), Total Product Cost (USD))

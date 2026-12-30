@@ -37,7 +37,7 @@ import re
 
 import pdfplumber
 
-from med_products import EXTRACTED, RAW, countries, latest_snapshot, write_csv
+from med_products import EXTRACTED, countries, full_snapshot, write_csv
 
 EDITIONS = [str(year) for year in range(2016, 2026)]
 # Row titles that differ from the slice's country names (or changed across editions).
@@ -81,7 +81,7 @@ def page_rows(page, titles: list[str]) -> dict[str, list[str]]:
 
 
 def main() -> int:
-    snap = latest_snapshot(RAW)
+    snap = full_snapshot()
     wanted = {c["iso3"]: TITLES.get(c["iso3"], [c["name"]]) for c in countries()}
     all_titles = [t for ts in wanted.values() for t in ts]
     rows = []

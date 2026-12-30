@@ -391,7 +391,7 @@ medicine,order,review,dlm,KEN,M2>M5,M5 2018-03-20 precedes M2 2022-11-24 by 56.2
 medicine,order,review,dlm,KEN,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
 medicine,order,review,dlm,KHM,M2>M4,M4 2018-08-29 precedes M2 2022-11-24 by 50.9 to 50.9 months (M4 upper_bound)
 medicine,order,review,dlm,KHM,M2>M5,M5 2018-12-07 precedes M2 2022-11-24 by 47.6 to 47.6 months (M5 upper_bound)
-medicine,order,review,dlm,LKA,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months
+medicine,order,review,dlm,LKA,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
 medicine,order,review,dlm,MAR,M2>M4,M4 2017-05-24 precedes M2 2022-11-24 by 66.0 to 66.0 months (M4 upper_bound)
 medicine,order,review,dlm,MAR,M2>M5,M5 2017-07-11 precedes M2 2022-11-24 by 64.5 to 64.5 months (M5 upper_bound)
 medicine,order,review,dlm,MAR,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
@@ -648,14 +648,14 @@ unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validat
 unified,schema,note,,,,data/unified/countries.csv (37 rows) passed schema validation
 unified,schema,note,,,,data/unified/sources.csv (283 rows) passed schema validation
 unified,schema,note,,,,data/unified/milestones.csv (4500 rows) passed schema validation
-unified,schema,note,,,,data/unified/caveats.csv (880 rows) passed schema validation
+unified,schema,note,,,,data/unified/caveats.csv (883 rows) passed schema validation
 unified,schema,note,,,,data/unified/lags.csv (10434 rows) passed schema validation
 unified,schema,note,,,,data/unified/prices_annual.csv (1403 rows) passed schema validation
 unified,schema,note,,,,data/unified/lag_prices.csv (1110 rows) passed schema validation
 unified,schema,note,,,,data/unified/findings.csv (199 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (37 rows) passed schema validation
-unified,sha256,note,,,,17 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,244 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
+unified,sha256,note,,,,259 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

@@ -44,7 +44,7 @@ import registers_wave1 as w1reg
 import registers_wave2 as w2reg
 import registers_wave3a as w3areg
 from atlas.registry import load_countries, load_products
-from med_products import RAW as MED_RAW, REGISTERS, latest_snapshot, read_csv, write_csv
+from med_products import REGISTERS, full_snapshot, latest_snapshot, read_csv, write_csv
 
 BIO = REPO / "data" / "biologics"
 MS_FIELDS = [
@@ -280,7 +280,7 @@ def scan_registers() -> dict[tuple[str, str], list[dict[str, str]]]:
 
 def main() -> int:
     BIO.mkdir(parents=True, exist_ok=True)
-    snap = latest_snapshot(MED_RAW)
+    snap = full_snapshot()
     prods = load_products("biologic")
     ctrys = load_countries("biologic")
 

@@ -160,11 +160,19 @@ def write_csv(path: pathlib.Path, fields: list[str], rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def latest_snapshot(folder: pathlib.Path) -> pathlib.Path:
+def latest_snapshot(folder: pathlib.Path, *needed: str) -> pathlib.Path:
+    """The newest dated folder that holds every file in `needed`."""
     snaps = sorted(p for p in folder.iterdir() if p.is_dir()) if folder.exists() else []
+    snaps = [p for p in snaps if all((p / name).exists() for name in needed)]
     if not snaps:
-        raise SystemExit(f"no snapshot under {folder}; run the fetch script first")
+        raise SystemExit(f"no snapshot under {folder}{' with ' + ', '.join(needed) if needed else ''}; run the fetch script first")
     return snaps[-1]
+
+
+def full_snapshot() -> pathlib.Path:
+    """The newest medicines snapshot that fetch_medicine_sources.py saved whole. A folder saved for a few countries lacks files."""
+    return latest_snapshot(RAW, "who_pq_medicines.csv", "drugsfda.zip", "ema_medicines.xlsx", "bfa_products.html.gz",
+                           "gf_pqr_transactions.csv.gz", "who_wmr_2013.pdf")
 
 
 def products() -> list[dict]:
