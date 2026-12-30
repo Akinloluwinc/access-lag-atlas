@@ -1,8 +1,8 @@
 segment,role,pairs,median_low_months,median_high_months,shortest_low_months,longest_high_months,negative,year_precision,bounded_or_excluded
 A,addition,1,11.6,12.6,11.6,12.6,0,0,3
-A,brand_unknown,29,35.4,35.4,5.9,48.1,0,1,0
+A,brand_unknown,30,35.4,35.4,5.9,48.1,0,1,0
 A,first_introduction,110,11.2,11.2,5.9,83.7,0,9,8
-A,not_introduced,123,38.0,48.1,5.9,83.7,0,40,22
+A,not_introduced,122,38.0,48.1,5.9,83.7,0,40,22
 A,not_needed,4,83.7,83.7,83.7,83.7,0,0,4
 A,switch,23,11.2,11.2,7.0,48.1,0,7,0
 B,addition,1,-8.7,-8.7,-8.7,-8.7,1,0,0

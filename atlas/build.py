@@ -239,6 +239,7 @@ def rebuild_slices() -> None:
         _overlay_slice_extras(slice_dir)
     compute_med_lags.main()
     build_med_prices.refresh_lags()
+    build_med_prices.refresh_summary()
 
 
 def compile_products() -> list[dict[str, str]]:
@@ -776,7 +777,7 @@ def compile_prices(
             "price_note": r["price_note"],
         })
 
-    # Diagnostics & Biologics pair-level lag_prices (completing all 30 x 33 = 990 pairs)
+    # Diagnostics & Biologics pair-level lag_prices (completing every product-country pair)
     ms_rows = milestones if milestones is not None else read_csv(UNIFIED / "milestones.csv")
     lag_rows = lags if lags is not None else read_csv(UNIFIED / "lags.csv")
     ms_lookup = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in ms_rows}

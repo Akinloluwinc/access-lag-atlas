@@ -78,8 +78,8 @@ import registers_ken_eth_sen as newreg
 import registers_wave1 as w1reg
 import registers_wave2 as w2reg
 import registers_wave3a as w3areg
-from med_products import (EXTRACTED, MED, MILESTONE_FIELDS, RAW, REGISTERS, REPO, classify, countries,
-                          latest_snapshot, products, read_csv, write_csv)
+from med_products import (EXTRACTED, MED, MILESTONE_FIELDS, REGISTERS, REPO, classify, countries,
+                          full_snapshot, latest_snapshot, products, read_csv, write_csv)
 
 csv.field_size_limit(10 ** 8)
 MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
@@ -422,7 +422,7 @@ def tb_use(snap, isos: list[str]) -> list[dict]:
 
 
 def main() -> int:
-    snap = latest_snapshot(RAW)
+    snap = full_snapshot()
     tag = snap.name.replace("-", "_")
     prods, ctrs = products(), countries()
     rows: list[dict] = []

@@ -4,7 +4,7 @@
   "id": "https://doi.org/10.5281/zenodo.25713537",
   "title": "Access Lag Atlas",
   "version": "1.3.1",
-  "created": "2026-12-30T02:57:36Z",
+  "created": "2026-12-30T08:16:38Z",
   "homepage": "https://accesslagatlas.org",
   "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 42 countries across Africa, Asia, and Latin America.",
   "licenses": [
@@ -167,7 +167,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 133342,
-      "hash": "sha256:c2260a2516ae0929588668af33a833e8f3bdfd30a45d851096b72f38a3c21b85",
+      "hash": "sha256:40b7ae8bfa7e8abb43edd96ac9018196c272f34c3a7347427341227a77a4b071",
       "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
       "schema": {
         "fields": [
@@ -222,8 +222,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1897362,
-      "hash": "sha256:ea7d1dc6f9846a3fd7df14d4eeb1f2945ad0eeb38f06a21150ff1268c236de65",
+      "bytes": 1898320,
+      "hash": "sha256:33b5b8e18fc45a24ea27448128fd0e9df9aeccd564f92e245f9d6476e231c6b4",
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "schema": {
         "fields": [
@@ -298,8 +298,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 193192,
-      "hash": "sha256:a638d3211fe84c85287084ad73feb2fb45297884e0a12aa45041bfdf9fc7a437",
+      "bytes": 193946,
+      "hash": "sha256:3af335ca919f1020423514287d893d4bfead70f71775c0475546b091035defda",
       "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
       "schema": {
         "fields": [
@@ -333,7 +333,7 @@
           }
         ]
       },
-      "rowCount": 1002
+      "rowCount": 1005
     },
     {
       "profile": "tabular-data-resource",
@@ -342,8 +342,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1657504,
-      "hash": "sha256:0a898f85765648b1931c5464eacd66fb909ec8d1f452f59fd70fadd8938c8a99",
+      "bytes": 1659524,
+      "hash": "sha256:a0bd61aa6c1b7274827eeb95ca079edd1b1aad9861da8ab40f24db3a3e75f7bf",
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "schema": {
         "fields": [
@@ -439,7 +439,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 4128,
-      "hash": "sha256:1f2cf34ab17c066618e5d65827df7a0475f92ff54d888c922791bc04090421d7",
+      "hash": "sha256:cbe95514382fb6273afbb399bff416e33b9edb14b0d2ed123a70927822ff0d89",
       "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "schema": {
         "fields": [
@@ -594,8 +594,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 196189,
-      "hash": "sha256:50676bc45611d87748b0a07d7548c1fe568e3cd821009e8040724906cc22160a",
+      "bytes": 196233,
+      "hash": "sha256:ee45d1c31cdb5ddfc4877ce9f87db279e1124a58a33a843880869b6e73070c9a",
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "schema": {
         "fields": [
@@ -698,8 +698,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 62549,
-      "hash": "sha256:fcd2e404321a04c9c66d7394b7dfcf77adcd92177ed2a5fb3907525e89ef2042",
+      "bytes": 62477,
+      "hash": "sha256:9644ec8fbf3135a3ced254555386a63fbd97889d0517db9eb3c3152009c16589",
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "schema": {
         "fields": [

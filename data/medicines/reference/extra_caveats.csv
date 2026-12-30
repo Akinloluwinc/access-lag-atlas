@@ -66,6 +66,7 @@ dlm,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; ano
 dlm,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dlm,KHM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dlm,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,LKA,M6,upper_bound,,"No answer for 2016: the last 'no' is for 2015, so the first patients could have been started as early as 2016."
 pa,THA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pa,THA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pa,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -74,12 +75,14 @@ pa,KHM,M4,upper_bound,,"The Global Fund file shows only orders it financed; anot
 pa,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,THA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,THA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,THA,M6,upper_bound,,"WHO's World Malaria Report 2013 (p.215 and p.235) lists AS; QN with the adoption year 2004. The 2014 report and the tables for 2015 to 2017 list QN+D. So artesunate was in the policy before, and was back by 2018 at the latest."
 as_inj,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,NPL,M6,upper_bound,,Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier.
 as_inj,KHM,M6,upper_bound,,Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier.
 as_inj,LKA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,LKA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,LKA,M6,upper_bound,,"WHO's tables for 2016 and 2017 have no row for Sri Lanka, so artesunate was adopted by 2018 at the latest, possibly in 2016."
 dtg50,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dtg50,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dtg50,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -138,19 +141,19 @@ pa,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; anot
 pa,SLE,M6,upper_bound,,"2022 is the first year with a number in WHO's file, so 10 patients could have been reached earlier."
 as_inj,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,AGO,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013); adoption may have been earlier.
+as_inj,AGO,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
 as_inj,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,BEN,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013); adoption may have been earlier.
+as_inj,BEN,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
 as_inj,MLI,M3,upper_bound,,"Mali DPM Nomenclature_2024.csv has sparse years (2019=32, 2022=15, 2023=17) and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07)."
 as_inj,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,NER,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013); adoption may have been earlier.
+as_inj,NER,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
 as_inj,SLE,M3,upper_bound,,Sierra Leone PBSL allopathics PDF covers 2021-2022 only (floor_year=2021); earlier registrations may have existed.
 as_inj,SLE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,SLE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-as_inj,SLE,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013); adoption may have been earlier.
+as_inj,SLE,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
 pyras,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 pyras,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."

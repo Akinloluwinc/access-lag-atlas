@@ -77,7 +77,7 @@
       "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
       "contentUrl": "csv/sources.csv",
       "encodingFormat": "text/csv",
-      "sha256": "c2260a2516ae0929588668af33a833e8f3bdfd30a45d851096b72f38a3c21b85"
+      "sha256": "40b7ae8bfa7e8abb43edd96ac9018196c272f34c3a7347427341227a77a4b071"
     },
     {
       "@type": "cr:FileObject",
@@ -86,7 +86,7 @@
       "description": "Parquet columnar export of sources.",
       "contentUrl": "parquet/sources.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "f0fd73aa63170656d81e1703a426aa59344f3841d572cb0a5e45f079c1a1c4c1"
+      "sha256": "6177dbfd592356cbd9e361311d1d8631b3773a00e2cbf30046607be970e50a1b"
     },
     {
       "@type": "cr:FileObject",
@@ -95,7 +95,7 @@
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "contentUrl": "csv/milestones.csv",
       "encodingFormat": "text/csv",
-      "sha256": "ea7d1dc6f9846a3fd7df14d4eeb1f2945ad0eeb38f06a21150ff1268c236de65"
+      "sha256": "33b5b8e18fc45a24ea27448128fd0e9df9aeccd564f92e245f9d6476e231c6b4"
     },
     {
       "@type": "cr:FileObject",
@@ -104,7 +104,7 @@
       "description": "Parquet columnar export of milestones.",
       "contentUrl": "parquet/milestones.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "277766fe2857aa9f33010a690998be0a3889cbcbbc614e6f35c64225985d3c97"
+      "sha256": "27c194e9ed45e227325918132238f9797b680961aef3731c6bf93c6d38f5b83e"
     },
     {
       "@type": "cr:FileObject",
@@ -113,7 +113,7 @@
       "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
       "contentUrl": "csv/caveats.csv",
       "encodingFormat": "text/csv",
-      "sha256": "a638d3211fe84c85287084ad73feb2fb45297884e0a12aa45041bfdf9fc7a437"
+      "sha256": "3af335ca919f1020423514287d893d4bfead70f71775c0475546b091035defda"
     },
     {
       "@type": "cr:FileObject",
@@ -122,7 +122,7 @@
       "description": "Parquet columnar export of caveats.",
       "contentUrl": "parquet/caveats.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "177f079493793ff2200c13370545c02616a15b918285e976ef13b4d72dd4993e"
+      "sha256": "ceabb4dfb565d0136ecb98f26afd130bf0fd5549dc81560b7cae98bbc1d8c422"
     },
     {
       "@type": "cr:FileObject",
@@ -131,7 +131,7 @@
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "contentUrl": "csv/lags.csv",
       "encodingFormat": "text/csv",
-      "sha256": "0a898f85765648b1931c5464eacd66fb909ec8d1f452f59fd70fadd8938c8a99"
+      "sha256": "a0bd61aa6c1b7274827eeb95ca079edd1b1aad9861da8ab40f24db3a3e75f7bf"
     },
     {
       "@type": "cr:FileObject",
@@ -140,7 +140,7 @@
       "description": "Parquet columnar export of lags.",
       "contentUrl": "parquet/lags.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "098a138a82e2978bb2f33e3b2a81aa0ccf323763e0e66db4124d44a27fd5186e"
+      "sha256": "c0744fe0c42f8f6d2f1e1f36def73a509132f4fe62dde7fdbc9f9d123c243622"
     },
     {
       "@type": "cr:FileObject",
@@ -149,7 +149,7 @@
       "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "contentUrl": "csv/lag_summary.csv",
       "encodingFormat": "text/csv",
-      "sha256": "1f2cf34ab17c066618e5d65827df7a0475f92ff54d888c922791bc04090421d7"
+      "sha256": "cbe95514382fb6273afbb399bff416e33b9edb14b0d2ed123a70927822ff0d89"
     },
     {
       "@type": "cr:FileObject",
@@ -158,7 +158,7 @@
       "description": "Parquet columnar export of lag_summary.",
       "contentUrl": "parquet/lag_summary.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "de32a54295b8fce84ece20a3d9ca03e13e051c64076d859c2a9bc824aeabe6f1"
+      "sha256": "e331b33151bf5f42ffdc775d5f33e93507d0a423ff962d8520c63dcff3f7d1ba"
     },
     {
       "@type": "cr:FileObject",
@@ -185,7 +185,7 @@
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "contentUrl": "csv/lag_prices.csv",
       "encodingFormat": "text/csv",
-      "sha256": "50676bc45611d87748b0a07d7548c1fe568e3cd821009e8040724906cc22160a"
+      "sha256": "ee45d1c31cdb5ddfc4877ce9f87db279e1124a58a33a843880869b6e73070c9a"
     },
     {
       "@type": "cr:FileObject",
@@ -194,7 +194,7 @@
       "description": "Parquet columnar export of lag_prices.",
       "contentUrl": "parquet/lag_prices.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "04ab9d81dbbb89abb0d965e885eb1595e044161b18d7c16b7ae304a14b2a458e"
+      "sha256": "18026864780e4792e31b8fa553daa806074de82afd1d4fc0fae14a89abeb26b3"
     },
     {
       "@type": "cr:FileObject",
@@ -203,7 +203,7 @@
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "contentUrl": "csv/findings.csv",
       "encodingFormat": "text/csv",
-      "sha256": "fcd2e404321a04c9c66d7394b7dfcf77adcd92177ed2a5fb3907525e89ef2042"
+      "sha256": "9644ec8fbf3135a3ced254555386a63fbd97889d0517db9eb3c3152009c16589"
     },
     {
       "@type": "cr:FileObject",
@@ -212,7 +212,7 @@
       "description": "Parquet columnar export of findings.",
       "contentUrl": "parquet/findings.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "6f93e5176b1cf0a8b9325cccb8e566d9d348f38ceb218ba040078c3a1a702322"
+      "sha256": "cdb03f95d80835b4a8f7ef7ec1463d6c8c140c11e23ad45bd386d53c37ad9d55"
     },
     {
       "@type": "cr:FileObject",

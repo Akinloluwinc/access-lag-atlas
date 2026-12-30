@@ -6,11 +6,11 @@
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 5100 milestones (1513 found, each tied to a source file recorded with its SHA-256), 305 primary sources, 11844 lag rows (3527 computed).
+- Corpus Coverage: 5100 milestones (1516 found, each tied to a source file recorded with its SHA-256), 305 primary sources, 11844 lag rows (3532 computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n=108 clean; 10 lower-bounded excluded): 84.8..96.2 months (range 9.1..238.3 mo). Completed introductions only.
-  - Vaccines counting the 102 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 160.3..162.8 months; 142.1..148.1 without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, 42 countries, n=58 clean; 40 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
+  - Vaccines counting the 101 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 160.3..162.8 months; 142.1..148.1 without meningococcal A. Quote this beside the clean median.
+  - Medicines Total M1->M6 (national programmes only, 42 countries, n=60 clean; 40 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
   - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=25 clean; 22 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
   - Biologics Approval->Registration M1->M3 (n=17 clean, in 5 countries only; 21 upper-bounded excluded): 13.4..20.4 months (range -0.5..206.2 mo).
 

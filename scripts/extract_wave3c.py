@@ -102,6 +102,8 @@ URL_MAP = {
     f"sources/web/{DATE_TAG}/pmc12197630_ago_rotarix.xml": ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12197630&retmode=xml", "application/xml"),
     f"sources/web/{DATE_TAG}/pmc13883846_sle_hpv.xml": ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13883846&retmode=xml", "application/xml"),
     f"sources/web/{DATE_TAG}/gavi_2022_sle_hpv.html": ("https://www.gavi.org/news/media-room/sierra-leone-introduces-hpv-vaccine-protect-girls-cervical-cancer", "text/html; charset=utf-8"),
+    # WHO World Malaria Report 2013 (country profiles checked for AGO, BEN, MLI, NER, SLE)
+    f"sources/medicines/{DATE_TAG}/who_wmr_2013.pdf": ("https://iris.who.int/server/api/core/bitstreams/3d8b80f2-4982-4d20-881d-bb8ad91da534/content", "application/pdf"),
 }
 
 
@@ -169,6 +171,24 @@ def update_sources_tables() -> None:
             "access_method": "Direct HTML directory queries (strict TLS)",
             "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_repertoire.html",
         },
+        *[
+            {
+                "source_id": f"ben_abmed_{slug}_2026_12_30",
+                "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+                "title": f"ABMed Répertoire des produits homologués — {label} snapshot (2026-12-30)",
+                "url": f"https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue?keyword={slug}",
+                "retrieved_on": DATE_TAG,
+                "access_method": "Direct HTML directory query (strict TLS)",
+                "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_search_{slug}.html",
+            }
+            for slug, label in (
+                ("rotarix", "rotarix"),
+                ("synflorix", "synflorix"),
+                ("menafri", "menafrivac"),
+                ("pneumosil", "pneumosil"),
+                ("mosquirix", "mosquirix"),
+            )
+        ],
         {
             "source_id": "mli_dpm_nomenclature_2026_12_30",
             "publisher": "Direction de la Pharmacie et du Médicament (Mali)",
@@ -276,6 +296,42 @@ def update_sources_tables() -> None:
             "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_repertoire.html",
         },
         {
+            "source_id": "ben_abmed_artesun_2026_12_30",
+            "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+            "title": "ABMed Répertoire des produits homologués — as_inj snapshot (2026-12-30)",
+            "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue?keyword=artesunate&page=3",
+            "retrieved_on": DATE_TAG,
+            "access_method": "Direct HTML directory query (strict TLS)",
+            "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_kw_artesunate_p3.html",
+        },
+        {
+            "source_id": "ben_abmed_pyramax_2026_12_30",
+            "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+            "title": "ABMed Répertoire des produits homologués — pyras snapshot (2026-12-30)",
+            "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue?keyword=pyramax",
+            "retrieved_on": DATE_TAG,
+            "access_method": "Direct HTML directory query (strict TLS)",
+            "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_search_pyramax.html",
+        },
+        {
+            "source_id": "ben_abmed_acriptega_2026_12_30",
+            "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+            "title": "ABMed Répertoire des produits homologués — tld snapshot (2026-12-30)",
+            "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue?keyword=acriptega",
+            "retrieved_on": DATE_TAG,
+            "access_method": "Direct HTML directory query (strict TLS)",
+            "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_search_acriptega.html",
+        },
+        {
+            "source_id": "ben_abmed_dtg_2026_12_30",
+            "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+            "title": "ABMed Répertoire des produits homologués — dtg50 snapshot (2026-12-30)",
+            "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue?keyword=dolutegravir",
+            "retrieved_on": DATE_TAG,
+            "access_method": "Direct HTML directory query (strict TLS)",
+            "archived_copy": f"sources/registers/BEN/{DATE_TAG}/abmed_search_dolutegravir.html",
+        },
+        {
             "source_id": "mli_dpm_nomenclature_2026_12_30",
             "publisher": "DPM (Mali)",
             "title": "Nomenclature Nationale 2024 des médicaments autorisés au Mali (Edition Fevrier 2025 CSV)",
@@ -375,7 +431,7 @@ def update_vaccines() -> None:
         e["last_year"] = max(e["last_year"], yr)
         if val == "Yes":
             e["national"] = yr if e["national"] is None else min(e["national"], yr)
-        elif val == "Yes (P)":
+        elif val.startswith("Yes"):
             e["partial"] = yr if e["partial"] is None else min(e["partial"], yr)
     wb.close()
     intro_new = [
@@ -390,34 +446,51 @@ def update_vaccines() -> None:
         lambda r: (r["iso3"], r["who_vaccine"]),
     )
 
-    # 2. Vaccine M3 (BEN ABMed clean; MLI DPM 0 hits; SLE PBSL Rotarix upper_bound; AGO/NER unavailable)
-    from check_registers import BRANDS
-    ben_entries = w3c.load_ben(REPO / f"sources/registers/BEN/{DATE_TAG}")
+    # 2. Vaccine M3 (BEN ABMed clean per-snapshot verbatim quotes; MLI DPM 0 hits; SLE PBSL Rotarix upper_bound; AGO/NER unavailable)
+    ben_vax_curated = {
+        "synflorix": (
+            "2012",
+            "ben_abmed_synflorix_2026_12_30",
+            "SYNFLORIX 1mcg+3mcg+1mcg+1mcg+1mcg+1mcg+1mcg+3mcg+3mcg+1mcg Solution injectable B/1 SEROTYPE 1 + SEROTYPE 4 + SEROTYPE 5 + SEROTYPE 6B... GLAXOSMITHKLINE DUNGARVAN LIMITED Turquie 727325.12 G0006/12 2022-11-30 Voir",
+            "Earliest of 2 entry/entries in Benin ABMed register (abmed_search_synflorix.html). Year read from N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189; expired entries retained, lapsed_dropped=false).",
+        ),
+        "rotarix": (
+            "2018",
+            "ben_abmed_rotarix_2026_12_30",
+            "ROTARIX pas moins de 1000000 DICC50 Liquide en compte-goutte pour administration orale en tube B/50 SOUCHE RIX4414 DE ROTAVIRUS HUMAIN VIVANT ATTENUE GLAXOSMITHKLINE Belgique 62086.33 AMM_2018_3156 2028-02-14 Voir",
+            "Earliest of 1 entry/entries in Benin ABMed register (abmed_search_rotarix.html). Year read from N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189; expired entries retained, lapsed_dropped=false).",
+        ),
+        "menafrivac": (
+            "2012",
+            "ben_abmed_menafri_2026_12_30",
+            "MENAFRIV AC 10mcg/dose Solution injectable Fl/10 doses ANATOXINE TETANIQUE (PROTEINE PORTEUSE) + POLYSACC... SERUM INSTITUTE OF INDIA PVT LTD Inde 7005.62 9240/12 2022-08-31 Voir",
+            "Benin ABMed register (abmed_search_menafri.html; printed with space 'MENAFRIV AC'). Year read from legacy N°AMM 9240/12 (legacy /YY rho=0.9189; expired entries retained, lapsed_dropped=false).",
+        ),
+        "pneumosil": (
+            "2020",
+            "ben_abmed_pneumosil_2026_12_30",
+            "PNEUMOSIL 5 DOSES (2µg+4µg)/dose cible Suspension injectable B/50 x 0,5 mL SACCHARIDE POUR CHAQUE SEROTYPE 1, 5, 6A, 7F, 9V,... SERUM INSTITUTE OF INDIA PVT LTD Inde 22958.95 AMM_2020_9449 2027-11-30 Voir",
+            "Earliest of 2 entry/entries in Benin ABMed register (abmed_search_pneumosil.html). Year read from N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189; expired entries retained, lapsed_dropped=false).",
+        ),
+        "mosquirix": (
+            "2024",
+            "ben_abmed_mosquirix_2026_12_30",
+            "MOSQUIRIX 25mcg/dose Poudre et solvant pour solution injectable en flacon B/50 PORTION DE LA PROTEINE CIRCUMPOROZOÏTE DE PLASMODI... GLAXOSMITHKLINE BIOLOGICALS SA Belgique SANS COÛT AMM_2024_17381 2029-02-28 Voir",
+            "Earliest of 1 entry/entries in Benin ABMed register (abmed_search_mosquirix.html). Year read from N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189; expired entries retained, lapsed_dropped=false).",
+        ),
+    }
     m3_rows: list[dict] = []
     vax_caveats: list[dict] = []
     for pid in products:
         for iso in WAVE_ISOS:
             if iso == "BEN":
-                pat = BRANDS[pid]
-                hits = []
-                for e in ben_entries:
-                    blob = f"{e['brand']} {e['ingredients']}"
-                    if re.search(pat, blob, re.I):
-                        if pid == "rotavac" and re.search(r"5\s*d\b|5\s*drops", blob, re.I):
-                            continue
-                        if pid == "r21" and not re.search(r"malaria|cyvac|matrix", blob, re.I):
-                            continue
-                        if e["date"]:
-                            hits.append(e)
-                hits.sort(key=lambda h: (h["date"], h["registration_no"]))
-                if hits:
-                    h = hits[0]
-                    ev = f"{h['brand']} | {h['registration_no']} | {h['date_shown']} | {h['holder']}"
+                if pid in ben_vax_curated:
+                    yr, sid, ev, note = ben_vax_curated[pid]
                     m3_rows.append({
                         "product_id": pid, "iso3": "BEN", "milestone_code": "M3",
-                        "date": h["date"], "date_precision": "year", "status": "found",
-                        "source_id": "ben_abmed_register_2026_12_30", "evidence": ev, "confidence": "medium",
-                        "notes": f"Earliest of {len(hits)} entry/entries in Benin ABMed register ({h['source_file']}). Year read from N°AMM (AMM_/AC_ rho=0.9908; legacy /YY rho=0.9189; expired entries retained, lapsed_dropped=false).",
+                        "date": yr, "date_precision": "year", "status": "found",
+                        "source_id": sid, "evidence": ev, "confidence": "medium",
+                        "notes": note,
                     })
                 else:
                     m3_rows.append({
@@ -877,12 +950,12 @@ def update_medicines() -> None:
             })
     upsert_rows(REPO / "data/medicines/analysis/lag_prices.csv", lp_fields, lp_new, lambda r: (r["product_id"], r["iso3"]))
 
-    # 2. Curated medicine M3 from BEN ABMed (clean), MLI DPM CSV (upper_bound), SLE PBSL PDF (upper_bound)
+    # 2. Curated medicine M3 from BEN ABMed (clean per-snapshot verbatim quotes), MLI DPM CSV (upper_bound), SLE PBSL PDF (upper_bound)
     m3_curated = {
-        ("as_inj", "BEN"): ("2012", "year", "ben_abmed_register_2026_12_30", "ARTESUN 60 60mg poudre pour préparation injectable B/1 | ARTESUNATE | 6677/12 (exp 2022-02-28) | abmed_kw_artesunate_p3.html", False, "Earliest injectable artesunate in Benin ABMed (expired rows retained, legacy /YY rho=0.9189)."),
-        ("pyras", "BEN"): ("2016", "year", "ben_abmed_register_2026_12_30", "PYRAMAX 180mg+60mg Comprimé B/90 | ARTESUNATE + PYRONARIDINE | AMM_2016_129 (exp 2026-07-29) | SHIN POONG PHARMACEUTICAL", False, "Benin ABMed register (also granules AMM_2016_357, 2016); exp 2026-07-29 confirms renewal kept 2016 issue year."),
-        ("tld", "BEN"): ("2018", "year", "ben_abmed_register_2026_12_30", "ACRIPTEGA 50mg+300mg+300mg Comprimé B/30 | DOLUTEGRAVIR + LAMIVUDINE + TENOFOVIR | AMM_2018_3730 (exp 2027-02-28) | MYLAN LABORATORIES LIMITED", False, "Earliest TLD in Benin ABMed (also Hetero AMM_2018_4008, 2018)."),
-        ("dtg50", "BEN"): ("2020", "year", "ben_abmed_register_2026_12_30", "DOLUTEGRAVIR 50mg Comprimé pelliculé B/30 | DOLUTEGRAVIR | AMM_2020_8374 (exp 2026-10-31) | STRIDES PHARMA SCIENCE LTD", False, "Earliest single-agent dolutegravir 50mg in Benin ABMed (also B/90 AMM_2020_8380, 2020)."),
+        ("as_inj", "BEN"): ("2012", "year", "ben_abmed_artesun_2026_12_30", "ARTESUN 60 60mg poudre pour préparation injectable B/1 ARTESUNATE GUILIN PHARMACEUTICAL Co., LTD. Chine 819.94 6677/12 2022-02-28 Voir", False, "Earliest injectable artesunate in Benin ABMed (expired rows retained, legacy /YY rho=0.9189)."),
+        ("pyras", "BEN"): ("2016", "year", "ben_abmed_pyramax_2026_12_30", "PYRAMAX 180mg+60mg Comprimé B/90 ARTESUNATE + PYRONARIDINE SHIN POONG PHARMACEUTICAL CO., LTD Corée 23024.09 AMM_2016_129 2026-07-29 Voir", False, "Benin ABMed register (also granules AMM_2016_357, 2016); exp 2026-07-29 confirms renewal kept 2016 issue year."),
+        ("tld", "BEN"): ("2018", "year", "ben_abmed_acriptega_2026_12_30", "ACRIPTEGA 50mg+300mg+300mg Comprimé B/30 DOLUTEGRAVIR + LAMIVUDINE + TENOFOVIR MYLAN LABORATORIES LIMITED, Inde 5930 AMM_2018_3730 2027-02-28 Voir", False, "Earliest TLD in Benin ABMed (also Hetero AMM_2018_4008, 2018)."),
+        ("dtg50", "BEN"): ("2020", "year", "ben_abmed_dtg_2026_12_30", "DOLUTEGRAVIR 50mg Comprimé pelliculé B/30 DOLUTEGRAVIR STRIDES PHARMA SCIENCE LTD.. Inde 5247.66 AMM_2020_8374 2026-10-31 Voir", False, "Earliest single-agent dolutegravir 50mg in Benin ABMed (also B/90 AMM_2020_8380, 2020)."),
         ("as_inj", "MLI"): ("2017", "year", "mli_dpm_nomenclature_2026_12_30", "ARTEGEN 60 mg poudre pour solution injectable | Artésunate | GENERIC HEALTH CARE PRIVATE LIMITED, INDIA | visa 2017-001909 (valid 30/11/2027)", True, "Earliest injectable artesunate in Mali DPM Nomenclature_2024.csv (lapsed_dropped=true -> upper_bound)."),
         ("tld", "MLI"): ("2024", "year", "mli_dpm_nomenclature_2026_12_30", "DOLUTEGRAVIR (sodium) / LAMIVUDINE / TENOFOVIR DISOPROXIL FUMARATE, 50 mg/300 mg/300 mg, comprimé pelliculé, boîte de 30. | CELLTRION PHARM. INC., Republic of Korea. | visa 2024-0000868 (valid 15/04/2029)", True, "Earliest TLD in Mali DPM Nomenclature_2024.csv (also Aurobindo 2024-0001364; lapsed_dropped=true -> upper_bound)."),
         ("as_inj", "SLE"): ("2021-11-19", "day", "sle_pbsl_regprods_2026_12_30", "220 ARTESUN 30 Artesunate - 30mg Guilin Pharmaceutical Co. Ltd, 43 Qildian Road Ruilin 541004, Guangxi, China PBSL-11-21/ALO/0027/GUI 19th November, 2021", True, "Earliest injectable artesunate in PBSL allopathics PDF (also ARTESUN 60/120 same day; floor_year=2021 -> upper_bound)."),
@@ -908,13 +981,15 @@ def update_medicines() -> None:
             if used or tx:
                 tb_by[(pid, r["iso3"])].append((yr, used, tx))
 
-    # 4. Curated WMR policy adoption (verified from archived WMR 2014 & 2020 PDFs)
+    # 4. Curated WMR policy adoption (verified across archived WMR 2013, 2014, 2016-2025 PDFs).
+    # The last value is the reason for an upper_bound caveat, or "" for none (matching extract_wave3b.py).
+    listed_no_year = "Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier."
     wmr_map = {
-        ("as_inj", "AGO"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Angola AL AL AS; QN SP(IPT) -", True),
-        ("as_inj", "BEN"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Benin AL AL AS; QN SP(IPT) -", True),
-        ("as_inj", "NER"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Niger AL AL AS; QN SP(IPT) -", True),
-        ("as_inj", "SLE"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Sierra Leone AS+AQ AL; AS+AQ AS; AM; QN SP(IPT) -", True),
-        ("as_inj", "MLI"): ("2019", "med_who_wmr_2020", "WMR 2020 p.210 (policy 2019): Mali AL AL AS SP(IPT) - (WMR 2019 p.160 policy 2018 was AS+AQ AL; AS+AQ QN SP(IPT) -; clean switch to AS in 2019).", False),
+        ("as_inj", "AGO"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Angola AL AL AS; QN SP(IPT) - (country profile p.84 adoption year blank; WMR 2013 p.131 listed QN 2006).", listed_no_year),
+        ("as_inj", "BEN"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Benin AL AL AS; QN SP(IPT) - (country profile p.89 adoption year blank; WMR 2013 p.136 listed QN 2004).", listed_no_year),
+        ("as_inj", "NER"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Niger AL AL AS; QN SP(IPT) - (country profile p.144 adoption year blank; WMR 2013 p.192 listed QN 2005).", listed_no_year),
+        ("as_inj", "SLE"): ("2013", "med_who_wmr_2014", "WMR 2014 p.200 (policy 2013): Sierra Leone AS+AQ AL; AS+AQ AS; AM; QN SP(IPT) - (country profile p.157 adoption year blank; WMR 2013 p.205 listed AM; QN 2004).", listed_no_year),
+        ("as_inj", "MLI"): ("2019", "med_who_wmr_2020", "WMR 2020 p.210 (policy 2019): Mali AL AL AS SP(IPT) - (WMR 2013 p.183, 2014 p.135, 2016-2019 all listed QN; clean switch to AS in 2019, kept through WMR 2025).", ""),
     }
 
     med_extra_ms: list[dict] = []
@@ -986,12 +1061,14 @@ def update_medicines() -> None:
                         "caveat": "upper_bound", "segments": "", "reason": gf_bound,
                     })
 
-            # M6 (WHO TB notifications or WMR policy)
+            # M6 (WHO TB notifications or WMR policy — matching corrected extract_wave3b.py and build_medicines.py)
             if pid in TB_VARS:
                 mine_tb = sorted(tb_by.get((pid, iso), []))
                 var, label = TB_VARS[pid]
                 counts = {y: int(tx) for y, u, tx in mine_tb if tx.isdigit() and int(tx) > 0}
                 enough = [y for y in sorted(counts) if counts[y] >= TB_THRESHOLD]
+                # As in build_medicines.py & extract_wave3b.py: a "yes" counts unless WHO's file gives 0 patients for that year.
+                started = [y for y, u, tx in mine_tb if (tx.isdigit() and int(tx) > 0) or (u == "1" and tx != "0")]
                 if enough:
                     first = enough[0]
                     ev = f"WHO TB {var}: " + " ".join(
@@ -1020,8 +1097,8 @@ def update_medicines() -> None:
                             "product_id": pid, "iso3": iso, "milestone_code": "M6",
                             "caveat": "upper_bound", "segments": "", "reason": " ".join(reasons),
                         })
-                elif counts:
-                    first = min(counts)
+                elif started:
+                    first = started[0]
                     ev = f"WHO TB {var}: " + " ".join(
                         f"{y}:{'yes' if u=='1' else 'no' if u=='0' else 'unknown'}" + (f" ({tx} started)" if tx else "")
                         for y, u, tx in mine_tb
@@ -1030,8 +1107,19 @@ def update_medicines() -> None:
                         "product_id": pid, "iso3": iso, "milestone_code": "M6",
                         "date": str(first), "date_precision": "year", "status": "found",
                         "source_id": f"med_who_tb_{SRC_TAG}", "evidence": ev, "confidence": "medium",
-                        "notes": f"Early start (< {TB_THRESHOLD} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08).",
+                        "notes": f"Early start (< {TB_THRESHOLD} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08)." if counts else
+                                 f"First year in which the national TB programme told WHO that patients had been started on {label}. WHO's file gives no number of patients.",
                     })
+                    none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, tx in mine_tb if y < first and (u == "0" or tx == "0")}
+                    last = max(none_yet, default=0)
+                    if last < first - 1:
+                        gap = f"{last + 1}" if last + 2 == first else f"{last + 1} to {first - 1}"
+                        med_extra_cav.append({
+                            "product_id": pid, "iso3": iso, "milestone_code": "M6",
+                            "caveat": "upper_bound", "segments": "",
+                            "reason": f"No answer for {gap}: the last {none_yet[last]} is for {last}, so the first patients could have been started as early as {last + 1}."
+                            if none_yet else f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier.",
+                        })
                 else:
                     ev = f"WHO TB {var}: " + " ".join(
                         f"{y}:{'yes' if u=='1' else 'no' if u=='0' else 'unknown'}" + (f" ({tx} started)" if tx else "")
@@ -1044,18 +1132,18 @@ def update_medicines() -> None:
                         "notes": f"No reported year with >=1 patient started on {label} in WHO TB notifications (DEC-2026-12-28-02/08).",
                     })
             elif (pid, iso) in wmr_map:
-                yr, sid, ev, is_ub = wmr_map[(pid, iso)]
+                yr, sid, ev, bound_reason = wmr_map[(pid, iso)]
                 med_extra_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M6",
                     "date": yr, "date_precision": "year", "status": "found",
                     "source_id": sid, "evidence": ev, "confidence": "medium",
                     "notes": "Antimalarial drug policy adoption year from WHO World Malaria Report Annex (m6_scope=policy_adoption).",
                 })
-                if is_ub:
+                if bound_reason:
                     med_extra_cav.append({
                         "product_id": pid, "iso3": iso, "milestone_code": "M6",
                         "caveat": "upper_bound", "segments": "",
-                        "reason": "Already recommended in WMR 2014 (policy 2013); adoption may have been earlier.",
+                        "reason": bound_reason,
                     })
             else:
                 med_extra_ms.append({
@@ -1251,7 +1339,7 @@ def update_biologics() -> None:
                     "product_id": "insulin_glargine", "iso3": "BEN", "milestone_code": "M3",
                     "date": "2015", "date_precision": "year", "status": "found",
                     "source_id": "ben_abmed_glargine_2026_12_30",
-                    "evidence": "BASALOG 100UI/mL Solution injectable en flacon B/1x3 mL | INSULINE GLARGINE D'ORIGINE ADNR | BIOCON | 10142/15 (exp 2020-03-31)",
+                    "evidence": "BASALOG 100UI/mL Solution injectable en flacon B/1x3 mL INSULINE GLARGINE D'ORIGINE ADNR BIOCON Inde 4591.69 10142/15 2020-03-31 Voir",
                     "confidence": "medium",
                     "notes": "Earliest insulin glargine in Benin ABMed register (also B/1x10 mL 10144/15, 2015); expired rows retained (lapsed_dropped=false, floor_year=1999).",
                 })

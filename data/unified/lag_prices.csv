@@ -242,7 +242,7 @@ menafrivac,vaccine,MEX,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729
 menafrivac,vaccine,ARG,brand_unknown,Total,,,missing_M6,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,EGY,brand_unknown,Total,,,missing_M6,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,MAR,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
-menafrivac,vaccine,THA,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
+menafrivac,vaccine,THA,brand_unknown,Total,,,missing_M6,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,NPL,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,KHM,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
 menafrivac,vaccine,LKA,not_introduced,Total,192.2,,open,,,,,,dose,2025,USD,0.729,0.957,,,,
@@ -860,15 +860,15 @@ bdq,medicine,LKA,medicine_country,Total,72.1,84.1,computed,,,,,,,,,,,,,,No Globa
 dlm,medicine,THA,medicine_country,Total,,,missing_M6,,2019-02-19,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 dlm,medicine,NPL,medicine_country,Total,,,missing_M6,,2019-12-19,USD,2.52976,2.52976,tablet,2023,USD,2.52958,2.52958,1700.0,1699.88,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 dlm,medicine,KHM,medicine_country,Total,,,missing_M6,,2018-12-07,USD,2.52976,2.52976,tablet,2023,USD,2.52958,2.52958,1700.0,1699.88,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
-dlm,medicine,LKA,medicine_country,Total,32.2,44.2,computed,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
+dlm,medicine,LKA,medicine_country,Total,32.2,44.2,computed,upper_bound,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pa,medicine,THA,medicine_country,Total,40.6,52.6,computed,,2022-02-18,USD,2.0,2.0,tablet,2023,USD,1.31885,1.31885,364.0,240.03,"200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 pa,medicine,NPL,medicine_country,Total,,,missing_M6,,2024-04-12,USD,1.31885,1.31885,tablet,2025,USD,1.3057,1.3057,240.03,237.64,"200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 pa,medicine,KHM,medicine_country,Total,,,missing_M6,,2023-11-01,USD,1.31885,1.31885,tablet,2025,USD,1.3057,1.3057,240.03,237.64,"200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
-pa,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
-as_inj,medicine,THA,medicine_country,Total,85.9,97.8,computed,lower_bound,2014-09-01,USD,3.694,3.694,vial,2017,USD,3.3906,3.3906,,,,Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
+pa,medicine,LKA,medicine_country,Total,40.6,52.6,computed,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
+as_inj,medicine,THA,medicine_country,Total,85.9,97.8,computed,unknown_bound,2014-09-01,USD,3.694,3.694,vial,2017,USD,3.3906,3.3906,,,,Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 as_inj,medicine,NPL,medicine_country,Total,25.9,37.8,computed,unknown_bound,2012-10-31,USD,1.45,1.45,vial,2025,USD,1.2299,1.2299,,,,Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 as_inj,medicine,KHM,medicine_country,Total,49.9,61.8,computed,unknown_bound,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
-as_inj,medicine,LKA,medicine_country,Total,,,missing_M6,,2016-09-09,USD,5.0,5.0,vial,2018,USD,1.45,1.45,,,,Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
+as_inj,medicine,LKA,medicine_country,Total,85.9,97.8,computed,unknown_bound,2016-09-09,USD,5.0,5.0,vial,2018,USD,1.45,1.45,,,,Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 pyras,medicine,THA,medicine_country,Total,82.1,94.9,computed,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pyras,medicine,NPL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pyras,medicine,KHM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
@@ -906,7 +906,7 @@ bdq,medicine,SLE,medicine_country,Total,48.1,60.1,computed,upper_bound,,,,,,,,,,
 dlm,medicine,AGO,medicine_country,Total,,,missing_M6,,2021-10-13,USD,2.52976,2.52976,tablet,2023,USD,2.52976,2.52976,1700.0,1700.0,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 dlm,medicine,BEN,medicine_country,Total,,,missing_M6,,2019-07-19,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 dlm,medicine,MLI,medicine_country,Total,,,missing_M6,,2017-03-22,USD,2.52976,2.52976,tablet,2017,USD,2.52976,2.52976,1700.0,1700.0,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
-dlm,medicine,NER,medicine_country,Total,,,missing_M6,,2022-05-25,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
+dlm,medicine,NER,medicine_country,Total,44.2,56.1,computed,,2022-05-25,USD,2.52976,2.52976,tablet,2025,USD,1.77083,1.77083,1700.0,1190.0,"100 mg twice a day for 24 weeks: 672 tablets of 50 mg, the size of the standard pack.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).
 dlm,medicine,SLE,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pa,medicine,AGO,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pa,medicine,BEN,medicine_country,Total,,,missing_M6,,2025-10-22,USD,1.23077,1.23077,tablet,2025,USD,1.23077,1.23077,224.0,224.0,"200 mg a day for 26 weeks, as in the six-month BPaLM regimen.",Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).

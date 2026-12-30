@@ -47,7 +47,8 @@ Outputs
                                                their first delivery
 
 Run after build_medicines.py and compute_med_lags.py. `python3 -m atlas build`
-refreshes the lag columns of lag_prices.csv by itself (refresh_lags).
+refreshes the lag columns of lag_prices.csv (refresh_lags) and price_summary.csv
+(refresh_summary) by itself.
 
 Usage: python3 scripts/build_med_prices.py
 """
@@ -185,6 +186,44 @@ def refresh_lags() -> None:
     write_csv(path, list(pair_rows[0]), pair_rows)
 
 
+def write_summary(reference: list[dict], pair_rows: list[dict]) -> None:
+    """price_summary.csv: one row per product, from the worldwide prices by year and the rows of lag_prices.csv."""
+    summary = []
+    for p in products():
+        pid = p["product_id"]
+        pairs = [r for r in pair_rows if r["product_id"] == pid and r.get("unit_price_first_delivery_usd", "") != ""]
+        refs = [r for r in reference if r["product_id"] == pid and r["median_unit_price_usd"] != ""]
+        line = {"product_id": pid, "pairs_with_price": len(pairs)}
+        if refs:
+            # the presentation most bought worldwide carries the product's price history
+            main = max(sorted({r["presentation"] for r in refs}),
+                       key=lambda q: sum(int(r["transactions"]) for r in refs if r["presentation"] == q))
+            series = sorted((r for r in refs if r["presentation"] == main), key=lambda r: r["year"])
+            before, now = float(series[0]["median_unit_price_usd"]), float(series[-1]["median_unit_price_usd"])
+            line.update(main_presentation=main, unit=series[0]["unit"], first_year=series[0]["year"], first_year_median_usd=before,
+                        latest_year=series[-1]["year"], latest_year_median_usd=now, change_pct=round(100 * (now / before - 1), 1))
+            same = sorted((r for r in pairs if r["presentation"] == main), key=lambda r: r["first_global_fund_delivery"])
+            if same:
+                prices = [float(r["unit_price_first_delivery_usd"]) for r in same]
+                line.update(pairs_main_presentation=len(same), first_delivery_price_median_usd=round(statistics.median(prices), 5),
+                            first_delivery_price_lowest_usd=min(prices), first_delivery_price_highest_usd=max(prices),
+                            earliest_country=same[0]["iso3"], earliest_country_date=same[0]["first_global_fund_delivery"],
+                            earliest_country_price_usd=prices[0],
+                            latest_country=same[-1]["iso3"], latest_country_date=same[-1]["first_global_fund_delivery"],
+                            latest_country_price_usd=prices[-1])
+        summary.append(line)
+    write_csv(MED / "analysis" / "price_summary.csv",
+              ["product_id", "main_presentation", "unit", "first_year", "first_year_median_usd", "latest_year", "latest_year_median_usd",
+               "change_pct", "pairs_with_price", "pairs_main_presentation", "first_delivery_price_median_usd",
+               "first_delivery_price_lowest_usd", "first_delivery_price_highest_usd", "earliest_country", "earliest_country_date",
+               "earliest_country_price_usd", "latest_country", "latest_country_date", "latest_country_price_usd"], summary)
+
+
+def refresh_summary() -> None:
+    """Bring price_summary.csv up to date with every country in lag_prices.csv (run by `python3 -m atlas build`)."""
+    write_summary(read_csv(PRICES / "reference_by_year.csv"), read_csv(MED / "analysis" / "lag_prices.csv"))
+
+
 def main() -> int:
     snap = snapshot()
     ms = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in read_csv(MED / "milestones.csv")}
@@ -312,35 +351,7 @@ def main() -> int:
     write_csv(MED / "analysis" / "lag_prices.csv", pair_fields, pair_rows)
 
     # ---- one row per product
-    summary = []
-    for p in products():
-        pid = p["product_id"]
-        pairs = [r for r in pair_rows if r["product_id"] == pid and r.get("unit_price_first_delivery_usd", "") != ""]
-        refs = [r for r in reference if r["product_id"] == pid and r["median_unit_price_usd"] != ""]
-        line = {"product_id": pid, "pairs_with_price": len(pairs)}
-        if refs:
-            # the presentation most bought worldwide carries the product's price history
-            main = max({r["presentation"] for r in refs}, key=lambda q: sum(r["transactions"] for r in refs if r["presentation"] == q))
-            series = sorted((r for r in refs if r["presentation"] == main), key=lambda r: r["year"])
-            line.update(main_presentation=main, unit=series[0]["unit"], first_year=series[0]["year"],
-                        first_year_median_usd=series[0]["median_unit_price_usd"], latest_year=series[-1]["year"],
-                        latest_year_median_usd=series[-1]["median_unit_price_usd"],
-                        change_pct=round(100 * (series[-1]["median_unit_price_usd"] / series[0]["median_unit_price_usd"] - 1), 1))
-            same = sorted((r for r in pairs if r["presentation"] == main), key=lambda r: r["first_global_fund_delivery"])
-            if same:
-                prices = [r["unit_price_first_delivery_usd"] for r in same]
-                line.update(pairs_main_presentation=len(same), first_delivery_price_median_usd=round(statistics.median(prices), 5),
-                            first_delivery_price_lowest_usd=min(prices), first_delivery_price_highest_usd=max(prices),
-                            earliest_country=same[0]["iso3"], earliest_country_date=same[0]["first_global_fund_delivery"],
-                            earliest_country_price_usd=same[0]["unit_price_first_delivery_usd"],
-                            latest_country=same[-1]["iso3"], latest_country_date=same[-1]["first_global_fund_delivery"],
-                            latest_country_price_usd=same[-1]["unit_price_first_delivery_usd"])
-        summary.append(line)
-    write_csv(MED / "analysis" / "price_summary.csv",
-              ["product_id", "main_presentation", "unit", "first_year", "first_year_median_usd", "latest_year", "latest_year_median_usd",
-               "change_pct", "pairs_with_price", "pairs_main_presentation", "first_delivery_price_median_usd",
-               "first_delivery_price_lowest_usd", "first_delivery_price_highest_usd", "earliest_country", "earliest_country_date",
-               "earliest_country_price_usd", "latest_country", "latest_country_date", "latest_country_price_usd"], summary)
+    write_summary(reference, pair_rows)
 
     flags = collections.Counter(t["flag"] or "used" for t in rows)
     print(f"  Global Fund file: {snap.name}; {len(rows)} transactions of the slice's products worldwide, {len(ours)} in its countries")

@@ -2,7 +2,7 @@
 ANVISA IVD, Global Fund PQR diagnostic transactions, and primary FDA/Europe PMC sources.
 
 Products (4 flagship global health In Vitro Diagnostics):
-  - xpert_mtb_rif    (Cepheid Xpert MTB/RIF; M1=2010-12 WHO endorsement, M2=not_applicable, M4/M5+prices=GF PQR, M6=WHO TB lab_xpert 31/33 countries!)
+  - xpert_mtb_rif    (Cepheid Xpert MTB/RIF; M1=2010-12 WHO endorsement, M2=not_applicable, M4/M5+prices=GF PQR, M6=WHO TB lab_xpert, every country)
   - xpert_mtb_ultra  (Cepheid Xpert MTB/RIF Ultra; M1=2017-03 WHO rec, M2=2024 WHO PQ IVD 10295-070-00, M3=ANVISA, M4/M5+prices=GF PQR)
   - xpert_mtb_xdr    (Cepheid Xpert MTB/XDR; M1=2021 global launch, M2=2025 WHO PQ IVD 10308-070-00, M3=ANVISA, M4/M5+prices=GF PQR)
   - oraquick_hiv_st  (OraSure OraQuick HIV Self-Test; M1=2012 US FDA PMA BP120001, M2=2017 WHO PQ IVD 0159-055-01, M3=ANVISA, M4/M5+prices=GF PQR)
@@ -31,7 +31,7 @@ if str(REPO / "scripts") not in sys.path:
 
 import registers_wave2 as w2reg
 from atlas.registry import load_countries, load_products
-from med_products import RAW as MED_RAW, REGISTERS, latest_snapshot, write_csv
+from med_products import REGISTERS, full_snapshot, latest_snapshot, write_csv
 
 DX = REPO / "data" / "diagnostics"
 DX_RAW = REPO / "sources" / "diagnostics" / "2026-12-23"
@@ -133,7 +133,7 @@ def extract_who_pq_ivd() -> dict[str, dict[str, str]]:
 def extract_gf_diagnostics(ctrys: list[dict[str, str]]) -> tuple[dict, list[dict], list[dict]]:
     """Extract M4/M5 first PO/delivery dates + nominal USD unit prices from Global Fund PQR."""
     gf_to_iso = {c["global_fund_name"]: c["iso3"] for c in ctrys}
-    med_snap = latest_snapshot(MED_RAW)
+    med_snap = full_snapshot()
     pqr_gz = med_snap / "gf_pqr_transactions.csv.gz"
 
     # Pivot by Primary Key (each transaction appears in 3 rows: Pack quantity, Product pack (USD), Total Product Cost (USD))

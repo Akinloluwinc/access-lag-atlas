@@ -371,7 +371,7 @@ def update_vaccines() -> None:
         e["last_year"] = max(e["last_year"], yr)
         if val == "Yes":
             e["national"] = yr if e["national"] is None else min(e["national"], yr)
-        elif val == "Yes (P)":
+        elif val.startswith("Yes"):  # "Yes (P)" partial, "Yes (R)" risk groups, ...
             e["partial"] = yr if e["partial"] is None else min(e["partial"], yr)
     wb.close()
 
@@ -810,12 +810,17 @@ def update_medicines() -> None:
             if used or tx:
                 tb_by[(pid, r["iso3"])].append((yr, used, tx))
 
-    # 4. Curated WMR policy adoption (verified from archived WMR 2014, 2016, 2018, 2019, 2020 PDFs)
+    # 4. Curated WMR policy adoption (verified from archived WMR 2013, 2014, 2016, 2018, 2019, 2020 PDFs).
+    # The last value is the reason for an upper_bound caveat, or "" for none.
+    listed_before = "Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier."
     wmr_map = {
-        ("as_inj", "THA"): ("2018", "med_who_wmr_2019", "WMR 2019 p.161 (policy 2018): Thailand - DHA-PPQ | AS | - | CQ+PQ (2017 WMR 2018 p.145 was QN+D; clean switch to AS in 2018).", False),
-        ("pyras", "THA"): ("2019", "med_who_wmr_2020", "WMR 2020 p.211 (policy 2019): Thailand - DHA-PPQ; AS-PYR | AS | - | CQ+PQ (2018 WMR 2019 p.161 was DHA-PPQ only; clean addition of AS-PYR in 2019).", False),
-        ("as_inj", "KHM"): ("2015", "med_who_wmr_2016", "WMR 2016 p.135 (policy 2015): Cambodia - AS+MQ; DHA-PPQ+PQ | AM; AS; QN | - | DHA-PPQ (WMR 2014 p.201 was AM; QN; WMR 2015 not archived).", True),
-        ("as_inj", "NPL"): ("2013", "med_who_wmr_2014", "WMR 2014 p.201 (policy 2013): Nepal | CQ | AL+PQ | AS; QN | - | CQ+PQ(14d) (adoption year blank on p.142).", True),
+        ("as_inj", "THA"): ("2018", "med_who_wmr_2019", "WMR 2019 p.161 (policy 2018): Thailand - DHA-PPQ | AS | - | CQ+PQ (2017 WMR 2018 p.145 was QN+D; switch to AS in 2018).",
+                            "WHO's World Malaria Report 2013 (p.215 and p.235) lists AS; QN with the adoption year 2004. The 2014 report and the tables for 2015 to 2017 list QN+D. So artesunate was in the policy before, and was back by 2018 at the latest."),
+        ("pyras", "THA"): ("2019", "med_who_wmr_2020", "WMR 2020 p.211 (policy 2019): Thailand - DHA-PPQ; AS-PYR | AS | - | CQ+PQ (2018 WMR 2019 p.161 was DHA-PPQ only; clean addition of AS-PYR in 2019).", ""),
+        ("as_inj", "KHM"): ("2015", "med_who_wmr_2016", "WMR 2016 p.135 (policy 2015): Cambodia - AS+MQ; DHA-PPQ+PQ | AM; AS; QN | - | DHA-PPQ (WMR 2014 p.201 was AM; QN; WMR 2015 not archived).", listed_before),
+        ("as_inj", "NPL"): ("2013", "med_who_wmr_2014", "WMR 2014 p.201 (policy 2013): Nepal | CQ | AL+PQ | AS; QN | - | CQ+PQ(14d) (adoption year blank on p.142).", listed_before),
+        ("as_inj", "LKA"): ("2018", "med_who_wmr_2019", "WMR 2019 p.161 (policy 2018): Sri Lanka - AL+PQ | AS | - | CQ+PQ (WMR 2016 p.135, policy 2015, was QN).",
+                            "WHO's tables for 2016 and 2017 have no row for Sri Lanka, so artesunate was adopted by 2018 at the latest, possibly in 2016."),
     }
 
     med_extra_ms: list[dict] = []
@@ -887,6 +892,8 @@ def update_medicines() -> None:
                 var, label = TB_VARS[pid]
                 counts = {y: int(tx) for y, u, tx in mine_tb if tx.isdigit() and int(tx) > 0}
                 enough = [y for y in sorted(counts) if counts[y] >= TB_THRESHOLD]
+                # As in build_medicines.py: a "yes" counts unless WHO's file gives 0 patients for that year.
+                started = [y for y, u, tx in mine_tb if (tx.isdigit() and int(tx) > 0) or (u == "1" and tx != "0")]
                 if enough:
                     first = enough[0]
                     ev = f"WHO TB {var}: " + " ".join(
@@ -916,8 +923,8 @@ def update_medicines() -> None:
                             "product_id": pid, "iso3": iso, "milestone_code": "M6",
                             "caveat": "upper_bound", "segments": "", "reason": " ".join(reasons),
                         })
-                elif counts:
-                    first = min(counts)
+                elif started:
+                    first = started[0]
                     ev = f"WHO TB {var}: " + " ".join(
                         f"{y}:{'yes' if u=='1' else 'no' if u=='0' else 'unknown'}" + (f" ({tx} started)" if tx else "")
                         for y, u, tx in mine_tb
@@ -926,8 +933,19 @@ def update_medicines() -> None:
                         "product_id": pid, "iso3": iso, "milestone_code": "M6",
                         "date": str(first), "date_precision": "year", "status": "found",
                         "source_id": f"med_who_tb_{SRC_TAG}", "evidence": ev, "confidence": "medium",
-                        "notes": f"Early start (< {TB_THRESHOLD} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08).",
+                        "notes": f"Early start (< {TB_THRESHOLD} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08)." if counts else
+                                 f"First year in which the national TB programme told WHO that patients had been started on {label}. WHO's file gives no number of patients.",
                     })
+                    none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, tx in mine_tb if y < first and (u == "0" or tx == "0")}
+                    last = max(none_yet, default=0)
+                    if last < first - 1:
+                        gap = f"{last + 1}" if last + 2 == first else f"{last + 1} to {first - 1}"
+                        med_extra_cav.append({
+                            "product_id": pid, "iso3": iso, "milestone_code": "M6",
+                            "caveat": "upper_bound", "segments": "",
+                            "reason": f"No answer for {gap}: the last {none_yet[last]} is for {last}, so the first patients could have been started as early as {last + 1}."
+                            if none_yet else f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier.",
+                        })
                 else:
                     ev = f"WHO TB {var}: " + " ".join(
                         f"{y}:{'yes' if u=='1' else 'no' if u=='0' else 'unknown'}" + (f" ({tx} started)" if tx else "")
@@ -940,18 +958,18 @@ def update_medicines() -> None:
                         "notes": f"No reported year with >=1 patient started on {label} in WHO TB notifications (DEC-2026-12-28-02/08).",
                     })
             elif (pid, iso) in wmr_map:
-                yr, sid, ev, is_ub = wmr_map[(pid, iso)]
+                yr, sid, ev, bound_reason = wmr_map[(pid, iso)]
                 med_extra_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M6",
                     "date": yr, "date_precision": "year", "status": "found",
                     "source_id": sid, "evidence": ev, "confidence": "medium",
                     "notes": "Antimalarial drug policy adoption year from WHO World Malaria Report Annex (m6_scope=policy_adoption).",
                 })
-                if is_ub:
+                if bound_reason:
                     med_extra_cav.append({
                         "product_id": pid, "iso3": iso, "milestone_code": "M6",
                         "caveat": "upper_bound", "segments": "",
-                        "reason": "Already recommended in this WMR edition (or prior edition not checked); policy adoption may be earlier.",
+                        "reason": bound_reason,
                     })
             else:
                 med_extra_ms.append({

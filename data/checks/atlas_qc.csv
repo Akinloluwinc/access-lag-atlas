@@ -441,7 +441,7 @@ medicine,order,review,dlm,KEN,M2>M5,M5 2018-03-20 precedes M2 2022-11-24 by 56.2
 medicine,order,review,dlm,KEN,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
 medicine,order,review,dlm,KHM,M2>M4,M4 2018-08-29 precedes M2 2022-11-24 by 50.9 to 50.9 months (M4 upper_bound)
 medicine,order,review,dlm,KHM,M2>M5,M5 2018-12-07 precedes M2 2022-11-24 by 47.6 to 47.6 months (M5 upper_bound)
-medicine,order,review,dlm,LKA,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months
+medicine,order,review,dlm,LKA,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
 medicine,order,review,dlm,MAR,M2>M4,M4 2017-05-24 precedes M2 2022-11-24 by 66.0 to 66.0 months (M4 upper_bound)
 medicine,order,review,dlm,MAR,M2>M5,M5 2017-07-11 precedes M2 2022-11-24 by 64.5 to 64.5 months (M5 upper_bound)
 medicine,order,review,dlm,MAR,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
@@ -457,6 +457,9 @@ medicine,order,review,dlm,MWI,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58
 medicine,order,review,dlm,NAM,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
 medicine,order,review,dlm,NER,M2>M4,M4 2022-01-31 precedes M2 2022-11-24 by 9.8 to 9.8 months (M4 upper_bound)
 medicine,order,review,dlm,NER,M2>M5,M5 2022-05-25 precedes M2 2022-11-24 by 6.0 to 6.0 months (M5 upper_bound)
+medicine,order,review,dlm,NER,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
+medicine,order,review,dlm,NER,M4>M6,M6 2018 precedes M4 2022-01-31 by 37.0 to 49.0 months (M4 upper_bound)
+medicine,order,review,dlm,NER,M5>M6,M6 2018 precedes M5 2022-05-25 by 40.8 to 52.7 months (M5 upper_bound)
 medicine,order,review,dlm,NGA,M2>M4,M4 2017-04-25 precedes M2 2022-11-24 by 67.0 to 67.0 months (M4 upper_bound)
 medicine,order,review,dlm,NGA,M2>M5,M5 2017-05-04 precedes M2 2022-11-24 by 66.7 to 66.7 months (M5 upper_bound)
 medicine,order,review,dlm,NGA,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
@@ -712,7 +715,7 @@ unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validat
 unified,schema,note,,,,data/unified/countries.csv (42 rows) passed schema validation
 unified,schema,note,,,,data/unified/sources.csv (305 rows) passed schema validation
 unified,schema,note,,,,data/unified/milestones.csv (5100 rows) passed schema validation
-unified,schema,note,,,,data/unified/caveats.csv (1002 rows) passed schema validation
+unified,schema,note,,,,data/unified/caveats.csv (1005 rows) passed schema validation
 unified,schema,note,,,,data/unified/lags.csv (11844 rows) passed schema validation
 unified,schema,note,,,,data/unified/prices_annual.csv (1597 rows) passed schema validation
 unified,schema,note,,,,data/unified/lag_prices.csv (1260 rows) passed schema validation

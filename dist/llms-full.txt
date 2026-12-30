@@ -200,13 +200,13 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `to_first_doses`: clean n=33, median=134.4..134.9 mo, bounded/excluded=17 ({'lower_bound': 8, 'upper_bound': 9}), open=0
 
 ### Medicines (42 Countries)
-- Share of Total lag occurring AFTER WHO PQ (n=75): -35%..-21%
+- Share of Total lag occurring AFTER WHO PQ (n=76): -17%..-6%
 - Segment `A`: clean n=336, median=14.8..14.8 mo, bounded/excluded=42 ({'lower_bound': 42})
 - Segment `B`: clean n=38, median=7.2..9.7 mo, bounded/excluded=82 ({'upper_bound': 82})
 - Segment `C`: clean n=0, median=None..None mo, bounded/excluded=205 ({'upper_bound': 205})
 - Segment `D`: clean n=0, median=None..None mo, bounded/excluded=212 ({'unknown_bound': 212})
-- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=70 ({'lower_bound': 39, 'unknown_bound': 30, 'upper_bound': 1})
-- Segment `Total`: clean n=58, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
+- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=71 ({'lower_bound': 40, 'unknown_bound': 30, 'upper_bound': 1})
+- Segment `Total`: clean n=60, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
 - Segment `approval_to_delivery`: clean n=6, median=12.9..13.4 mo, bounded/excluded=221 ({'unknown_bound': 25, 'upper_bound': 196})
 - Segment `approval_to_registration`: clean n=36, median=22.0..22.0 mo, bounded/excluded=90 ({'lower_bound': 4, 'unknown_bound': 13, 'upper_bound': 73})
 - Segment `registration_to_delivery`: clean n=4, median=8.1..8.5 mo, bounded/excluded=85 ({'lower_bound': 1, 'unknown_bound': 69, 'upper_bound': 15})
@@ -238,9 +238,9 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 
 ### Medicines Total Lag by `m6_scope`
 - `clinic_network_sample`: clean n=0, median=none (no clean pairs), bounded/excluded=7 ({'upper_bound': 7})
-- `ministry_pilot`: clean n=15, median=44.2..52.6 mo, bounded/excluded=5 ({'upper_bound': 5})
-- `national_programme`: clean n=58, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
-- `policy_adoption`: clean n=8, median=88.1..101.0 mo, bounded/excluded=38 ({'lower_bound': 21, 'unknown_bound': 16, 'upper_bound': 1})
+- `ministry_pilot`: clean n=14, median=44.2..54.4 mo, bounded/excluded=6 ({'upper_bound': 6})
+- `national_programme`: clean n=60, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
+- `policy_adoption`: clean n=8, median=88.1..101.0 mo, bounded/excluded=39 ({'lower_bound': 20, 'unknown_bound': 18, 'upper_bound': 1})
 
 ### Medicines Registration Lag by `regulatory_pathway`
 - `national_standard`: found=87, PQ->reg clean n=38 (med 7.2..9.7 mo), PQ->reg upper_bound n=43 (med <= 13.7 mo)
