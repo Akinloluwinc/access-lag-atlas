@@ -509,6 +509,14 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             self.assertIn(f"({RELEASE_DATE[:4]}", later[style], style)
         self.assertIn(f"year      = {{{RELEASE_DATE[:4]}}}", later["bibtex"])
         self.assertIn("accessed 2031-01-02", later["lancet_nature"])
+        # Reference managers read the DOI and the publisher only from their own BibTeX fields.
+        self.assertIn(f"  doi       = {{{DOI}}},\n", later["bibtex"])
+        self.assertIn("  publisher = {Zenodo},\n", later["bibtex"])
+        self.assertIn(f"[Data set]. Zenodo. https://doi.org/{DOI} ", later["apa"])
+        built = json.loads((DIST / "atlas_bundle.json").read_bytes())["built_at_utc"][:10]
+        for style in (*styles, "inline"):
+            self.assertIn(f"uilt {built}", later[style], style)
+            self.assertNotIn("unverified", later[style], style)
 
         def texts(cites: dict) -> dict:
             return {style: re.sub(r"accessed [\d-]+", "accessed", cites[style]) for style in styles}

@@ -37,7 +37,7 @@ assert.equal(api.query.include_rows, false);
 assert.equal(api.query.role, filters.role);
 for (const style of ["inline", "apa", "lancet_nature", "investment_memo_footnote", "bibtex"]) {
   assert.ok(api.citation[style].includes(JSON.stringify(api.query)));
-  assert.ok(api.citation[style].includes(digest));
+  assert.ok(api.citation[style].includes(`uilt ${store.bundle.built_at_utc.slice(0, 10)}`));
 }
 const record = await request("provenance/len_inj/M6?iso3=NGA");
 const local = store.traceProvenance("len_inj", "M6", "NGA");
