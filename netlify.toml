@@ -61,29 +61,4 @@
     Content-Type = "application/json; charset=utf-8"
     Cache-Control = "public, max-age=300"
 
-# Only these views require the interactive shell. Static dossiers and the
-# API resolve independently. Leave unmatched paths to the native 404.
-[[redirects]]
-  from = "/waterfall"
-  to = "/spa.html"
-  status = 200
-
-[[redirects]]
-  from = "/cohorts"
-  to = "/spa.html"
-  status = 200
-
-[[redirects]]
-  from = "/prices"
-  to = "/spa.html"
-  status = 200
-
-[[redirects]]
-  from = "/sql"
-  to = "/spa.html"
-  status = 200
-
-[[redirects]]
-  from = "/methodology"
-  to = "/spa.html"
-  status = 200
+# Routing is published in dist/_redirects from web/_redirects.

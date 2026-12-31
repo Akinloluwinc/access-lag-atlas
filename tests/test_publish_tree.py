@@ -23,13 +23,16 @@ class TestPublishTree(unittest.TestCase):
         config = tomllib.loads((REPO / "netlify.toml").read_text())
         self.assertEqual(config["build"]["publish"], "dist")
         routes = {"/waterfall", "/cohorts", "/prices", "/sql", "/methodology"}
-        self.assertCountEqual(config["redirects"], [
-            {"from": path, "to": "/spa.html", "status": 200} for path in routes
-        ])
+        self.assertFalse(config.get("redirects"))
+        # Published _redirects rules run before TOML, in file order. An old
+        # catch-all 200 would hide every rewrite and turn misses into the home page.
+        rules = [line.split() for line in (DIST / "_redirects").read_text().splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")]
+        self.assertEqual(rules[-1], ["/*", "/404.html", "404"])
+        self.assertCountEqual(rules[:-1], [[path, "/spa.html", "200"] for path in routes])
         self.assertTrue((DIST / "spa.html").is_file())
         self.assertIn("noindex", (DIST / "404.html").read_text(encoding="utf8"))
-        # Model only the exact rules above plus directory indexes and native 404.
-        rewrites = {r["from"]: r["to"] for r in config["redirects"]}
+        rewrites = {src: target for src, target, _ in rules[:-1]}
 
         def resolve(url):
             path = url.split("?")[0].rstrip("/") or "/"
@@ -37,7 +40,7 @@ class TestPublishTree(unittest.TestCase):
                 return rewrites[path]
             if path.startswith("/v1/") or path in ("/health", "/api", "/mcp"):
                 return "function"
-            return "static" if (DIST / path[1:] / "index.html").is_file() else "404"
+            return "static" if (DIST / path[1:].lower() / "index.html").is_file() else rules[-1][2]
 
         for route in routes:
             self.assertEqual(resolve(route + "/"), "/spa.html")
@@ -48,7 +51,6 @@ class TestPublishTree(unittest.TestCase):
             self.assertEqual(resolve(url), "function")
         for url in ("/bad", "/sql/invalid", "/countries/ZZZ", "/products/bad", "/evidence/bdq/ETH/M9"):
             self.assertEqual(resolve(url), "404")
-        self.assertFalse((DIST / "_redirects").exists())
         manifest = json.loads((DIST / "release_manifest.json").read_bytes())
         headers = next(h["values"] for h in config["headers"] if h["for"] == "/*")
         self.assertEqual(headers["X-Atlas-Dataset-Version"], manifest["dataset_version"])
@@ -74,7 +76,7 @@ class TestPublishTree(unittest.TestCase):
             _sync_web_assets(REPO / "web", root)
             write_pages(root)
             self.assertFalse((root / "products/len_inj/index.html").exists())
-            self.assertFalse((root / "evidence/len_inj/NGA/M6/index.html").exists())
+            self.assertFalse((root / "evidence/len_inj/nga/m6/index.html").exists())
             self.assertNotIn("len_inj", (root / "sitemap.xml").read_text())
             for path in ("index.html", "spa.html"):
                 page = (root / path).read_text(encoding="utf8")
@@ -97,5 +99,5 @@ class TestPublishTree(unittest.TestCase):
         origin = b["canonical_url"].rstrip("/")
         paths = {node.text.removeprefix(origin) for node in
                  ET.parse(DIST / "sitemap.xml").iterfind(".//{*}loc")}
-        files = {"/" + p.parent.relative_to(DIST).as_posix() for p in DIST.rglob("index.html") if p.parent != DIST}
+        files = {"/" + p.parent.relative_to(DIST).as_posix() + "/" for p in DIST.rglob("index.html") if p.parent != DIST}
         self.assertEqual(paths, files | {"/"})

@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 import unittest
 import urllib.error
@@ -31,16 +32,21 @@ class TestPublicPages(unittest.TestCase):
         self.assertEqual(len(links), len(set(links)))
         paths = {url.removeprefix(canonical) for url in links}
         for group, field in (("products", "product_id"), ("countries", "iso3")):
-            self.assertTrue({f"/{group}/{r[field]}" for r in bundle["tables"][group]} <= paths)
-        self.assertIn("/evidence/len_inj/NGA/M6", paths)
+            self.assertTrue({f"/{group}/{r[field].lower()}/" for r in bundle["tables"][group]} <= paths)
+        self.assertIn("/evidence/len_inj/nga/m6/", paths)
+        self.assertEqual(fetch("/countries/NGA"), fetch("/countries/nga/"))
+        self.assertEqual(fetch("/evidence/len_inj/NGA/M6"), fetch("/evidence/len_inj/nga/m6/"))
         for path in paths:
+            self.assertEqual(path, path.lower().rstrip("/") + "/")
             body = fetch(path)
+            for href in re.findall(r'href="(/(?:products|countries|evidence)[^"]*)"', body):
+                self.assertIn(href, paths)
             self.assertEqual(body.count('rel="canonical"'), 1)
             self.assertIn(f'rel="canonical" href="{canonical}{path}"', body)
             self.assertIn(digest, body)
             self.assertIn(bundle["built_at_utc"], body)
             self.assertNotIn("Loading compiled", body)
-            if path.startswith(("/products/", "/countries/")):
+            if path.startswith(("/products/", "/countries/")) and path.count("/") == 3:
                 self.assertIn("<table>", body)
                 self.assertIn('type="application/ld+json"', body)
         claim = fetch("/evidence/len_inj/NGA/M6")

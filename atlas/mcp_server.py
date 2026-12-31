@@ -628,8 +628,8 @@ def create_http_server(
             try:
                 # Resolve only public page routes. Never fall back to the home page for a bad slug.
                 if path.startswith(("/products/", "/countries/", "/evidence/")) or path in ("/products", "/countries"):
-                    if re.fullmatch(r"/(?:products|countries)(?:/[A-Za-z0-9_-]+)?|/evidence/[A-Za-z0-9_-]+/[A-Z]{3}/M[1-6]", path):
-                        page = (out_dist / path[1:] / "index.html").resolve()
+                    if re.fullmatch(r"/(?:products|countries)(?:/[A-Za-z0-9_-]+)?|/evidence/[A-Za-z0-9_-]+/[A-Za-z]{3}/[Mm][1-6]", path):
+                        page = (out_dist / path[1:].lower() / "index.html").resolve()
                         if out_dist.resolve() in page.parents and page.is_file():
                             self._send_bytes(200, "text/html; charset=utf-8", page.read_bytes(), cache_max_age=60)
                             return

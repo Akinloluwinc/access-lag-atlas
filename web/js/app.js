@@ -139,7 +139,7 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
     const origin = store.bundle.canonical_url.replace(/\/$/, "");
     const query = new URLSearchParams({ milestone: m.milestone_code });
     if (m.iso3) query.set("iso3", m.iso3);
-    const human = `${origin}/products/${m.product_id}?${query}`;
+    const human = `${origin}/products/${m.product_id}/?${query}`;
     const api = `${origin}/v1/provenance/${m.product_id}/${m.milestone_code}${m.iso3 ? `?iso3=${m.iso3}` : ""}`;
     const cites = store.formatCitations(`Current evidence: ${human} · source ${m.source_id || "unavailable"}`);
 
@@ -240,8 +240,8 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
         <div class="code-block" id="drawer-cite-text">${esc(cites.investment_memo_footnote)}</div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn btn-primary btn-sm" id="drawer-copy-cite">Copy Citation</button>
-          <a class="btn btn-sm" href="/products/${esc(m.product_id)}" data-route="/products/${esc(m.product_id)}" data-close-drawer="1">Open Product Dossier</a>
-          ${m.iso3 ? `<a class="btn btn-sm" href="/countries/${esc(m.iso3)}" data-route="/countries/${esc(m.iso3)}" data-close-drawer="1">Open ${esc(m.iso3)} Dossier</a>` : ""}
+          <a class="btn btn-sm" href="/products/${esc(m.product_id)}/" data-route="/products/${esc(m.product_id)}/" data-close-drawer="1">Open Product Dossier</a>
+          ${m.iso3 ? `<a class="btn btn-sm" href="/countries/${esc(m.iso3.toLowerCase())}/" data-route="/countries/${esc(m.iso3.toLowerCase())}/" data-close-drawer="1">Open ${esc(m.iso3)} Dossier</a>` : ""}
           <a class="btn btn-sm" href="${esc(store.bundle.repo_url)}/issues/new?template=submit_primary_evidence.yml&title=${encodeURIComponent(`[Evidence]: ${m.product_id} ${m.iso3 || "GLOBAL"} ${m.milestone_code}`)}" target="_blank" rel="noopener">Submit Primary Evidence ↗</a>
         </div>
       </div>
@@ -392,7 +392,7 @@ function bindSearch(root) {
     ) : [];
     count.textContent = term ? (matches.length ? `${matches.length} possible matches` : "No match in this atlas.") : "";
     results.innerHTML = matches.map(([group, id, label]) => {
-      const path = `/${group}/${encodeURIComponent(id)}`;
+      const path = `/${group}/${encodeURIComponent(id.toLowerCase())}/`;
       return `<a href="${path}" data-route="${path}">${esc(label)} (${esc(id)})</a>`;
     }).join("");
   }
@@ -507,7 +507,7 @@ function renderOverview(root) {
       return `
         <tr>
           <td class="row-label">
-            <a href="/products/${esc(p.product_id)}" data-route="/products/${esc(p.product_id)}" style="color:var(--ink);font-weight:600">${esc(p.display_name)}</a>
+            <a href="/products/${esc(p.product_id)}/" data-route="/products/${esc(p.product_id)}/" style="color:var(--ink);font-weight:600">${esc(p.display_name)}</a>
             <span class="badge ${modBadge(p.modality)}" style="margin-left:5px">${modShort(p.modality)}</span>
           </td>
           ${cells}
@@ -529,8 +529,8 @@ function renderOverview(root) {
         <div id="search-results"></div>
       </div>
       <nav class="entry-links" aria-label="Explore the evidence">
-        <a class="btn btn-sm" href="/countries" data-route="/countries">What happened in a country?</a>
-        <a class="btn btn-sm" href="/products" data-route="/products">How does a product compare?</a>
+        <a class="btn btn-sm" href="/countries/" data-route="/countries/">What happened in a country?</a>
+        <a class="btn btn-sm" href="/products/" data-route="/products/">How does a product compare?</a>
         <a class="btn btn-sm" href="/cohorts" data-route="/cohorts">Where are waits longest?</a>
       </nav>
     </section>
@@ -558,7 +558,7 @@ function renderOverview(root) {
       <div class="kpi-card accent-ai">
         <div class="kpi-label">Fastest Recent Launch (M1 ≥ 2024)</div>
         <div class="kpi-value">${fastestRecent ? fmtInterval(fastestRecent.lag_low_months, fastestRecent.lag_high_months) : "—"}</div>
-        <div class="kpi-sub">${fastestRecent ? `<a href="/products/${esc(fastestRecent.product_id)}" data-route="/products/${esc(fastestRecent.product_id)}">${esc(fastestRecent.display_name)}</a> in ${esc(fastestRecent.country_name)} (${esc(fastestRecent.m6_scope)})` : "No recent launches"}</div>
+        <div class="kpi-sub">${fastestRecent ? `<a href="/products/${esc(fastestRecent.product_id)}/" data-route="/products/${esc(fastestRecent.product_id)}/">${esc(fastestRecent.display_name)}</a> in ${esc(fastestRecent.country_name)} (${esc(fastestRecent.m6_scope)})` : "No recent launches"}</div>
       </div>
     </section>
 
@@ -651,8 +651,8 @@ function renderOverview(root) {
                       .map(
                         (r) => `
                       <tr>
-                        <td><a href="/products/${esc(r.product_id)}" data-route="/products/${esc(r.product_id)}"><strong>${esc(r.display_name)}</strong></a></td>
-                        <td><a href="/countries/${esc(r.iso3)}" data-route="/countries/${esc(r.iso3)}">${esc(r.country_name)} (${esc(r.iso3)})</a></td>
+                        <td><a href="/products/${esc(r.product_id)}/" data-route="/products/${esc(r.product_id)}/"><strong>${esc(r.display_name)}</strong></a></td>
+                        <td><a href="/countries/${esc(r.iso3.toLowerCase())}/" data-route="/countries/${esc(r.iso3.toLowerCase())}/">${esc(r.country_name)} (${esc(r.iso3)})</a></td>
                         <td>
                           <button type="button" class="click-date" data-prov-product="${esc(r.product_id)}" data-prov-iso="${r.from_code === "M1" || r.from_code === "M2" ? "" : esc(r.iso3)}" data-prov-code="${esc(r.from_code)}">${esc(r.from_date || "—")}</button>
                         </td>
@@ -685,7 +685,7 @@ function renderOverview(root) {
           <thead>
             <tr>
               <th style="text-align:left;position:sticky;left:0;z-index:3">Product</th>
-              ${countriesSorted.map((c) => `<th><a href="/countries/${esc(c.iso3)}" data-route="/countries/${esc(c.iso3)}" style="color:var(--ink)" title="${esc(c.name)}">${esc(c.iso3)}</a></th>`).join("")}
+              ${countriesSorted.map((c) => `<th><a href="/countries/${esc(c.iso3.toLowerCase())}/" data-route="/countries/${esc(c.iso3.toLowerCase())}/" style="color:var(--ink)" title="${esc(c.name)}">${esc(c.iso3)}</a></th>`).join("")}
             </tr>
           </thead>
           <tbody>${heatmapRowsHtml}</tbody>
@@ -985,7 +985,7 @@ function renderPrices(root) {
           <h2 class="panel-title">${esc(selProd.display_name)} — Country Lags &amp; Pricing Table</h2>
           <p class="panel-subtitle">Click any country to open its Country Dossier or click a lag to verify M6 provenance.</p>
         </div>
-        <a class="btn btn-sm" href="/products/${esc(selProd.product_id)}" data-route="/products/${esc(selProd.product_id)}">Open Full Product Dossier →</a>
+        <a class="btn btn-sm" href="/products/${esc(selProd.product_id)}/" data-route="/products/${esc(selProd.product_id)}/">Open Full Product Dossier →</a>
       </div>
       <div class="table-wrap">
         <table class="data-table">
@@ -1005,7 +1005,7 @@ function renderPrices(root) {
               .map(
                 (r) => `
                 <tr>
-                  <td><a href="/countries/${esc(r.iso3)}" data-route="/countries/${esc(r.iso3)}"><strong>${esc(r.country_name)}</strong> (${esc(r.iso3)})</a></td>
+                  <td><a href="/countries/${esc(r.iso3.toLowerCase())}/" data-route="/countries/${esc(r.iso3.toLowerCase())}/"><strong>${esc(r.country_name)}</strong> (${esc(r.iso3)})</a></td>
                   <td><span class="badge badge-neutral">${esc(fmtPhase(r.gavi_transition_phase))}</span></td>
                   <td>
                     <button type="button" class="click-date ${r.headline_lag_bound ? "has-caveat" : ""}" data-prov-product="${esc(r.product_id)}" data-prov-iso="${esc(r.iso3)}" data-prov-code="M6">
@@ -1058,7 +1058,7 @@ function renderProductsDirectory(root) {
       const { summary } = summarizeLags(totals);
       const m1 = store.m1ByProduct.get(p.product_id);
       return `
-        <a class="entity-card" href="/products/${esc(p.product_id)}" data-route="/products/${esc(p.product_id)}">
+        <a class="entity-card" href="/products/${esc(p.product_id)}/" data-route="/products/${esc(p.product_id)}/">
           <div class="entity-card-top">
             <span class="badge ${modBadge(p.modality)}">${esc(p.modality)} · ${esc(p.therapeutic_area)}</span>
             <span class="mono" style="font-size:11px;color:var(--ink-subtle)">M1 ${esc(m1?.date?.slice(0, 4) || "—")}</span>
@@ -1111,7 +1111,7 @@ function renderProductsDirectory(root) {
 function renderProductDossier(root, productId) {
   const p = store.productById.get(productId);
   if (!p) {
-    root.innerHTML = `<div class="notice-bar danger">Unknown product ID <code>${esc(productId)}</code>. <a href="/products" data-route="/products">Return to Products directory</a>.</div>`;
+    root.innerHTML = `<div class="notice-bar danger">Unknown product ID <code>${esc(productId)}</code>. <a href="/products/" data-route="/products/">Return to Products directory</a>.</div>`;
     return;
   }
 
@@ -1145,7 +1145,7 @@ function renderProductDossier(root, productId) {
       const pr = priceByIso.get(c.iso3);
       return `
         <tr>
-          <td><a href="/countries/${esc(c.iso3)}" data-route="/countries/${esc(c.iso3)}"><strong>${esc(c.name)}</strong> (${esc(c.iso3)})</a></td>
+          <td><a href="/countries/${esc(c.iso3.toLowerCase())}/" data-route="/countries/${esc(c.iso3.toLowerCase())}/"><strong>${esc(c.name)}</strong> (${esc(c.iso3)})</a></td>
           <td>${cellBtn("M3")}</td>
           <td>${cellBtn("M4")}</td>
           <td>${cellBtn("M5")}</td>
@@ -1159,7 +1159,7 @@ function renderProductDossier(root, productId) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a href="/products" data-route="/products">Products</a> <span>/</span> <span>${esc(p.display_name)}</span>
+      <a href="/products/" data-route="/products/">Products</a> <span>/</span> <span>${esc(p.display_name)}</span>
     </div>
 
     <section class="hero">
@@ -1258,7 +1258,7 @@ function renderCountriesDirectory(root) {
       const vax = summarizeLags(store.filterLags({ iso3: c.iso3, modality: "vaccine", segment: "Total", role: "first_introduction" })).summary;
       const med = summarizeLags(store.filterLags({ iso3: c.iso3, modality: "medicine", segment: "Total", m6_scope: "national_programme" })).summary;
       return `
-        <a class="entity-card" href="/countries/${esc(c.iso3)}" data-route="/countries/${esc(c.iso3)}">
+        <a class="entity-card" href="/countries/${esc(c.iso3.toLowerCase())}/" data-route="/countries/${esc(c.iso3.toLowerCase())}/">
           <div class="entity-card-top">
             <span class="badge badge-neutral">${esc(c.iso3)} · ${esc(fmtPhase(ctx.gavi_transition_phase))}</span>
             <span class="mono" style="font-size:11px;color:var(--ink-subtle)">GNI $${fmtNum(ctx.gni_per_capita_usd)}</span>
@@ -1287,7 +1287,7 @@ function renderCountryDossier(root, iso3Raw) {
   const iso3 = String(iso3Raw || "").toUpperCase();
   const c = store.countryByIso.get(iso3);
   if (!c) {
-    root.innerHTML = `<div class="notice-bar danger">Unknown ISO3 country code <code>${esc(iso3)}</code>. <a href="/countries" data-route="/countries">Return to Countries directory</a>.</div>`;
+    root.innerHTML = `<div class="notice-bar danger">Unknown ISO3 country code <code>${esc(iso3)}</code>. <a href="/countries/" data-route="/countries/">Return to Countries directory</a>.</div>`;
     return;
   }
   const ctx = store.contextByIso.get(iso3) || {};
@@ -1319,7 +1319,7 @@ function renderCountryDossier(root, iso3Raw) {
       return `
         <tr>
           <td>
-            <a href="/products/${esc(p.product_id)}" data-route="/products/${esc(p.product_id)}"><strong>${esc(p.display_name)}</strong></a>
+            <a href="/products/${esc(p.product_id)}/" data-route="/products/${esc(p.product_id)}/"><strong>${esc(p.display_name)}</strong></a>
             <span class="badge ${modBadge(p.modality)}" style="margin-left:5px">${modShort(p.modality)}</span>
           </td>
           <td>${mkBtn("M3")} ${m3?.regulatory_pathway ? `<span class="badge badge-neutral">${esc(m3.regulatory_pathway)}</span>` : ""}</td>
@@ -1334,7 +1334,7 @@ function renderCountryDossier(root, iso3Raw) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a href="/countries" data-route="/countries">Countries</a> <span>/</span> <span>${esc(c.name)} (${esc(iso3)})</span>
+      <a href="/countries/" data-route="/countries/">Countries</a> <span>/</span> <span>${esc(c.name)} (${esc(iso3)})</span>
     </div>
 
     <section class="hero">
@@ -1599,7 +1599,7 @@ function renderMethodology(root) {
  * ========================================================================= */
 function updateNavActive(pathname) {
   document.querySelectorAll(".main-nav .nav-link").forEach((a) => {
-    const r = a.dataset.route;
+    const r = a.dataset.route.replace(/\/+$/, "") || "/";
     const isActive =
       r === "/"
         ? pathname === "/" || pathname === "/waterfall"
@@ -1618,13 +1618,15 @@ function renderCurrentRoute() {
   const robots = document.querySelector('meta[name="robots"]');
   if (!interactive) robots?.remove();
   else if (!robots) document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
-  const canonical = store.bundle.canonical_url.replace(/\/$/, "") + pathname;
+  const directory = /^\/(products|countries|evidence)(\/|$)/.test(pathname);
+  const publicPath = directory ? pathname.toLowerCase() + "/" : pathname;
+  const canonical = store.bundle.canonical_url.replace(/\/$/, "") + publicPath;
   const link = document.querySelector('link[rel="canonical"]');
   if (link.href !== canonical) {
     // On client navigation do not carry a previous dossier's metadata forward.
     const [, group, id] = pathname.split("/");
     const label = group === "products" ? store.productById.get(id)?.display_name
-      : group === "countries" ? store.countryByIso.get(id)?.name : null;
+      : group === "countries" ? store.countryByIso.get(id?.toUpperCase())?.name : null;
     const title = label || (group ? group[0].toUpperCase() + group.slice(1) : "Overview");
     document.title = `${title} | Access Lag Atlas`;
     link.href = canonical;

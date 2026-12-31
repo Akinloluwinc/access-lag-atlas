@@ -14,6 +14,11 @@ FEATURED = (("len_inj", "NGA", "M6"), ("bdq", "ETH", "M6"), ("prevenar13", "GHA"
 MARKER = "<!-- atlas-generated -->"
 
 
+def public_path(path: str) -> str:
+    """Netlify normalizes static directories. Preserve case on API identifiers."""
+    return path.lower().rstrip("/") + "/" if path.startswith(("/products", "/countries", "/evidence")) else path
+
+
 def write_pages(out: Path) -> None:
     raw = (out / "atlas_bundle.json").read_bytes()
     b = json.loads(raw)
@@ -53,6 +58,7 @@ def write_pages(out: Path) -> None:
     def page(path, title, description, content, dataset=True):
         if not re.fullmatch(r"/(?:[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*)?", path):
             raise ValueError(path)
+        path = public_path(path)
         url = origin + path
         title += " | Access Lag Atlas"
         metadata = [f'<title>{e(title)}</title>', f'<link rel="canonical" href="{e(url)}" />']
@@ -84,7 +90,7 @@ def write_pages(out: Path) -> None:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
 
     def link(path, label):
-        return f'<a href="{e(path)}">{e(label)}</a>'
+        return f'<a href="{e(public_path(path))}">{e(label)}</a>'
 
     def evidence_link(k):
         pid, iso, code = k
