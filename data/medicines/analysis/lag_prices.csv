@@ -372,11 +372,11 @@ pyras,LKA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 lzd,NGA,268.5,268.5,upper_bound,181.2,181.2,upper_bound,-87.3,-87.3,unknown_bound,260.5,272.4,upper_bound,2015-05-24,2015-05-24,600mg | tablet,tablet,Bottle-20,Hetero labs Limited,1,6.9,6.9,1.0,2014,6.9,0.0,2025,0.1499,-97.8,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,GHA,,,,,,,,,,272.5,284.4,upper_bound,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 lzd,RWA,279.6,279.6,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
-lzd,ZWE,209.8,209.8,upper_bound,189.0,189.0,upper_bound,-20.8,-20.8,unknown_bound,,,,2016-01-18,2016-01-18,600mg | tablet,tablet,Blister-20,Hetero labs Limited,1,6.9,5.48,1.259,2014,6.9,0.0,2024,0.1703,-97.5,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,ZWE,209.8,209.8,upper_bound,189.0,189.0,upper_bound,-20.8,-20.8,unknown_bound,272.5,284.4,upper_bound,2016-01-18,2016-01-18,600mg | tablet,tablet,Blister-20,Hetero labs Limited,1,6.9,5.48,1.259,2014,6.9,0.0,2024,0.1703,-97.5,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,TZA,,,,183.2,183.2,upper_bound,,,,,,,2015-07-25,2015-07-25,600mg | tablet,tablet,Blister-20,Hetero labs Limited,1,6.9,6.9,1.0,2014,6.9,0.0,2026,0.16,-97.7,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,UGA,,,,211.0,211.0,upper_bound,,,,,,,2017-11-17,2017-11-17,600mg | tablet,tablet,Blister-20,Hetero labs Limited,1,5.48,1.379,3.974,2014,6.9,-20.6,2024,0.1703,-96.9,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,COD,,,,276.8,276.8,upper_bound,,,,272.5,284.4,upper_bound,2023-05-13,2023-05-13,600mg | tablet,tablet,Strip-100,Macleods Pharmaceuticals Ltd,1,0.349,0.1703,2.049,2014,6.9,-94.9,2026,0.16,-54.2,,,,Global Fund PQR delivery-year nominal USD unit price.
-lzd,BFA,,,,207.4,207.4,upper_bound,,,,,,,2017-07-31,2017-07-31,600mg | tablet,tablet,Blister-10,Teva,1,1.379,1.379,1.0,2014,6.9,-80.0,2025,0.1703,-87.7,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,BFA,,,,207.4,207.4,upper_bound,,,,260.5,272.4,upper_bound,2017-07-31,2017-07-31,600mg | tablet,tablet,Blister-10,Teva,1,1.379,1.379,1.0,2014,6.9,-80.0,2025,0.1703,-87.7,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,ZMB,238.9,238.9,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 lzd,MOZ,215.5,215.5,upper_bound,210.7,210.7,upper_bound,-4.8,-4.8,unknown_bound,,,,2017-11-09,2017-11-09,600mg | tablet,tablet,Blister-10,Teva,2,1.379,1.379,1.0,2014,6.9,-80.0,2025,0.1703,-87.7,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,KEN,,,,202.8,202.8,upper_bound,,,,,,,2017-03-14,2017-03-14,600mg | tablet,tablet,Bottle-20,Hetero labs Limited,1,5.48,1.379,3.974,2014,6.9,-20.6,2018,1.521,-72.2,,,,Global Fund PQR delivery-year nominal USD unit price.
@@ -397,7 +397,7 @@ lzd,PAK,,,,187.6,187.6,upper_bound,,,,260.5,272.4,upper_bound,2015-12-06,2015-12
 lzd,VNM,,,,185.5,185.5,upper_bound,,,,260.5,272.4,upper_bound,2015-10-02,2015-10-02,600mg | tablet,tablet,Bottle-20,Hetero labs Limited,1,6.9,6.9,1.0,2014,6.9,0.0,2025,0.1703,-97.5,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,BRA,1.6,1.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 lzd,PER,,,,287.0,287.0,upper_bound,,,,,,,2024-03-19,2024-03-19,600mg | tablet,tablet,Blister-100 (10*10),Lupin Ltd,1,0.1703,0.1703,1.0,2014,6.9,-97.5,2025,0.1703,0.0,,,,Global Fund PQR delivery-year nominal USD unit price.
-lzd,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,COL,,,,,,,,,,272.5,284.4,upper_bound,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 lzd,MEX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 lzd,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 lzd,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
@@ -405,7 +405,7 @@ lzd,MAR,,,,216.7,216.7,upper_bound,,,,,,,2018-05-09,2018-05-09,600mg | tablet,ta
 lzd,THA,289.0,289.0,upper_bound,184.9,184.9,upper_bound,-104.1,-104.1,unknown_bound,272.5,284.4,upper_bound,2015-09-14,2015-09-14,600mg | tablet,tablet,Blister-20,Hetero labs Limited,1,6.9,6.9,1.0,2014,6.9,0.0,2025,0.1703,-97.5,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,NPL,,,,188.2,188.2,upper_bound,,,,,,,2015-12-24,2015-12-24,600mg | tablet,tablet,Blister-20,Hetero labs Limited,1,6.9,6.9,1.0,2014,6.9,0.0,2025,0.16,-97.7,,,,Global Fund PQR delivery-year nominal USD unit price.
 lzd,KHM,,,,209.6,209.6,upper_bound,,,,,,,2017-10-07,2017-10-07,600mg | tablet,tablet,Blister-10,Teva,1,1.379,1.379,1.0,2014,6.9,-80.0,2025,0.1703,-87.7,,,,Global Fund PQR delivery-year nominal USD unit price.
-lzd,LKA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,LKA,,,,,,,,,,272.5,284.4,upper_bound,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 sof,NGA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 sof,GHA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 sof,RWA,,,,66.2,66.2,upper_bound,,,,,,,2019-06-14,2019-06-14,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.57143,0.67268,0.849,2019,0.67268,-15.1,2020,0.48571,-15.0,,,,Global Fund PQR delivery-year nominal USD unit price.

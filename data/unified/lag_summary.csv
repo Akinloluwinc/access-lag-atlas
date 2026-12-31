@@ -16,8 +16,8 @@ medicine,A,medicine_country,481,407,24.0,24.0,0.0,194.8,0,0,74,0,0
 medicine,B,medicine_country,132,37,3.6,3.6,-193.1,157.2,12,95,0,0,0
 medicine,C,medicine_country,202,0,,,,,0,202,0,0,0
 medicine,D,medicine_country,208,0,,,,,0,0,0,208,0
-medicine,E,medicine_country,121,3,0.9,0.9,0.3,13.9,0,1,60,57,0
-medicine,Total,medicine_country,181,77,44.2,52.6,5.0,131.0,0,67,23,14,0
+medicine,E,medicine_country,123,3,0.9,0.9,0.3,13.9,0,1,60,59,0
+medicine,Total,medicine_country,185,77,44.2,52.6,5.0,131.0,0,71,23,14,0
 medicine,approval_to_registration,medicine_country,137,35,17.2,17.2,1.6,143.7,0,88,3,11,0
 medicine,approval_to_delivery,medicine_country,223,6,12.9,13.4,8.0,36.4,0,197,0,20,0
 medicine,registration_to_delivery,medicine_country,87,4,8.1,8.5,1.0,32.8,0,11,1,71,0

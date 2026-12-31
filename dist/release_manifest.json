@@ -1,7 +1,7 @@
 {
   "dataset_version": "1.3.1",
   "engine_version": "1.3.1",
-  "built_at_utc": "2026-12-31T03:34:56Z",
+  "built_at_utc": "2026-12-31T05:31:52Z",
   "license": "CC-BY-4.0",
   "duckdb_and_parquet_compiled": true,
   "table_row_counts": {
@@ -9,7 +9,7 @@
     "countries": 37,
     "sources": 292,
     "milestones": 5400,
-    "caveats": 991,
+    "caveats": 995,
     "lags": 12432,
     "lag_summary": 61,
     "prices_annual": 1623,
@@ -22,23 +22,23 @@
   "artifacts": {
     "atlas.duckdb": {
       "bytes": 3682304,
-      "sha256": "c495b9bcf07cc9332ce97709a5619a6745ca2a3467b3040a9e6513e5bd1996a2"
+      "sha256": "ba6a30bdb2b04ae6813dd28815eb26efb17aa0b24f39d3638e6cd0eb7d430a09"
     },
     "atlas.sqlite": {
-      "bytes": 6606848,
-      "sha256": "296643cd630e76e34b7ebdbcc38354ea95d617fcc2e75b1fda5de60745dc815a"
+      "bytes": 6623232,
+      "sha256": "979896aaa956c91b2a99cbad06ceb16a8492493b3265b760bf5ba63e4f7ec1a3"
     },
     "atlas_bundle.json": {
-      "bytes": 10433934,
-      "sha256": "bc698df0172081ef8576c16ae03d96ead844f2c1e3aae687b5b1c0f6192cdad1"
+      "bytes": 10442311,
+      "sha256": "3066d54f9634685129002e53c593209218c052161c6908caeb6e4b1a85eb4c09"
     },
     "croissant.json": {
       "bytes": 73833,
-      "sha256": "1cb3d658d7d7caaaa8d7228e7a83a4e9541846c0fd5dd006e051dadbcf67a3ba"
+      "sha256": "8d0166ecd16fff80a6abe4b17fbf62ad38a1a0a0646caeaef25d14daa3c9ec2f"
     },
     "csv/caveats.csv": {
-      "bytes": 191962,
-      "sha256": "6681d203172c25eadda0c43965d3132f71db5ea25764b5c50888b3aca09845f8"
+      "bytes": 193509,
+      "sha256": "70ee127e84ab7bbac738d272ae58a1e670e5c7c96ca3cf1c69a246c19cb1625f"
     },
     "csv/context_country.csv": {
       "bytes": 10721,
@@ -49,28 +49,28 @@
       "sha256": "924b50e3112c60a238af3979f2c5a0e6c0b92e37be468068209303e320820107"
     },
     "csv/decisions.csv": {
-      "bytes": 27645,
-      "sha256": "bf48664378c15c989f7ebb7bcc546ab9290ac7edc9eebf9bf5c6db862a0c24d0"
+      "bytes": 27845,
+      "sha256": "178b3725b8585dc5c512cd5aa457a1ee95c62ff4d65df4954aeb4be4fee3bb62"
     },
     "csv/findings.csv": {
       "bytes": 59060,
-      "sha256": "a445a675f510a01e95ab4125db803c294f12b14916d25327928fb64a14e1794c"
+      "sha256": "bb0b141c76e8a3e18760eaf0f11cfeaec427fea2a718f01a4b3df930ede54c5a"
     },
     "csv/lag_prices.csv": {
-      "bytes": 206597,
-      "sha256": "80c72b834a2626e896fbbc5d7ed857ca6fca1c2308586c595807bea3eb7f1942"
+      "bytes": 206673,
+      "sha256": "a9c22d031e831c3a1408edfdf6aca129625cc6942f1ae8d7cab60cfdce1ca4bb"
     },
     "csv/lag_summary.csv": {
       "bytes": 4124,
-      "sha256": "3dbc2f0cd6c4f9538bc9b36ecb56da400c5b97f9f5b5673525cf177a37ca8d3d"
+      "sha256": "9697c8da5dba50e7b6c8114e067ea4786d101d0b8793ef6057360544386914a5"
     },
     "csv/lags.csv": {
-      "bytes": 1722186,
-      "sha256": "641260c7cf6d4057ab2a5dfd66bba2c8abc1e65158fcd6b832d688cc1d7d6e2c"
+      "bytes": 1725302,
+      "sha256": "f333f137ae19408c24e01dd184d1f5fdc6d3590504a1ad20b7318ee84bf43a32"
     },
     "csv/milestones.csv": {
-      "bytes": 1881341,
-      "sha256": "53b28bfd465d2e182973cc3bc27f26c81602a1728ddef1a9d90383802ed12864"
+      "bytes": 1884495,
+      "sha256": "a310bde66c9cdfecfcc67c53b46f2b98f446fcd782d163ed0c00e664df026a61"
     },
     "csv/prices_annual.csv": {
       "bytes": 405557,
@@ -86,7 +86,7 @@
     },
     "datapackage.json": {
       "bytes": 22342,
-      "sha256": "50043bb37a9514f35606d3165c5d83c253bad8c5c7c18593355ac1a3b7789646"
+      "sha256": "cb03806a0ec2eb436930e28e5ccb1c0953b27e0f1da38890d62959fe62c3465c"
     },
     "index.html": {
       "bytes": 7100,
@@ -109,8 +109,8 @@
       "sha256": "3612595c81a2daae650f456802de489465f7926782470604ff25d9a4799a70f8"
     },
     "jsonl/caveats.jsonl": {
-      "bytes": 295227,
-      "sha256": "cace5622e5e5ba74cdcfa3d3963a805a599454a0f189ddf545cfd52ba198a718"
+      "bytes": 297196,
+      "sha256": "5f402efc6d0c2a82d08fbf7cbf16f4b3f285fdaff78d036118f4acea7ab120d1"
     },
     "jsonl/context_country.jsonl": {
       "bytes": 20942,
@@ -121,28 +121,28 @@
       "sha256": "95783ff4fc658f82b42dd3483649b528b41f602738cd21e63051b56d4351b4b8"
     },
     "jsonl/decisions.jsonl": {
-      "bytes": 30942,
-      "sha256": "a029ff100b48c394a6456a5d1b8956982b897dacad94a12abe16c7771a0d370d"
+      "bytes": 31142,
+      "sha256": "c4bc66daeb0e747be14d608e6aa92c19ce6f3efac46fef0a26feebd04addbf91"
     },
     "jsonl/findings.jsonl": {
       "bytes": 121219,
-      "sha256": "b263a5a0c372a683f0e71977f2fe902ad29cf8901e56c921ffc6c12feb8614af"
+      "sha256": "03d398952d41e52ab96b250678158b583b695d1ad3d23b246b2755637952a3f5"
     },
     "jsonl/lag_prices.jsonl": {
-      "bytes": 906471,
-      "sha256": "1a2c5fc93d4d0399f939e9ea868a1a790948a501d8357b80e925c5d53c689757"
+      "bytes": 906515,
+      "sha256": "641267df7bce7e78cbb1d13e2ce798d65ba67f1480b99f901240e82b88035a25"
     },
     "jsonl/lag_summary.jsonl": {
       "bytes": 20879,
-      "sha256": "c4c16cc3b4220877fbc989a72fbe6d9c8e0da963fbfb52ffa463b90def74f052"
+      "sha256": "546da7db777e8c8a31441d69e39108fa179b72a8eb676a18601aa1e5265db4cf"
     },
     "jsonl/lags.jsonl": {
-      "bytes": 5593093,
-      "sha256": "917cb6e214ee51fcc4a4b82b97d93684320dc8011bf570f6725856a43f3786b8"
+      "bytes": 5596155,
+      "sha256": "b7d7373001b7af7a736eb0897062f6fe6bc332aa4ac4f95ee5e359075a4919cb"
     },
     "jsonl/milestones.jsonl": {
-      "bytes": 3177083,
-      "sha256": "eee7e8a64ed7782fec172e2c697d8b0b3f0279864379e512ed7d818b32f32cae"
+      "bytes": 3180237,
+      "sha256": "8df24b3f4173109a569873ea607bdea5521e1bee4cba64ee819c4b667c45cad5"
     },
     "jsonl/prices_annual.jsonl": {
       "bytes": 829529,
@@ -157,20 +157,20 @@
       "sha256": "34395c03a050d60cb6dccef205c0dc9dbd16672675299a0fa3410c92b313adaf"
     },
     "llms-full.txt": {
-      "bytes": 51596,
-      "sha256": "cdd870f652f55e74757a4104348d5e42573c87fe9abcd84f3f34d0a4288a34d5"
+      "bytes": 51796,
+      "sha256": "7744a186ac38ae68d669843b215f65e7c518386783538a4330319bc586c10855"
     },
     "llms.txt": {
       "bytes": 5969,
-      "sha256": "77543482148cd516804399e140bab508c87ad905c17e29d727db1a81bc783200"
+      "sha256": "580b62ec544cf3a3269754fde0581985ed34f807c94b47d22cd1b91f50b75473"
     },
     "openapi.json": {
       "bytes": 27209,
       "sha256": "1ff4b3eabb5a111e2aef107a5546c5ec6f4d758a3120fcb5230a0140df30089a"
     },
     "parquet/caveats.parquet": {
-      "bytes": 10413,
-      "sha256": "278ee03b22be4bac97a1428f8e210bb76dce7c2b88ba7cab2dfc03b603006b8c"
+      "bytes": 10510,
+      "sha256": "8a8c5d5dd471b06258dcfeb93e95ccad5c4640d9284f41c9e9fb7a91e383408d"
     },
     "parquet/context_country.parquet": {
       "bytes": 4870,
@@ -181,28 +181,28 @@
       "sha256": "bd77ce48f150b4f10e80166dc55b4c2b632059c9fcc21087f74d1470e63d54ca"
     },
     "parquet/decisions.parquet": {
-      "bytes": 16774,
-      "sha256": "36a03fd466ce5e8f09d92f85a2a2ce60dc15c88cc72f68429dfa3d8d8bb4ede6"
+      "bytes": 16847,
+      "sha256": "19cf13d36584602783c020b990baaf1694607d8136a93bf6ecc809b44d6f0aa5"
     },
     "parquet/findings.parquet": {
-      "bytes": 13255,
-      "sha256": "382d34d299e3d427e6e7ecd73173b179fba801369e54361327827b10d28d189b"
+      "bytes": 13253,
+      "sha256": "fabcda13c996abd079faad10aa1a2eee16922ec9c1fd0c06ee9adea69d7294a7"
     },
     "parquet/lag_prices.parquet": {
-      "bytes": 22962,
-      "sha256": "6cda3fa29198b6f4884802f21b5b5e4caa03cfedb290908f70ea68577914e538"
+      "bytes": 22980,
+      "sha256": "b1247c7ba03d09662bc064448fc691f3f31cc207ff90b7aa7b5215db26a7deb5"
     },
     "parquet/lag_summary.parquet": {
       "bytes": 4450,
-      "sha256": "41bd384f902ef212429ab9934d9a3a340a7e6a4e195b759108da5825b0d3f015"
+      "sha256": "4acc330a5781347a96b35961d041e821fa461b6698608f91f945451e7f42cff0"
     },
     "parquet/lags.parquet": {
-      "bytes": 66961,
-      "sha256": "b352601a3d8ce2acab5f4e461b296c5efa19fd7d1adb273950f2d9f7482c4be3"
+      "bytes": 67149,
+      "sha256": "1681b08f211e239e263ba9378babee58a5f9b160dd94c0d769b3e01bcdfaa5c5"
     },
     "parquet/milestones.parquet": {
-      "bytes": 140772,
-      "sha256": "db40656901f18506d2dd26990a6cc46d97e11af0193ec1286c27514559a19327"
+      "bytes": 140903,
+      "sha256": "b4fd175a52e31cc22b85eb116b10380ea15b93bd62150508fedf517cac1a69e1"
     },
     "parquet/prices_annual.parquet": {
       "bytes": 29245,

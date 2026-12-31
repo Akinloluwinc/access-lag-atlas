@@ -1603,7 +1603,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
                    if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
         rows = [r for r in read_csv(UNIFIED / "milestones.csv")
-                if r["milestone_code"] == "M6" and r["source_id"].startswith("med_who_tb") and r["product_id"] in {"bdq", "dlm", "pa"}]
+                if r["milestone_code"] == "M6" and r["source_id"].startswith("med_who_tb")]
         self.assertGreater(len(rows), 100)
         for r in rows:
             key = (r["product_id"], r["iso3"])
@@ -1613,7 +1613,9 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             if started:
                 answer, number = answers.get(str(int(r["date"]) - 1), ("", ""))
                 not_yet = answer == "no" or (number != "" and int(number) < 10)
-                self.assertEqual(key in bounded, not not_yet, key)
+                # lzd BPaLM starts always carry upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM
+                expected_ub = True if r["product_id"] == "lzd" else (not not_yet)
+                self.assertEqual(key in bounded, expected_ub, key)
 
     def test_a_median_moved_by_a_caveat_goes_to_a_person(self) -> None:
         """A caveat decides which lags are clean. A shift that follows one is for a person; one with no cause is refused."""
@@ -1868,10 +1870,16 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             for iso in ("BFA", "ETH", "GHA", "UGA"):
                 tr = client.trace_provenance("carbetocin", "M6", iso)
                 self.assertEqual((tr["milestone"]["date"], tr["milestone"]["m6_scope"]), ("2022", "ministry_pilot"))
-            # 5. Linezolid M6 from BPaLM >= 10 patients carries upper_bound
+            # 5. Linezolid M6 from WHO TB BPaLM matches extract_wave3b.py (5e941d2) rules and carries upper_bound
             lzd_zaf = client.trace_provenance("lzd", "M6", "ZAF")
-            self.assertEqual(lzd_zaf["milestone"]["status"], "found")
+            self.assertEqual((lzd_zaf["milestone"]["status"], lzd_zaf["milestone"]["m6_scope"]), ("found", "national_programme"))
             self.assertTrue(any(c["caveat"] == "upper_bound" for c in lzd_zaf["caveats"]))
+            lzd_bfa = client.trace_provenance("lzd", "M6", "BFA")
+            self.assertEqual((lzd_bfa["milestone"]["date"], lzd_bfa["milestone"]["m6_scope"]), ("2022", "ministry_pilot"))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in lzd_bfa["caveats"]))
+            lzd_lka = client.trace_provenance("lzd", "M6", "LKA")
+            self.assertEqual((lzd_lka["milestone"]["date"], lzd_lka["milestone"]["m6_scope"]), ("2023", "national_programme"))
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in lzd_lka["caveats"]))
             # 6. Global Fund PQR prices populated for lzd, sof, and bioline_hiv_syphilis_duo
             self.assertGreater(client.get_price_vs_lag(product_id="lzd")["priced_pairs"], 15)
             self.assertGreaterEqual(client.get_price_vs_lag(product_id="bioline_hiv_syphilis_duo")["priced_pairs"], 9)

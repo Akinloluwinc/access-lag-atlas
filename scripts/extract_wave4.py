@@ -520,8 +520,9 @@ def extract_gf_pqr(countries: list[dict]):
 
 
 def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
+    """Read WHO TB mdrxdr_bpalm_used / mdrxdr_bpalm_tx identically to scripts/extract_wave3b.py (5e941d2)."""
     isos = {c["iso3"] for c in countries}
-    by_iso = collections.defaultdict(list)
+    by_iso: dict[str, list[tuple[int, str, str]]] = collections.defaultdict(list)
     with (SOURCES / "medicines" / "2026-12-29" / "who_tb_notifications.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             iso = r["iso3"]
@@ -530,29 +531,79 @@ def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
             tx = (r.get("mdrxdr_bpalm_tx") or "").strip()
             used = (r.get("mdrxdr_bpalm_used") or "").strip()
             if used or tx:
-                by_iso[iso].append((r["year"], used, tx))
+                by_iso[iso].append((int(r["year"]), used, tx))
     out: dict[str, dict[str, str]] = {}
     for iso, rows in by_iso.items():
         rows.sort()
-        qualifying = []
-        for yr, used, tx in rows:
-            try:
-                n = int(float(tx)) if tx != "" else None
-            except ValueError:
-                n = None
-            if n is not None and n >= TB_ROLLOUT_PATIENTS:
-                qualifying.append((yr, n))
-        if qualifying:
-            yr, n = qualifying[0]
-            ev_parts = [f"{y}:{u} ({t} started)" if t else f"{y}:{u}" for y, u, t in rows]
+        ev = "WHO TB mdrxdr_bpalm_used: " + " ".join(
+            f"{y}:{'yes' if u == '1' else 'no' if u == '0' else 'unknown'}" + (f" ({tx} started)" if tx else "")
+            for y, u, tx in rows
+        )
+        counts = {y: int(tx) for y, u, tx in rows if tx.isdigit() and int(tx) > 0}
+        enough = [y for y in sorted(counts) if counts[y] >= TB_ROLLOUT_PATIENTS]
+        # As in build_medicines.py & extract_wave3b.py (5e941d2): a "yes" counts unless WHO's file gives 0 patients.
+        started = [y for y, u, tx in rows if (tx.isdigit() and int(tx) > 0) or (u == "1" and tx != "0")]
+        if enough:
+            first = enough[0]
+            reasons = [
+                f"Derived from first year with >={TB_ROLLOUT_PATIENTS} BPaLM starts (DEC-2026-12-28-08); "
+                f"linezolid was used in individualized MDR-TB regimens prior to BPaLM."
+            ]
+            if any(u == "1" and not tx for y, u, tx in rows if y < first):
+                reasons.append("An earlier year has 'yes' without a patient count.")
+            below = {y: ("'no'" if u == "0" else f"{tx} patients") for y, u, tx in rows if y < first and (u == "0" or (tx.isdigit() and int(tx) < TB_ROLLOUT_PATIENTS))}
+            last = max(below, default=0)
+            if last < first - 1:
+                gap = f"{last + 1}" if last + 2 == first else f"{last + 1} to {first - 1}"
+                reasons.append(
+                    f"No answer for {gap}: the last {below[last]} is for {last}."
+                    if below else f"{first} is the first year with an answer to WHO's question."
+                )
             out[iso] = {
-                "date": yr,
-                "evidence": f"WHO TB notifications mdrxdr_bpalm_used/tx: {' '.join(ev_parts)}",
+                "status": "found",
+                "date": str(first),
+                "evidence": ev,
                 "notes": (
                     f"First year national TB programme reported >={TB_ROLLOUT_PATIENTS} patients started on BPaLM "
-                    f"(containing linezolid 600 mg; {n} started in {yr}). Marked upper_bound because linezolid was used "
-                    f"in individualized MDR-TB regimens prior to BPaLM (m6_scope=national_programme)."
+                    f"(containing linezolid 600 mg; {counts[first]} started in {first}; m6_scope=national_programme). "
+                    f"Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
                 ),
+                "reason": " ".join(reasons),
+            }
+        elif started:
+            first = started[0]
+            reasons = [
+                "Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); "
+                "linezolid was used in individualized MDR-TB regimens prior to BPaLM."
+            ]
+            none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, tx in rows if y < first and (u == "0" or tx == "0")}
+            last = max(none_yet, default=0)
+            if last < first - 1:
+                gap = f"{last + 1}" if last + 2 == first else f"{last + 1} to {first - 1}"
+                reasons.append(
+                    f"No answer for {gap}: the last {none_yet[last]} is for {last}, so the first patients could have been started as early as {last + 1}."
+                    if none_yet else f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier."
+                )
+            out[iso] = {
+                "status": "found",
+                "date": str(first),
+                "evidence": ev,
+                "notes": (
+                    f"Early BPaLM start (< {TB_ROLLOUT_PATIENTS} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08). "
+                    f"Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
+                    if counts else
+                    "First year in which the national TB programme told WHO that patients had been started on BPaLM (containing linezolid 600 mg). "
+                    "WHO's file gives no number of patients. Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
+                ),
+                "reason": " ".join(reasons),
+            }
+        else:
+            out[iso] = {
+                "status": "not_found",
+                "date": "",
+                "evidence": ev,
+                "notes": "No reported year with >=1 patient started on BPaLM in WHO TB notifications (DEC-2026-12-28-02/08).",
+                "reason": "",
             }
     return out
 
@@ -952,16 +1003,24 @@ def main() -> int:
             # M6
             if pid == "lzd" and iso in bpalm:
                 bp = bpalm[iso]
-                med_ms.append({
-                    "product_id": pid, "iso3": iso, "milestone_code": "M6",
-                    "date": bp["date"], "date_precision": "year", "status": "found",
-                    "source_id": "med_who_tb_2026_12_29", "evidence": bp["evidence"],
-                    "confidence": "medium", "notes": bp["notes"],
-                })
-                med_cav.append({
-                    "product_id": pid, "iso3": iso, "milestone_code": "M6", "caveat": "upper_bound", "segments": "",
-                    "reason": "Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.",
-                })
+                if bp["status"] == "found":
+                    med_ms.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M6",
+                        "date": bp["date"], "date_precision": "year", "status": "found",
+                        "source_id": "med_who_tb_2026_12_29", "evidence": bp["evidence"],
+                        "confidence": "medium", "notes": bp["notes"],
+                    })
+                    med_cav.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M6", "caveat": "upper_bound", "segments": "",
+                        "reason": bp["reason"],
+                    })
+                else:
+                    med_ms.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M6",
+                        "date": "", "date_precision": "", "status": "not_found",
+                        "source_id": "med_who_tb_2026_12_29", "evidence": bp["evidence"],
+                        "confidence": "medium", "notes": bp["notes"],
+                    })
             elif pid == "carbetocin" and iso in {"BFA", "ETH", "GHA", "UGA"}:
                 med_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M6",

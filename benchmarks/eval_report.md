@@ -4,12 +4,12 @@
 - **Score:** **20/20 (100.0%)**
 - **Bounded and excluded lags kept out of clean medians:** PASS
 - **Every sampled date traced to a recorded source file and SHA-256:** PASS
-- **Evaluated UTC:** `2026-12-31T03:36:41Z`
+- **Evaluated UTC:** `2026-12-31T05:32:37Z`
 
 | ID | Category | Status | Question | Verified Outcome |
 | :--- | :--- | :---: | :--- | :--- |
 | Q01 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for vaccine first introductions? | clean n=90, med=84.5..93.0 mo, 9 lower_bound excluded |
-| Q02 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries? | clean n=56, med=40.6..52.6 mo, 53 upper_bound excluded |
+| Q02 | `headline_median` | PASS | What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries? | clean n=56, med=40.6..52.6 mo, 55 upper_bound excluded |
 | Q03 | `bound_trap` | PASS | Does R21/Matrix-M have a clean unbounded Total lag median, or are all pairs lower-bounded/open? | r21 clean=0 (no fake median), 10 lower_bound, 21 open, anti-hallucination warning emitted |
 | Q04 | `bottleneck` | PASS | What share of vaccine first-introduction Total lag occurs after WHO prequalification? | post-PQ share=78%..79% (n=90), PQ->M6=59.1 mo |
 | Q05 | `m6_scope` | PASS | How do medicine Total lags differ across national_programme, policy_adoption, ministry_pilot, and clinic_network_sample? | 4 m6_scope cohorts strictly separated; clinic_network_sample has 0 clean & 7 upper_bound |

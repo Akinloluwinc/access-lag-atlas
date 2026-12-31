@@ -681,7 +681,7 @@ unified,schema,note,,,,data/unified/products.csv (36 rows) passed schema validat
 unified,schema,note,,,,data/unified/countries.csv (37 rows) passed schema validation
 unified,schema,note,,,,data/unified/sources.csv (292 rows) passed schema validation
 unified,schema,note,,,,data/unified/milestones.csv (5400 rows) passed schema validation
-unified,schema,note,,,,data/unified/caveats.csv (991 rows) passed schema validation
+unified,schema,note,,,,data/unified/caveats.csv (995 rows) passed schema validation
 unified,schema,note,,,,data/unified/lags.csv (12432 rows) passed schema validation
 unified,schema,note,,,,data/unified/prices_annual.csv (1623 rows) passed schema validation
 unified,schema,note,,,,data/unified/lag_prices.csv (1332 rows) passed schema validation

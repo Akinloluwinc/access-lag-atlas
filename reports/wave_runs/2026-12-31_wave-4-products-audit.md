@@ -4,14 +4,14 @@
 - **Branch:** `wave/wave-4-products-audit` (branched from `main` at `236c497`; **not merged into `main`**)
 - **Autonomy Tier:** **Tier 2** (`ESCALATE_TIER2` — explicit human PR approval required)
 - **Proposed ADR:** `DEC-2026-12-31-01` (`status: "proposed"`, appended to `DECISIONS.jsonl`)
-- **Scope:** Execute Day 5 of `docs/EXPANSION_QUEUE.json`: add **6 high-impact priority products** across TB, Hepatitis C, Maternal Health, AMR, Diabetes/NCD, and HIV/Syphilis diagnostics (**30 → 36 products × 37 countries = 1,332 pairs**, **5,400 milestones**, **1,471 `found`**) and run the full end-to-end verification and cross-wave readiness audit.
+- **Scope:** Execute Day 5 of `docs/EXPANSION_QUEUE.json`: add **6 high-impact priority products** across TB, Hepatitis C, Maternal Health, AMR, Diabetes/NCD, and HIV/Syphilis diagnostics (**30 → 36 products × 37 countries = 1,332 pairs**, **5,400 milestones**, **1,475 `found`**) and run the full end-to-end verification and cross-wave readiness audit.
 - **Note on prior wave branches:** `wave/wave-2b-gaps`, `wave/wave-3a-latam-mena`, and `wave/wave-3b-asia` were merged into `main` prior to this run; `wave/wave-3c-africa` (`49de097`, 42 countries) remains unmerged on its own branch, and `feat/wayback-archival-scan` (`6e9bf4b`) also remains unmerged. Wave 4 branched cleanly from `main` (`37` countries) per operating instructions.
 
-## 1. Six Wave 4 Products Added (30 → 36 Products; +126 `found` Milestones)
+## 1. Six Wave 4 Products Added (30 → 36 Products; +130 `found` Milestones)
 
 | `product_id` | Modality | Area | Display Name | M1 (First Approval) | M2 (WHO PQ) | Found Total | Breakdown |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: | :--- |
-| `lzd` | `medicine` | `TB` | Linezolid 600 mg | `2000-04-18` (FDA `Zyvox`, `NDA 021130`, clean) | `2016-07-11` (`TB299`, day) | 77 | M1:1, M2:1, M3:12 (11 WHO CRP `upper_bound` + `BRA` `2000-06-06`), M4:24, M5:24 (`upper_bound`), M6:15 (`mdrxdr_bpalm_tx >= 10`, `upper_bound`) |
+| `lzd` | `medicine` | `TB` | Linezolid 600 mg | `2000-04-18` (FDA `Zyvox`, `NDA 021130`, clean) | `2016-07-11` (`TB299`, day) | 81 | M1:1, M2:1, M3:12 (11 WHO CRP `upper_bound` + `BRA` `2000-06-06`), M4:24, M5:24 (`upper_bound`), M6:19 (`WHO TB mdrxdr_bpalm_used/tx` aligned with `extract_wave3b.py` `5e941d2`: `15` ≥10 + `2` no-count `"yes"` `LKA`/`ZWE` `national_programme` + `2` <10 `BFA`/`COL` `ministry_pilot`, all `upper_bound`) |
 | `sof` | `medicine` | `Hepatitis C` | Sofosbuvir 400 mg | `2013-12-06` (FDA `Sovaldi`, `NDA 204671`, clean) | `2017-07-20` (`HP001`, day) | 17 | M1:1, M2:1, M3:7 (6 WHO CRP `upper_bound` + `BRA` `2015-03-30`), M4:4, M5:4 (`upper_bound`) |
 | `carbetocin` | `medicine` | `Maternal Health` | Heat-stable carbetocin | `2020-05` (Swissmedic MAGHP, `upper_bound`, `pmc11194164`) | `2022-07-04` (`RH095`, day) | 6 | M1:1, M2:1, M6:4 (`BFA`/`ETH`/`GHA`/`UGA`, `2022`, `ministry_pilot`, `pmc11583826`) |
 | `cefiderocol` | `medicine` | `AMR` | Cefiderocol 1 g | `2019-11-14` (FDA `Fetroja`, `NDA 209445`, clean) | `2024-02-22` (`MR001`, day) | 2 | M1:1, M2:1 (WHO's first AMR prequalification; access-gap sentinel with 0 CRP/GF/ANVISA entries) |
@@ -23,7 +23,7 @@
 1. **`semaglutide` modality classification (`biologic`):** WHO lists injectable semaglutide under biotherapeutic series `BT-DM008..014` (right after `insulin_glargine` `BT-DM005..007`) and Brazil ANVISA classifies `OZEMPIC` as `Biológico` (`117660036`), while WHO's CSV export prints `Product Type = 'Finished Pharmaceutical Product'`. Placed under `biologic` and documented in `DEC-2026-12-31-01`; oral `Rybelsus` is strictly excluded.
 2. **Heat-stable `carbetocin` vs. refrigerated `Duratocin` & EU MRP `Pabal`:** M1 anchored to Swissmedic MAGHP (`2020-05`, all births, `store <=30 C`, `pmc11194164`) with mandatory `upper_bound` noting April 2015 EU MRP approval of room-temperature-stable `Pabal` (caesarean section only). Brazil ANVISA's refrigerated originator `DURATOCIN` (`128760012`, `2003-12-24`) and later unlabelled entries (`128760024`/`128760025`) are excluded (`BRA` M3 = `not_found`). WHO WLA-CRP Dec 2025 lists 7 tracked African countries (`BFA`, `CIV`, `CMR`, `GHA`, `MWI`, `SEN`, `ZMB`) without registration dates — recorded honestly as `not_found` evidence rather than inventing dates.
 3. **`bioline_hiv_syphilis_duo` M1 bound honesty & strict GF PQR matching:** Anchored M1 to November 2015 WHO PQ (`pmc12964639`) with mandatory `upper_bound` because pre-PQ approvals (including Brazil ANVISA `2015-05-25`) preceded WHO PQ. GF PQR extraction strictly requires `"bioline"`, `"syphilis"`, and `"duo"` (`9` tracked countries with both M4/M5 and annual prices; `6` broader single/non-Duo rows excluded).
-4. **Linezolid (`lzd`) M6 bound honesty:** Extracted from WHO TB `mdrxdr_bpalm_tx >= 10` (`DEC-2026-12-28-08`, `15` countries), always carrying `upper_bound` because linezolid was used in individualized MDR-TB regimens prior to BPaLM.
+4. **Linezolid (`lzd`) M6 bound honesty & `extract_wave3b.py` (`5e941d2`) parity:** Extracted from WHO TB `mdrxdr_bpalm_used`/`mdrxdr_bpalm_tx` using the exact `extract_wave3b.py` (`5e941d2`) rules (`15` countries ≥10 patients + `2` `"yes"` without patient count `LKA`/`ZWE` as `national_programme` + `2` `<10` early starts `BFA`/`COL` as `ministry_pilot`, plus explicit WHO TB evidence on all `18` `not_found` rows), with every `found` row carrying `upper_bound` because linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 5. **Single-agent `sof` purity:** Excluded `sofosbuvir-ledipasvir` and `sofosbuvir-daclatasvir` combinations in Rwanda (`pmc13884276`) and WHO CRP from single-agent `sof` 400 mg tablets.
 6. **Global Fund PQR unit price series added (+220 annual rows, `1,403 → 1,623`):**
    - `lzd` (`Linezolid 600 mg`): `13` worldwide + `163` country-year rows (`2014–2026`; peak `$6.9000` → low `$0.1600`/tablet, `-98%`).
@@ -51,17 +51,17 @@
 
 | Gate / Script | Result |
 | :--- | :--- |
-| `scripts/extract_wave4.py` | **PASS** — idempotent (`+0` manifest rows on rerun); `med=600 (102 found, 89 caveats)`, `bio=150 (3 found)`, `dx=150 (21 found, 19 caveats)`, `gf_tx med=790 dx=142` |
-| `python3 -m atlas build` | **PASS** — `36` products, `37` countries, `5,400` milestones (`1,471` found), `12,432` lags (`3,538` computed), `1,623` annual prices, `208` findings |
-| `uv run --no-project --with duckdb python3 -m atlas compile` | **PASS** — `51` dist artifacts (`atlas.sqlite` `6,606,848 B`, DuckDB + 12 Parquets) |
+| `scripts/extract_wave4.py` | **PASS** — idempotent (`+0` manifest rows on rerun); `med=600 (106 found, 93 caveats)`, `bio=150 (3 found)`, `dx=150 (21 found, 19 caveats)`, `gf_tx med=790 dx=142` |
+| `python3 -m atlas build` | **PASS** — `36` products, `37` countries, `5,400` milestones (`1,475` found), `12,432` lags (`3,544` computed), `1,623` annual prices, `208` findings |
+| `uv run --no-project --with duckdb python3 -m atlas compile` | **PASS** — `51` dist artifacts (`atlas.sqlite` `6,623,232 B`, DuckDB + 12 Parquets) |
 | `python3 -m atlas brief` | **PASS** — regenerated brief (`35,418` chars, Markdown + HTML) |
 | `python3 -m atlas check` | **PASS** — **`0` errors**, `668` reviews, `91` notes (`exit 0`; `244` older archived files & `28` quote checks live outside this checkout) |
-| `python3 -m unittest discover -s tests` | **PASS** — `Ran 70 tests in 42.504s — OK (skipped=3)` (includes new `test_wave4_priority_products_and_bounds`) |
+| `python3 -m unittest discover -s tests` | **PASS** — `Ran 70 tests — OK (skipped=3)` (includes `test_wave4_priority_products_and_bounds` and full `lzd` coverage in `test_who_tb_answers_are_read_alike_in_every_country`) |
 | `python3 -m atlas verify --markdown` | **Tier 2 (`ESCALATE_TIER2`)** — `renewal_trap`: PASS, `ceremony_rollout_trap`: PASS, `bound_honesty`: PASS, `median_regression`: PASS, `quote_fidelity`: **REVIEW** (`.zip`/`.xlsx`/`.csv.gz` machine-review notes only; `0` constitutional violations after fixing verbatim `pmc11583826.xml` quote!) |
 | `python3 benchmarks/agent_eval_20q.py` | **PASS** — **`20/20` (`100.0%`)**, bounded/excluded separation PASS, provenance SHA-256 PASS |
 | `python3 benchmarks/fire_drills.py` | **PASS** — **`2/2` Fire Drills PASSED** (`FIRE_DRILL_1` Tier 0/1 pipeline; `FIRE_DRILL_2` renewal/ceremony/fabricated-quote/Tier-2 escalation defences) |
-| `python3 benchmarks/red_team_audit.py` | **PASS** — **`8/8` automated consistency checks PASSED** (`RT-01`–`RT-08`; `264` M3, `373` M6, `1,623` prices, `51` dist artifacts) |
-| `python3 scripts/publish_hf.py --dry-run` | **PASS** — `29` staged files (`12` Parquet + `12` CSV + Croissant 1.0 + DataPackage + LICENSE + README + manifest; `5,139,170 B`), SHA-256 parity verified |
+| `python3 benchmarks/red_team_audit.py` | **PASS** — **`8/8` automated consistency checks PASSED** (`RT-01`–`RT-08`; `264` M3, `377` M6, `1,623` prices, `51` dist artifacts) |
+| `python3 scripts/publish_hf.py --dry-run` | **PASS** — `29` staged files (`12` Parquet + `12` CSV + Croissant 1.0 + DataPackage + LICENSE + README + manifest; `5,147,768 B`), SHA-256 parity verified |
 | PII scan (`git diff` across added text/scripts) | **PASS** — `0` personal emails found |
 
 *(Note: `scripts/build_medicines.py` was not re-run globally because prior gitignored `sources/` snapshots for the 10 existing medicines reside in the separate private archive, not this checkout. All 600 Wave 4 medicine rows were added via `data/medicines/reference/extra_milestones.csv`, `extra_sources.csv`, and `extra_caveats.csv` and overlaid deterministically by `python3 -m atlas build`, keeping the 30 existing products byte-for-byte unchanged.)*
@@ -73,8 +73,8 @@
   - `biologic` `A_M1_to_M2` (`all biologics, 37 countries`): `pairs` `148 → 185`; median `262.4 → 254.8` mo (`semaglutide` FDA `2017-12-05` → WHO PQ `2026-12-14` = ~9.0 yr).
   - `medicine` `approval_to_registration_M1_to_M3` (`all medicines, 37 countries`): `pairs` `33 → 35`; median `19.1 → 17.2` mo (`bounded_or_excluded`: `85 → 102`).
   - `medicine` `A_M1_to_M2` (`all medicines, 37 countries`): `pairs` `296 → 407`; median `14.8 → 24.0` mo (`bounded_or_excluded`: `37 → 74` from `carbetocin` `M1` `upper_bound`).
-  - `medicine` `total_M1_to_M6` (`national_programme`): clean median **unchanged** (`n=56`, `40.6..52.6` mo); `bounded_or_excluded`: `38 → 53` (`lzd` BPaLM `upper_bound`).
-  - `medicine` `total_M1_to_M6` (`ministry_pilot`): `bounded_or_excluded`: `6 → 10` (`carbetocin` 2022 4-country pilot).
+  - `medicine` `total_M1_to_M6` (`national_programme`): clean median **unchanged** (`n=56`, `40.6..52.6` mo); `bounded_or_excluded`: `38 → 55` (`lzd` BPaLM `upper_bound`).
+  - `medicine` `total_M1_to_M6` (`ministry_pilot`): `bounded_or_excluded`: `6 → 12` (`carbetocin` 2022 4-country pilot + `lzd` `BFA`/`COL` `<10` BPaLM starts).
   - `diagnostic` `A_M1_to_M2`, `approval_to_delivery_M1_to_M5`, `approval_to_registration_M1_to_M3`: clean medians unchanged; `bounded_or_excluded` incremented strictly by `bioline_hiv_syphilis_duo` (`+37`, `+9`, `+1`).
   - **Vaccine** clean headline medians unchanged (`n=90`, `84.5..93.0` mo; `133` open waits).
 

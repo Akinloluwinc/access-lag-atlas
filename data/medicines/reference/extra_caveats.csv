@@ -87,21 +87,23 @@ carbetocin,,M1,upper_bound,,Swissmedic MAGHP (May 2020) is the first global-heal
 lzd,NGA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,NGA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,NGA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,NGA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
-lzd,GHA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,NGA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
+lzd,GHA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,RWA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,ZWE,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,ZWE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,ZWE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,ZWE,M6,upper_bound,,Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,TZA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,TZA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,UGA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,UGA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,COD,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,COD,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,COD,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,COD,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,BFA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,BFA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,BFA,M6,upper_bound,,"Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question, so patients could have been started earlier."
 lzd,ZMB,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,MOZ,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,MOZ,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -113,51 +115,53 @@ lzd,ETH,M5,upper_bound,,"The Global Fund file shows only orders it financed; ano
 lzd,SEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,SEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,ZAF,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
-lzd,ZAF,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,ZAF,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,MWI,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,MWI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,MWI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,CIV,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,CIV,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,CIV,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,CIV,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,CMR,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,CMR,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,BWA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
-lzd,BWA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,BWA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2023 is the first year with an answer to WHO's question.
 lzd,NAM,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
-lzd,NAM,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
-lzd,SWZ,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,NAM,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
+lzd,SWZ,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,IND,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,IND,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,IND,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,IND,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,IDN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,IDN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,IDN,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,IDN,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,PHL,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,PHL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,PHL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,PHL,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,PHL,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,BGD,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,BGD,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,BGD,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,BGD,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,PAK,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,PAK,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,PAK,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,PAK,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,VNM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,VNM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,VNM,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,VNM,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,PER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,PER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,COL,M6,upper_bound,,Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,MAR,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,MAR,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,THA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,THA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,THA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,THA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in MDR-TB regimens prior to BPaLM.
+lzd,THA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,KHM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,LKA,M6,upper_bound,,Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 sof,RWA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,RWA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,ZWE,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
