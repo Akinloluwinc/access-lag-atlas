@@ -7,3 +7,7 @@ dlm,tablet,672,per 24-week course,"100 mg twice a day for 24 weeks: 672 tablets 
 pa,tablet,182,per 26-week course,"200 mg a day for 26 weeks, as in the six-month BPaLM regimen."
 as_inj,vial,,,Not computed: the dose depends on body weight and on how many doses are needed before the patient can swallow tablets.
 pyras,tablet or sachet,,,Not computed: the three-day dose depends on body weight.
+lzd,tablet,,,"Not computed: treatment duration and dosing differ between BPaLM (26 weeks) and individualized MDR-TB/AMR regimens."
+sof,tablet,,,"Not computed: regimen duration depends on HCV genotype, cirrhosis status, and partner antiviral (12 or 24 weeks)."
+carbetocin,ampoule,,,Not in Global Fund PQR.
+cefiderocol,vial,,,Not in Global Fund PQR.

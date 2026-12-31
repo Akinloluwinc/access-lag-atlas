@@ -221,9 +221,9 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         ctx = data["investment_context"]
         assert ctx["gavi_transition_phase"] == "preparatory_transition", ctx
         assert ctx["population_0_14"] > 15_000_000 and ctx["gni_per_capita_usd"] > 1500, ctx
-        assert len(data["products"]) == 30
+        assert len(data["products"]) == 36
         assert "diagnostic_total_lag_summary" in data and "biologic_registration_lag_summary" in data
-        return f"KEN dossier: 30 products across 4 modalities, Gavi={ctx['gavi_transition_phase']}, Pop0-14={ctx['population_0_14']:,}"
+        return f"KEN dossier: 36 products across 4 modalities, Gavi={ctx['gavi_transition_phase']}, Pop0-14={ctx['population_0_14']:,}"
 
     def q16(mcp: MCPHttpClient) -> str:
         err, data = mcp.call_tool(
@@ -285,7 +285,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         {"id": "Q12", "category": "price_vs_lag", "question": "Quantify the Global Fund nominal USD unit price collapse for Bedaquiline alongside access lags.", "fn": q12},
         {"id": "Q13", "category": "price_fidelity", "question": "Do vaccine price queries preserve separate USD and EUR awards without FX conversion?", "fn": q13},
         {"id": "Q14", "category": "price_fidelity", "question": "Return UNICEF Supply Division Gavi awarded prices for Typbar-TCV.", "fn": q14},
-        {"id": "Q15", "category": "investment_context", "question": "Return Kenya's full country dossier including Gavi transition phase, 0-14 cohort, and all 30 products across 4 modalities.", "fn": q15},
+        {"id": "Q15", "category": "investment_context", "question": "Return Kenya's full country dossier including Gavi transition phase, 0-14 cohort, and all 36 products across 4 modalities.", "fn": q15},
         {"id": "Q16", "category": "investment_context", "question": "Slice vaccine first-introduction Total lags for initial_self_financing Gavi countries.", "fn": q16},
         {"id": "Q17", "category": "cross_modality", "question": "Query Malaria Total lags across both vaccines and medicines while flagging mixed m6_scope.", "fn": q17},
         {"id": "Q18", "category": "cohort_analysis", "question": "Verify 2025 medicine M1 approval cohort speed-up and 2019 cohort growth beyond small-n threshold.", "fn": q18},

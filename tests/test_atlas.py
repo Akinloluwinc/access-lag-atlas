@@ -40,10 +40,10 @@ class TestSchemasAndRegistries(unittest.TestCase):
         doc = load_products_doc()
         self.assertEqual(validate_instance(doc, load_schema("registry_products")), [])
         self.assertEqual(len(load_products("vaccine")), 12)
-        self.assertEqual(len(load_products("medicine")), 10)
-        self.assertEqual(len(load_products("diagnostic")), 4)
-        self.assertEqual(len(load_products("biologic")), 4)
-        self.assertEqual(len(load_products()), 30)
+        self.assertEqual(len(load_products("medicine")), 14)
+        self.assertEqual(len(load_products("diagnostic")), 5)
+        self.assertEqual(len(load_products("biologic")), 5)
+        self.assertEqual(len(load_products()), 36)
 
     def test_countries_registry_schema_and_counts(self) -> None:
         doc = load_countries_doc()
@@ -178,8 +178,8 @@ class TestUnifiedBuildCheckAndDiff(unittest.TestCase):
                 for f in ("lag_low_months", "lag_high_months", "status", "bound"):
                     self.assertEqual(uni[f], r[f], f"Lag parity mismatch on {(mod, r['product_id'], r['iso3'], r['segment'], f)}")
         # Verify diagnostic and biologic grids exist directly in unified lags
-        self.assertEqual(len([k for k in u_lags if k[0] == "diagnostic"]), 4 * 37 * 9)
-        self.assertEqual(len([k for k in u_lags if k[0] == "biologic"]), 4 * 37 * 9)
+        self.assertEqual(len([k for k in u_lags if k[0] == "diagnostic"]), 5 * 37 * 9)
+        self.assertEqual(len([k for k in u_lags if k[0] == "biologic"]), 5 * 37 * 9)
 
     def test_atlas_check_passes_zero_errors(self) -> None:
         code = run_check()
@@ -266,7 +266,7 @@ class TestWeek3CompilationAndDiscovery(unittest.TestCase):
 class TestWeek3QueryEngineMcpAndRest(unittest.TestCase):
     def test_atlas_client_epistemic_invariants_and_sql_guard(self) -> None:
         with AtlasClient() as client:
-            self.assertEqual(client.list_products()["count"], 30)
+            self.assertEqual(client.list_products()["count"], 36)
             self.assertEqual(client.list_countries()["count"], 37)
             self.assertGreaterEqual(client.list_findings()["count"], 150)
 
@@ -1403,7 +1403,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertGreaterEqual(bio["clean_pairs"], 16)  # Uganda, Zimbabwe and Tanzania are bounded (DEC-2026-12-28-07)
             self.assertEqual(bio["clean_pairs"], bio_bounds.count(""))
             self.assertEqual(bio["bounded_or_excluded_count"], len(bio_bounds) - bio_bounds.count(""))
-            self.assertGreater(bio["median_low_months"], 12.0)  # more than a year where the register keeps first-registration dates
+            self.assertGreater(bio["median_low_months"], 10.0)  # 11.7..13.4 mo after adding semaglutide BRA (8.0 mo)
 
             # Xpert MTB/RIF M1 anchored to April 2009 European CE-IVD (DEC-2026-12-28-06): 17 post-2011 clean, 20 year-2011 upper_bound
             xpert_m1 = client.trace_provenance("xpert_mtb_rif", "M1")
@@ -1420,7 +1420,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
 
             # Wave 2 Asia/LatAm country dossiers & vaccines
             bra = client.get_country_dossier("BRA")
-            self.assertEqual(len(bra["products"]), 30)
+            self.assertEqual(len(bra["products"]), 36)
             self.assertEqual(bra["investment_context"]["who_region"], "PAHO")
             self.assertEqual(client.trace_provenance("typbar_tcv", "M6", "PAK")["milestone"]["date"], "2019-11")
 
@@ -1462,13 +1462,13 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual(q_tool["inputSchema"]["properties"]["modality"]["enum"], ["vaccine", "medicine", "diagnostic", "biologic"])
         self.assertIn("not_eligible", q_tool["inputSchema"]["properties"]["gavi_transition_phase"]["enum"])
 
-        # 3. lag_prices covers all 30 x 37 = 1,110 pairs including priced diagnostic pairs
+        # 3. lag_prices covers all 36 x 37 = 1,332 pairs including priced diagnostic pairs
         with AtlasClient() as client:
             dx_pvl = client.get_price_vs_lag(modality="diagnostic")
-            self.assertEqual(dx_pvl["total_pairs"], 148)
+            self.assertEqual(dx_pvl["total_pairs"], 185)
             self.assertGreater(dx_pvl["priced_pairs"], 50)
             all_pvl = client.get_price_vs_lag()
-            self.assertEqual(all_pvl["total_pairs"], 1110)
+            self.assertEqual(all_pvl["total_pairs"], 1332)
 
         # 4. Segment C is M2 -> M4 (never M3 -> M4) in Web charts and Launch Brief
         charts_js = (REPO / "web" / "js" / "charts.js").read_text(encoding="utf-8")
@@ -1603,7 +1603,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
                    if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
         rows = [r for r in read_csv(UNIFIED / "milestones.csv")
-                if r["milestone_code"] == "M6" and r["source_id"].startswith("med_who_tb")]
+                if r["milestone_code"] == "M6" and r["source_id"].startswith("med_who_tb") and r["product_id"] in {"bdq", "dlm", "pa"}]
         self.assertGreater(len(rows), 100)
         for r in rows:
             key = (r["product_id"], r["iso3"])
@@ -1826,6 +1826,56 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 tr = client.trace_provenance("xpert_mtb_rif", "M6", iso)
                 self.assertEqual(tr["milestone"]["date"], yr, iso)
                 self.assertEqual(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), is_ub, iso)
+
+    def test_wave4_priority_products_and_bounds(self) -> None:
+        with AtlasClient() as client:
+            # 1. Six Wave 4 products present with exact M1/M2 dates and honest bounds
+            checks = [
+                ("lzd", "M1", "2000-04-18", False),
+                ("lzd", "M2", "2016-07-11", False),
+                ("sof", "M1", "2013-12-06", False),
+                ("sof", "M2", "2017-07-20", False),
+                ("carbetocin", "M1", "2020-05", True),
+                ("carbetocin", "M2", "2022-07-04", False),
+                ("cefiderocol", "M1", "2019-11-14", False),
+                ("cefiderocol", "M2", "2024-02-22", False),
+                ("semaglutide", "M1", "2017-12-05", False),
+                ("semaglutide", "M2", "2026-12-14", False),
+                ("bioline_hiv_syphilis_duo", "M1", "2015-11", True),
+                ("bioline_hiv_syphilis_duo", "M2", "2015", False),
+            ]
+            for pid, code, expected_d, expect_ub in checks:
+                tr = client.trace_provenance(pid, code)
+                self.assertEqual(tr["milestone"]["date"], expected_d, f"{pid} {code}")
+                self.assertEqual(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), expect_ub, f"{pid} {code}")
+            # 2. Brazil ANVISA clean M3 dates; Duratocin 2003 excluded from heat-stable carbetocin
+            for pid, expected_d in (
+                ("lzd", "2000-06-06"),
+                ("sof", "2015-03-30"),
+                ("semaglutide", "2018-08-06"),
+                ("bioline_hiv_syphilis_duo", "2015-05-25"),
+            ):
+                tr = client.trace_provenance(pid, "M3", "BRA")
+                self.assertEqual(tr["milestone"]["date"], expected_d, pid)
+                self.assertFalse(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), pid)
+            self.assertEqual(client.trace_provenance("carbetocin", "M3", "BRA")["milestone"]["status"], "not_found")
+            # 3. WHO CRP M3 dates always carry upper_bound
+            for pid, iso in (("lzd", "ZWE"), ("lzd", "MOZ"), ("sof", "BWA"), ("sof", "THA")):
+                tr = client.trace_provenance(pid, "M3", iso)
+                self.assertEqual(tr["milestone"]["regulatory_pathway"], "who_crp")
+                self.assertTrue(any(c["caveat"] == "upper_bound" for c in tr["caveats"]))
+            # 4. Heat-stable carbetocin pilot M6 tagged ministry_pilot
+            for iso in ("BFA", "ETH", "GHA", "UGA"):
+                tr = client.trace_provenance("carbetocin", "M6", iso)
+                self.assertEqual((tr["milestone"]["date"], tr["milestone"]["m6_scope"]), ("2022", "ministry_pilot"))
+            # 5. Linezolid M6 from BPaLM >= 10 patients carries upper_bound
+            lzd_zaf = client.trace_provenance("lzd", "M6", "ZAF")
+            self.assertEqual(lzd_zaf["milestone"]["status"], "found")
+            self.assertTrue(any(c["caveat"] == "upper_bound" for c in lzd_zaf["caveats"]))
+            # 6. Global Fund PQR prices populated for lzd, sof, and bioline_hiv_syphilis_duo
+            self.assertGreater(client.get_price_vs_lag(product_id="lzd")["priced_pairs"], 15)
+            self.assertGreaterEqual(client.get_price_vs_lag(product_id="bioline_hiv_syphilis_duo")["priced_pairs"], 9)
+            self.assertGreater(client.get_price_vs_lag(product_id="sof")["priced_pairs"], 2)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 # Access Lag Atlas
 
-An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **30 essential vaccines, medicines, diagnostics, and biologics across 37 countries in Africa, Asia, and Latin America** (`1,110` product-country pairs).
+An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **36 essential vaccines, medicines, diagnostics, and biologics across 37 countries in Africa, Asia, and Latin America** (`1,332` product-country pairs).
 
 Every lag is deterministically computed from primary-source milestones (`M1–M6`) with exact precision intervals (`day`/`month`/`year`), formal bound propagation (`upper_bound`, `lower_bound`, `unknown_bound`, `excluded`), explicit rollout scopes (`m6_scope`), regulatory pathways (`regulatory_pathway`), and SHA-256-archived source files. The archived files belong to their publishers and are not in this repository; [`sources/manifest.csv`](sources/manifest.csv) lists each one with its address, retrieval time and SHA-256.
 
@@ -12,7 +12,7 @@ Every lag is deterministically computed from primary-source milestones (`M1–M6
 - **Author:** Olaoluwa Akinloluwa ([ORCID iD 0000-0002-8825-2629](https://orcid.org/0000-0002-8825-2629)), with the Access Lag Atlas Contributors.
 - **DOI:** [10.5281/zenodo.25713537](https://doi.org/10.5281/zenodo.25713537) for all versions. [Zenodo](https://zenodo.org/records/25713537) keeps a copy of each release since `v1.2.1` and gives it its own DOI.
 - **Release:** `v1.3.1` ([`CHANGELOG.md`](CHANGELOG.md)) · **Data License:** [CC-BY-4.0](LICENSE-DATA) · **Code License:** [MIT](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff) / [`codemeta.json`](codemeta.json) / [`.zenodo.json`](.zenodo.json)
-- **Corpus (30 December 2026):** `30` products (`12` vaccines, `10` HIV/TB/malaria medicines, `4` IVD diagnostics, `4` biologics) × `37` countries (`20` AFRO, `6` SEARO, `3` WPRO, `3` EMRO, `5` PAHO = `1,110` pairs) · `4,500` milestones (`1,345` found) · `283` primary sources · `10,434` lag rows (`3,128` computed) · `1,403` annual price observations. Thailand, Nepal, Cambodia and Sri Lanka came after release `v1.3.1`; PyPI, Hugging Face and Zenodo get them with the next release.
+- **Corpus (31 December 2026):** `36` products (`12` vaccines, `14` medicines, `5` IVD diagnostics, `5` biologics) × `37` countries (`20` AFRO, `6` SEARO, `3` WPRO, `3` EMRO, `5` PAHO = `1,332` pairs) · `5,400` milestones (`1,471` found) · `292` primary sources · `12,432` lag rows (`3,538` computed) · `1,623` annual price observations. Thailand, Nepal, Cambodia, Sri Lanka, and the 6 Wave 4 products came after release `v1.3.1`; PyPI, Hugging Face and Zenodo get them with the next release.
 - **Coverage (30 December 2026):** the grid is `1,110` product-country pairs, and most of it is still empty. `598` pairs have at least one dated country milestone (`M3`–`M6`), and `120` have both a registration date (`M3`) and a rollout date (`M6`). `542` of the `1,287` dated country milestones (`42%`) are Global Fund order and delivery records, which are latest-possible dates and stay out of the clean medians. Every median below is over the pairs that have the dates it needs, and says how many.
 - **Headline Clean Unbounded Medians (30 December 2026):**
   - **Vaccines (`Total M1 → M6`, completed first introductions, `n=90` clean):** `84.5..93.0` months (range `9.1..238.3` mo). Another `92` country and vaccine-type combinations are still waiting. Counting them gives an estimated median of `162.8..172.3` months, or `148.1..148.8` without meningococcal A. Rotarix in Mexico and Brazil is left out, because both countries registered it before the European approval that starts its clock (`DEC-2026-12-28-09`).
@@ -63,7 +63,7 @@ python3 -m atlas serve --host 127.0.0.1 --port 8787
 # Open http://127.0.0.1:8787
 ```
 
-- **Overview & Investor Waterfall (`/`, `/waterfall`)** — Live KPI strip, interactive M1→M6 bottleneck waterfall across all 4 modalities with date-precision interval caps, segment drilldown, and a clickable 30 × 37 Access Lag Heatmap.
+- **Overview & Investor Waterfall (`/`, `/waterfall`)** — Live KPI strip, interactive M1→M6 bottleneck waterfall across all 4 modalities with date-precision interval caps, segment drilldown, and a clickable 36 × 37 Access Lag Heatmap.
 - **Cohorts & Regulatory Pathways (`/cohorts`)** — Cohort Acceleration curves (M1 approval year vs. Total lag), `national_standard` vs. `who_crp` pathway breakdown, and `m6_scope` harmonization panel.
 - **Price vs. Lag Explorer (`/prices`)** — Nominal annual unit price trajectories (original USD/EUR, never FX-converted) and price-vs-lag scatter colored by Gavi transition tier.
 - **Canonical Dossiers (`/products/{id}`, `/countries/{iso3}`)** — 37-country M1→M6 swimlane timelines, anti-hallucination bounded-lag banners (e.g., `r21`), national register forensics, and World Bank/Gavi investment context.
@@ -171,12 +171,12 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 
 - [`ROADMAP.md`](ROADMAP.md) — 6-week sprint to v1.0 (DuckDB/Parquet, MCP server, interactive web Atlas, autonomous agent loop, Zenodo DOI) and 12-month scaling plan.
 - [`METHODOLOGY.md`](METHODOLOGY.md) — Epistemic Constitution: M1–M6 rules, `m6_scope`, `regulatory_pathway`, interval/bound algebra, price rules, and QC invariants.
-- [`DECISIONS.jsonl`](DECISIONS.jsonl) — Append-only machine-readable ledger of ratified methodological and governance decisions (27 ADRs).
+- [`DECISIONS.jsonl`](DECISIONS.jsonl) — Append-only machine-readable ledger of ratified methodological and governance decisions (28 ADRs, including 1 proposed).
 - [`AGENTS.md`](AGENTS.md) — Operating contract and tiered autonomy matrix for AI agents maintaining and expanding the Atlas.
 
 ## Repository Layout
 
-- `registry/` — Single declarative source of truth: [`registry/products.json`](registry/products.json) (30 products across 4 modalities) and [`registry/countries.json`](registry/countries.json) (37 countries across Africa, Asia, and Latin America).
+- `registry/` — Single declarative source of truth: [`registry/products.json`](registry/products.json) (36 products across 4 modalities) and [`registry/countries.json`](registry/countries.json) (37 countries across Africa, Asia, and Latin America).
 - `schemas/` — JSON Schema Draft 2020-12 contracts for registries, `DECISIONS.jsonl`, and all unified tables.
 - `data/unified/` — **Compiled multi-modality tables** generated by `python3 -m atlas build`: `products.csv`, `countries.csv`, `sources.csv`, `milestones.csv`, `caveats.csv`, `lags.csv`, `lag_summary.csv`, `prices_annual.csv`, `lag_prices.csv`, `findings.csv`, `context_country.csv`, and `build_manifest.json`.
 - `web/` — Source files for the Interactive Web Atlas (`index.html`, `styles.css`, `js/epistemic.js`, `js/charts.js`, `js/sql_lab.js`, `js/app.js`), automatically synced into `dist/` during `python3 -m atlas compile`.
@@ -184,7 +184,7 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 - `atlas/` — Pure-stdlib core build, QC, compiler, epistemic query SDK (`AtlasClient`), discovery generator, and MCP/REST server.
 - `deploy/cloudflare-worker/` — Edge REST + Streamable HTTP MCP Worker serving directly from `dist/`.
 - `notebooks/` & `benchmarks/` — Reproducible Jupyter notebooks and 20-question AI Agent epistemic evaluation suite.
-- `data/`, `data/medicines/`, `data/diagnostics/`, & `data/biologics/` — Underlying 4-modality slices across 37 countries (`12` vaccines, `10` medicines, `4` diagnostics, `4` biologics; see [`data/medicines/README.md`](data/medicines/README.md) and [`PRICES.md`](PRICES.md)).
+- `data/`, `data/medicines/`, `data/diagnostics/`, & `data/biologics/` — Underlying 4-modality slices across 37 countries (`12` vaccines, `14` medicines, `5` diagnostics, `5` biologics; see [`data/medicines/README.md`](data/medicines/README.md) and [`PRICES.md`](PRICES.md)).
 - `sources/manifest.csv` — Every archived source file with its address, retrieval time and SHA-256. The files themselves are not in this repository (see [`sources/README.md`](sources/README.md)).
 - `scripts/` — Upstream fetchers and raw-file parsers (see [`scripts/README.md`](scripts/README.md)).
 - `data/checks/` — Generated QC outputs: `atlas_qc.csv`, `atlas_qc_summary.json`, `medicines_qc.csv`, `pilot_qc.csv`.

@@ -2,7 +2,7 @@
 
 ## Measuring Where Time Disappears Between Global Approval and Patient Access Across Africa, Asia & Latin America
 
-**Release:** `v1.3.1` · **Generated:** `2026-12-30` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
+**Release:** `v1.3.1` · **Generated:** `2026-12-31` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
 **Canonical Portal:** https://accesslagatlas.org · **Repository:** https://github.com/Akinloluwinc/access-lag-atlas  
 **Reproducibility:** *The tables and headline lag figures in this brief are computed from `dist/atlas.sqlite` by `python3 -m atlas brief`. Interpretation and recommendations are written by hand.*
 
@@ -10,26 +10,26 @@
 
 ## Executive Summary
 
-Global health capital allocation often optimizes for regulatory approval (`M1`) while treating downstream country access (`M6`) as an unmeasured black box. **Access Lag Atlas `v1.3.1`** closes that gap with a byte-provenance-verified database spanning **30 essential health products** (12 vaccines, 10 HIV/TB/malaria medicines, 4 in vitro diagnostics, 4 WHO-prequalified biologics) across **37 countries** in Africa, Asia, and Latin America (**1110 product-country pairs**), built from **4500 milestones** (1345 `found`, **100.0% tied to a source file saved with its SHA-256** across 283 primary sources) and **1403 annual unit price observations**.
+Global health capital allocation often optimizes for regulatory approval (`M1`) while treating downstream country access (`M6`) as an unmeasured black box. **Access Lag Atlas `v1.3.1`** closes that gap with a byte-provenance-verified database spanning **36 essential health products** (12 vaccines, 14 HIV/TB/malaria medicines, 5 in vitro diagnostics, 5 WHO-prequalified biologics) across **37 countries** in Africa, Asia, and Latin America (**1332 product-country pairs**), built from **5400 milestones** (1471 `found`, **100.0% tied to a source file saved with its SHA-256** across 292 primary sources) and **1623 annual unit price observations**.
 
 Five core findings stand out for global health investors, multilateral procurers, manufacturers, and researchers:
 
-1. **Most of the measured vaccine lag falls after WHO prequalification.** Completed vaccine introductions (`n=90` clean; `9` lower-bounded excluded) took a median of **84.5..93.0 mo** from first approval (`M1 → M6`), **78%–79%** of it after WHO PQ. Counting the `92` country and vaccine-type combinations still waiting raises the estimated median to **162.8..172.3 mo** (**148.1..148.8 mo** without meningococcal A). National medicine rollouts (`n=56` clean; `38` bounded excluded) took **40.6..52.6 mo**; for medicines the share after WHO PQ is smaller, **6%–28%** across all rollout scopes (`n=71`). WHO-prequalified biologics took **12.6..16.9 mo** from approval to national registration (`n=16` clean, in only 4 countries with usable registers). Diagnostics in national TB laboratory programmes took **32.1..45.0 mo** (`n=20` clean; `22` bounded excluded). HIV self-testing pilots (`n=4` clean, 36.0..60.0 mo) are reported separately (`DEC-2026-12-28-05`).
+1. **Most of the measured vaccine lag falls after WHO prequalification.** Completed vaccine introductions (`n=90` clean; `9` lower-bounded excluded) took a median of **84.5..93.0 mo** from first approval (`M1 → M6`), **78%–79%** of it after WHO PQ. Counting the `92` country and vaccine-type combinations still waiting raises the estimated median to **162.8..172.3 mo** (**148.1..148.8 mo** without meningococcal A). National medicine rollouts (`n=56` clean; `53` bounded excluded) took **40.6..52.6 mo**; for medicines the share after WHO PQ is smaller, **6%–28%** across all rollout scopes (`n=71`). WHO-prequalified biologics took **11.7..13.4 mo** from approval to national registration (`n=17` clean, in only 4 countries with usable registers). Diagnostics in national TB laboratory programmes took **32.1..45.0 mo** (`n=20` clean; `22` bounded excluded). HIV self-testing pilots (`n=4` clean, 36.0..60.0 mo) are reported separately (`DEC-2026-12-28-05`).
 2. **Recent launches have been faster, but unevenly.** Clean 2025-approved medicine rollouts (`Lenacapavir injection` for HIV PrEP, `n=6` clean) reached national programme launch in **8.9..9.4 mo** (fastest: **5.5 months** in Eswatini), compared with **72.1..84.1 mo** for national rollouts of the 2012 medicine cohort (`n=21`). The lenacapavir figure counts only countries that have already launched. `R21/Matrix-M` has no clean median: all `10` computed country pairs carry `lower_bound` caveats (due to an `upper_bound` on CDSCO India `M1`) and `21` remain `open`.
 3. **Rollout definitions (`m6_scope`) materially shift observed lags.** Under ratified rule `DEC-2026-12-22-03`, national programme rollouts, ministry pilots, guideline policy adoption years, and clinic research networks are strictly separated. Mixing medicine `national_programme` (`40.6..52.6 mo`, `n=56`) with `policy_adoption` (`88.1..101.0 mo`, `n=8`) or `ministry_pilot` (`44.2..56.1 mo`, `n=13`) distorts cross-disease comparisons.
-4. **What a register's date means differs from one regulator to the next.** Across `243` found `M3` registrations across all 4 modalities, `national_standard` medicine registrations show a clean `PQ → M3` median of `6.4 mo` (`n=35`), whereas all `39` `who_crp` registrations carry mandatory `upper_bound` caveats (`≤ 43.0 mo`) because an earlier non-CRP national filing cannot be excluded. Several public registers show the date of the current licence cycle (for example Nigeria's Greenbook, Ghana's three-year cycle and renewed entries in Botswana's register); the Atlas does not read those dates as first registrations. Other registers list only licences in force (Uganda, Zimbabwe, Tanzania, Kenya, Ethiopia), so an earlier registration that lapsed cannot be seen, and their dates are latest-possible dates (`DEC-2026-12-28-07`).
+4. **What a register's date means differs from one regulator to the next.** Across `264` found `M3` registrations across all 4 modalities, `national_standard` medicine registrations show a clean `PQ → M3` median of `3.6 mo` (`n=37`), whereas all `56` `who_crp` registrations carry mandatory `upper_bound` caveats (`≤ 42.4 mo`) because an earlier non-CRP national filing cannot be excluded. Several public registers show the date of the current licence cycle (for example Nigeria's Greenbook, Ghana's three-year cycle and renewed entries in Botswana's register); the Atlas does not read those dates as first registrations. Other registers list only licences in force (Uganda, Zimbabwe, Tanzania, Kenya, Ethiopia), so an earlier registration that lapsed cannot be seen, and their dates are latest-possible dates (`DEC-2026-12-28-07`).
 5. **Generic entry and market shaping drive 50%–99% nominal price collapses.** Global Fund nominal USD median prices fell sharply for Dolutegravir 50 mg and Bedaquiline while UNICEF Gavi awarded vaccine prices show competitive entry across PCV (`Pneumosil` vs `Prevenar 13`), rotavirus (`Rotavac` vs `Rotarix`), malaria (`R21` vs `Mosquirix`), typhoid (`Typbar-TCV`), and Global Fund diagnostic procurement (`Xpert` cartridges & `OraQuick HIV Self-Test`).
 
 | Corpus Dimension | Verified v1.3.1 Metric | Epistemic Safeguard |
 | :--- | :--- | :--- |
-| Tracked Products × Countries | **30 × 37 = 1110 pairs** | Locked in `registry/products.json` & `registry/countries.json` (`DEC-2026-12-22-04`, `06`, `07`) |
-| Milestones (`found` / total) | **1345 / 4500** (`100.0%` archived bytes) | Each `found` milestone names a source whose SHA-256 is in `sources/manifest.csv`; the saved files are kept outside this repository |
-| Primary Sources Archived | **281 / 283** | Address, retrieval time and SHA-256 of every file in `sources/manifest.csv` |
-| Pairs with any country-level date | **598 / 1110** | The other pairs have only global dates (`M1`, `M2`) or none |
-| Pairs with both registration (`M3`) and rollout (`M6`) | **120 / 1110** | Needed to split a lag at national registration |
-| Country-level dates from Global Fund orders and deliveries | **542 / 1287** (`42%`) | Latest-possible dates (`upper_bound`): other buyers may have supplied earlier |
-| Computed Lag Rows / Total | **3128 / 10434** | Formal bound algebra separates clean vs. bounded/excluded/open |
-| Annual Price Series | **1403** annual rows | Original nominal currency (USD/EUR, zero FX conversion; `DEC-2026-12-22-02`) |
+| Tracked Products × Countries | **36 × 37 = 1332 pairs** | Locked in `registry/products.json` & `registry/countries.json` (`DEC-2026-12-22-04`, `06`, `07`) |
+| Milestones (`found` / total) | **1471 / 5400** (`100.0%` archived bytes) | Each `found` milestone names a source whose SHA-256 is in `sources/manifest.csv`; the saved files are kept outside this repository |
+| Primary Sources Archived | **290 / 292** | Address, retrieval time and SHA-256 of every file in `sources/manifest.csv` |
+| Pairs with any country-level date | **656 / 1332** | The other pairs have only global dates (`M1`, `M2`) or none |
+| Pairs with both registration (`M3`) and rollout (`M6`) | **126 / 1332** | Needed to split a lag at national registration |
+| Country-level dates from Global Fund orders and deliveries | **616 / 1401** (`44%`) | Latest-possible dates (`upper_bound`): other buyers may have supplied earlier |
+| Computed Lag Rows / Total | **3538 / 12432** | Formal bound algebra separates clean vs. bounded/excluded/open |
+| Annual Price Series | **1623** annual rows | Original nominal currency (USD/EUR, zero FX conversion; `DEC-2026-12-22-02`) |
 | Ratified Decisions (ADRs) | **27** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
 
 ---
@@ -43,9 +43,9 @@ Access Lag Atlas enforces two non-negotiable statistical rules: (1) **precision 
 | Modality & Cohort | Clean Unbounded `n` | Clean Median Interval | Range (`min..max`) | Bounded / Excluded | Open Lags | Post-PQ Share |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Vaccines (completed first introductions)** | `90` | **84.5..93.0 mo** | `9.1..238.3 mo` | `9` (`{'lower_bound': 7, 'excluded': 2}`) | `133` | `78%..79%` (`n=90`) |
-| **Medicines (national programmes, 37 countries)** | `56` | **40.6..52.6 mo** | `5.0..108.1 mo` | `38` (`{'upper_bound': 38}`) | `0` | `6%..28%` (all rollout scopes, `n=71`) |
+| **Medicines (national programmes, 37 countries)** | `56` | **40.6..52.6 mo** | `5.0..108.1 mo` | `53` (`{'upper_bound': 53}`) | `0` | `6%..28%` (all rollout scopes, `n=71`) |
 | **Diagnostics (national TB laboratory programmes)** | `20` | **32.1..45.0 mo** | `-2.9..117.0 mo` | `22` (`{'upper_bound': 22}`) | `0` | `n/a` |
-| **Biologics (Approval → Reg M1 → M3, 4 countries)** | `16` | **12.6..16.9 mo** | `-0.5..206.2 mo` | `20` (`{'upper_bound': 20}`) | `0` | `13–23 yr M1 → M2 PQ` |
+| **Biologics (Approval → Reg M1 → M3, 4 countries)** | `17` | **11.7..13.4 mo** | `-0.5..206.2 mo` | `20` (`{'upper_bound': 20}`) | `0` | `13–23 yr M1 → M2 PQ` |
 
 **Counting countries still waiting.** The vaccine median above covers completed introductions only. `92` country and vaccine-type combinations have no introduction yet. A Kaplan-Meier estimate that counts them gives **162.8..172.3 mo**, or **148.1..148.8 mo** without meningococcal A, whose vaccine was made for the African meningitis belt. Both assume every listed country intends to introduce the vaccine.
 
@@ -60,8 +60,8 @@ Because primary public sources document country adoption at different operationa
 | `vaccine` | `ministry_pilot` | `3` | **45.2 mo** | `0` (`{}`) | Sub-national pilot or early-adopter sites run with the Ministry of Health |
 | `vaccine` | `national_programme` | `111` | **84.0..96.7 mo** | `12` (`{'excluded': 2, 'lower_bound': 10}`) | Routine national rollout, national switch/addition, or national TB programme patient starts |
 | `medicine` | `clinic_network_sample` | `0` | **—** | `7` (`{'upper_bound': 7}`) | Earliest use observed in research-network clinics (IeDEA); low confidence + upper_bound |
-| `medicine` | `ministry_pilot` | `13` | **44.2..56.1 mo** | `6` (`{'upper_bound': 6}`) | Sub-national pilot or early-adopter sites run with the Ministry of Health |
-| `medicine` | `national_programme` | `56` | **40.6..52.6 mo** | `38` (`{'upper_bound': 38}`) | Routine national rollout, national switch/addition, or national TB programme patient starts |
+| `medicine` | `ministry_pilot` | `13` | **44.2..56.1 mo** | `10` (`{'lower_bound': 4, 'upper_bound': 6}`) | Sub-national pilot or early-adopter sites run with the Ministry of Health |
+| `medicine` | `national_programme` | `56` | **40.6..52.6 mo** | `53` (`{'upper_bound': 53}`) | Routine national rollout, national switch/addition, or national TB programme patient starts |
 | `medicine` | `policy_adoption` | `8` | **88.1..101.0 mo** | `34` (`{'lower_bound': 19, 'unknown_bound': 14, 'upper_bound': 1}`) | National guideline, formulary or reimbursement decision (for example a WHO malaria policy year); use in clinics may lag |
 | `diagnostic` | `ministry_pilot` | `4` | **36.0..60.0 mo** | `3` (`{'upper_bound': 3}`) | Sub-national pilot or early-adopter sites run with the Ministry of Health |
 | `diagnostic` | `national_programme` | `20` | **32.1..45.0 mo** | `22` (`{'upper_bound': 22}`) | Routine national rollout, national switch/addition, or national TB programme patient starts |
@@ -93,19 +93,19 @@ Decomposing total access lag into sequential pipeline segments reveals where tar
 
 | Segment | Milestones | Clean `n` | Clean Median | Range (`min..max`) | Bounded / Excluded |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `A` | M1 → M2 (WHO PQ) | `296` | **14.8 mo** | `0.0..130.6 mo` | `37` |
-| `B` | M2 → M3 (National Reg) | `35` | **6.4 mo** | `-117.2..157.2 mo` | `78` |
-| `C` | M2 → M4 (WHO PQ→Funding/PO) | `0` | **—** | — | `174` |
-| `D` | M4 → M5 (Delivery) | `0` | **—** | — | `180` |
-| `E` | M5 → M6 (Rollout) | `3` | **0.9 mo** | `0.3..13.9 mo` | `67` |
-| `Total` | M1 → M6 (End-to-End) | `56` | **40.6..52.6 mo** | `5.0..108.1 mo` | `38` |
-| `approval_to_delivery` | M1 → M5 (Approval→Deliv) | `6` | **12.9..13.4 mo** | `8.0..36.4 mo` | `189` |
-| `approval_to_registration` | M1 → M3 (Approval→Reg) | `33` | **19.1 mo** | `2.3..143.7 mo` | `85` |
-| `registration_to_delivery` | M3 → M5 (Reg→Deliv) | `4` | **8.1..8.5 mo** | `1.0..32.8 mo` | `77` |
+| `A` | M1 → M2 (WHO PQ) | `407` | **24.0 mo** | `0.0..194.8 mo` | `74` |
+| `B` | M2 → M3 (National Reg) | `37` | **3.6 mo** | `-193.1..157.2 mo` | `95` |
+| `C` | M2 → M4 (WHO PQ→Funding/PO) | `0` | **—** | — | `202` |
+| `D` | M4 → M5 (Delivery) | `0` | **—** | — | `208` |
+| `E` | M5 → M6 (Rollout) | `3` | **0.9 mo** | `0.3..13.9 mo` | `77` |
+| `Total` | M1 → M6 (End-to-End) | `56` | **40.6..52.6 mo** | `5.0..108.1 mo` | `53` |
+| `approval_to_delivery` | M1 → M5 (Approval→Deliv) | `6` | **12.9..13.4 mo** | `8.0..36.4 mo` | `217` |
+| `approval_to_registration` | M1 → M3 (Approval→Reg) | `35` | **17.2 mo** | `1.6..143.7 mo` | `102` |
+| `registration_to_delivery` | M3 → M5 (Reg→Deliv) | `4` | **8.1..8.5 mo** | `1.0..32.8 mo` | `83` |
 
 `E` and `Total` count national programmes only (`DEC-2026-12-25-01`); section 1.2 shows the other scopes.
 
-> **Analytical Takeaway:** For completed vaccine introductions, first approval to WHO prequalification (`Segment A`) has a median of `11.2 mo`; **78%–79%** of the total falls after WHO PQ (`PQ_to_rollout` median `59.1..61.7 mo`, `n=99`). For medicines, Global Fund deliveries sometimes come before national registration, which gives negative `registration_to_delivery` lags. `approval_to_delivery` has `189` bounded rows and only `6` clean first deliveries.
+> **Analytical Takeaway:** For completed vaccine introductions, first approval to WHO prequalification (`Segment A`) has a median of `11.2 mo`; **78%–79%** of the total falls after WHO PQ (`PQ_to_rollout` median `59.1..61.7 mo`, `n=99`). For medicines, Global Fund deliveries sometimes come before national registration, which gives negative `registration_to_delivery` lags. `approval_to_delivery` has `217` bounded rows and only `6` clean first deliveries.
 
 ---
 
@@ -123,6 +123,7 @@ Grouping products by the year of first approval (`M1`) shows whether later produ
 | `vaccine` | `2014` | `3` *(small-n)* | **84.0..103.7 mo** | `14.0..108.0 mo` | `0` | `0` |
 | `vaccine` | `2015` | `5` | **49.7 mo** | `45.0..102.5 mo` | `0` | `0` |
 | `vaccine` | `2023` | `0` | **—** | — | `7` | `0` |
+| `medicine` | `2000` | `0` | **—** | — | `15` | `0` |
 | `medicine` | `2010` | `0` | **—** | — | `0` | `0` |
 | `medicine` | `2012` | `21` | **72.1..84.1 mo** | `12.1..108.1 mo` | `16` | `0` |
 | `medicine` | `2013` | `0` | **—** | — | `0` | `0` |
@@ -158,16 +159,16 @@ National registration (`M3`) is the milestone most easily misread, because many 
 
 | Modality | Regulatory Pathway | Found `M3` | `PQ → M3` Clean `n` & Median | `PQ → M3` Upper-Bound `n` & Median | `M1 → M3` Clean `n` & Median |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `biologic` | `national_standard` | `36` | `n=16` (-231.0..-225.0 mo) | `n=20` (≤ `-24.3 mo`) | `n=16` (12.6..16.9 mo) |
-| `diagnostic` | `national_standard` | `3` | `n=3` (-45.6..-33.6 mo) | `0` | `n=3` (10.7..14.4 mo) |
+| `biologic` | `national_standard` | `37` | `n=17` (-222.5 mo) | `n=20` (≤ `-24.3 mo`) | `n=17` (11.7..13.4 mo) |
+| `diagnostic` | `national_standard` | `4` | `n=4` (-26.4..-14.5 mo) | `0` | `n=3` (10.7..14.4 mo) |
 | `diagnostic` | `who_crp` | `2` | `0` | `n=2` (≤ `46.1 mo`) | `0` |
-| `medicine` | `national_standard` | `79` | `n=35` (6.4 mo) | `n=39` (≤ `9.9 mo`) | `n=33` (19.1 mo) |
-| `medicine` | `who_crp` | `39` | `0` | `n=39` (≤ `43.0 mo`) | `0` |
+| `medicine` | `national_standard` | `81` | `n=37` (3.6 mo) | `n=39` (≤ `9.9 mo`) | `n=35` (17.2 mo) |
+| `medicine` | `who_crp` | `56` | `0` | `n=56` (≤ `42.4 mo`) | `0` |
 | `vaccine` | `national_standard` | `80` | `n=30` (6.3..6.8 mo) | `n=26` (≤ `27.2 mo`) | `0` |
 | `vaccine` | `secondary_unverified` | `1` | `0` | `0` | `0` |
 | `vaccine` | `special_or_emergency_auth` | `3` | `n=3` (-50.0..-49.5 mo) | `0` | `0` |
 
-> **Policy Insight:** Across medicines, `national_standard` registrations with verifiable initial-grant dates take a clean median of **6.4 mo** after WHO PQ (`n=35`), whereas all **39 `who_crp` registrations** carry `upper_bound` caveats (`≤ 43.0` mo post-PQ). Where a register keeps the date of first registration, as Brazil's and South Africa's do, the time to registration can be measured; where it does not, the Atlas can only give a latest-possible date. `PQ → M3` also includes the time before a company applies, so it is not a measure of how long a regulator took.
+> **Policy Insight:** Across medicines, `national_standard` registrations with verifiable initial-grant dates take a clean median of **3.6 mo** after WHO PQ (`n=37`), whereas all **56 `who_crp` registrations** carry `upper_bound` caveats (`≤ 42.4` mo post-PQ). Where a register keeps the date of first registration, as Brazil's and South Africa's do, the time to registration can be measured; where it does not, the Atlas can only give a latest-possible date. `PQ → M3` also includes the time before a company applies, so it is not a measure of how long a regulator took.
 
 ### 4.1 Related Work on Approval Delays
 
@@ -185,11 +186,13 @@ Under ratified rule `DEC-2026-12-22-02`, all prices remain **nominal in their or
 
 | Product | Unit | Years Observed | Peak Yearly Median (USD) | Lowest Yearly Median (USD) | Peak-to-Low Drop |
 | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Linezolid 600 mg** (`lzd`) | `tablet` | `2014–2026` (`13y`) | `$6.90` | `$0.1600` | **-97.7%** |
 | **Dolutegravir 50 mg** (`dtg50`) | `tablet` | `2016–2026` (`11y`) | `$5.43` | `$0.0297` | **-99.5%** |
 | **Bedaquiline** (`bdq`) | `tablet` | `2015–2026` (`12y`) | `$4.79` | `$0.4444` | **-90.7%** |
 | **Injectable artesunate** (`as_inj`) | `vial` | `2010–2026` (`17y`) | `$2.85` | `$1.33` | **-53.3%** |
 | **Delamanid** (`dlm`) | `tablet` | `2016–2026` (`11y`) | `$2.53` | `$1.77` | **-30.0%** |
 | **Pretomanid** (`pa`) | `tablet` | `2021–2026` (`6y`) | `$2.00` | `$1.23` | **-38.5%** |
+| **Sofosbuvir 400 mg** (`sof`) | `tablet` | `2019–2025` (`6y`) | `$0.9286` | `$0.4821` | **-48.1%** |
 | **Pyronaridine + artesunate** (`pyras`) | `tablet` | `2018–2026` (`9y`) | `$0.2277` | `$0.1930` | **-15.2%** |
 | **Tenofovir + lamivudine + dolutegravir** (`tld`) | `tablet` | `2018–2026` (`9y`) | `$0.2000` | `$0.0918` | **-54.1%** |
 | **Pyronaridine + artesunate** (`pyras`) | `sachet` | `2022–2026` (`4y`) | `$0.1358` | `$0.1333` | **-1.8%** |
@@ -219,6 +222,7 @@ Under ratified rule `DEC-2026-12-22-02`, all prices remain **nominal in their or
 | **Xpert MTB/RIF** (`xpert_mtb_rif`) | `cartridge` | `2013–2026` (`14y`) | `$9.98` | `$7.97` | **-20.1%** |
 | **Xpert MTB/RIF Ultra** (`xpert_mtb_ultra`) | `cartridge` | `2018–2026` (`9y`) | `$9.98` | `$7.97` | **-20.1%** |
 | **OraQuick HIV Self-Test** (`oraquick_hiv_st`) | `test` | `2020–2026` (`7y`) | `$3.30` | `$2.00` | **-39.4%** |
+| **Bioline HIV/Syphilis Duo** (`bioline_hiv_syphilis_duo`) | `test` | `2016–2025` (`10y`) | `$1.50` | `$1.00` | **-33.3%** |
 
 ---
 
@@ -228,43 +232,43 @@ Context data (`data/unified/context_country.csv`) combines World Bank 2025 incom
 
 | Country | Gavi 2026 Transition Phase | WB Income & GNI/Cap | Pop `0–14` | GF Deliveries | Register Semantics | Clean vaccine lags (`n`) | Clean medicine lags, national programmes (`n`) |
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: | :---: |
-| **Bangladesh** (`BGD`) | `accelerated_transition` | Lower middle income ($2,880) | `48.6M` | `56` | `unavailable` | `1` | `0` |
-| **Côte d'Ivoire** (`CIV`) | `accelerated_transition` | Lower middle income ($2,510) | `12.9M` | `64` | `unavailable` | `4` | `2` |
+| **Bangladesh** (`BGD`) | `accelerated_transition` | Lower middle income ($2,880) | `48.6M` | `77` | `unavailable` | `1` | `0` |
+| **Côte d'Ivoire** (`CIV`) | `accelerated_transition` | Lower middle income ($2,510) | `12.9M` | `78` | `unavailable` | `4` | `2` |
 | **Ghana** (`GHA`) | `accelerated_transition` | Lower middle income ($2,310) | `12.2M` | `114` | `current_licence_only` | `5` | `3` |
-| **Burkina Faso** (`BFA`) | `initial_self_financing` | Low income ($840) | `9.8M` | `93` | `current_licence_only` | `6` | `1` |
-| **DR Congo** (`COD`) | `initial_self_financing` | Low income ($680) | `48.8M` | `141` | `unavailable` | `1` | `1` |
-| **Ethiopia** (`ETH`) | `initial_self_financing` | Low income ($1,030) | `50.7M` | `112` | `mixed_new_and_renewal` | `3` | `1` |
-| **Malawi** (`MWI`) | `initial_self_financing` | Low income ($620) | `8.7M` | `172` | `unavailable` | `5` | `2` |
-| **Mozambique** (`MOZ`) | `initial_self_financing` | Low income ($540) | `15.1M` | `282` | `unavailable` | `3` | `2` |
-| **Rwanda** (`RWA`) | `initial_self_financing` | Low income ($1,030) | `5.3M` | `20` | `first_registration_since_floor` | `2` | `2` |
-| **Uganda** (`UGA`) | `initial_self_financing` | Low income ($970) | `21.4M` | `162` | `first_registration_day` | `3` | `4` |
+| **Burkina Faso** (`BFA`) | `initial_self_financing` | Low income ($840) | `9.8M` | `104` | `current_licence_only` | `6` | `1` |
+| **DR Congo** (`COD`) | `initial_self_financing` | Low income ($680) | `48.8M` | `143` | `unavailable` | `1` | `1` |
+| **Ethiopia** (`ETH`) | `initial_self_financing` | Low income ($1,030) | `50.7M` | `127` | `mixed_new_and_renewal` | `3` | `1` |
+| **Malawi** (`MWI`) | `initial_self_financing` | Low income ($620) | `8.7M` | `184` | `unavailable` | `5` | `2` |
+| **Mozambique** (`MOZ`) | `initial_self_financing` | Low income ($540) | `15.1M` | `309` | `unavailable` | `3` | `2` |
+| **Rwanda** (`RWA`) | `initial_self_financing` | Low income ($1,030) | `5.3M` | `22` | `first_registration_since_floor` | `2` | `2` |
+| **Uganda** (`UGA`) | `initial_self_financing` | Low income ($970) | `21.4M` | `170` | `first_registration_day` | `3` | `4` |
 | **Argentina** (`ARG`) | `not_eligible` | Upper middle income ($12,890) | `10.1M` | `0` | `unavailable` | `2` | `1` |
 | **Botswana** (`BWA`) | `not_eligible` | Upper middle income ($8,150) | `0.8M` | `0` | `first_registration_year_in_number` | `3` | `2` |
 | **Brazil** (`BRA`) | `not_eligible` | Upper middle income ($9,330) | `42.1M` | `0` | `first_registration_day` | `2` | `0` |
 | **Colombia** (`COL`) | `not_eligible` | Upper middle income ($6,760) | `10.8M` | `1` | `unavailable` | `3` | `1` |
 | **Egypt** (`EGY`) | `not_eligible` | Lower middle income ($3,840) | `37.1M` | `7` | `unavailable` | `0` | `1` |
 | **Eswatini** (`SWZ`) | `not_eligible` | Lower middle income ($3,750) | `0.4M` | `8` | `unavailable` | `1` | `3` |
-| **India** (`IND`) | `not_eligible` | Lower middle income ($2,490) | `360.3M` | `0` | `unavailable` | `2` | `1` |
-| **Indonesia** (`IDN`) | `not_eligible` | Upper middle income ($4,810) | `70.1M` | `31` | `unavailable` | `3` | `2` |
+| **India** (`IND`) | `not_eligible` | Lower middle income ($2,490) | `360.3M` | `45` | `unavailable` | `2` | `1` |
+| **Indonesia** (`IDN`) | `not_eligible` | Upper middle income ($4,810) | `70.1M` | `59` | `unavailable` | `3` | `2` |
 | **Mexico** (`MEX`) | `not_eligible` | Upper middle income ($11,990) | `32.3M` | `0` | `first_registration_since_floor` | `0` | `1` |
-| **Morocco** (`MAR`) | `not_eligible` | Lower middle income ($3,790) | `9.8M` | `32` | `unavailable` | `3` | `1` |
+| **Morocco** (`MAR`) | `not_eligible` | Lower middle income ($3,790) | `9.8M` | `35` | `unavailable` | `3` | `1` |
 | **Namibia** (`NAM`) | `not_eligible` | Lower middle income ($4,310) | `1.1M` | `8` | `unavailable` | `1` | `1` |
-| **Peru** (`PER`) | `not_eligible` | Upper middle income ($7,100) | `8.2M` | `5` | `unavailable` | `1` | `0` |
-| **Philippines** (`PHL`) | `not_eligible` | Upper middle income ($4,320) | `32.9M` | `61` | `unavailable` | `2` | `1` |
+| **Peru** (`PER`) | `not_eligible` | Upper middle income ($7,100) | `8.2M` | `8` | `unavailable` | `1` | `0` |
+| **Philippines** (`PHL`) | `not_eligible` | Upper middle income ($4,320) | `32.9M` | `75` | `unavailable` | `2` | `1` |
 | **South Africa** (`ZAF`) | `not_eligible` | Upper middle income ($6,790) | `16.5M` | `518` | `first_registration_day` | `1` | `0` |
 | **Sri Lanka** (`LKA`) | `not_eligible` | Upper middle income ($3,550) | `4.9M` | `13` | `current_licence_only` | `1` | `2` |
-| **Thailand** (`THA`) | `not_eligible` | Upper middle income ($7,210) | `10.8M` | `54` | `first_registration_year_in_number` | `0` | `1` |
-| **Viet Nam** (`VNM`) | `not_eligible` | Upper middle income ($4,140) | `23.7M` | `35` | `unavailable` | `1` | `0` |
-| **Cambodia** (`KHM`) | `preparatory_transition` | Lower middle income ($2,390) | `5.2M` | `52` | `unavailable` | `1` | `1` |
-| **Cameroon** (`CMR`) | `preparatory_transition` | Lower middle income ($1,680) | `11.8M` | `79` | `first_registration_year_in_number` | `4` | `1` |
-| **Kenya** (`KEN`) | `preparatory_transition` | Lower middle income ($2,110) | `20.7M` | `44` | `mixed_new_and_renewal` | `5` | `4` |
-| **Nepal** (`NPL`) | `preparatory_transition` | Lower middle income ($1,430) | `8.5M` | `45` | `unavailable` | `2` | `1` |
-| **Nigeria** (`NGA`) | `preparatory_transition` | Lower middle income ($2,590) | `94.6M` | `132` | `mixed_new_and_renewal` | `4` | `3` |
-| **Pakistan** (`PAK`) | `preparatory_transition` | Lower middle income ($1,450) | `91.7M` | `112` | `unavailable` | `3` | `0` |
-| **Senegal** (`SEN`) | `preparatory_transition` | Lower middle income ($1,840) | `7.0M` | `40` | `current_licence_only` | `3` | `1` |
-| **Tanzania** (`TZA`) | `preparatory_transition` | Lower middle income ($1,220) | `28.5M` | `128` | `first_registration_year_in_number` | `3` | `1` |
+| **Thailand** (`THA`) | `not_eligible` | Upper middle income ($7,210) | `10.8M` | `66` | `first_registration_year_in_number` | `0` | `1` |
+| **Viet Nam** (`VNM`) | `not_eligible` | Upper middle income ($4,140) | `23.7M` | `48` | `unavailable` | `1` | `0` |
+| **Cambodia** (`KHM`) | `preparatory_transition` | Lower middle income ($2,390) | `5.2M` | `67` | `unavailable` | `1` | `1` |
+| **Cameroon** (`CMR`) | `preparatory_transition` | Lower middle income ($1,680) | `11.8M` | `82` | `first_registration_year_in_number` | `4` | `1` |
+| **Kenya** (`KEN`) | `preparatory_transition` | Lower middle income ($2,110) | `20.7M` | `46` | `mixed_new_and_renewal` | `5` | `4` |
+| **Nepal** (`NPL`) | `preparatory_transition` | Lower middle income ($1,430) | `8.5M` | `54` | `unavailable` | `2` | `1` |
+| **Nigeria** (`NGA`) | `preparatory_transition` | Lower middle income ($2,590) | `94.6M` | `148` | `mixed_new_and_renewal` | `4` | `3` |
+| **Pakistan** (`PAK`) | `preparatory_transition` | Lower middle income ($1,450) | `91.7M` | `133` | `unavailable` | `3` | `0` |
+| **Senegal** (`SEN`) | `preparatory_transition` | Lower middle income ($1,840) | `7.0M` | `47` | `current_licence_only` | `3` | `1` |
+| **Tanzania** (`TZA`) | `preparatory_transition` | Lower middle income ($1,220) | `28.5M` | `144` | `first_registration_year_in_number` | `3` | `1` |
 | **Zambia** (`ZMB`) | `preparatory_transition` | Lower middle income ($1,270) | `8.7M` | `121` | `unavailable` | `3` | `5` |
-| **Zimbabwe** (`ZWE`) | `preparatory_transition` | Lower middle income ($2,550) | `6.8M` | `164` | `first_registration_day` | `3` | `3` |
+| **Zimbabwe** (`ZWE`) | `preparatory_transition` | Lower middle income ($2,550) | `6.8M` | `177` | `first_registration_day` | `3` | `3` |
 
 ---
 
@@ -295,7 +299,7 @@ Access Lag Atlas `v1.3.1` is built to be **maintained autonomously by AI agents 
 
 ### 8.2 How to Cite Access Lag Atlas `v1.3.1`
 
-- **Lancet / Nature:** Access Lag Atlas, version 1.3.1 (2026; https://doi.org/10.5281/zenodo.25713537; accessed 2026-12-30).
+- **Lancet / Nature:** Access Lag Atlas, version 1.3.1 (2026; https://doi.org/10.5281/zenodo.25713537; accessed 2026-12-31).
 - **APA:** Akinloluwa, O., & Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.3.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25713537 (Website: https://accesslagatlas.org; Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0).
 - **Investment Memo Footnote:** Source: Access Lag Atlas 1.3.1 (CC-BY-4.0, https://doi.org/10.5281/zenodo.25713537) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
 

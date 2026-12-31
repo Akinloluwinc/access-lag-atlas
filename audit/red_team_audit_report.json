@@ -3,7 +3,7 @@
   "kind": "automated_self_check",
   "external_review": false,
   "dataset_version": "1.3.1",
-  "audited_at_utc": "2026-12-30T07:20:44Z",
+  "audited_at_utc": "2026-12-31T03:36:55Z",
   "passed": 8,
   "total": 8,
   "all_passed": true,
@@ -12,9 +12,9 @@
       "id": "RT-01",
       "persona": "Stringent Regulatory & M1 Clock Equity Auditor",
       "passed": true,
-      "summary": "All 30 products across 4 modalities have archived M1 dates; R21 CDSCO M1 properly bounded (upper_bound).",
+      "summary": "All 36 products across 4 modalities have archived M1 dates; R21 CDSCO M1 properly bounded (upper_bound).",
       "metrics": {
-        "m1_products": 30,
+        "m1_products": 36,
         "all_found": true,
         "all_archived": true,
         "r21_m1_upper_bound": true
@@ -24,9 +24,9 @@
       "id": "RT-02",
       "persona": "African NRA Renewal-Trap Forensics Specialist",
       "passed": true,
-      "summary": "243 found M3 rows audited: 0 un-caveated WHO CRP rows, gardasil4/NGA excluded, ROTAVAC 5D kept not_found for ETH rotavac.",
+      "summary": "264 found M3 rows audited: 0 un-caveated WHO CRP rows, gardasil4/NGA excluded, ROTAVAC 5D kept not_found for ETH rotavac.",
       "metrics": {
-        "m3_found": 243,
+        "m3_found": 264,
         "crp_missing_upper_bound": 0,
         "gardasil4_nga_bound": "excluded",
         "rotavac_eth_status": "not_found"
@@ -46,9 +46,9 @@
       "id": "RT-04",
       "persona": "Cross-Disease M6 Scope Epidemiologist",
       "passed": true,
-      "summary": "354 found M6 milestones audited: 100% tagged with valid m6_scope, 0 unbounded clinic_network_sample rows, 0 future-year or uncorroborated pledge quotes.",
+      "summary": "373 found M6 milestones audited: 100% tagged with valid m6_scope, 0 unbounded clinic_network_sample rows, 0 future-year or uncorroborated pledge quotes.",
       "metrics": {
-        "m6_found": 354,
+        "m6_found": 373,
         "bad_scope": 0,
         "unbounded_clinic_sample": 0,
         "future_year_m6": 0,
@@ -59,9 +59,9 @@
       "id": "RT-05",
       "persona": "Health Economist (Price, FX & Outlier Auditor)",
       "passed": true,
-      "summary": "1403 annual prices verified: zero FX conversion (vaccines=['EUR', 'USD'], medicines=['USD'], diagnostics=['USD']), 0 forecast years, 11/12 vaccines priced (incl. Typbar-TCV).",
+      "summary": "1623 annual prices verified: zero FX conversion (vaccines=['EUR', 'USD'], medicines=['USD'], diagnostics=['USD']), 0 forecast years, 11/12 vaccines priced (incl. Typbar-TCV).",
       "metrics": {
-        "price_rows": 1403,
+        "price_rows": 1623,
         "vax_currencies": [
           "EUR",
           "USD"
@@ -90,10 +90,10 @@
       "id": "RT-07",
       "persona": "Cryptographic Byte-Provenance & Archival Auditor",
       "passed": true,
-      "summary": "Checked 225 active primary sources (224 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 51 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
+      "summary": "Checked 233 active primary sources (213 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 51 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
       "metrics": {
-        "active_sources_verified": 1,
-        "sources_listed_only": 224,
+        "active_sources_verified": 20,
+        "sources_listed_only": 213,
         "missing_disk": 0,
         "source_sha_mismatch": 0,
         "dist_artifacts_verified": 51,

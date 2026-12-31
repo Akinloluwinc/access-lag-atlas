@@ -31,7 +31,13 @@
     "trastuzumab": {"exact": ["trastuzumab", "trastuzumabe", "Herceptin", "Herzuma", "Ontruzant", "Kanjinti", "Trazimera", "Ogivri", "Zercepac", "Hertraz", "CANMAb"], "wider": []},
     "rituximab": {"exact": ["rituximab", "rituximabe", "MabThera", "Rituxan", "Truxima", "Rixathon", "Riximyo", "Ruxience"], "wider": []},
     "insulin_glargine": {"exact": ["insulin glargine", "glargine insulin", "insuline glargine", "insulina glargina", "glargine", "glargina", "Lantus", "Toujeo", "Abasaglar", "Basaglar", "Semglee", "Optisulin"], "wider": ["insulin", "insuline", "insulina"]},
-    "tocilizumab": {"exact": ["tocilizumab", "tocilizumabe", "Actemra", "RoActemra", "Tyenne", "Avtozma", "Tofidence", "Tosmova"], "wider": []}
+    "tocilizumab": {"exact": ["tocilizumab", "tocilizumabe", "Actemra", "RoActemra", "Tyenne", "Avtozma", "Tofidence", "Tosmova"], "wider": []},
+    "lzd": {"exact": ["linezolid 600 mg", "linezolid 600mg", "linezolid * 600mg", "linezolid * 600 mg", "Zyvox", "linezolida"], "wider": ["linezolid", "LZD", "BPaLM", "BPaL"]},
+    "sof": {"exact": ["sofosbuvir 400 mg", "sofosbuvir 400mg", "sofosbuvir * 400mg", "Sovaldi"], "wider": ["sofosbuvir", "SOF"]},
+    "carbetocin": {"exact": ["heat-stable carbetocin", "heat stable carbetocin", "Carbetocin Ferring", "carbetocin 100 mcg", "carbetocin 100 micrograms", "HSC"], "wider": ["carbetocin", "carbetocina", "Pabal", "Duratocin"]},
+    "cefiderocol": {"exact": ["cefiderocol", "Fetroja", "Fetcroja"], "wider": []},
+    "semaglutide": {"exact": ["semaglutide", "semaglutida", "Ozempic"], "wider": ["Wegovy", "GLP-1"]},
+    "bioline_hiv_syphilis_duo": {"exact": ["Bioline HIV/Syphilis Duo", "SD Bioline HIV/Syphilis Duo", "HIV/Syphilis Duo", "0179-012-00"], "wider": ["HIV/Syphilis", "Bioline"]}
   },
   "other_products": ["Rotavac 5D", "Rotavac 5 drops", "Rotasiil", "Rotasil", "Prevenar 7", "Prevnar 7", "Prevenar 20", "Prevnar 20", "Vaxneuvance", "Cervarix", "Cecolin", "Walrinvax", "Men5CV", "MenFive", "Menactra", "Menveo", "Nimenrix", "TYPHIBEV", "SKYTyphoid", "Zyvac TCV", "Vi-DT", "trastuzumab emtansine", "trastuzumab deruxtecan", "Kadcyla", "Enhertu", "Truenat"],
   "countries": {

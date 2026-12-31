@@ -75,7 +75,7 @@ configs:
 
 # Access Lag Atlas (v1.3.1)
 
-An open, AI-native, byte-provenance-verified global health database measuring **regulatory, financing, procurement, and country-rollout access lags (`M1–M6`)** and **nominal unit price trajectories** across **30 essential vaccines, medicines, in vitro diagnostics, and biologics in 37 countries across Africa, Asia, and Latin America** (`1,110` product-country pairs).
+An open, AI-native, byte-provenance-verified global health database measuring **regulatory, financing, procurement, and country-rollout access lags (`M1–M6`)** and **nominal unit price trajectories** across **36 essential vaccines, medicines, in vitro diagnostics, and biologics in 37 countries across Africa, Asia, and Latin America** (`1,332` product-country pairs).
 
 - **Website & Explorer:** https://accesslagatlas.org
 - **GitHub Repository:** https://github.com/Akinloluwinc/access-lag-atlas

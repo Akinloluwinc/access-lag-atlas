@@ -22,6 +22,7 @@ biologic,order,review,rituximab,UGA,M2>M3,M3 2018-09-26 precedes M2 2020-05-25 b
 biologic,order,review,rituximab,ZAF,M2>M3,M3 1999-01-09 precedes M2 2020-05-25 by 256.5 to 256.5 months
 biologic,order,review,rituximab,ZAF,M2>M6,M6 2012 precedes M2 2020-05-25 by 88.8 to 100.8 months (M6 upper_bound)
 biologic,order,review,rituximab,ZWE,M2>M3,M3 2016-03-15 precedes M2 2020-05-25 by 50.3 to 50.3 months (M3 upper_bound)
+biologic,order,review,semaglutide,BRA,M2>M3,M3 2018-08-06 precedes M2 2026-12-14 by 100.3 to 100.3 months
 biologic,order,review,tocilizumab,BRA,M2>M3,M3 2009-01-19 precedes M2 2022-02-10 by 156.7 to 156.7 months
 biologic,order,review,tocilizumab,BRA,M2>M6,M6 2012-09-11 precedes M2 2022-02-10 by 113.0 to 113.0 months
 biologic,order,review,tocilizumab,BWA,M2>M3,M3 2015-10-23 precedes M2 2022-02-10 by 75.6 to 75.6 months
@@ -479,6 +480,37 @@ medicine,order,review,dtg_ped,NGA,M4>M5,M5 2021-10-04 precedes M4 2022-01-10 by 
 medicine,order,review,dtg_ped,NGA,M4>M6,M6 2021 precedes M4 2022-01-10 by 0.3 to 12.3 months (M4 upper_bound)
 medicine,order,review,dtg_ped,UGA,M3>M5,M5 2021-10-04 precedes M3 2022-03-31 by 5.8 to 5.8 months (M3 upper_bound; M5 upper_bound)
 medicine,order,review,dtg_ped,UGA,M4>M5,M5 2021-10-04 precedes M4 2022-11-21 by 13.6 to 13.6 months (M4 upper_bound; M5 upper_bound)
+medicine,order,review,lzd,BGD,M2>M4,M4 2013-07-22 precedes M2 2016-07-11 by 35.6 to 35.6 months (M4 upper_bound)
+medicine,order,review,lzd,BGD,M2>M5,M5 2014-07-26 precedes M2 2016-07-11 by 23.5 to 23.5 months (M5 upper_bound)
+medicine,order,review,lzd,BRA,M2>M3,M3 2000-06-06 precedes M2 2016-07-11 by 193.1 to 193.1 months
+medicine,order,review,lzd,CIV,M2>M4,M4 2015-08-14 precedes M2 2016-07-11 by 10.9 to 10.9 months (M4 upper_bound)
+medicine,order,review,lzd,CIV,M2>M5,M5 2015-11-20 precedes M2 2016-07-11 by 7.7 to 7.7 months (M5 upper_bound)
+medicine,order,review,lzd,IDN,M2>M4,M4 2015-01-14 precedes M2 2016-07-11 by 17.9 to 17.9 months (M4 upper_bound)
+medicine,order,review,lzd,IDN,M2>M5,M5 2015-06-19 precedes M2 2016-07-11 by 12.7 to 12.7 months (M5 upper_bound)
+medicine,order,review,lzd,IND,M2>M4,M4 2014-02-20 precedes M2 2016-07-11 by 28.6 to 28.6 months (M4 upper_bound)
+medicine,order,review,lzd,IND,M2>M5,M5 2014-06-06 precedes M2 2016-07-11 by 25.2 to 25.2 months (M5 upper_bound)
+medicine,order,review,lzd,MOZ,M3>M5,M5 2017-11-09 precedes M3 2018-04-03 by 4.8 to 4.8 months (M3 upper_bound; M5 upper_bound)
+medicine,order,review,lzd,MWI,M3>M5,M5 2018-03-09 precedes M3 2020-04-27 by 25.6 to 25.6 months (M3 upper_bound; M5 upper_bound)
+medicine,order,review,lzd,NGA,M2>M4,M4 2014-12-12 precedes M2 2016-07-11 by 19.0 to 19.0 months (M4 upper_bound)
+medicine,order,review,lzd,NGA,M2>M5,M5 2015-05-24 precedes M2 2016-07-11 by 13.6 to 13.6 months (M5 upper_bound)
+medicine,order,review,lzd,NGA,M3>M5,M5 2015-05-24 precedes M3 2022-09-01 by 87.3 to 87.3 months (M3 upper_bound; M5 upper_bound)
+medicine,order,review,lzd,NPL,M2>M4,M4 2014-09-16 precedes M2 2016-07-11 by 21.8 to 21.8 months (M4 upper_bound)
+medicine,order,review,lzd,NPL,M2>M5,M5 2015-12-24 precedes M2 2016-07-11 by 6.6 to 6.6 months (M5 upper_bound)
+medicine,order,review,lzd,PAK,M2>M4,M4 2014-10-07 precedes M2 2016-07-11 by 21.1 to 21.1 months (M4 upper_bound)
+medicine,order,review,lzd,PAK,M2>M5,M5 2015-12-06 precedes M2 2016-07-11 by 7.2 to 7.2 months (M5 upper_bound)
+medicine,order,review,lzd,PHL,M2>M4,M4 2016-07-07 precedes M2 2016-07-11 by 0.1 to 0.1 months (M4 upper_bound)
+medicine,order,review,lzd,PHL,M3>M5,M5 2016-07-27 precedes M3 2020-01-16 by 41.7 to 41.7 months (M3 upper_bound; M5 upper_bound)
+medicine,order,review,lzd,THA,M2>M4,M4 2014-09-08 precedes M2 2016-07-11 by 22.1 to 22.1 months (M4 upper_bound)
+medicine,order,review,lzd,THA,M2>M5,M5 2015-09-14 precedes M2 2016-07-11 by 9.9 to 9.9 months (M5 upper_bound)
+medicine,order,review,lzd,THA,M3>M5,M5 2015-09-14 precedes M3 2024-05-17 by 104.1 to 104.1 months (M3 upper_bound; M5 upper_bound)
+medicine,order,review,lzd,THA,M3>M6,M6 2023 precedes M3 2024-05-17 by 4.5 to 16.5 months (M3 upper_bound; M6 upper_bound)
+medicine,order,review,lzd,TZA,M2>M4,M4 2015-03-15 precedes M2 2016-07-11 by 15.9 to 15.9 months (M4 upper_bound)
+medicine,order,review,lzd,TZA,M2>M5,M5 2015-07-25 precedes M2 2016-07-11 by 11.6 to 11.6 months (M5 upper_bound)
+medicine,order,review,lzd,VNM,M2>M4,M4 2015-03-26 precedes M2 2016-07-11 by 15.5 to 15.5 months (M4 upper_bound)
+medicine,order,review,lzd,VNM,M2>M5,M5 2015-10-02 precedes M2 2016-07-11 by 9.3 to 9.3 months (M5 upper_bound)
+medicine,order,review,lzd,ZWE,M2>M4,M4 2015-05-07 precedes M2 2016-07-11 by 14.2 to 14.2 months (M4 upper_bound)
+medicine,order,review,lzd,ZWE,M2>M5,M5 2016-01-18 precedes M2 2016-07-11 by 5.7 to 5.7 months (M5 upper_bound)
+medicine,order,review,lzd,ZWE,M3>M5,M5 2016-01-18 precedes M3 2017-10-11 by 20.8 to 20.8 months (M3 upper_bound; M5 upper_bound)
 medicine,order,review,pa,BGD,M4>M6,M6 2022 precedes M4 2023-01-10 by 0.3 to 12.3 months (M4 upper_bound; M6 upper_bound)
 medicine,order,review,pa,BGD,M5>M6,M6 2022 precedes M5 2023-06-25 by 5.8 to 17.7 months (M5 upper_bound; M6 upper_bound)
 medicine,order,review,pa,BWA,M3>M6,M6 2023 precedes M3 2026-04-24 by 27.8 to 39.7 months (M6 upper_bound)
@@ -496,6 +528,7 @@ medicine,order,review,pyras,COD,M4>M6,M6 2021 precedes M4 2024-02-20 by 25.7 to 
 medicine,order,review,pyras,COD,M5>M6,M6 2021 precedes M5 2024-08-12 by 31.4 to 43.3 months (M5 upper_bound)
 medicine,order,review,pyras,GHA,M4>M6,M6 2022 precedes M4 2024-05-15 by 16.5 to 28.4 months (M4 upper_bound)
 medicine,order,review,pyras,GHA,M5>M6,M6 2022 precedes M5 2024-10-03 by 21.1 to 33.1 months (M5 upper_bound)
+medicine,order,review,sof,BRA,M2>M3,M3 2015-03-30 precedes M2 2017-07-20 by 27.7 to 27.7 months
 medicine,order,review,tld,CIV,M4>M6,M6 2019-03 precedes M4 2019-09-25 by 5.8 to 6.8 months (M4 upper_bound; M6 upper_bound)
 medicine,order,review,tld,CIV,M5>M6,M6 2019-03 precedes M5 2020-11-27 by 19.9 to 20.9 months (M5 upper_bound; M6 upper_bound)
 medicine,order,review,tld,COD,M3>M6,M6 2019-02 precedes M3 2019-09-12 by 6.4 to 7.3 months (M3 upper_bound; M6 upper_bound)
@@ -634,28 +667,28 @@ vaccine,who_intro,review,rotarix,PER,M6,M6 2009 is more than a year from WHO's f
 vaccine,who_intro,review,synflorix,BRA,M6,M6 2010 is more than a year from WHO's first year 2004
 vaccine,who_intro,review,synflorix,COL,M6,M6 2012 is more than a year from WHO's first year 2007
 vaccine,who_intro,review,typbar_tcv,PAK,M6,M6 2019-11 is more than a year from WHO's first year 2021
-biologic,grid,note,,,,all 600 biologic milestones validated against 4x37 grid
-diagnostic,grid,note,,,,all 600 diagnostic milestones validated against 4x37 grid
-medicine,lags,note,,,,3330 of 3330 medicines lag rows match independent recalculation
+biologic,grid,note,,,,all 750 biologic milestones validated against 5x37 grid
+diagnostic,grid,note,,,,all 750 diagnostic milestones validated against 5x37 grid
+medicine,lags,note,,,,4662 of 4662 medicines lag rows match independent recalculation
 schema,schema,note,,,,registry/products.json passed schema validation
 schema,schema,note,,,,registry/countries.json passed schema validation
-schema,schema,note,,,,DECISIONS.jsonl (28 ADRs) passed schema validation
-unified,lag_parity,note,,,,7770 vaccine/medicine lags match slice baselines and 2664/2664 diagnostic/biologic lags match independent recalculation
-unified,prices,note,,,,1403 annual price rows and donation exclusions checked (0 errors)
+schema,schema,note,,,,DECISIONS.jsonl (29 ADRs) passed schema validation
+unified,lag_parity,note,,,,9102 vaccine/medicine lags match slice baselines and 3330/3330 diagnostic/biologic lags match independent recalculation
+unified,prices,note,,,,1623 annual price rows and donation exclusions checked (0 errors)
 unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (PDF/unarchived), 0 failed"
 unified,quotes,note,,,,28 quote checks not run: the archived file is not in this repository
-unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validation
+unified,schema,note,,,,data/unified/products.csv (36 rows) passed schema validation
 unified,schema,note,,,,data/unified/countries.csv (37 rows) passed schema validation
-unified,schema,note,,,,data/unified/sources.csv (283 rows) passed schema validation
-unified,schema,note,,,,data/unified/milestones.csv (4500 rows) passed schema validation
-unified,schema,note,,,,data/unified/caveats.csv (883 rows) passed schema validation
-unified,schema,note,,,,data/unified/lags.csv (10434 rows) passed schema validation
-unified,schema,note,,,,data/unified/prices_annual.csv (1403 rows) passed schema validation
-unified,schema,note,,,,data/unified/lag_prices.csv (1110 rows) passed schema validation
-unified,schema,note,,,,data/unified/findings.csv (199 rows) passed schema validation
+unified,schema,note,,,,data/unified/sources.csv (292 rows) passed schema validation
+unified,schema,note,,,,data/unified/milestones.csv (5400 rows) passed schema validation
+unified,schema,note,,,,data/unified/caveats.csv (991 rows) passed schema validation
+unified,schema,note,,,,data/unified/lags.csv (12432 rows) passed schema validation
+unified,schema,note,,,,data/unified/prices_annual.csv (1623 rows) passed schema validation
+unified,schema,note,,,,data/unified/lag_prices.csv (1332 rows) passed schema validation
+unified,schema,note,,,,data/unified/findings.csv (208 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (37 rows) passed schema validation
-unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,259 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,26 archived source files verified against SHA-256 (0 mismatches)
+unified,sha256,note,,,,244 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

@@ -79,3 +79,153 @@ tocilizumab,LKA,M3,,,not_found,lka_nmra_valid_reg_2026_12_29,,low,Sri Lanka NMRA
 tocilizumab,LKA,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,LKA,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,LKA,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+semaglutide,,M1,2017-12-05,day,found,med_fda_2026_12_31,FDA ORIG AP 2017-12-05: ApplNo 209637 OZEMPIC (SEMAGLUTIDE SOLUTION;SUBCUTANEOUS 2MG/1.5ML (1.34MG/ML)),high,US FDA original approval of Ozempic SC injection (NDA 209637; oral Rybelsus excluded).
+semaglutide,,M2,2026-12-14,day,found,med_who_pq_2026_12_31,WHO PQ 2026-12-14: BT-DM008 Semaglutide Solution for injection 0.25mg (0.5mg/mL) (Novo Nordisk AS; Prequalification - Abridged),high,WHO prequalification biotherapeutic diabetes listing BT-DM008..014 (abridged EMA pathway; WHO CSV prints Product Type 'Finished Pharmaceutical Product').
+semaglutide,NGA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,NGA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NGA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NGA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,GHA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,GHA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,GHA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,GHA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,RWA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,RWA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,RWA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,RWA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ZWE,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,ZWE,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZWE,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZWE,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,TZA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,TZA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,TZA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,TZA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,UGA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,UGA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,UGA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,UGA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,COD,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,COD,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COD,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COD,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BFA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,BFA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BFA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BFA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ZMB,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,ZMB,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZMB,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZMB,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MOZ,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,MOZ,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MOZ,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MOZ,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,KEN,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,KEN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KEN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KEN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ETH,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,ETH,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ETH,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ETH,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,SEN,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,SEN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SEN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SEN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ZAF,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,ZAF,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZAF,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZAF,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MWI,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,MWI,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MWI,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MWI,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,CIV,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,CIV,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CIV,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CIV,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,CMR,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,CMR,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CMR,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CMR,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BWA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,BWA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BWA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BWA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,NAM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,NAM,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NAM,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NAM,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,SWZ,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,SWZ,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SWZ,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SWZ,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,IND,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,IND,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IND,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IND,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,IDN,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,IDN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IDN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IDN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,PHL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,PHL,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PHL,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PHL,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BGD,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,BGD,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BGD,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BGD,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,PAK,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,PAK,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PAK,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PAK,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,VNM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,VNM,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,VNM,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,VNM,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BRA,M3,2018-08-06,day,found,bra_anvisa_meds_2026_12_31,ANVISA 117660036 OZEMPIC (semaglutida) | Biológico | DATA_FINALIZACAO_PROCESSO 06/08/2018,high,"Brazil ANVISA Open Data first registration of Ozempic (Biológico, 117660036)."
+semaglutide,BRA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BRA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BRA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,PER,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,PER,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PER,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PER,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,COL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,COL,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COL,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COL,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MEX,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,MEX,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MEX,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MEX,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ARG,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,ARG,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ARG,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ARG,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,EGY,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,EGY,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,EGY,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,EGY,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MAR,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,MAR,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MAR,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MAR,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,THA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,THA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,THA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,THA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,NPL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,NPL,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NPL,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NPL,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,KHM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,KHM,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KHM,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KHM,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,LKA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not found in WHO WLA-CRP or Brazil ANVISA open data.
+semaglutide,LKA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,LKA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,LKA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.

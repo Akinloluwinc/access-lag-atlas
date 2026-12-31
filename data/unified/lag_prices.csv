@@ -813,6 +813,154 @@ pyras,medicine,THA,medicine_country,Total,82.1,94.9,computed,,,,,,,,,,,,,,No Glo
 pyras,medicine,NPL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pyras,medicine,KHM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
 pyras,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No Global Fund PQR delivery recorded.
+lzd,medicine,NGA,medicine_country,Total,260.5,272.4,computed,upper_bound,2015-05-24,USD,6.9,6.9,tablet,2025,USD,0.1499,0.1499,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,GHA,medicine_country,Total,272.5,284.4,computed,upper_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,RWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,ZWE,medicine_country,Total,,,missing_M6,,2016-01-18,USD,6.9,6.9,tablet,2024,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,TZA,medicine_country,Total,,,missing_M6,,2015-07-25,USD,6.9,6.9,tablet,2026,USD,0.16,0.16,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,UGA,medicine_country,Total,,,missing_M6,,2017-11-17,USD,5.48,5.48,tablet,2024,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,COD,medicine_country,Total,272.5,284.4,computed,upper_bound,2023-05-13,USD,0.349,0.349,tablet,2026,USD,0.16,0.16,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,BFA,medicine_country,Total,,,missing_M6,,2017-07-31,USD,1.379,1.379,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,ZMB,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,MOZ,medicine_country,Total,,,missing_M6,,2017-11-09,USD,1.379,1.379,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,KEN,medicine_country,Total,,,missing_M6,,2017-03-14,USD,5.48,5.48,tablet,2018,USD,1.521,1.521,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,ETH,medicine_country,Total,,,missing_M6,,2017-07-12,USD,1.379,1.379,tablet,2026,USD,0.1499,0.1499,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,SEN,medicine_country,Total,,,missing_M6,,2017-08-03,USD,1.379,1.379,tablet,2024,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,ZAF,medicine_country,Total,260.5,272.4,computed,upper_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,MWI,medicine_country,Total,,,missing_M6,,2018-03-09,USD,1.379,1.379,tablet,2024,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,CIV,medicine_country,Total,272.5,284.4,computed,upper_bound,2015-11-20,USD,6.9,6.9,tablet,2025,USD,0.16515,0.16515,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,CMR,medicine_country,Total,,,missing_M6,,2020-06-26,USD,0.75,0.75,tablet,2022,USD,0.349,0.349,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,BWA,medicine_country,Total,272.5,284.4,computed,upper_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,NAM,medicine_country,Total,260.5,272.4,computed,upper_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,SWZ,medicine_country,Total,272.5,284.4,computed,upper_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,IND,medicine_country,Total,260.5,272.4,computed,upper_bound,2014-06-06,USD,6.9,6.9,tablet,2019,USD,1.4,1.4,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,IDN,medicine_country,Total,260.5,272.4,computed,upper_bound,2015-06-19,USD,6.9,6.9,tablet,2025,USD,0.214,0.214,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,PHL,medicine_country,Total,260.5,272.4,computed,upper_bound,2016-07-27,USD,5.48,5.48,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,BGD,medicine_country,Total,260.5,272.4,computed,upper_bound,2014-07-26,USD,6.9,6.9,tablet,2026,USD,0.15495,0.15495,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,PAK,medicine_country,Total,260.5,272.4,computed,upper_bound,2015-12-06,USD,6.9,6.9,tablet,2026,USD,0.16,0.16,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,VNM,medicine_country,Total,260.5,272.4,computed,upper_bound,2015-10-02,USD,6.9,6.9,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,PER,medicine_country,Total,,,missing_M6,,2024-03-19,USD,0.1703,0.1703,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+lzd,medicine,MAR,medicine_country,Total,,,missing_M6,,2018-05-09,USD,5.48,5.48,tablet,2019,USD,1.4,1.4,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,THA,medicine_country,Total,272.5,284.4,computed,upper_bound,2015-09-14,USD,6.9,6.9,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,NPL,medicine_country,Total,,,missing_M6,,2015-12-24,USD,6.9,6.9,tablet,2025,USD,0.16,0.16,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,KHM,medicine_country,Total,,,missing_M6,,2017-10-07,USD,1.379,1.379,tablet,2025,USD,0.1703,0.1703,,,,Global Fund PQR delivery-year nominal USD unit price.
+lzd,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,NGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,GHA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,RWA,medicine_country,Total,,,missing_M6,,2019-06-14,USD,0.57143,0.57143,tablet,2020,USD,0.48571,0.48571,,,,Global Fund PQR delivery-year nominal USD unit price.
+sof,medicine,ZWE,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,TZA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,UGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,COD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,BFA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,ZMB,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,MOZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,KEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,ETH,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,SEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,ZAF,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,MWI,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,CIV,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,CMR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,BWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,NAM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,SWZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,IND,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,IDN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,PHL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,BGD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,VNM,medicine_country,Total,,,missing_M6,,2021-01-02,USD,0.65,0.65,tablet,2021,USD,0.65,0.65,,,,Global Fund PQR delivery-year nominal USD unit price.
+sof,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,THA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+sof,medicine,NPL,medicine_country,Total,,,missing_M6,,2021-01-27,USD,0.65,0.65,tablet,2021,USD,0.65,0.65,,,,Global Fund PQR delivery-year nominal USD unit price.
+sof,medicine,KHM,medicine_country,Total,,,missing_M6,,2024-09-02,USD,0.92857,0.92857,tablet,2024,USD,0.92857,0.92857,,,,Global Fund PQR delivery-year nominal USD unit price.
+sof,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,NGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,GHA,medicine_country,Total,19.1,32.0,computed,lower_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,RWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,ZWE,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,TZA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,UGA,medicine_country,Total,19.1,32.0,computed,lower_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,COD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,BFA,medicine_country,Total,19.1,32.0,computed,lower_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,ZMB,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,MOZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,KEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,ETH,medicine_country,Total,19.1,32.0,computed,lower_bound,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,SEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,ZAF,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,MWI,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,CIV,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,CMR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,BWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,NAM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,SWZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,IND,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,IDN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,PHL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,BGD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,VNM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,THA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,NPL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,KHM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+carbetocin,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,NGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,GHA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,RWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,ZWE,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,TZA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,UGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,COD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,BFA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,ZMB,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,MOZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,KEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,ETH,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,SEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,ZAF,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,MWI,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,CIV,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,CMR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,BWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,NAM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,SWZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,IND,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,IDN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,PHL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,BGD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,VNM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,BRA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,THA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,NPL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,KHM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
+cefiderocol,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,No priced Global Fund PQR delivery recorded for this country.
 xpert_mtb_rif,diagnostic,NGA,diagnostic_country,Total,20.1,33.0,computed,upper_bound,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_rif,diagnostic,GHA,diagnostic_country,Total,44.1,57.0,computed,,,,,,cartridge,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 xpert_mtb_rif,diagnostic,RWA,diagnostic_country,Total,32.1,45.0,computed,,2018-11-16,USD,9.9800,9.9800,cartridge,2019,USD,8.4830,8.4830,,,,Global Fund PQR diagnostic delivery-year median USD unit price
@@ -961,6 +1109,43 @@ oraquick_hiv_st,diagnostic,THA,diagnostic_country,Total,,,missing_M6,,2021-05-16
 oraquick_hiv_st,diagnostic,NPL,diagnostic_country,Total,,,missing_M6,,2021-11-11,USD,2.0000,2.0000,test,2026,USD,2.8000,2.8000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,KHM,diagnostic_country,Total,,,missing_M6,,2021-09-09,USD,2.0000,2.0000,test,2024,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
 oraquick_hiv_st,diagnostic,LKA,diagnostic_country,Total,,,missing_M6,,2020-11-09,USD,3.0000,3.0000,test,2025,USD,2.0000,2.0000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,Total,,,missing_M6,,2020-11-27,USD,1.5000,1.5000,test,2021,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,Total,,,missing_M6,,2022-01-10,USD,1.5000,1.5000,test,2023,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,Total,,,missing_M6,,2022-01-22,USD,1.5000,1.5000,test,2022,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,Total,,,missing_M6,,2022-02-02,USD,1.5000,1.5000,test,2022,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,Total,,,missing_M6,,2019-10-31,USD,1.5907,1.5907,test,2022,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,Total,,,missing_M6,,2018-10-31,USD,1.6000,1.6000,test,2021,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,Total,,,missing_M6,,2021-11-09,USD,1.5000,1.5000,test,2022,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,Total,,,missing_M6,,2021-06-11,USD,1.5436,1.5436,test,2023,USD,0.9500,0.9500,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,Total,,,missing_M6,,2016-12-19,USD,1.5000,1.5000,test,2022,USD,1.5000,1.5000,,,,Global Fund PQR diagnostic delivery-year median USD unit price
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,Total,,,missing_M6,,,,,,test,,,,,,,,No delivered Global Fund PQR diagnostic transaction recorded for this country
 trastuzumab,biologic,NGA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,GHA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 trastuzumab,biologic,RWA,biologic_country,approval_to_registration,297.4,297.4,computed,upper_bound,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
@@ -1109,3 +1294,40 @@ tocilizumab,biologic,THA,biologic_country,approval_to_registration,,,missing_M3,
 tocilizumab,biologic,NPL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,KHM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
 tocilizumab,biologic,LKA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,NGA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,GHA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,RWA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,ZWE,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,TZA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,UGA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,COD,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,BFA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,ZMB,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,MOZ,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,KEN,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,ETH,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,SEN,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,ZAF,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,MWI,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,CIV,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,CMR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,BWA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,NAM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,SWZ,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,IND,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,IDN,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,PHL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,BGD,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,PAK,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,VNM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,BRA,biologic_country,approval_to_registration,8.0,8.0,computed,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,PER,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,COL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,MEX,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,ARG,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,EGY,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,MAR,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,THA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,NPL,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,KHM,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
+semaglutide,biologic,LKA,biologic_country,approval_to_registration,,,missing_M3,,,,,,vial_or_pen,,,,,,,,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics
