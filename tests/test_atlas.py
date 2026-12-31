@@ -4,6 +4,7 @@ Run via: python3 -m unittest discover -s tests -v
 """
 from __future__ import annotations
 
+import ast
 import csv
 import datetime as dt
 import io
@@ -247,7 +248,17 @@ class TestWeek3CompilationAndDiscovery(unittest.TestCase):
             mt = client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
         self.assertIn(f"{vt['median_low_months']}..{vt['median_high_months']}", llms_txt)
         self.assertIn(f"{mt['median_low_months']}..{mt['median_high_months']}", llms_txt)
-        self.assertGreater(len((DIST / "llms-full.txt").read_text(encoding="utf-8")), 5000)
+        omitted = vt["bounded_or_excluded_count"]
+        self.assertIn(f"Vaccines Total M1->M6 (first introductions, n={vt['clean_pairs']} clean; "
+                      f"{omitted} bounded or excluded)", llms_txt)
+        full = (DIST / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertGreater(len(full), 5000)
+        vaccines = full.split("### Vaccines (First Introductions)", 1)[1].split("\n\n", 1)[0]
+        total = next(line for line in vaccines.splitlines() if "Segment `Total`" in line)
+        self.assertIn(f"clean n={vt['clean_pairs']}, median={vt['median_low_months']}.."
+                      f"{vt['median_high_months']} mo, bounded/excluded={omitted}", total)
+        breakdown = total.split("(", 1)[1].split(")", 1)[0]
+        self.assertEqual(ast.literal_eval(breakdown), vt["bound_breakdown"])
 
     def test_sqlite_tables_and_epistemic_views(self) -> None:
         with AtlasClient() as client:

@@ -73,7 +73,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - Data License: {DATA_LICENSE} (Code: MIT)
 - Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found, each tied to a source file recorded with its SHA-256), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} lower-bounded excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
+  - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} bounded or excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.
   - Medicines Total M1->M6 (national programmes only, {len(countries)} countries, n={med_total['clean_pairs']} clean; {med_total['bounded_or_excluded_count']} upper-bounded excluded): {med_total['median_low_months']}..{med_total['median_high_months']} months (range {med_total['shortest_low_months']}..{med_total['longest_high_months']} mo).
   - Diagnostics Total M1->M6 (national programmes only): {dx_text}.

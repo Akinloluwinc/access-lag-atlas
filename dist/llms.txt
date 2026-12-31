@@ -8,7 +8,7 @@
 - Data License: CC-BY-4.0 (Code: MIT)
 - Corpus Coverage: 4500 milestones (1345 found, each tied to a source file recorded with its SHA-256), 283 primary sources, 10434 lag rows (3128 computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n=90 clean; 9 lower-bounded excluded): 84.5..93.0 months (range 9.1..238.3 mo). Completed introductions only.
+  - Vaccines Total M1->M6 (first introductions, n=90 clean; 9 bounded or excluded): 84.5..93.0 months (range 9.1..238.3 mo). Completed introductions only.
   - Vaccines counting the 92 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 162.8..172.3 months; 148.1..148.8 without meningococcal A. Quote this beside the clean median.
   - Medicines Total M1->M6 (national programmes only, 37 countries, n=56 clean; 38 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
   - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=20 clean; 22 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
