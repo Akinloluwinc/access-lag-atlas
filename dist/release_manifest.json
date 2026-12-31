@@ -18,11 +18,15 @@
     "context_country": 37,
     "decisions": 28
   },
-  "artifact_count": 128,
+  "artifact_count": 129,
   "artifacts": {
     "404.html": {
       "bytes": 564,
       "sha256": "5dbb67ad59ba07ace458dd97b8cab19f9f8a161fac73174e9de6f9e41decba36"
+    },
+    "_headers": {
+      "bytes": 685,
+      "sha256": "4a7ec2c24b07bc3ff9d20ceee5942137f07517e5ee4c84a06c3b6091b80f6bfc"
     },
     "_redirects": {
       "bytes": 322,

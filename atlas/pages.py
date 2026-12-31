@@ -23,6 +23,15 @@ def write_pages(out: Path) -> None:
     raw = (out / "atlas_bundle.json").read_bytes()
     b = json.loads(raw)
     digest = hashlib.sha256(raw).hexdigest()
+    # Keep static response identity tied to the exact bundle served by this build.
+    headers = out / "_headers"
+    template = headers.read_text(encoding="utf8")
+    for field in ("dataset_version", "built_at_utc"):
+        value = b[field]
+        if not re.fullmatch(r"[A-Za-z0-9_.:+-]+", value):
+            raise ValueError(f"Invalid header value for {field}")
+        template = template.replace("{{" + field + "}}", value)
+    headers.write_text(template.replace("{{bundle_sha256}}", digest), encoding="utf8")
     t = b["tables"]
     origin = b["canonical_url"].rstrip("/")
     shell = (out / "index.html").read_text(encoding="utf8")

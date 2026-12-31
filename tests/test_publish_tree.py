@@ -51,9 +51,31 @@ class TestPublishTree(unittest.TestCase):
             self.assertEqual(resolve(url), "function")
         for url in ("/bad", "/sql/invalid", "/countries/ZZZ", "/products/bad", "/evidence/bdq/ETH/M9"):
             self.assertEqual(resolve(url), "404")
+        self.assertFalse(config.get("headers"), "Keep static headers in one published file")
+
+    def test_static_headers(self):
         manifest = json.loads((DIST / "release_manifest.json").read_bytes())
-        headers = next(h["values"] for h in config["headers"] if h["for"] == "/*")
-        self.assertEqual(headers["X-Atlas-Dataset-Version"], manifest["dataset_version"])
+        rules = {}
+        for line in (DIST / "_headers").read_text(encoding="utf8").splitlines():
+            if line.startswith("/"):
+                self.assertNotIn(line, rules)
+                values = rules[line] = {}
+            elif line.strip():
+                name, value = line.strip().split(": ", 1)
+                self.assertNotIn(name, values)
+                values[name] = value
+        self.assertEqual(rules.pop("/*"), {
+            "Access-Control-Allow-Origin": "*",
+            "X-Atlas-Dataset-Version": manifest["dataset_version"],
+            "X-Atlas-Built-At-UTC": manifest["built_at_utc"],
+            "X-Atlas-Bundle-SHA256": sha256_file(DIST / "atlas_bundle.json"),
+        })
+        for path in ("/llms.txt", "/llms-full.txt", "/openapi.json", "/atlas_bundle.json"):
+            mime = "text/plain" if path.endswith(".txt") else "application/json"
+            self.assertEqual(rules.pop(path), {"Content-Type": mime + "; charset=utf-8",
+                                               "Cache-Control": "public, max-age=300"})
+        self.assertEqual(rules, {"/parquet/*": {"Content-Type": "application/octet-stream",
+                                                "Cache-Control": "public, max-age=3600"}})
 
     def test_regenerate_from_published_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -75,6 +97,9 @@ class TestPublishTree(unittest.TestCase):
             (root / "atlas_bundle.json").write_text(json.dumps(b), encoding="utf8")
             _sync_web_assets(REPO / "web", root)
             write_pages(root)
+            headers = (root / "_headers").read_text(encoding="utf8")
+            self.assertIn("X-Atlas-Dataset-Version: test-label", headers)
+            self.assertIn(sha256_file(root / "atlas_bundle.json"), headers)
             self.assertFalse((root / "products/len_inj/index.html").exists())
             self.assertFalse((root / "evidence/len_inj/nga/m6/index.html").exists())
             self.assertNotIn("len_inj", (root / "sitemap.xml").read_text())
