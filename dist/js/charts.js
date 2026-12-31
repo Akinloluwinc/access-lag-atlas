@@ -6,7 +6,7 @@
  * Every bar, point, and milestone node carries click hooks for the Provenance Drawer.
  */
 
-import { fmtBoundPrefix, fmtInterval } from "./epistemic.js";
+import { fmtLag, fmtInterval } from "./epistemic.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -216,7 +216,7 @@ export function renderCohortAccelerationSvg(rows, { showBounded = true } = {}) {
       const yHi = y(Number(r.lag_high_months));
       const yMid = (yLo + yHi) / 2;
       const color = modStroke[r.modality] || "#0F766E";
-      const tip = `${r.display_name} (${r.country_name}) · M1 ${r.m1_year} · ${fmtBoundPrefix(r.bound)}${fmtInterval(r.lag_low_months, r.lag_high_months)}${r.bound ? ` [${r.bound}]` : " [clean]"}`;
+      const tip = `${r.display_name} (${r.country_name}) · M1 ${r.m1_year} · ${fmtLag(r.bound, r.lag_low_months, r.lag_high_months)}${r.bound ? ` [${r.bound}]` : " [clean]"}`;
 
       if (r.bound) {
         return `
@@ -399,7 +399,7 @@ export function renderPriceVsLagSvg(pairs, { metric = "first_price" } = {}) {
       const cy = y(val);
       const col = phaseColor[r.gavi_transition_phase] || "#374151";
       const cur = metric === "cost_person" ? "USD" : (r.first_delivery_currency || "USD");
-      const tip = `${r.display_name} · ${r.country_name} (${r.gavi_transition_phase}) · Lag ${fmtBoundPrefix(r.headline_lag_bound)}${fmtInterval(r.headline_lag_low_months, r.headline_lag_high_months)} · ${cur} ${val.toFixed(val < 1 ? 3 : 2)}`;
+      const tip = `${r.display_name} · ${r.country_name} (${r.gavi_transition_phase}) · Lag ${fmtLag(r.headline_lag_bound, r.headline_lag_low_months, r.headline_lag_high_months)} · ${cur} ${val.toFixed(val < 1 ? 3 : 2)}`;
       if (r.headline_lag_bound) {
         return `
           <g class="chart-clickable" data-prov-product="${esc(r.product_id)}" data-prov-iso="${esc(r.iso3)}" data-prov-code="M6">

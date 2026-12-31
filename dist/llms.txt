@@ -52,5 +52,8 @@
 - `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 30 product timelines across 4 modalities.
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
-- `format_citation`: Pinned APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
+- `format_citation`: Build-aware APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
 - `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
+
+
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2026-12-30T07:20:42Z", "bundle_sha256": "b6e878327ca60f12a242c5f40acfd525eaeedeadfa8a046a5a1d01d56ab61263", "release_match": "unverified", "doi_scope": "concept"}`

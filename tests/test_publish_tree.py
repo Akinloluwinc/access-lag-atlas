@@ -1,0 +1,101 @@
+"""Check the checked-in publish tree. This models exact rewrites, not a Netlify edge."""
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from atlas import DIST, REPO
+from atlas.build import sha256_file
+from atlas.compile import _sync_web_assets
+from atlas.pages import write_pages
+
+try:
+    import tomllib
+except ImportError:
+    tomllib = None
+
+
+class TestPublishTree(unittest.TestCase):
+    @unittest.skipUnless(tomllib, "TOML routing test requires Python 3.11+")
+    def test_exact_shell_routes(self):
+        config = tomllib.loads((REPO / "netlify.toml").read_text())
+        self.assertEqual(config["build"]["publish"], "dist")
+        routes = {"/waterfall", "/cohorts", "/prices", "/sql", "/methodology"}
+        self.assertCountEqual(config["redirects"], [
+            {"from": path, "to": "/spa.html", "status": 200} for path in routes
+        ])
+        self.assertTrue((DIST / "spa.html").is_file())
+        self.assertIn("noindex", (DIST / "404.html").read_text(encoding="utf8"))
+        # Model only the exact rules above plus directory indexes and native 404.
+        rewrites = {r["from"]: r["to"] for r in config["redirects"]}
+
+        def resolve(url):
+            path = url.split("?")[0].rstrip("/") or "/"
+            if path in rewrites:
+                return rewrites[path]
+            if path.startswith("/v1/") or path in ("/health", "/api", "/mcp"):
+                return "function"
+            return "static" if (DIST / path[1:] / "index.html").is_file() else "404"
+
+        for route in routes:
+            self.assertEqual(resolve(route + "/"), "/spa.html")
+        for url in ("/", "/countries/NGA", "/products/len_inj?milestone=M6&iso3=NGA",
+                    "/evidence/len_inj/NGA/M6/"):
+            self.assertEqual(resolve(url), "static")
+        for url in ("/api", "/health", "/mcp", "/v1/lags", "/v1/provenance/len_inj/M6?iso3=NGA"):
+            self.assertEqual(resolve(url), "function")
+        for url in ("/bad", "/sql/invalid", "/countries/ZZZ", "/products/bad", "/evidence/bdq/ETH/M9"):
+            self.assertEqual(resolve(url), "404")
+        self.assertFalse((DIST / "_redirects").exists())
+        manifest = json.loads((DIST / "release_manifest.json").read_bytes())
+        headers = next(h["values"] for h in config["headers"] if h["for"] == "/*")
+        self.assertEqual(headers["X-Atlas-Dataset-Version"], manifest["dataset_version"])
+
+    def test_regenerate_from_published_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copyfile(DIST / "atlas_bundle.json", root / "atlas_bundle.json")
+            _sync_web_assets(REPO / "web", root)
+            write_pages(root)
+            for path in root.rglob("*"):
+                if path.is_file():
+                    self.assertEqual(path.read_bytes(), (DIST / path.relative_to(root)).read_bytes(),
+                                     f"Regenerate {path.relative_to(root)}")
+            self.assertEqual({p.relative_to(root) for p in root.rglob("*.html")},
+                             {p.relative_to(DIST) for p in DIST.rglob("*.html")})
+            # Removing a highlighted item on a later build must also retire its old routes.
+            b = json.loads((root / "atlas_bundle.json").read_bytes())
+            for table in ("products", "milestones", "lags"):
+                b["tables"][table] = [r for r in b["tables"][table] if r["product_id"] != "len_inj"]
+            b["dataset_version"] = "test-label"
+            (root / "atlas_bundle.json").write_text(json.dumps(b), encoding="utf8")
+            _sync_web_assets(REPO / "web", root)
+            write_pages(root)
+            self.assertFalse((root / "products/len_inj/index.html").exists())
+            self.assertFalse((root / "evidence/len_inj/NGA/M6/index.html").exists())
+            self.assertNotIn("len_inj", (root / "sitemap.xml").read_text())
+            for path in ("index.html", "spa.html"):
+                page = (root / path).read_text(encoding="utf8")
+                self.assertIn(f'{len(b["tables"]["products"])} products' if path == "index.html"
+                              else f'{len(b["tables"]["products"])} essential', page)
+                self.assertIn("test-label", page)
+                self.assertIn(sha256_file(root / "atlas_bundle.json"), page)
+
+    def test_artifacts_share_build_identity(self):
+        digest = sha256_file(DIST / "atlas_bundle.json")
+        b = json.loads((DIST / "atlas_bundle.json").read_bytes())
+        spec = json.loads((DIST / "openapi.json").read_bytes())
+        manifest = json.loads((DIST / "release_manifest.json").read_bytes())
+        self.assertEqual(spec["x-atlas-build"]["bundle_sha256"], digest)
+        for key in ("built_at_utc", "dataset_version", "engine_version"):
+            self.assertEqual(manifest[key], b[key])
+            self.assertEqual(spec["x-atlas-build"][key], b[key])
+        for name in ("llms.txt", "llms-full.txt", "spa.html"):
+            self.assertIn(digest, (DIST / name).read_text(encoding="utf8"))
+        origin = b["canonical_url"].rstrip("/")
+        paths = {node.text.removeprefix(origin) for node in
+                 ET.parse(DIST / "sitemap.xml").iterfind(".//{*}loc")}
+        files = {"/" + p.parent.relative_to(DIST).as_posix() for p in DIST.rglob("index.html") if p.parent != DIST}
+        self.assertEqual(paths, files | {"/"})

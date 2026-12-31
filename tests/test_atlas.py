@@ -508,7 +508,10 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             [shutil.which("node"), "--no-warnings", "--input-type=module", "-e", """
                 import { readFileSync } from "node:fs";
                 import { AtlasStore } from "./web/js/epistemic.js";
-                const store = new AtlasStore(JSON.parse(readFileSync("dist/atlas_bundle.json", "utf8")));
+                import { createHash } from "node:crypto";
+                const bytes = readFileSync("dist/atlas_bundle.json");
+                const store = new AtlasStore(JSON.parse(bytes));
+                store.bundleSha256 = createHash("sha256").update(bytes).digest("hex");
                 console.log(JSON.stringify(store.formatCitations()));
             """],
             capture_output=True, text=True, cwd=REPO, timeout=60,
@@ -582,7 +585,11 @@ class TestWeek4InteractiveWebAtlas(unittest.TestCase):
             dst = DIST / rel
             self.assertTrue(src.is_file(), f"Missing web source {rel}")
             self.assertTrue(dst.is_file(), f"Missing compiled dist web asset {rel}")
-            self.assertEqual(sha256_file(src), sha256_file(dst), f"dist/{rel} out of sync with web/{rel}")
+            if rel == "index.html":
+                self.assertNotIn("{{", (DIST / "spa.html").read_text(encoding="utf8"))
+                self.assertIn("atlas-generated", dst.read_text(encoding="utf8"))
+            else:
+                self.assertEqual(sha256_file(src), sha256_file(dst), f"dist/{rel} out of sync with web/{rel}")
             self.assertIn(rel, manifest["artifacts"])
 
             # Guard against manually typed headline medians in the Web Atlas source
@@ -1323,7 +1330,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         countries = len(load_countries())
         pairs = f"{countries * len(load_products()):,}"
         with_pairs = ("README.md", "CITATION.cff", ".zenodo.json", "distribution/huggingface/README.md", "notebooks/01_headline_findings.ipynb")
-        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "web/index.html"):
+        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "dist/spa.html", "dist/index.html"):
             text = (REPO / rel).read_text(encoding="utf-8")
             self.assertEqual({int(n) for n in re.findall(r"\b(\d\d)\W{0,2}(?:-country|countries)\b", text)}, {countries}, rel)
             if rel in with_pairs:

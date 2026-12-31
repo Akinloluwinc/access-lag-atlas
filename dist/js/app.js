@@ -24,11 +24,11 @@ import {
 import {
   AtlasStore,
   EPISTEMIC_NOTICE,
-  fmtBoundPrefix,
+  fmtLag,
   fmtInterval,
   summarizeLags,
 } from "./epistemic.js";
-import { BrowserSqlEngine, exportRowsToCsv, PRESET_QUERIES } from "./sql_lab.js";
+import { BrowserSqlEngine, exportRowsToCsv, queryMetadata, PRESET_QUERIES } from "./sql_lab.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -136,7 +136,12 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
     titleEl.textContent = `${p.display_name || m.product_id} · ${m.milestone_code} · ${locLabel}`;
 
     const sha = src.sha256 || m.source_sha256 || "";
-    const cites = store.formatCitations(`${m.product_id}/${m.iso3 || "global"}/${m.milestone_code}`);
+    const origin = store.bundle.canonical_url.replace(/\/$/, "");
+    const query = new URLSearchParams({ milestone: m.milestone_code });
+    if (m.iso3) query.set("iso3", m.iso3);
+    const human = `${origin}/products/${m.product_id}?${query}`;
+    const api = `${origin}/v1/provenance/${m.product_id}/${m.milestone_code}${m.iso3 ? `?iso3=${m.iso3}` : ""}`;
+    const cites = store.formatCitations(`Current evidence: ${human} · source ${m.source_id || "unavailable"}`);
 
     const caveatsHtml = caveats.length
       ? caveats
@@ -163,7 +168,7 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
         (l) => `
         <tr>
           <td><code>${esc(l.segment)}</code></td>
-          <td class="mono">${l.status === "open" ? "open" : `${fmtBoundPrefix(l.bound)}${fmtInterval(l.lag_low_months, l.lag_high_months)}`}</td>
+          <td class="mono">${l.status === "open" ? "open" : `${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)}`}</td>
           <td>${l.bound ? `<span class="badge badge-bound">${esc(l.bound)}</span>` : l.status === "open" ? `<span class="badge badge-neutral">open</span>` : `<span class="badge badge-clean">clean</span>`}</td>
         </tr>`
       )
@@ -221,7 +226,10 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
       }
 
       <div>
-        <div class="kpi-label" style="margin-bottom:6px">1-Click Pinned Citation (${esc(store.bundle.dataset_version)})</div>
+        <div class="kpi-label" style="margin-bottom:6px">Cite this build · archive match unverified</div>
+        <p>These links follow the current data. The digest identifies the loaded file.</p>
+        <button class="btn btn-sm" data-copy-text="${esc(human)}">Copy evidence link</button>
+        <a class="btn btn-sm" href="${esc(api)}">Current API record</a>
         <div class="cite-tabs" id="drawer-cite-tabs">
           <button type="button" class="cite-tab active" data-cite-style="investment_memo_footnote">Investment Memo</button>
           <button type="button" class="cite-tab" data-cite-style="lancet_nature">Lancet / Nature</button>
@@ -302,7 +310,7 @@ function openAgentModal() {
 
   body.innerHTML = `
     <div class="notice-bar ok">
-      <div><strong>Anti-Hallucination MCP Server (${esc(store.bundle.dataset_version)}):</strong> All 9 tools enforce clean-vs-bounded separation, preserve <code>[low, high]</code> precision intervals, and return SHA-256 byte provenance + pinned citations.</div>
+      <div><strong>Anti-Hallucination MCP Server (${esc(store.bundle.dataset_version)}):</strong> All 9 tools enforce clean-vs-bounded separation, preserve <code>[low, high]</code> precision intervals, and return SHA-256 byte provenance + build-aware citations.</div>
     </div>
 
     <div>
@@ -362,6 +370,44 @@ function closeAgentModal() {
 // Medicine (DEC-2026-12-25-01), biologic (DEC-2026-12-28-04), and diagnostic (DEC-2026-12-28-05) headlines count national programmes only.
 function defaultWfScope() {
   return state.wfModality === "medicine" || state.wfModality === "diagnostic" || state.wfModality === "biologic" ? "national_programme" : "";
+}
+
+// Broader registry names may match several products. Always let the reader choose.
+let aliasRequest;
+function bindSearch(root) {
+  const input = root.querySelector("#atlas-search");
+  const results = root.querySelector("#search-results");
+  const count = root.querySelector("#search-count");
+  const normalize = (value) => value.normalize("NFD").replace(/\p{M}/gu, "")
+    .toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  let aliases = {};
+  function update() {
+    const term = normalize(input.value);
+    const entries = [
+      ...store.t.countries.map((c) => ["countries", c.iso3, c.name]),
+      ...store.t.products.map((p) => ["products", p.product_id, p.display_name]),
+    ];
+    const matches = term ? entries.filter(([group, id, label]) =>
+      [label, id, ...(aliases[group]?.[id] || [])].some((name) => normalize(name).includes(term))
+    ) : [];
+    count.textContent = term ? (matches.length ? `${matches.length} possible matches` : "No match in this atlas.") : "";
+    results.innerHTML = matches.map(([group, id, label]) => {
+      const path = `/${group}/${encodeURIComponent(id)}`;
+      return `<a href="${path}" data-route="${path}">${esc(label)} (${esc(id)})</a>`;
+    }).join("");
+  }
+  input.addEventListener("input", update);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      input.value = "";
+      update();
+    }
+  });
+  aliasRequest ??= fetch("/js/search.json").then((res) => res.json()).catch(() => ({}));
+  aliasRequest.then((data) => {
+    aliases = data;
+    if (input.isConnected) update();
+  });
 }
 
 function renderOverview(root) {
@@ -449,12 +495,12 @@ function renderOverview(root) {
             return `<td class="matrix-cell muted-cell" title="${esc(p.display_name)} in ${esc(c.name)}: other brand used">other</td>`;
           }
           if (l.status === "open") {
-            return `<td class="matrix-cell open-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: open lag (${l.lag_low_months}+ mo)">${Number(l.lag_low_months).toFixed(0)}+</td>`;
+            return `<td class="matrix-cell open-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: open lag (${l.lag_low_months}+ mo)">${Number(l.lag_low_months).toFixed(1)}+</td>`;
           }
           if (l.bound) {
-            return `<td class="matrix-cell bound-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtBoundPrefix(l.bound)}${fmtInterval(l.lag_low_months, l.lag_high_months)} [${l.bound}]">${fmtBoundPrefix(l.bound)}${Number(l.lag_low_months).toFixed(0)}</td>`;
+            return `<td class="matrix-cell bound-cell" aria-label="${esc(p.display_name)} in ${esc(c.name)}: ${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)} [${l.bound}]">${fmtLag(l.bound, l.lag_low_months, l.lag_high_months, "")}</td>`;
           }
-          return `<td class="matrix-cell" style="${heatBg(l.lag_low_months, p.modality)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtInterval(l.lag_low_months, l.lag_high_months)} [clean]">${Number(l.lag_low_months).toFixed(0)}</td>`;
+          return `<td class="matrix-cell" style="${heatBg(l.lag_low_months, p.modality)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtInterval(l.lag_low_months, l.lag_high_months)} [clean]">${fmtLag("", l.lag_low_months, l.lag_high_months, "")}</td>`;
         })
         .join("");
 
@@ -471,31 +517,36 @@ function renderOverview(root) {
 
   root.innerHTML = `
     <section class="hero">
-      <div class="hero-eyebrow">
-        <span>AI-Native Global Health Access Database</span>
-        <span>·</span>
-        <span>${esc(store.bundle.dataset_version)}</span>
-        <span>·</span>
-        <span>100% Dynamically Computed from Compiled Corpus</span>
-      </div>
-      <h1>Measuring how long life-saving vaccines, medicines, diagnostics, and biologics take to reach patients worldwide.</h1>
+      <div class="hero-eyebrow">Access Lag Atlas · Selected products and countries</div>
+      <h1>How long from approval to delivery or programme rollout?</h1>
       <p class="hero-lead">
-        Every milestone from first approval (<code>M1</code>) through WHO prequalification (<code>M2</code>), national registration (<code>M3</code>), financing (<code>M4</code>), delivery (<code>M5</code>), and country rollout (<code>M6</code>) is archived to raw bytes with SHA-256 verification. Click any bar, dot, or date to verify its primary source quote.
+        Explore selected products and countries. Rollout can mean a pilot or a specific programme. It does not establish individual access. Missing evidence does not prove non-introduction. Select a date to inspect the quote and source.
       </p>
+      <div class="atlas-search">
+        <label for="atlas-search">Find a product or country</label>
+        <input id="atlas-search" type="search" placeholder="Try lenacapavir, Nigeria or NGA" autocomplete="off" />
+        <div id="search-count" role="status"></div>
+        <div id="search-results"></div>
+      </div>
+      <nav class="entry-links" aria-label="Explore the evidence">
+        <a class="btn btn-sm" href="/countries" data-route="/countries">What happened in a country?</a>
+        <a class="btn btn-sm" href="/products" data-route="/products">How does a product compare?</a>
+        <a class="btn btn-sm" href="/cohorts" data-route="/cohorts">Where are waits longest?</a>
+      </nav>
     </section>
 
     <section class="kpi-grid">
       <div class="kpi-card accent-ink">
-        <div class="kpi-label">Verified Corpus Coverage</div>
+        <div class="kpi-label">Products and countries tracked</div>
         <div class="kpi-value">${counts.products} × ${counts.countries} <span style="font-size:14px;color:var(--ink-subtle)">(${counts.pairs} pairs)</span></div>
-        <div class="kpi-sub">${counts.milestones_found} found milestones · ${counts.archived_found_pct}% archived bytes · ${counts.sources} primary sources</div>
+        <div class="kpi-sub">${counts.countryDated} pairs with any M3–M6 date · ${counts.registrationAndRollout} with both M3 and M6 · ${counts.sources} sources</div>
       </div>
 
       <div class="kpi-card accent-vax">
         <div class="kpi-label">Vaccines, Completed Introductions (M1 → M6)</div>
         <div class="kpi-value">${fmtInterval(vaxTotal.summary.median_low_months, vaxTotal.summary.median_high_months)}</div>
-        <div class="kpi-sub">First introductions (n=${vaxTotal.summary.clean_pairs} clean · ${vaxTotal.summary.bounded_or_excluded_count} lower-bound excl.)${vaxPostPq ? ` · <strong>${vaxPostPq.low_pct}%–${vaxPostPq.high_pct}% after WHO PQ</strong>` : ""}</div>
-        ${waitAll && waitNoMenA ? `<div class="kpi-sub">Counting ${waitAll.waiting} country and vaccine-type waits still open: <strong>${fmtInterval(waitAll.median_low_months, waitAll.median_high_months)}</strong> (${fmtInterval(waitNoMenA.median_low_months, waitNoMenA.median_high_months)} without meningococcal A), estimated</div>` : ""}
+        <div class="kpi-sub">First introductions (n=${vaxTotal.summary.clean_pairs} clean · ${vaxTotal.summary.bounded_or_excluded_count} bounded or excluded)${vaxPostPq ? ` · <strong>${vaxPostPq.low_pct}%–${vaxPostPq.high_pct}% after WHO PQ</strong>` : ""}</div>
+        ${waitAll && waitNoMenA ? `<div class="kpi-sub">${store.filterLags({ modality: "vaccine", segment: "Total", role: "not_introduced" }).length} product–country pairs marked not introduced. Counting ${waitAll.waiting} open country–vaccine-type waits: <strong>${fmtInterval(waitAll.median_low_months, waitAll.median_high_months)}</strong> (${fmtInterval(waitNoMenA.median_low_months, waitNoMenA.median_high_months)} without meningococcal A), estimated</div>` : ""}
       </div>
 
       <div class="kpi-card accent-med">
@@ -608,7 +659,7 @@ function renderOverview(root) {
                         <td>
                           <button type="button" class="click-date ${r.bound ? "has-caveat" : ""}" data-prov-product="${esc(r.product_id)}" data-prov-iso="${r.to_code === "M1" || r.to_code === "M2" ? "" : esc(r.iso3)}" data-prov-code="${esc(r.to_code)}">${esc(r.to_date || (r.status === "open" ? "not yet" : "—"))}</button>
                         </td>
-                        <td class="mono">${r.status === "open" ? `${Number(r.lag_low_months).toFixed(1)}+ mo` : `${fmtBoundPrefix(r.bound)}${fmtInterval(r.lag_low_months, r.lag_high_months)}`}</td>
+                        <td class="mono">${r.status === "open" ? `${Number(r.lag_low_months).toFixed(1)}+ mo` : `${fmtLag(r.bound, r.lag_low_months, r.lag_high_months)}`}</td>
                         <td>${r.bound ? `<span class="badge ${r.bound === "excluded" ? "badge-excl" : "badge-bound"}">${esc(r.bound)}</span>` : r.status === "open" ? `<span class="badge badge-neutral">open</span>` : `<span class="badge badge-clean">clean</span>`}</td>
                         <td>${r.m6_scope ? `<span class="badge badge-neutral">${esc(r.m6_scope)}</span>` : "—"}</td>
                       </tr>`
@@ -643,6 +694,7 @@ function renderOverview(root) {
     </section>
   `;
 
+  bindSearch(root);
   // Wire Overview controls
   root.querySelectorAll("[data-wf-mod]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -759,7 +811,7 @@ function renderCohorts(root) {
                     <td><code>${esc(r.regulatory_pathway)}</code></td>
                     <td class="mono">${r.found}</td>
                     <td class="mono">${r.clean_n ? `${fmtInterval(r.clean_med_lo, r.clean_med_hi)} (n=${r.clean_n})` : "0 clean"}</td>
-                    <td class="mono">${r.ub_n ? `≤ ${Number(r.ub_med_lo).toFixed(1)} mo (n=${r.ub_n})` : "—"}</td>
+                    <td class="mono">${r.ub_n ? `≤ ${Number(r.ub_med_hi).toFixed(1)} mo (n=${r.ub_n})` : "—"}</td>
                   </tr>`
                 )
                 .join("")}
@@ -957,7 +1009,7 @@ function renderPrices(root) {
                   <td><span class="badge badge-neutral">${esc(fmtPhase(r.gavi_transition_phase))}</span></td>
                   <td>
                     <button type="button" class="click-date ${r.headline_lag_bound ? "has-caveat" : ""}" data-prov-product="${esc(r.product_id)}" data-prov-iso="${esc(r.iso3)}" data-prov-code="M6">
-                      ${r.headline_lag_status === "computed" ? `${fmtBoundPrefix(r.headline_lag_bound)}${fmtInterval(r.headline_lag_low_months, r.headline_lag_high_months)}` : esc(r.headline_lag_status)}
+                      ${r.headline_lag_status === "computed" ? `${fmtLag(r.headline_lag_bound, r.headline_lag_low_months, r.headline_lag_high_months)}` : esc(r.headline_lag_status)}
                     </button>
                   </td>
                   <td class="mono">${r.first_delivery_price_low !== null ? `${esc(r.first_delivery_currency)} ${Number(r.first_delivery_price_low).toFixed(r.first_delivery_price_low < 1 ? 4 : 2)}` : "—"}</td>
@@ -1027,7 +1079,7 @@ function renderProductsDirectory(root) {
     <section class="hero">
       <div class="hero-eyebrow">Canonical Product Dossiers</div>
       <h1>All ${store.t.products.length} Tracked Essential Health Products</h1>
-      <p class="hero-lead">Select any vaccine, medicine, diagnostic, or biologic to inspect its ${store.t.countries.length}-country M1–M6 swimlane timeline, SHA-256 provenance, caveats, price trajectory, and pinned citation.</p>
+      <p class="hero-lead">Select any vaccine, medicine, diagnostic, or biologic to inspect its ${store.t.countries.length}-country M1–M6 swimlane timeline, SHA-256 provenance, caveats, price trajectory, and build-aware citation.</p>
     </section>
 
     <div class="filter-bar">
@@ -1098,7 +1150,7 @@ function renderProductDossier(root, productId) {
           <td>${cellBtn("M4")}</td>
           <td>${cellBtn("M5")}</td>
           <td>${cellBtn("M6")}</td>
-          <td class="mono">${lg?.status === "computed" ? `${fmtBoundPrefix(lg.bound)}${fmtInterval(lg.lag_low_months, lg.lag_high_months)}` : esc(lg?.status || "—")}</td>
+          <td class="mono">${lg?.status === "computed" ? `${fmtLag(lg.bound, lg.lag_low_months, lg.lag_high_months)}` : esc(lg?.status || "—")}</td>
           <td>${lg?.bound ? `<span class="badge ${lg.bound === "excluded" ? "badge-excl" : "badge-bound"}">${esc(lg.bound)}</span>` : lg?.status === "computed" ? `<span class="badge badge-clean">clean</span>` : `<span class="badge badge-neutral">${esc(lg?.status || "—")}</span>`}</td>
           <td class="mono">${pr?.latest_price_low !== null && pr?.latest_price_low !== undefined ? `${esc(pr.latest_currency)} ${Number(pr.latest_price_low).toFixed(pr.latest_price_low < 1 ? 4 : 2)}` : "—"}</td>
         </tr>`;
@@ -1273,7 +1325,7 @@ function renderCountryDossier(root, iso3Raw) {
           <td>${mkBtn("M3")} ${m3?.regulatory_pathway ? `<span class="badge badge-neutral">${esc(m3.regulatory_pathway)}</span>` : ""}</td>
           <td>${mkBtn("M5")}</td>
           <td>${mkBtn("M6")}</td>
-          <td class="mono">${lg?.status === "computed" ? `${fmtBoundPrefix(lg.bound)}${fmtInterval(lg.lag_low_months, lg.lag_high_months)}${isBio ? " <span style=\"font-size:10px;color:var(--ink-subtle)\">(M1→M3)</span>" : ""}` : esc(lg?.status || "—")}</td>
+          <td class="mono">${lg?.status === "computed" ? `${fmtLag(lg.bound, lg.lag_low_months, lg.lag_high_months)}${isBio ? " <span style=\"font-size:10px;color:var(--ink-subtle)\">(M1→M3)</span>" : ""}` : esc(lg?.status || "—")}</td>
           <td>${lg?.bound ? `<span class="badge ${lg.bound === "excluded" ? "badge-excl" : "badge-bound"}">${esc(lg.bound)}</span>` : lg?.status === "computed" ? `<span class="badge badge-clean">clean</span>` : `<span class="badge badge-neutral">${esc(lg?.status || "—")}</span>`}</td>
           <td class="mono">${pr?.latest_price_low !== null && pr?.latest_price_low !== undefined && pr?.latest_price_low !== "" ? `${esc(pr.latest_currency)} ${Number(pr.latest_price_low).toFixed(pr.latest_price_low < 1 ? 4 : 2)}` : "—"}</td>
         </tr>`;
@@ -1365,6 +1417,7 @@ function renderSqlLab(root) {
           res?.rows?.length
             ? `<button type="button" class="btn btn-sm" id="sql-dl-csv">Download CSV</button>
                <button type="button" class="btn btn-sm" id="sql-dl-json">Download JSON</button>
+               <button type="button" class="btn btn-sm" id="sql-dl-meta">Download query metadata</button>
                <span class="mono" style="font-size:12px;color:var(--ink-subtle)">${res.rows.length} of ${res.totalRows} row(s) · ${res.elapsedMs} ms · ${esc(res.engine)}</span>`
             : ""
         }
@@ -1435,6 +1488,10 @@ function renderSqlLab(root) {
   root.querySelector("#sql-dl-csv")?.addEventListener("click", () => {
     const csv = exportRowsToCsv(state.sqlLastResult.rows);
     downloadBlob(csv, "access_lag_atlas_query.csv", "text/csv;charset=utf-8");
+  });
+  root.querySelector("#sql-dl-meta")?.addEventListener("click", () => {
+    const metadata = queryMetadata(res, store);
+    downloadBlob(JSON.stringify(metadata, null, 2), "access_lag_atlas_query.metadata.json", "application/json");
   });
   root.querySelector("#sql-dl-json")?.addEventListener("click", () => {
     const js = JSON.stringify(state.sqlLastResult.rows, null, 2);
@@ -1555,7 +1612,31 @@ function renderCurrentRoute() {
   if (!store) return;
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const root = document.getElementById("app-root");
+  closeProvenanceDrawer();
   updateNavActive(pathname);
+  const interactive = ["/waterfall", "/cohorts", "/prices", "/sql", "/methodology"].includes(pathname);
+  const robots = document.querySelector('meta[name="robots"]');
+  if (!interactive) robots?.remove();
+  else if (!robots) document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
+  const canonical = store.bundle.canonical_url.replace(/\/$/, "") + pathname;
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link.href !== canonical) {
+    // On client navigation do not carry a previous dossier's metadata forward.
+    const [, group, id] = pathname.split("/");
+    const label = group === "products" ? store.productById.get(id)?.display_name
+      : group === "countries" ? store.countryByIso.get(id)?.name : null;
+    const title = label || (group ? group[0].toUpperCase() + group.slice(1) : "Overview");
+    document.title = `${title} | Access Lag Atlas`;
+    link.href = canonical;
+    document.querySelector('meta[property="og:url"]').content = canonical;
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => {
+      m.content = document.title;
+    });
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((m) => {
+      m.content = `${title} · Access Lag Atlas evidence, timelines and caveats.`;
+    });
+    document.querySelector('script[type="application/ld+json"]')?.remove();
+  }
 
   if (pathname === "/" || pathname === "/waterfall") {
     renderOverview(root);
@@ -1566,7 +1647,19 @@ function renderCurrentRoute() {
   } else if (pathname === "/products") {
     renderProductsDirectory(root);
   } else if (pathname.startsWith("/products/")) {
-    renderProductDossier(root, decodeURIComponent(pathname.slice("/products/".length)));
+    const product = decodeURIComponent(pathname.slice("/products/".length));
+    renderProductDossier(root, product);
+    const query = new URLSearchParams(location.search);
+    const code = query.get("milestone");
+    if (code) openProvenanceDrawer(product, code, query.get("iso3") || "");
+  } else if (pathname.startsWith("/evidence/")) {
+    const [, , product, iso, code] = pathname.split("/");
+    if (store.traceProvenance(product, code, iso)) {
+      renderProductDossier(root, product);
+      openProvenanceDrawer(product, code, iso);
+    } else {
+      root.innerHTML = '<h1>Evidence unavailable</h1>';
+    }
   } else if (pathname === "/countries") {
     renderCountriesDirectory(root);
   } else if (pathname.startsWith("/countries/")) {
@@ -1576,12 +1669,13 @@ function renderCurrentRoute() {
   } else if (pathname === "/methodology") {
     renderMethodology(root);
   } else {
-    renderOverview(root);
+    document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
+    root.innerHTML = '<h1>Page not found</h1><a href="/">Return to the overview</a>';
   }
 }
 
 function navigate(path) {
-  if (window.location.pathname !== path) {
+  if (window.location.pathname + window.location.search !== path) {
     window.history.pushState({}, "", path);
   }
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -1604,7 +1698,7 @@ function bindGlobalEvents() {
     }
 
     const routeEl = e.target.closest("[data-route]");
-    if (routeEl && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    if (store && routeEl && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault();
       if (routeEl.dataset.closeDrawer) closeProvenanceDrawer();
       navigate(routeEl.dataset.route);
@@ -1634,16 +1728,32 @@ async function boot() {
     const t0 = performance.now();
     const res = await fetch("/atlas_bundle.json");
     if (!res.ok) throw new Error(`Failed to load /atlas_bundle.json (HTTP ${res.status})`);
-    const bundle = await res.json();
+    const bytes = await res.arrayBuffer();
+    const bundle = JSON.parse(new TextDecoder().decode(bytes));
     store = new AtlasStore(bundle);
+    if (globalThis.crypto?.subtle) {
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      store.bundleSha256 = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    }
 
+    const snapshot = document.querySelector(".snapshot[data-sha256]");
+    const expected = snapshot?.dataset.sha256 || document.getElementById("app-root").dataset.bundle;
+    if (expected && store.bundleSha256 && expected !== store.bundleSha256) {
+      store = null;
+      throw new Error("The interactive bundle differs from this page. Refresh to retry.");
+    }
     const counts = store.getCorpusCounts();
     const loadMs = Math.round(performance.now() - t0);
-    document.getElementById("header-version-meta").textContent = `${bundle.dataset_version} · ${counts.products} products × ${counts.countries} countries · ${bundle.license}`;
-    document.getElementById("footer-version").textContent = `${bundle.dataset_version} (loaded in ${loadMs} ms)`;
+    document.getElementById("header-version-meta").textContent = `Engine ${bundle.engine_version} · built ${bundle.built_at_utc.slice(0, 10)} · ${counts.products} products × ${counts.countries} countries · ${bundle.license}`;
+    document.getElementById("footer-version").textContent = `Dataset label ${bundle.dataset_version} · built ${bundle.built_at_utc} · bundle SHA-256 ${store.bundleSha256 || "unavailable"} · archive match unverified (loaded in ${loadMs} ms)`;
 
     renderCurrentRoute();
   } catch (err) {
+    if (document.querySelector(".snapshot")) {
+      document.querySelector(".snapshot").insertAdjacentHTML("afterbegin",
+        '<p role="status">Interactive data unavailable. Showing the compiled page. Reload to retry.</p>');
+      return;
+    }
     document.getElementById("app-root").innerHTML = `
       <div class="notice-bar danger">
         <strong>Failed to initialize Access Lag Atlas:</strong> ${esc(err instanceof Error ? err.message : String(err))}.

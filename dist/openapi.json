@@ -178,7 +178,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -342,11 +342,11 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Structured result with citation context",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                  "$ref": "#/components/schemas/query_lags"
                 }
               }
             }
@@ -454,7 +454,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -512,7 +512,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -541,7 +541,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -582,7 +582,7 @@
         "summary": "List all 37 tracked countries with regulator metadata and World Bank/Gavi context",
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -611,7 +611,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -687,7 +687,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -754,7 +754,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {
               "application/json": {
                 "schema": {
@@ -801,11 +801,11 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Structured result with citation context",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                  "$ref": "#/components/schemas/trace_provenance"
                 }
               }
             }
@@ -839,7 +839,7 @@
     "/v1/citation": {
       "get": {
         "operationId": "formatCitation",
-        "summary": "Generate version-pinned scholarly or investment-memo citations",
+        "summary": "Generate build-aware scholarly or investment-memo citations",
         "parameters": [
           {
             "name": "style",
@@ -871,14 +871,37 @@
         ],
         "responses": {
           "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Structured result with citation context",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                  "$ref": "#/components/schemas/CitationResponse"
                 }
               }
             }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
           }
         }
       }
@@ -916,7 +939,80 @@
             "type": "object"
           },
           "citation": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "dataset_version": {
+                "type": "string"
+              },
+              "engine_version": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string"
+              },
+              "doi": {
+                "type": "string"
+              },
+              "inline": {
+                "type": "string"
+              },
+              "apa": {
+                "type": "string"
+              },
+              "lancet_nature": {
+                "type": "string"
+              },
+              "bibtex": {
+                "type": "string"
+              },
+              "investment_memo_footnote": {
+                "type": "string"
+              },
+              "doi_scope": {
+                "const": "concept",
+                "description": "Refers to all releases. Does not resolve this build."
+              },
+              "release_match": {
+                "const": "unverified"
+              },
+              "built_at_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "bundle_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Byte identity of the compiled bundle, not an immutable URL."
+              },
+              "sqlite_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "dataset_version",
+              "engine_version",
+              "doi",
+              "doi_scope",
+              "release_match",
+              "inline"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "bundle_sha256",
+                  "built_at_utc"
+                ]
+              },
+              {
+                "required": [
+                  "sqlite_sha256"
+                ]
+              }
+            ]
           }
         },
         "additionalProperties": true
@@ -935,8 +1031,858 @@
             "type": "integer"
           }
         }
+      },
+      "query_lags": {
+        "type": "object",
+        "properties": {
+          "dataset_version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "epistemic_notice": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "const": "query_lags"
+              },
+              "product_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "iso3": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "segment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modality": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "m6_scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "therapeutic_area": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "gavi_transition_phase": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "include_rows": {
+                "type": "boolean"
+              },
+              "include_open": {
+                "type": "boolean"
+              },
+              "include_bounded": {
+                "type": "boolean"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "tool",
+              "product_id",
+              "iso3",
+              "segment",
+              "role",
+              "modality",
+              "m6_scope",
+              "therapeutic_area",
+              "gavi_transition_phase",
+              "include_rows",
+              "include_open",
+              "include_bounded",
+              "limit"
+            ]
+          },
+          "citation": {
+            "type": "object",
+            "properties": {
+              "dataset_version": {
+                "type": "string"
+              },
+              "engine_version": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string"
+              },
+              "doi": {
+                "type": "string"
+              },
+              "inline": {
+                "type": "string"
+              },
+              "apa": {
+                "type": "string"
+              },
+              "lancet_nature": {
+                "type": "string"
+              },
+              "bibtex": {
+                "type": "string"
+              },
+              "investment_memo_footnote": {
+                "type": "string"
+              },
+              "doi_scope": {
+                "const": "concept",
+                "description": "Refers to all releases. Does not resolve this build."
+              },
+              "release_match": {
+                "const": "unverified"
+              },
+              "built_at_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "bundle_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Byte identity of the compiled bundle, not an immutable URL."
+              },
+              "sqlite_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "dataset_version",
+              "engine_version",
+              "doi",
+              "doi_scope",
+              "release_match",
+              "inline"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "bundle_sha256",
+                  "built_at_utc"
+                ]
+              },
+              {
+                "required": [
+                  "sqlite_sha256"
+                ]
+              }
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_rows_matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "computed_pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "clean_pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bounded_or_excluded_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "open_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_other_brand_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "negative_clean_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "median_low_months": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Months at published precision. Null means unavailable."
+              },
+              "median_high_months": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Months at published precision. Null means unavailable."
+              },
+              "bound_breakdown": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "m6_scope_breakdown": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "not_introduced_count": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Product-country pairs, distinct from the country-vaccine-type waiting estimate."
+              }
+            },
+            "required": [
+              "total_rows_matched",
+              "computed_pairs",
+              "clean_pairs",
+              "bounded_or_excluded_count",
+              "missing_count",
+              "open_count",
+              "excluded_other_brand_count",
+              "negative_clean_count",
+              "median_low_months",
+              "median_high_months",
+              "bound_breakdown",
+              "m6_scope_breakdown"
+            ],
+            "description": "Clean medians exclude bounded and excluded rows. Missing evidence does not establish non-introduction."
+          },
+          "returned_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "product_id": {
+                  "type": "string"
+                },
+                "iso3": {
+                  "type": "string"
+                },
+                "segment": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Computed, open, excluded_other_brand or missing milestone codes."
+                },
+                "role": {
+                  "type": "string"
+                },
+                "m6_scope": {
+                  "type": "string",
+                  "description": "Programme, pilot or other recorded scope. Empty if unavailable."
+                },
+                "bound": {
+                  "enum": [
+                    "",
+                    "upper_bound",
+                    "lower_bound",
+                    "unknown_bound",
+                    "excluded"
+                  ],
+                  "description": "Upper uses high, lower uses low. Unknown and excluded support no directional claim."
+                },
+                "interval_months": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Months at published precision. Null means unavailable."
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Published [low, high]. Open waits have null high.",
+                  "examples": [
+                    [
+                      48.1,
+                      60.1
+                    ],
+                    [
+                      192.7,
+                      null
+                    ]
+                  ]
+                },
+                "lag_low_months": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Months at published precision. Null means unavailable."
+                },
+                "lag_high_months": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Months at published precision. Null means unavailable."
+                }
+              },
+              "required": [
+                "product_id",
+                "iso3",
+                "segment",
+                "status",
+                "role",
+                "m6_scope",
+                "bound",
+                "interval_months",
+                "lag_low_months",
+                "lag_high_months"
+              ]
+            }
+          }
+        },
+        "required": [
+          "dataset_version",
+          "license",
+          "epistemic_notice",
+          "query",
+          "citation",
+          "warnings",
+          "summary",
+          "returned_rows",
+          "truncated",
+          "results"
+        ]
+      },
+      "trace_provenance": {
+        "type": "object",
+        "properties": {
+          "dataset_version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "epistemic_notice": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "const": "trace_provenance"
+              },
+              "product_id": {
+                "type": "string"
+              },
+              "iso3": {
+                "type": "string"
+              },
+              "milestone_code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tool",
+              "product_id",
+              "iso3",
+              "milestone_code"
+            ]
+          },
+          "citation": {
+            "type": "object",
+            "properties": {
+              "dataset_version": {
+                "type": "string"
+              },
+              "engine_version": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string"
+              },
+              "doi": {
+                "type": "string"
+              },
+              "inline": {
+                "type": "string"
+              },
+              "apa": {
+                "type": "string"
+              },
+              "lancet_nature": {
+                "type": "string"
+              },
+              "bibtex": {
+                "type": "string"
+              },
+              "investment_memo_footnote": {
+                "type": "string"
+              },
+              "doi_scope": {
+                "const": "concept",
+                "description": "Refers to all releases. Does not resolve this build."
+              },
+              "release_match": {
+                "const": "unverified"
+              },
+              "built_at_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "bundle_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Byte identity of the compiled bundle, not an immutable URL."
+              },
+              "sqlite_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "dataset_version",
+              "engine_version",
+              "doi",
+              "doi_scope",
+              "release_match",
+              "inline"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "bundle_sha256",
+                  "built_at_utc"
+                ]
+              },
+              {
+                "required": [
+                  "sqlite_sha256"
+                ]
+              }
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "milestone": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "iso3": {
+                "type": "string"
+              },
+              "milestone_code": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Reported precision only. Check caveats before inferring an event date."
+              },
+              "date_precision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "m6_scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Identifies archived bytes. Does not validate interpretation."
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "product_id",
+              "iso3",
+              "milestone_code",
+              "status",
+              "date",
+              "date_precision",
+              "m6_scope",
+              "evidence",
+              "source_id",
+              "source_url",
+              "source_sha256",
+              "notes"
+            ]
+          },
+          "caveats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "caveat": {
+                  "type": "string"
+                },
+                "segments": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "caveat",
+                "segments",
+                "reason"
+              ]
+            }
+          }
+        },
+        "required": [
+          "dataset_version",
+          "license",
+          "epistemic_notice",
+          "query",
+          "citation",
+          "warnings",
+          "milestone",
+          "caveats"
+        ]
+      },
+      "run_sql": {
+        "type": "object",
+        "properties": {
+          "dataset_version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "epistemic_notice": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "const": "run_sql"
+              },
+              "sql": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "tool",
+              "sql",
+              "limit"
+            ]
+          },
+          "citation": {
+            "type": "object",
+            "properties": {
+              "dataset_version": {
+                "type": "string"
+              },
+              "engine_version": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string"
+              },
+              "doi": {
+                "type": "string"
+              },
+              "inline": {
+                "type": "string"
+              },
+              "apa": {
+                "type": "string"
+              },
+              "lancet_nature": {
+                "type": "string"
+              },
+              "bibtex": {
+                "type": "string"
+              },
+              "investment_memo_footnote": {
+                "type": "string"
+              },
+              "doi_scope": {
+                "const": "concept",
+                "description": "Refers to all releases. Does not resolve this build."
+              },
+              "release_match": {
+                "const": "unverified"
+              },
+              "built_at_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "bundle_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Byte identity of the compiled bundle, not an immutable URL."
+              },
+              "sqlite_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "dataset_version",
+              "engine_version",
+              "doi",
+              "doi_scope",
+              "release_match",
+              "inline"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "bundle_sha256",
+                  "built_at_utc"
+                ]
+              },
+              {
+                "required": [
+                  "sqlite_sha256"
+                ]
+              }
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "row_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "dataset_version",
+          "license",
+          "epistemic_notice",
+          "query",
+          "citation",
+          "warnings",
+          "row_count",
+          "truncated",
+          "results"
+        ]
+      },
+      "CitationResponse": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "dataset_version": {
+                "type": "string"
+              },
+              "engine_version": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "accessed": {
+                "type": "string"
+              },
+              "doi": {
+                "type": "string"
+              },
+              "inline": {
+                "type": "string"
+              },
+              "apa": {
+                "type": "string"
+              },
+              "lancet_nature": {
+                "type": "string"
+              },
+              "bibtex": {
+                "type": "string"
+              },
+              "investment_memo_footnote": {
+                "type": "string"
+              },
+              "doi_scope": {
+                "const": "concept",
+                "description": "Refers to all releases. Does not resolve this build."
+              },
+              "release_match": {
+                "const": "unverified"
+              },
+              "built_at_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "bundle_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Byte identity of the compiled bundle, not an immutable URL."
+              },
+              "sqlite_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "dataset_version",
+              "engine_version",
+              "doi",
+              "doi_scope",
+              "release_match",
+              "inline"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "bundle_sha256",
+                  "built_at_utc"
+                ]
+              },
+              {
+                "required": [
+                  "sqlite_sha256"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "dataset_version",
+              "style",
+              "citation"
+            ],
+            "properties": {
+              "dataset_version": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              },
+              "citation": {
+                "type": "string"
+              }
+            }
+          }
+        ]
       }
     }
   },
-  "x-engine-version": "1.3.1"
+  "x-engine-version": "1.3.1",
+  "x-atlas-build": {
+    "engine_version": "1.3.1",
+    "dataset_version": "1.3.1",
+    "built_at_utc": "2026-12-30T07:20:42Z",
+    "bundle_sha256": "b6e878327ca60f12a242c5f40acfd525eaeedeadfa8a046a5a1d01d56ab61263",
+    "release_match": "unverified",
+    "doi_scope": "concept"
+  }
 }
