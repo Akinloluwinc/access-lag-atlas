@@ -7,6 +7,7 @@ Generates deterministic, always-current distribution metadata under dist/:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 from typing import Any
@@ -20,6 +21,7 @@ from atlas import (
     REPO_URL,
     __version__,
 )
+from atlas.contracts import OUTPUTS, citation
 from atlas.query import EPISTEMIC_NOTICE, AtlasClient
 
 
@@ -71,7 +73,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - Data License: {DATA_LICENSE} (Code: MIT)
 - Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found, each tied to a source file recorded with its SHA-256), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} lower-bounded excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
+  - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} bounded or excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.
   - Medicines Total M1->M6 (national programmes only, {len(countries)} countries, n={med_total['clean_pairs']} clean; {med_total['bounded_or_excluded_count']} upper-bounded excluded): {med_total['median_low_months']}..{med_total['median_high_months']} months (range {med_total['shortest_low_months']}..{med_total['longest_high_months']} mo).
   - Diagnostics Total M1->M6 (national programmes only): {dx_text}.
@@ -115,7 +117,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 30 product timelines across 4 modalities.
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
-- `format_citation`: Pinned APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
+- `format_citation`: Build-aware APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
 - `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
 """
 
@@ -306,7 +308,7 @@ def generate_openapi_spec() -> dict[str, Any]:
     too_many = {"description": "More than 100 requests in a minute from one address (production API only)."}
     json_resp = {
         "200": {
-            "description": "Epistemic JSON envelope with warnings, provenance, and pinned citation.",
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
             "content": {"application/json": {"schema": {"$ref": "#/components/schemas/EpistemicEnvelope"}}},
         },
         "400": {"description": "Invalid query parameter.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
@@ -314,7 +316,7 @@ def generate_openapi_spec() -> dict[str, Any]:
         "429": too_many,
     }
 
-    return {
+    spec = {
         "openapi": "3.1.0",
         "info": {
             "title": "Access Lag Atlas API",
@@ -502,7 +504,7 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/citation": {
                 "get": {
                     "operationId": "formatCitation",
-                    "summary": "Generate version-pinned scholarly or investment-memo citations",
+                    "summary": "Generate build-aware scholarly or investment-memo citations",
                     "parameters": [
                         qparam("style", "Citation format", {"type": "string", "enum": ["all", "inline", "apa", "lancet_nature", "investment_memo_footnote", "bibtex"], "default": "all"}),
                         qparam("context", "Optional query context note to embed", {"type": "string"}),
@@ -538,6 +540,22 @@ def generate_openapi_spec() -> dict[str, Any]:
         },
         "x-engine-version": __version__,
     }
+    schemas = spec["components"]["schemas"]
+    schemas.update(OUTPUTS)
+    schemas["EpistemicEnvelope"]["properties"]["citation"] = citation
+    schemas["CitationResponse"] = {"oneOf": [citation, {
+        "type": "object", "required": ["dataset_version", "style", "citation"],
+        "properties": {k: {"type": "string"} for k in ("dataset_version", "style", "citation")},
+    }]}
+    for path, name in (("/v1/lags", "query_lags"),
+                       ("/v1/provenance/{product_id}/{milestone_code}", "trace_provenance"),
+                       ("/v1/citation", "CitationResponse")):
+        operation = spec["paths"][path]["get"]
+        operation["responses"] = {**json_resp, "200": {
+            "description": "Structured result with citation context",
+            "content": {"application/json": {"schema": {"$ref": f"#/components/schemas/{name}"}}},
+        }}
+    return spec
 
 
 def write_discovery_files(
@@ -547,12 +565,20 @@ def write_discovery_files(
     out_dir: pathlib.Path = DIST,
 ) -> None:
     client = AtlasClient(sqlite_path)
-    (out_dir / "llms.txt").write_text(generate_llms_txt(client), encoding="utf-8")
+    raw = (out_dir / "atlas_bundle.json").read_bytes()
+    bundle = json.loads(raw)
+    identity = {"engine_version": bundle["engine_version"], "dataset_version": bundle["dataset_version"],
+                "built_at_utc": bundle["built_at_utc"], "bundle_sha256": hashlib.sha256(raw).hexdigest(),
+                "release_match": "unverified", "doi_scope": "concept"}
+    build_note = "\n\nBuild identity `" + json.dumps(identity) + "`\n"
+    spec = generate_openapi_spec()
+    spec["x-atlas-build"] = identity
+    (out_dir / "llms.txt").write_text(generate_llms_txt(client) + build_note, encoding="utf-8")
     (out_dir / "llms-full.txt").write_text(
-        generate_llms_full_txt(client, table_specs, table_descriptions),
+        generate_llms_full_txt(client, table_specs, table_descriptions) + build_note,
         encoding="utf-8",
     )
     (out_dir / "openapi.json").write_text(
-        json.dumps(generate_openapi_spec(), indent=2) + "\n",
+        json.dumps(spec, indent=2) + "\n",
         encoding="utf-8",
     )

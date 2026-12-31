@@ -6,7 +6,7 @@
  *   - Clean medians strictly exclude bounded/excluded lags (`bound != ''`)
  *   - Date-precision intervals [lag_low_months, lag_high_months] preserved everywhere
  *   - Explicit counts of bounded, excluded, open, and m6_scope categories
- *   - Byte-level SHA-256 provenance lookup and version-pinned citations
+ *   - Byte-level SHA-256 provenance lookup and build-aware citations
  */
 
 export const EPISTEMIC_NOTICE =
@@ -35,7 +35,17 @@ export function fmtInterval(lo, hi, unit = "mo") {
   return a === b ? `${a} ${unit}` : `${a}..${b} ${unit}`;
 }
 
-export function fmtBoundPrefix(bound) {
+// METHODOLOGY section 4.3. A directional claim must hold across the precision interval.
+export function fmtLag(bound, lo, hi, unit = "mo") {
+  if (bound === "excluded") return "excluded";
+  if (bound === "unknown_bound") return "unknown bound";
+  if ([lo, hi].some((v) => v == null || v === "" || !Number.isFinite(Number(v)))) return "—";
+  const start = bound === "upper_bound" ? hi : lo;
+  const end = bound === "lower_bound" ? lo : hi;
+  return fmtBoundPrefix(bound) + fmtInterval(start, end, unit).trim();
+}
+
+function fmtBoundPrefix(bound) {
   if (bound === "upper_bound") return "≤ ";
   if (bound === "lower_bound") return "≥ ";
   if (bound === "excluded") return "[excl] ";
@@ -159,6 +169,10 @@ export class AtlasStore {
 
   getCorpusCounts() {
     const foundMs = this.t.milestones.filter((m) => m.status === "found");
+    const datedPairs = (codes) => new Set(foundMs
+      .filter((m) => m.iso3 && m.date && codes.includes(m.milestone_code))
+      .map((m) => `${m.product_id}|${m.iso3}`));
+    const rollout = datedPairs(["M6"]);
     const archivedFound = foundMs.filter((m) => {
       const s = this.sourceById.get(m.source_id);
       return s && (s.archive_status === "archived_file" || s.archive_status === "archived_dir");
@@ -173,6 +187,8 @@ export class AtlasStore {
       pairs: this.t.products.length * this.t.countries.length,
       milestones: this.t.milestones.length,
       milestones_found: foundMs.length,
+      countryDated: datedPairs(["M3", "M4", "M5", "M6"]).size,
+      registrationAndRollout: [...datedPairs(["M3"])].filter((key) => rollout.has(key)).length,
       archived_found_pct: foundMs.length ? Math.round((archivedFound.length / foundMs.length) * 1000) / 10 : 0,
       sources: this.t.sources.length,
       lags: this.t.lags.length,
@@ -253,7 +269,7 @@ export class AtlasStore {
           clean_med_lo: medianRound(cleanB.map((r) => Number(r.lag_low_months))),
           clean_med_hi: medianRound(cleanB.map((r) => Number(r.lag_high_months))),
           ub_n: ubB.length,
-          ub_med_lo: medianRound(ubB.map((r) => Number(r.lag_low_months))),
+          ub_med_hi: medianRound(ubB.map((r) => Number(r.lag_high_months))),
         };
       });
   }
@@ -292,14 +308,15 @@ export class AtlasStore {
     const today = new Date().toISOString().slice(0, 10);
     const year = this.bundle.release_date.slice(0, 4);
     const doi = this.bundle.doi;
-    const doiUrl = `https://doi.org/${doi}`;
+    const doiUrl = `concept DOI https://doi.org/${doi}`;
     const authors = this.bundle.citation_authors;
-    const ctx = context ? ` [${context}]` : "";
+    const identity = `Engine ${this.bundle.engine_version}, dataset label ${v}, built ${this.bundle.built_at_utc}, bundle SHA-256 ${this.bundleSha256 || "unavailable"}. Archived release match unverified.`;
+    const ctx = ` ${identity}${context ? ` [Query: ${context}]` : ""}`;
     return {
       investment_memo_footnote: `Source: Access Lag Atlas ${v} (${lic}, ${doiUrl})${ctx}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
       lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
-      apa: `${authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set]. Zenodo. ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).`,
-      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}},\n  year      = {${year}},\n  publisher = {Zenodo},\n  doi       = {${doi}},\n  url       = {${url}},\n  note      = {Repository: ${repo}; License: ${lic}${ctx}}\n}`,
+      apa: `${authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set].${ctx} ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).`,
+      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}},\n  year      = {${year}},\n  url       = {${url}},\n  note      = {Concept DOI: ${doi}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
       inline: `Access Lag Atlas (${v})${ctx}`,
     };
   }

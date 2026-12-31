@@ -4,6 +4,7 @@ Run via: python3 -m unittest discover -s tests -v
 """
 from __future__ import annotations
 
+import ast
 import csv
 import datetime as dt
 import io
@@ -247,7 +248,17 @@ class TestWeek3CompilationAndDiscovery(unittest.TestCase):
             mt = client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
         self.assertIn(f"{vt['median_low_months']}..{vt['median_high_months']}", llms_txt)
         self.assertIn(f"{mt['median_low_months']}..{mt['median_high_months']}", llms_txt)
-        self.assertGreater(len((DIST / "llms-full.txt").read_text(encoding="utf-8")), 5000)
+        omitted = vt["bounded_or_excluded_count"]
+        self.assertIn(f"Vaccines Total M1->M6 (first introductions, n={vt['clean_pairs']} clean; "
+                      f"{omitted} bounded or excluded)", llms_txt)
+        full = (DIST / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertGreater(len(full), 5000)
+        vaccines = full.split("### Vaccines (First Introductions)", 1)[1].split("\n\n", 1)[0]
+        total = next(line for line in vaccines.splitlines() if "Segment `Total`" in line)
+        self.assertIn(f"clean n={vt['clean_pairs']}, median={vt['median_low_months']}.."
+                      f"{vt['median_high_months']} mo, bounded/excluded={omitted}", total)
+        breakdown = total.split("(", 1)[1].split(")", 1)[0]
+        self.assertEqual(ast.literal_eval(breakdown), vt["bound_breakdown"])
 
     def test_sqlite_tables_and_epistemic_views(self) -> None:
         with AtlasClient() as client:
@@ -508,7 +519,10 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             [shutil.which("node"), "--no-warnings", "--input-type=module", "-e", """
                 import { readFileSync } from "node:fs";
                 import { AtlasStore } from "./web/js/epistemic.js";
-                const store = new AtlasStore(JSON.parse(readFileSync("dist/atlas_bundle.json", "utf8")));
+                import { createHash } from "node:crypto";
+                const bytes = readFileSync("dist/atlas_bundle.json");
+                const store = new AtlasStore(JSON.parse(bytes));
+                store.bundleSha256 = createHash("sha256").update(bytes).digest("hex");
                 console.log(JSON.stringify(store.formatCitations()));
             """],
             capture_output=True, text=True, cwd=REPO, timeout=60,
@@ -582,7 +596,11 @@ class TestWeek4InteractiveWebAtlas(unittest.TestCase):
             dst = DIST / rel
             self.assertTrue(src.is_file(), f"Missing web source {rel}")
             self.assertTrue(dst.is_file(), f"Missing compiled dist web asset {rel}")
-            self.assertEqual(sha256_file(src), sha256_file(dst), f"dist/{rel} out of sync with web/{rel}")
+            if rel == "index.html":
+                self.assertNotIn("{{", (DIST / "spa.html").read_text(encoding="utf8"))
+                self.assertIn("atlas-generated", dst.read_text(encoding="utf8"))
+            else:
+                self.assertEqual(sha256_file(src), sha256_file(dst), f"dist/{rel} out of sync with web/{rel}")
             self.assertIn(rel, manifest["artifacts"])
 
             # Guard against manually typed headline medians in the Web Atlas source
@@ -1323,7 +1341,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         countries = len(load_countries())
         pairs = f"{countries * len(load_products()):,}"
         with_pairs = ("README.md", "CITATION.cff", ".zenodo.json", "distribution/huggingface/README.md", "notebooks/01_headline_findings.ipynb")
-        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "web/index.html"):
+        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "dist/spa.html", "dist/index.html"):
             text = (REPO / rel).read_text(encoding="utf-8")
             self.assertEqual({int(n) for n in re.findall(r"\b(\d\d)\W{0,2}(?:-country|countries)\b", text)}, {countries}, rel)
             if rel in with_pairs:

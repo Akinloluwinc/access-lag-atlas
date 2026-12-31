@@ -8,12 +8,14 @@
  */
 
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
 type Row = Record<string, string | number | null>;
 
 interface AtlasBundle {
+  bundle_sha256: string;
   dataset_version: string;
   engine_version: string;
   built_at_utc: string;
@@ -94,18 +96,24 @@ function resolveBundledPath(...relCandidates: string[]): string | null {
   return null;
 }
 
+function parseBundle(bytes: Buffer): AtlasBundle {
+  const bundle = JSON.parse(bytes.toString("utf8")) as AtlasBundle;
+  bundle.bundle_sha256 = createHash("sha256").update(bytes).digest("hex");
+  return bundle;
+}
+
 async function loadBundle(origin: string): Promise<AtlasBundle> {
   if (cachedBundle) return cachedBundle;
   const localPath = resolveBundledPath("dist/atlas_bundle.json", "atlas_bundle.json");
   if (localPath) {
-    cachedBundle = JSON.parse(fs.readFileSync(localPath, "utf-8")) as AtlasBundle;
+    cachedBundle = parseBundle(fs.readFileSync(localPath));
     return cachedBundle;
   }
   const res = await fetch(`${origin}/atlas_bundle.json`);
   if (!res.ok) {
     throw new Error(`Failed to load atlas_bundle.json (HTTP ${res.status})`);
   }
-  cachedBundle = (await res.json()) as AtlasBundle;
+  cachedBundle = parseBundle(Buffer.from(await res.arrayBuffer()));
   return cachedBundle;
 }
 
@@ -228,17 +236,23 @@ function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
 function formatCitation(bundle: AtlasBundle, style = "all", context?: string): Record<string, unknown> {
   const today = new Date().toISOString().slice(0, 10);
   const year = bundle.release_date.slice(0, 4);
-  const doiUrl = `https://doi.org/${bundle.doi}`;
-  const suffix = context ? ` [Query: ${context}]` : "";
+  const doiUrl = `concept DOI https://doi.org/${bundle.doi}`;
+  const identity = `Engine ${bundle.engine_version}, dataset label ${bundle.dataset_version}, built ${bundle.built_at_utc}, bundle SHA-256 ${bundle.bundle_sha256}. Archived release match unverified.`;
+  const suffix = ` ${identity}${context ? ` [Query: ${context}]` : ""}`;
   const v = bundle.dataset_version;
   const cites: Record<string, string> = {
     dataset_version: v,
     license: bundle.license,
     accessed: today,
     doi: bundle.doi,
+    doi_scope: "concept",
+    release_match: "unverified",
+    engine_version: bundle.engine_version,
+    built_at_utc: bundle.built_at_utc,
+    bundle_sha256: bundle.bundle_sha256,
     inline: `Access Lag Atlas (${v})${suffix}`,
-    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set]. Zenodo. ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).`,
-    lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).`,
+    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set].${suffix} ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).`,
+    lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).${suffix}`,
     investment_memo_footnote: `Source: Access Lag Atlas ${v} (${bundle.license}, ${doiUrl})${suffix}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
     bibtex:
       `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n` +
@@ -246,10 +260,8 @@ function formatCitation(bundle: AtlasBundle, style = "all", context?: string): R
       `  author    = {${bundle.citation_authors.bibtex}},\n` +
       `  version   = {${v}},\n` +
       `  year      = {${year}},\n` +
-      `  publisher = {Zenodo},\n` +
-      `  doi       = {${bundle.doi}},\n` +
       `  url       = {${bundle.canonical_url}},\n` +
-      `  note      = {Repository: ${bundle.repo_url}; License: ${bundle.license}}\n}`,
+      `  note      = {Concept DOI: ${bundle.doi}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
   };
   if (style !== "all" && style in cites) {
     return { dataset_version: v, style, citation: cites[style] };
@@ -271,7 +283,7 @@ function envelope(
     warnings,
     query,
     ...payload,
-    citation: formatCitation(bundle, "all", citeContext),
+    citation: formatCitation(bundle, "all", query.tool === "query_lags" ? JSON.stringify(query) : citeContext),
   };
 }
 
@@ -301,7 +313,11 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
   const includeBounded = Boolean(args.include_bounded);
   const includeOpen = Boolean(args.include_open);
   const includeRows = args.include_rows !== false;
-  const limit = Math.max(1, Math.min(Number(args.limit ?? 100), 500));
+  const requestedLimit = Number(args.limit ?? 100);
+  if (!Number.isInteger(requestedLimit)) {
+    throw Object.assign(new Error("limit must be an integer"), { httpStatus: 400 });
+  }
+  const limit = Math.max(1, Math.min(requestedLimit, 500));
 
   const enriched: Row[] = bundle.tables.lags
     .map((l): Row => {
@@ -362,10 +378,11 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
 
   return envelope(
     bundle,
-    { tool: "query_lags", product_id: productId, iso3, modality, segment, role, m6_scope: m6Scope },
+    { tool: "query_lags", product_id: productId, iso3, modality, segment, role, m6_scope: m6Scope,
+      therapeutic_area: therapeuticArea, gavi_transition_phase: gaviPhase, include_rows: includeRows,
+      include_bounded: includeBounded, include_open: includeOpen, limit },
     { summary, returned_rows: returned.length, truncated, results: returned },
-    warnings,
-    `lags(modality=${modality}, product=${productId}, iso3=${iso3}, segment=${segment})`
+    warnings
   );
 }
 
@@ -1183,9 +1200,18 @@ const MCP_TOOLS = [
   { name: "get_country_dossier", description: "Country regulator profile, World Bank/Gavi context, and all 30 product lags across 4 modalities.", inputSchema: { type: "object", required: ["iso3"], properties: { iso3: { type: "string" } } } },
   { name: "get_price_vs_lag", description: "Annual UNICEF/Global Fund unit prices paired with access lags.", inputSchema: { type: "object", properties: { product_id: { type: "string" }, iso3: { type: "string" }, modality: { type: "string", enum: MODALITY_ENUM } } } },
   { name: "trace_provenance", description: "Exact verbatim quote, source URL, and SHA-256 hash for a milestone.", inputSchema: { type: "object", required: ["product_id", "milestone_code"], properties: { product_id: { type: "string" }, milestone_code: { type: "string" }, iso3: { type: "string" } } } },
-  { name: "format_citation", description: "Generate pinned APA, Lancet/Nature, BibTeX, or investment-memo citations.", inputSchema: { type: "object", properties: { style: { type: "string" }, context: { type: "string" } } } },
+  { name: "format_citation", description: "Generate build-aware APA, Lancet/Nature, BibTeX, or investment-memo citations.", inputSchema: { type: "object", properties: { style: { type: "string" }, context: { type: "string" } } } },
   { name: "run_sql", description: "Execute a read-only SELECT/WITH SQL query against the compiled SQLite database (12 tables + 6 epistemic views). A query may run for 5 seconds and return 500 rows. MEDIAN(x) and ROUND_EVEN(x, digits) are available.", inputSchema: { type: "object", required: ["sql"], properties: { sql: { type: "string" }, limit: { type: "integer" } } } },
 ];
+
+// The packaged OpenAPI file carries the same self-contained schemas as Python MCP.
+function toolsWithOutputs() {
+  const file = resolveBundledPath("dist/openapi.json", "openapi.json");
+  if (!file) return MCP_TOOLS;
+  const schemas = JSON.parse(fs.readFileSync(file, "utf8")).components.schemas;
+  return MCP_TOOLS.map((tool) => schemas[tool.name]
+    ? { ...tool, outputSchema: schemas[tool.name] } : tool);
+}
 
 async function dispatchMcpRpc(
   bundle: AtlasBundle,
@@ -1215,7 +1241,7 @@ async function dispatchMcpRpc(
     };
   }
   if (method === "ping") return { jsonrpc: "2.0", id, result: {} };
-  if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: MCP_TOOLS } };
+  if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: toolsWithOutputs() } };
   if (method === "resources/list") return { jsonrpc: "2.0", id, result: { resources: MCP_RESOURCES } };
   if (method === "resources/read") {
     const uri = String(params.uri ?? "");

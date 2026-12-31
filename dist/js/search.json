@@ -1,0 +1,446 @@
+{
+  "countries": {
+    "NGA": [
+      "Nigeria"
+    ],
+    "GHA": [
+      "Ghana"
+    ],
+    "RWA": [
+      "Rwanda"
+    ],
+    "ZWE": [
+      "Zimbabwe"
+    ],
+    "TZA": [
+      "Tanzania",
+      "Tanzanie"
+    ],
+    "UGA": [
+      "Uganda",
+      "Ouganda"
+    ],
+    "COD": [
+      "DR Congo",
+      "DRC",
+      "RDC",
+      "Democratic Republic of the Congo",
+      "Democratic Republic of Congo",
+      "République démocratique du Congo",
+      "República Democrática do Congo",
+      "Congo (Democratic Republic)",
+      "Congo (Kinshasa)"
+    ],
+    "BFA": [
+      "Burkina Faso",
+      "Burkina"
+    ],
+    "ZMB": [
+      "Zambia",
+      "Zambie"
+    ],
+    "MOZ": [
+      "Mozambique",
+      "Moçambique"
+    ],
+    "KEN": [
+      "Kenya"
+    ],
+    "ETH": [
+      "Ethiopia",
+      "Ethiopie"
+    ],
+    "SEN": [
+      "Senegal"
+    ],
+    "ZAF": [
+      "South Africa",
+      "Afrique du Sud"
+    ],
+    "MWI": [
+      "Malawi"
+    ],
+    "CIV": [
+      "Côte d'Ivoire",
+      "Ivory Coast"
+    ],
+    "CMR": [
+      "Cameroon",
+      "Cameroun"
+    ],
+    "BWA": [
+      "Botswana"
+    ],
+    "NAM": [
+      "Namibia",
+      "Namibie"
+    ],
+    "SWZ": [
+      "Eswatini",
+      "Swaziland"
+    ],
+    "IND": [
+      "India"
+    ],
+    "IDN": [
+      "Indonesia"
+    ],
+    "PHL": [
+      "Philippines",
+      "Pilipinas"
+    ],
+    "BGD": [
+      "Bangladesh"
+    ],
+    "PAK": [
+      "Pakistan"
+    ],
+    "VNM": [
+      "Viet Nam",
+      "Vietnam"
+    ],
+    "BRA": [
+      "Brazil",
+      "Brasil"
+    ],
+    "PER": [
+      "Peru"
+    ],
+    "COL": [
+      "Colombia",
+      "Colombie"
+    ],
+    "MEX": [
+      "Mexico",
+      "Mexique"
+    ],
+    "ARG": [
+      "Argentina",
+      "Argentine"
+    ],
+    "EGY": [
+      "Egypt",
+      "Egypte",
+      "Egipto"
+    ],
+    "MAR": [
+      "Morocco",
+      "Maroc",
+      "Marruecos"
+    ],
+    "THA": [
+      "Thailand",
+      "Thaïlande",
+      "Tailandia"
+    ],
+    "NPL": [
+      "Nepal",
+      "Népal"
+    ],
+    "KHM": [
+      "Cambodia",
+      "Cambodge",
+      "Camboya"
+    ],
+    "LKA": [
+      "Sri Lanka"
+    ]
+  },
+  "products": {
+    "prevenar13": [
+      "Prevenar 13",
+      "Prevnar 13",
+      "PCV",
+      "VPC",
+      "pneumococcal",
+      "pneumocoque",
+      "pneumococcique",
+      "pneumococica",
+      "pneumococo"
+    ],
+    "synflorix": [
+      "Synflorix",
+      "PCV",
+      "VPC",
+      "pneumococcal",
+      "pneumocoque",
+      "pneumococcique",
+      "pneumococica",
+      "pneumococo"
+    ],
+    "pneumosil": [
+      "Pneumosil",
+      "PCV",
+      "VPC",
+      "pneumococcal",
+      "pneumocoque",
+      "pneumococcique",
+      "pneumococica",
+      "pneumococo"
+    ],
+    "rotarix": [
+      "Rotarix",
+      "rotavirus",
+      "RV1",
+      "RV5"
+    ],
+    "rotateq": [
+      "RotaTeq",
+      "Rota Teq",
+      "rotavirus",
+      "RV1",
+      "RV5"
+    ],
+    "rotavac": [
+      "Rotavac",
+      "rotavirus",
+      "RV1",
+      "RV5"
+    ],
+    "gardasil4": [
+      "Gardasil 4",
+      "Gardasil quadrivalent",
+      "quadrivalent Gardasil",
+      "Gardasil tetravalent",
+      "4-valent Gardasil",
+      "HPV",
+      "VPH",
+      "papillomavirus",
+      "papilomavirus",
+      "Gardasil"
+    ],
+    "gardasil9": [
+      "Gardasil 9",
+      "Gardasil nonavalent",
+      "nonavalent Gardasil",
+      "9-valent Gardasil",
+      "HPV",
+      "VPH",
+      "papillomavirus",
+      "papilomavirus",
+      "Gardasil"
+    ],
+    "menafrivac": [
+      "MenAfriVac",
+      "MenA",
+      "meningitis A",
+      "meningite A",
+      "meningococcal A",
+      "meningococcique A",
+      "meningococica A"
+    ],
+    "mosquirix": [
+      "Mosquirix",
+      "RTS,S",
+      "RTSS",
+      "malaria vaccine",
+      "malaria vaccines",
+      "vaccin antipaludique",
+      "vaccins antipaludiques",
+      "vaccin contre le paludisme",
+      "vacina contra a malaria",
+      "vacina antimalarica",
+      "vaksin malaria",
+      "Matrix-M"
+    ],
+    "r21": [
+      "R21",
+      "Cyvac",
+      "malaria vaccine",
+      "malaria vaccines",
+      "vaccin antipaludique",
+      "vaccins antipaludiques",
+      "vaccin contre le paludisme",
+      "vacina contra a malaria",
+      "vacina antimalarica",
+      "vaksin malaria",
+      "Matrix-M"
+    ],
+    "typbar_tcv": [
+      "Typbar TCV",
+      "Typbar",
+      "TCV",
+      "typhoid",
+      "typhoide",
+      "tifoide"
+    ],
+    "dtg50": [
+      "dolutegravir 50 mg",
+      "dolutegravir tablets 50 mg",
+      "50 mg dolutegravir",
+      "DTG 50 mg",
+      "50 mg DTG",
+      "DTG50",
+      "Tivicay 50 mg",
+      "dolutegravir",
+      "DTG",
+      "Tivicay"
+    ],
+    "tld": [
+      "TLD",
+      "TDF * 3TC * DTG",
+      "DTG * 3TC * TDF",
+      "tenofovir * lamivudine * dolutegravir",
+      "dolutegravir * lamivudine * tenofovir",
+      "dolutegravir",
+      "DTG",
+      "Tivicay"
+    ],
+    "dtg_ped": [
+      "dolutegravir * dispersible",
+      "dispersible * dolutegravir",
+      "paediatric dolutegravir",
+      "pediatric dolutegravir",
+      "dolutegravir 10 mg",
+      "dolutegravir 5 mg",
+      "DTG 10 mg",
+      "DTG 5 mg",
+      "pDTG",
+      "Tivicay PD",
+      "Tivicay 5 mg",
+      "Tivicay 10 mg",
+      "dolutegravir",
+      "DTG",
+      "Tivicay"
+    ],
+    "cab_la": [
+      "CAB-LA",
+      "long-acting cabotegravir",
+      "long acting injectable cabotegravir",
+      "injectable cabotegravir",
+      "cabotegravir long acting",
+      "cabotegravir * injection",
+      "Apretude",
+      "cabotegravir",
+      "Vocabria"
+    ],
+    "len_inj": [
+      "lenacapavir",
+      "Yeztugo",
+      "Yeytuo",
+      "Sunlenca"
+    ],
+    "bdq": [
+      "bedaquiline",
+      "bedaquilina",
+      "Sirturo",
+      "BDQ",
+      "BPaL",
+      "BPaLM"
+    ],
+    "dlm": [
+      "delamanid",
+      "delamanide",
+      "delamanida",
+      "Deltyba"
+    ],
+    "pa": [
+      "pretomanid",
+      "pretomanide",
+      "pretomanida",
+      "Dovprela",
+      "BPaL",
+      "BPaLM"
+    ],
+    "as_inj": [
+      "injectable artesunate",
+      "artesunate * injection",
+      "artesunate * injectable",
+      "intravenous artesunate",
+      "IV artesunate",
+      "parenteral artesunate",
+      "artesunato injetavel",
+      "artesunato inyectable",
+      "Artesun",
+      "Artesunate Amivas",
+      "artesunate",
+      "artesunato"
+    ],
+    "pyras": [
+      "pyronaridine * artesunate",
+      "artesunate pyronaridine",
+      "artesunate and pyronaridine",
+      "Pyramax",
+      "pyronaridine"
+    ],
+    "xpert_mtb_rif": [
+      "Xpert MTB/RIF",
+      "Xpert",
+      "GeneXpert"
+    ],
+    "xpert_mtb_ultra": [
+      "Xpert MTB/RIF Ultra",
+      "Xpert Ultra",
+      "MTB/RIF Ultra",
+      "GeneXpert Ultra",
+      "Xpert",
+      "GeneXpert"
+    ],
+    "xpert_mtb_xdr": [
+      "Xpert MTB/XDR",
+      "Xpert XDR",
+      "MTB/XDR",
+      "Xpert",
+      "GeneXpert"
+    ],
+    "oraquick_hiv_st": [
+      "OraQuick",
+      "HIV self-test",
+      "HIV self-tests",
+      "HIV self-testing",
+      "HIVST",
+      "autotest",
+      "autoteste"
+    ],
+    "trastuzumab": [
+      "trastuzumab",
+      "trastuzumabe",
+      "Herceptin",
+      "Herzuma",
+      "Ontruzant",
+      "Kanjinti",
+      "Trazimera",
+      "Ogivri",
+      "Zercepac",
+      "Hertraz",
+      "CANMAb"
+    ],
+    "rituximab": [
+      "rituximab",
+      "rituximabe",
+      "MabThera",
+      "Rituxan",
+      "Truxima",
+      "Rixathon",
+      "Riximyo",
+      "Ruxience"
+    ],
+    "insulin_glargine": [
+      "insulin glargine",
+      "glargine insulin",
+      "insuline glargine",
+      "insulina glargina",
+      "glargine",
+      "glargina",
+      "Lantus",
+      "Toujeo",
+      "Abasaglar",
+      "Basaglar",
+      "Semglee",
+      "Optisulin",
+      "insulin",
+      "insuline",
+      "insulina"
+    ],
+    "tocilizumab": [
+      "tocilizumab",
+      "tocilizumabe",
+      "Actemra",
+      "RoActemra",
+      "Tyenne",
+      "Avtozma",
+      "Tofidence",
+      "Tosmova"
+    ]
+  }
+}

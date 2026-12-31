@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Access Lag Atlas — Provenance-Verified Global Health Access Database</title>
-  <meta name="description" content="AI-native, byte-provenance-verified database measuring regulatory, financing, procurement, and country-rollout access lags (M1–M6) and unit price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 37 countries across Africa, Asia, and Latin America." />
+  <title>Access Lag Atlas — Global Health Access Database</title>
+  <meta name="description" content="Database with source references and archival digests measuring regulatory, financing, procurement, and country-rollout access lags (M1–M6) and unit price trajectories across {{product_count}} essential vaccines, medicines, diagnostics, and biologics in {{country_count}} countries across Africa, Asia, and Latin America." />
   <link rel="canonical" href="https://accesslagatlas.org/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%230F766E'/%3E%3Cpath d='M6 16.5H10.5M6 12H14.5M6 7.5H18' stroke='%23FAF9F6' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='7.5' r='1.75' fill='%23F59E0B'/%3E%3Ccircle cx='14.5' cy='12' r='1.75' fill='%235EEAD4'/%3E%3Ccircle cx='10.5' cy='16.5' r='1.75' fill='%23FAF9F6'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Access Lag Atlas" />
-  <meta property="og:title" content="Access Lag Atlas — Provenance-Verified Global Health Access Database" />
-  <meta property="og:description" content="Measuring M1–M6 regulatory, financing, procurement, and rollout lags and unit price trajectories across 30 vaccines, medicines, diagnostics, and biologics in 37 countries." />
+  <meta property="og:title" content="Access Lag Atlas — Global Health Access Database" />
+  <meta property="og:description" content="Measuring M1–M6 regulatory, financing, procurement, and rollout lags and unit price trajectories across {{product_count}} vaccines, medicines, diagnostics, and biologics in {{country_count}} countries." />
   <meta property="og:url" content="https://accesslagatlas.org/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Access Lag Atlas — Provenance-Verified Global Health Access Database" />
-  <meta name="twitter:description" content="AI-native database measuring M1–M6 access lags and unit price trajectories across 30 essential health products in 37 countries (SHA-256 byte provenance, DuckDB-WASM, MCP)." />
+  <meta name="twitter:title" content="Access Lag Atlas — Global Health Access Database" />
+  <meta name="twitter:description" content="AI-native database measuring M1–M6 access lags and unit price trajectories across {{product_count}} essential health products in {{country_count}} countries (SHA-256 byte provenance, DuckDB-WASM, MCP)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -43,8 +43,8 @@
         <a href="/" data-route="/" class="nav-link">Overview</a>
         <a href="/cohorts" data-route="/cohorts" class="nav-link">Cohorts &amp; Pathways</a>
         <a href="/prices" data-route="/prices" class="nav-link">Price vs. Lag</a>
-        <a href="/products" data-route="/products" class="nav-link">Products</a>
-        <a href="/countries" data-route="/countries" class="nav-link">Countries</a>
+        <a href="/products/" data-route="/products/" class="nav-link">Products</a>
+        <a href="/countries/" data-route="/countries/" class="nav-link">Countries</a>
         <a href="/sql" data-route="/sql" class="nav-link">SQL Lab</a>
         <a href="/methodology" data-route="/methodology" class="nav-link">Methodology</a>
       </nav>
@@ -68,11 +68,11 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Access Lag Atlas</strong> · <span id="footer-version">v1.3.1</span> ·
+        <strong>Access Lag Atlas</strong> · <span id="footer-version">{{dataset_version}}</span> ·
         By Olaoluwa Akinloluwa (ORCID iD <a href="https://orcid.org/0000-0002-8825-2629" target="_blank" rel="author noopener">0000-0002-8825-2629</a>) and contributors ·
-        DOI <a href="https://doi.org/10.5281/zenodo.25713537" target="_blank" rel="noopener">10.5281/zenodo.25713537</a> ·
+        Concept DOI <a href="https://doi.org/10.5281/zenodo.25713537" target="_blank" rel="noopener">10.5281/zenodo.25713537</a> ·
         Data <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> ·
-        Code MIT · Every statistic dynamically computed from <code>dist/atlas_bundle.json</code>.
+        Code MIT · Compiled from <code>dist/atlas_bundle.json</code>.
       </div>
       <div class="footer-links">
         <a href="https://github.com/Akinloluwinc/access-lag-atlas/issues/new?template=submit_primary_evidence.yml" target="_blank" rel="noopener">Submit Evidence</a>
@@ -103,7 +103,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
       <div class="modal-header">
         <div>
-          <div class="drawer-eyebrow">Zero-Hallucination Machine Access</div>
+          <div class="drawer-eyebrow">Evidence-linked machine access</div>
           <h2 id="agent-modal-title">Connect Your AI Agent or Notebook</h2>
         </div>
         <button type="button" class="icon-btn" id="close-agent-modal" aria-label="Close modal">&times;</button>
