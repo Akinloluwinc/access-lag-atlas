@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "owner": "Akinloluwinc",
-  "governance_rule": "Every scheduled wave run works strictly on a new branch `wave/<wave_id>` (never directly on main), archives raw primary bytes under sources/ + sources/manifest.csv first, obeys METHODOLOGY.md and DECISIONS.jsonl (including DEC-2026-12-25-01 and renewal-trap forensics), adds a proposed Tier-2 ADR when adding countries/products, and must pass atlas build, atlas compile (DuckDB+Parquet), atlas check (0 errors), unittest, and atlas verify.",
+  "governance_rule": "Every scheduled wave run works strictly on a new branch `wave/<wave_id>` (never directly on main), archives raw primary bytes under sources/ + sources/manifest.csv first, obeys METHODOLOGY.md and DECISIONS.jsonl (including DEC-2026-12-25-01 and renewal-trap forensics), adds a proposed Tier-2 ADR when adding countries/products, and must pass atlas build, atlas compile (DuckDB+Parquet), atlas check (0 errors), unittest, and atlas verify. A run claims its wave first, in the issue whose title starts with the wave_id, and ends with a handoff there (docs/WORKING_TOGETHER.md).",
   "waves": [
     {
       "wave_id": "wave-2b-gaps",
