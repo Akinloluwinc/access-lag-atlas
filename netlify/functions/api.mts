@@ -236,9 +236,10 @@ function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
 function formatCitation(bundle: AtlasBundle, style = "all", context?: string): Record<string, unknown> {
   const today = new Date().toISOString().slice(0, 10);
   const year = bundle.release_date.slice(0, 4);
-  const doiUrl = `concept DOI https://doi.org/${bundle.doi}`;
-  const identity = `Engine ${bundle.engine_version}, dataset label ${bundle.dataset_version}, built ${bundle.built_at_utc}, bundle SHA-256 ${bundle.bundle_sha256}. Archived release match unverified.`;
-  const suffix = ` ${identity}${context ? ` [Query: ${context}]` : ""}`;
+  const doiUrl = `https://doi.org/${bundle.doi}`;
+  // Two builds can carry the same version, so the build date stands beside it.
+  const built = bundle.built_at_utc.slice(0, 10);
+  const suffix = context ? ` [Query: ${context}]` : "";
   const v = bundle.dataset_version;
   const cites: Record<string, string> = {
     dataset_version: v,
@@ -250,18 +251,20 @@ function formatCitation(bundle: AtlasBundle, style = "all", context?: string): R
     engine_version: bundle.engine_version,
     built_at_utc: bundle.built_at_utc,
     bundle_sha256: bundle.bundle_sha256,
-    inline: `Access Lag Atlas (${v})${suffix}`,
-    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set].${suffix} ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).`,
-    lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).${suffix}`,
-    investment_memo_footnote: `Source: Access Lag Atlas ${v} (${bundle.license}, ${doiUrl})${suffix}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
+    inline: `Access Lag Atlas (${v}, built ${built})${suffix}`,
+    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (Version ${v}, built ${built}) [Data set]. Zenodo. ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).${suffix}`,
+    lancet_nature: `Access Lag Atlas, version ${v}, built ${built} (${year}; ${doiUrl}; accessed ${today}).${suffix}`,
+    investment_memo_footnote: `Source: Access Lag Atlas ${v}, built ${built} (${bundle.license}, ${doiUrl})${suffix}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
     bibtex:
       `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n` +
       `  title     = {Access Lag Atlas},\n` +
       `  author    = {${bundle.citation_authors.bibtex}},\n` +
       `  version   = {${v}},\n` +
       `  year      = {${year}},\n` +
+      `  publisher = {Zenodo},\n` +
+      `  doi       = {${bundle.doi}},\n` +
       `  url       = {${bundle.canonical_url}},\n` +
-      `  note      = {Concept DOI: ${bundle.doi}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
+      `  note      = {Built ${built}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
   };
   if (style !== "all" && style in cites) {
     return { dataset_version: v, style, citation: cites[style] };

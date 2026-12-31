@@ -269,16 +269,16 @@
       "sha256": "4b8815f764b2141c6d1c2acd3dd70b53002e6267e15c1d52364328eb3be36330"
     },
     "js/app.js": {
-      "bytes": 95821,
-      "sha256": "81e46f1bf4e5e083c52e353f479b605037b94a1bc42e220aa9156bebf186ee2b"
+      "bytes": 95798,
+      "sha256": "30ecebb5eb55164c1b03b9a9419f81aaf66f9a2391fbbb96d3071b4a00674d6f"
     },
     "js/charts.js": {
       "bytes": 25964,
       "sha256": "4969bf65b30d69ba6b4d22d642e801ec4a0c8275fd7a6e984082b883101842c3"
     },
     "js/epistemic.js": {
-      "bytes": 14457,
-      "sha256": "2c221eb82ff494baef6e836106bc80b78047f41ffe9819bc4ebc43d516b9e3e1"
+      "bytes": 14478,
+      "sha256": "c7950c3168c83225a644bd0f1eaf5bd5ef1a2039884839da142c65e98b4e4cd3"
     },
     "js/search.json": {
       "bytes": 7896,

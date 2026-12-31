@@ -308,16 +308,17 @@ export class AtlasStore {
     const today = new Date().toISOString().slice(0, 10);
     const year = this.bundle.release_date.slice(0, 4);
     const doi = this.bundle.doi;
-    const doiUrl = `concept DOI https://doi.org/${doi}`;
+    const doiUrl = `https://doi.org/${doi}`;
     const authors = this.bundle.citation_authors;
-    const identity = `Engine ${this.bundle.engine_version}, dataset label ${v}, built ${this.bundle.built_at_utc}, bundle SHA-256 ${this.bundleSha256 || "unavailable"}. Archived release match unverified.`;
-    const ctx = ` ${identity}${context ? ` [Query: ${context}]` : ""}`;
+    // Two builds can carry the same version, so the build date stands beside it.
+    const built = this.bundle.built_at_utc.slice(0, 10);
+    const ctx = context ? ` [Query: ${context}]` : "";
     return {
-      investment_memo_footnote: `Source: Access Lag Atlas ${v} (${lic}, ${doiUrl})${ctx}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
-      lancet_nature: `Access Lag Atlas, version ${v} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
-      apa: `${authors.apa}. (${year}). Access Lag Atlas (Version ${v}) [Data set].${ctx} ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).`,
-      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}},\n  year      = {${year}},\n  url       = {${url}},\n  note      = {Concept DOI: ${doi}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
-      inline: `Access Lag Atlas (${v})${ctx}`,
+      investment_memo_footnote: `Source: Access Lag Atlas ${v}, built ${built} (${lic}, ${doiUrl})${ctx}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
+      lancet_nature: `Access Lag Atlas, version ${v}, built ${built} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
+      apa: `${authors.apa}. (${year}). Access Lag Atlas (Version ${v}, built ${built}) [Data set]. Zenodo. ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).${ctx}`,
+      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}},\n  year      = {${year}},\n  publisher = {Zenodo},\n  doi       = {${doi}},\n  url       = {${url}},\n  note      = {Built ${built}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
+      inline: `Access Lag Atlas (${v}, built ${built})${ctx}`,
     };
   }
 }

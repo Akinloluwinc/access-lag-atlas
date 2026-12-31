@@ -226,8 +226,8 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
       }
 
       <div>
-        <div class="kpi-label" style="margin-bottom:6px">Cite this build · archive match unverified</div>
-        <p>These links follow the current data. The digest identifies the loaded file.</p>
+        <div class="kpi-label" style="margin-bottom:6px">Cite this build</div>
+        <p>These links follow the current data. The build date says which data you see now.</p>
         <button class="btn btn-sm" data-copy-text="${esc(human)}">Copy evidence link</button>
         <a class="btn btn-sm" href="${esc(api)}">Current API record</a>
         <div class="cite-tabs" id="drawer-cite-tabs">

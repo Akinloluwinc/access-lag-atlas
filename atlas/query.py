@@ -272,28 +272,29 @@ class AtlasClient:
     def format_citation(self, style: str = "all", context: str | None = None) -> dict[str, Any]:
         today_str = dt.date.today().isoformat()
         year = RELEASE_DATE[:4]
-        doi_url = f"concept DOI https://doi.org/{DOI}"
+        doi_url = f"https://doi.org/{DOI}"
         ctx_suffix = f" [Query: {context}]" if context else ""
-        artifact = (f"built {self.build['built_at_utc']}, bundle SHA-256 {self.build['bundle_sha256']}"
-                    if "bundle_sha256" in self.build else f"SQLite SHA-256 {self.build['sqlite_sha256']}")
-        ctx_suffix = (f" Engine {__version__}, dataset label {DATASET_VERSION}, {artifact}. "
-                      f"Archived release match unverified.{ctx_suffix}")
+        # Two builds can carry the same version, so the build date stands beside it.
+        # A database file without its manifest has no known build date.
+        day = self.build.get("built_at_utc", "")[:10]
+        built = f", built {day}" if day else ""
+        note = f"Built {day}; " if day else ""
         cites = {
             **self.build,
             "dataset_version": DATASET_VERSION,
             "license": DATA_LICENSE,
             "accessed": today_str,
             "doi": DOI,
-            "inline": f"Access Lag Atlas ({DATASET_VERSION}){ctx_suffix}",
+            "inline": f"Access Lag Atlas ({DATASET_VERSION}{built}){ctx_suffix}",
             "apa": (
-                f"{CITATION_AUTHORS['apa']}. ({year}). Access Lag Atlas (Version {DATASET_VERSION}) "
-                f"[Data set].{ctx_suffix} {doi_url} (Website: {CANONICAL_URL}; Repository: {REPO_URL}; License: {DATA_LICENSE})."
+                f"{CITATION_AUTHORS['apa']}. ({year}). Access Lag Atlas (Version {DATASET_VERSION}{built}) "
+                f"[Data set]. Zenodo. {doi_url} (Website: {CANONICAL_URL}; Repository: {REPO_URL}; License: {DATA_LICENSE}).{ctx_suffix}"
             ),
             "lancet_nature": (
-                f"Access Lag Atlas, version {DATASET_VERSION} ({year}; {doi_url}; accessed {today_str}).{ctx_suffix}"
+                f"Access Lag Atlas, version {DATASET_VERSION}{built} ({year}; {doi_url}; accessed {today_str}).{ctx_suffix}"
             ),
             "investment_memo_footnote": (
-                f"Source: Access Lag Atlas {DATASET_VERSION} ({DATA_LICENSE}, {doi_url}){ctx_suffix}. "
+                f"Source: Access Lag Atlas {DATASET_VERSION}{built} ({DATA_LICENSE}, {doi_url}){ctx_suffix}. "
                 f"Clean medians exclude bounded/excluded milestones; intervals preserve source precision."
             ),
             "bibtex": (
@@ -302,8 +303,10 @@ class AtlasClient:
                 f"  author    = {{{CITATION_AUTHORS['bibtex']}}},\n"
                 f"  version   = {{{DATASET_VERSION}}},\n"
                 f"  year      = {{{year}}},\n"
+                f"  publisher = {{Zenodo}},\n"
+                f"  doi       = {{{DOI}}},\n"
                 f"  url       = {{{CANONICAL_URL}}},\n"
-                f"  note      = {{Concept DOI: {DOI}; Repository: {REPO_URL}; License: {DATA_LICENSE}{ctx_suffix}}}\n"
+                f"  note      = {{{note}Repository: {REPO_URL}; License: {DATA_LICENSE}{ctx_suffix}}}\n"
                 f"}}"
             ),
         }
