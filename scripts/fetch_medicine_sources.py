@@ -57,6 +57,11 @@ Saves, under sources/medicines/<date>/:
                                     articles and a news item behind first-use dates added
                                     on 2026-12-19 (pretomanid regimen in Zambia, pyronaridine-
                                     artesunate in Burkina Faso, dolutegravir tablets)
+  web/*lenacapavir* in the snapshot of 2027-01-01 (17 files)
+                                    WHO, the Global Fund, CHAI, the governments of South
+                                    Africa and Benin, and national newspapers: pages that
+                                    date the registration, arrival or first use of
+                                    lenacapavir in twelve countries
 
 Every file is logged in sources/manifest.csv. For the two gzipped files the
 manifest row describes the stored .gz file, and its content_type field also gives
@@ -72,6 +77,9 @@ Usage: python3 scripts/fetch_medicine_sources.py [name ...] [--date YYYY-MM-DD] 
               cod_as gha_pyras nga_dtg moz_pdtg nga_pmi ema_pyramax
               cab_nga cab_rwa cab_uga cab_moz len_rwa_arrival len_rwa_start len_gilead
               zmb_bpalm bfa_pyras wa_dtg tza_pdtg gha_dtg nga_pdtg pdtg_chai
+              len_zmb_reg len_gf_story len_chai_memo len_chai_flash len_nga_launch len_zwe_launch
+              len_uga_arrival len_uga_launch len_moz_launch len_zaf_arrival len_zaf_start
+              len_ben_launch len_mwi_reg len_mwi_start len_bra_reg len_nam_reg len_tha_start
               wmr_policy_2016 ... wmr_policy_2025 (default: all)
 
 Needs pypdf for the World Malaria Report annexes.
@@ -158,6 +166,37 @@ FILES = {
     "pdtg_chai": ("web/chai_paediatric_dtg_2021_10_04.html",
                   "https://www.clintonhealthaccess.org/blog/new-pediatric-formulation-for-hiv-treatment-hits-the-ground-in-six-african-countries/",
                   False, 120),
+    "len_zmb_reg": ("web/who_lenacapavir_zambia_zimbabwe_approval_2025_12_01.html",
+                    "https://www.who.int/news/item/01-12-2025-lenacapavir-approved-in-zambia-and-zimbabwe-in-record-time-through-who-collaborative-registration-procedure",
+                    False, 120),
+    "len_gf_story": ("web/global_fund_lenacapavir_story_2026_09_16.html",
+                     "https://www.theglobalfund.org/en/stories/2026/2026-09-16-prevention-breakthrough-historic-hiv-innovation-delivered-unprecedented-speed/",
+                     False, 120),
+    "len_chai_memo": ("web/chai_lenacapavir_spotlight_memo_2026_05.pdf",
+                      "https://www.clintonhealthaccess.org/wp-content/uploads/2026/05/LEN_SpotlightMemo_May2026.pdf", False, 180),
+    "len_chai_flash": ("web/chai_lenacapavir_flash_update_2026_05.pdf",
+                       "https://www.clintonhealthaccess.org/wp-content/uploads/2026/05/LEN_PrEP_FlashMarketUpdate_May2026.pdf", False, 180),
+    "len_nga_launch": ("web/allafrica_nigeria_lenacapavir_2026_03_24.html", "https://allafrica.com/stories/202603250088.html", False, 120),
+    "len_zwe_launch": ("web/allafrica_zimbabwe_lenacapavir_2026_02_20.html", "https://allafrica.com/stories/202602200548.html", False, 120),
+    "len_uga_arrival": ("web/newvision_uganda_lenacapavir_arrival_2026_02_24.html",
+                        "https://www.newvision.co.ug/category/health/uganda-receives-first-19200-doses-of-lenacapa-NV_228696_052026", False, 120),
+    "len_uga_launch": ("web/newvision_uganda_lenacapavir_launch_2026_04_17.html",
+                       "https://www.newvision.co.ug/category/health/uganda-launches-twice-yearly-injectable-hiv-p-NV_231988_042026", False, 120),
+    "len_moz_launch": ("web/allafrica_mozambique_lenacapavir_2026_04_23.html", "https://allafrica.com/stories/202604230584.html", False, 120),
+    "len_zaf_arrival": ("web/gov_za_lenacapavir_arrival_2026_04_07.html",
+                        "https://www.gov.za/news/media-statements/health-welcomes-arrival-lenacapavir-south-africa-07-apr-2026", False, 120),
+    "len_zaf_start": ("web/gov_za_lenacapavir_progress_2026_09_08.html",
+                      "https://www.gov.za/news/media-statements/health-reports-progress-lenacapavir-hiv-prevention-programme-08-sep-2026",
+                      False, 120),
+    "len_ben_launch": ("web/gouv_bj_lenacapavir_2026_12_26.html", "https://www.gouv.bj/article/3814/", False, 120),
+    "len_mwi_reg": ("web/nation_malawi_lenacapavir_approval_2025_12_05.html",
+                    "https://mwnation.com/malawi-launches-twice-yearly-hiv-jab/", False, 120),
+    "len_mwi_start": ("web/nation_malawi_lenacapavir_2026_08_16.html", "https://mwnation.com/2-000-people-get-injectable-prep/", False, 120),
+    "len_bra_reg": ("web/agenciagov_brazil_lenacapavir_2026_01_12.html",
+                    "https://agenciagov.ebc.com.br/noticias/202601/anvisa-aprova-nova-indicacao-de-medicamento-para-prevencao-do-hiv-1", False, 120),
+    "len_nam_reg": ("web/namibian_lenacapavir_2026_01_29.html",
+                    "https://www.namibian.com.na/namibia-registers-twice-a-year-hiv-prevention-drug/", False, 120),
+    "len_tha_start": ("web/hfocus_thailand_lenacapavir_2026_12_15.html", "https://www.hfocus.org/content/2026/12/40618", False, 120),
 }
 
 # World Malaria Reports whose annex "Antimalarial drug policy" is kept (edition: file id in WHO's library).

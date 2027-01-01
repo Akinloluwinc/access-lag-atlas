@@ -6030,14 +6030,14 @@ dtg_ped,medicine,VNM,medicine_country,,approval_to_registration,headline,M1,M3,2
 dtg_ped,medicine,VNM,medicine_country,,approval_to_delivery,headline,M1,M5,2020-06-12,day,2023-12-24,day,42.4,42.4,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 dtg_ped,medicine,VNM,medicine_country,,registration_to_delivery,headline,M3,M5,,,2023-12-24,day,,,missing_M3,,,,
 dtg_ped,medicine,BRA,medicine_country,,A,core,M1,M2,2020-06-12,day,2020-11-19,day,5.3,5.3,computed,,,high,
-dtg_ped,medicine,BRA,medicine_country,,B,core,M2,M3,2020-11-19,day,,,,,missing_M3,,,,
+dtg_ped,medicine,BRA,medicine_country,,B,core,M2,M3,2020-11-19,day,2021-07-19,day,8.0,8.0,computed,,,medium,
 dtg_ped,medicine,BRA,medicine_country,,C,core,M2,M4,2020-11-19,day,,,,,missing_M4,,,,
 dtg_ped,medicine,BRA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 dtg_ped,medicine,BRA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
 dtg_ped,medicine,BRA,medicine_country,,Total,core,M1,M6,2020-06-12,day,,,,,missing_M6,,,,
-dtg_ped,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2020-06-12,day,,,,,missing_M3,,,,
+dtg_ped,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2020-06-12,day,2021-07-19,day,13.2,13.2,computed,,,medium,
 dtg_ped,medicine,BRA,medicine_country,,approval_to_delivery,headline,M1,M5,2020-06-12,day,,,,,missing_M5,,,,
-dtg_ped,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+dtg_ped,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,2021-07-19,day,,,,,missing_M5,,,,
 dtg_ped,medicine,PER,medicine_country,,A,core,M1,M2,2020-06-12,day,2020-11-19,day,5.3,5.3,computed,,,high,
 dtg_ped,medicine,PER,medicine_country,,B,core,M2,M3,2020-11-19,day,,,,,missing_M3,,,,
 dtg_ped,medicine,PER,medicine_country,,C,core,M2,M4,2020-11-19,day,,,,,missing_M4,,,,
@@ -6408,14 +6408,14 @@ cab_la,medicine,VNM,medicine_country,,approval_to_registration,headline,M1,M3,20
 cab_la,medicine,VNM,medicine_country,,approval_to_delivery,headline,M1,M5,2021-12-20,day,,,,,missing_M5,,,,
 cab_la,medicine,VNM,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
 cab_la,medicine,BRA,medicine_country,,A,core,M1,M2,2021-12-20,day,2023-12-22,day,24.0,24.0,computed,,,high,
-cab_la,medicine,BRA,medicine_country,,B,core,M2,M3,2023-12-22,day,,,,,missing_M3,,,,
+cab_la,medicine,BRA,medicine_country,,B,core,M2,M3,2023-12-22,day,2023-06-05,day,-6.6,-6.6,computed,,negative,medium,
 cab_la,medicine,BRA,medicine_country,,C,core,M2,M4,2023-12-22,day,,,,,missing_M4,,,,
 cab_la,medicine,BRA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 cab_la,medicine,BRA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
 cab_la,medicine,BRA,medicine_country,,Total,core,M1,M6,2021-12-20,day,,,,,missing_M6,,,,
-cab_la,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2021-12-20,day,,,,,missing_M3,,,,
+cab_la,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2021-12-20,day,2023-06-05,day,17.5,17.5,computed,,,medium,
 cab_la,medicine,BRA,medicine_country,,approval_to_delivery,headline,M1,M5,2021-12-20,day,,,,,missing_M5,,,,
-cab_la,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+cab_la,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,2023-06-05,day,,,,,missing_M5,,,,
 cab_la,medicine,PER,medicine_country,,A,core,M1,M2,2021-12-20,day,2023-12-22,day,24.0,24.0,computed,,,high,
 cab_la,medicine,PER,medicine_country,,B,core,M2,M3,2023-12-22,day,,,,,missing_M3,,,,
 cab_la,medicine,PER,medicine_country,,C,core,M2,M4,2023-12-22,day,,,,,missing_M4,,,,
@@ -6554,12 +6554,12 @@ cab_la,medicine,SLE,medicine_country,,registration_to_delivery,headline,M3,M5,,,
 len_inj,medicine,NGA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,NGA,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,NGA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,NGA,medicine_country,,D,core,M4,M5,,,2026-04-14,day,,,missing_M4,,,,
-len_inj,medicine,NGA,medicine_country,national_programme,E,core,M5,M6,2026-04-14,day,2026-04-14,day,0.0,0.0,computed,unknown_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given. M6: Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
-len_inj,medicine,NGA,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-04-14,day,9.9,9.9,computed,upper_bound,,medium,"M6: Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
+len_inj,medicine,NGA,medicine_country,,D,core,M4,M5,,,2026-03-10,day,,,missing_M4,,,,
+len_inj,medicine,NGA,medicine_country,national_programme,E,core,M5,M6,2026-03-10,day,2026-03-24,day,0.5,0.5,computed,,,medium,
+len_inj,medicine,NGA,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-03-24,day,9.2,9.2,computed,,,medium,
 len_inj,medicine,NGA,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
-len_inj,medicine,NGA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04-14,day,9.9,9.9,computed,upper_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,medicine,NGA,medicine_country,,registration_to_delivery,headline,M3,M5,,,2026-04-14,day,,,missing_M3,,,,
+len_inj,medicine,NGA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-03-10,day,8.7,8.7,computed,,,medium,
+len_inj,medicine,NGA,medicine_country,,registration_to_delivery,headline,M3,M5,,,2026-03-10,day,,,missing_M3,,,,
 len_inj,medicine,GHA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,GHA,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,GHA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6581,12 +6581,12 @@ len_inj,medicine,RWA,medicine_country,,registration_to_delivery,headline,M3,M5,2
 len_inj,medicine,ZWE,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,ZWE,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-11-19,day,1.4,1.4,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,medicine,ZWE,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,ZWE,medicine_country,,D,core,M4,M5,,,2026-04-14,day,,,missing_M4,,,,
-len_inj,medicine,ZWE,medicine_country,national_programme,E,core,M5,M6,2026-04-14,day,2026-04-14,day,0.0,0.0,computed,unknown_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given. M6: Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
-len_inj,medicine,ZWE,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-04-14,day,9.9,9.9,computed,upper_bound,,medium,"M6: Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
+len_inj,medicine,ZWE,medicine_country,,D,core,M4,M5,,,2026-02-19,day,,,missing_M4,,,,
+len_inj,medicine,ZWE,medicine_country,national_programme,E,core,M5,M6,2026-02-19,day,2026-02,month,-0.6,0.3,computed,lower_bound,order_uncertain;coarse_precision,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,ZWE,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-02,month,7.5,8.4,computed,,coarse_precision,medium,
 len_inj,medicine,ZWE,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2025-11-19,day,5.1,5.1,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
-len_inj,medicine,ZWE,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04-14,day,9.9,9.9,computed,upper_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,medicine,ZWE,medicine_country,,registration_to_delivery,headline,M3,M5,2025-11-19,day,2026-04-14,day,4.8,4.8,computed,unknown_bound,,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date. M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,medicine,ZWE,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-02-19,day,8.1,8.1,computed,upper_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,ZWE,medicine_country,,registration_to_delivery,headline,M3,M5,2025-11-19,day,2026-02-19,day,3.0,3.0,computed,unknown_bound,,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date. M5: The medicine had arrived by the launch day; its arrival date is not public."
 len_inj,medicine,TZA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,TZA,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-12-24,day,2.6,2.6,computed,upper_bound,,high,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,medicine,TZA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6599,12 +6599,12 @@ len_inj,medicine,TZA,medicine_country,,registration_to_delivery,headline,M3,M5,2
 len_inj,medicine,UGA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,UGA,medicine_country,,B,core,M2,M3,2025-10-06,day,2026-01-05,day,3.0,3.0,computed,upper_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,UGA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,UGA,medicine_country,,D,core,M4,M5,,,2026-04-14,day,,,missing_M4,,,,
-len_inj,medicine,UGA,medicine_country,national_programme,E,core,M5,M6,2026-04-14,day,2026-04,month,-0.4,0.5,computed,lower_bound,order_uncertain;coarse_precision,low,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,medicine,UGA,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-04,month,9.4,10.4,computed,,coarse_precision,low,
+len_inj,medicine,UGA,medicine_country,,D,core,M4,M5,,,2026-02-24,day,,,missing_M4,,,,
+len_inj,medicine,UGA,medicine_country,national_programme,E,core,M5,M6,2026-02-24,day,2026-04-17,day,1.7,1.7,computed,,,medium,
+len_inj,medicine,UGA,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-04-17,day,10.0,10.0,computed,,,medium,
 len_inj,medicine,UGA,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2026-01-05,day,6.6,6.6,computed,upper_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
-len_inj,medicine,UGA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04-14,day,9.9,9.9,computed,upper_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,medicine,UGA,medicine_country,,registration_to_delivery,headline,M3,M5,2026-01-05,day,2026-04-14,day,3.3,3.3,computed,unknown_bound,,medium,"M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded. M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,medicine,UGA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-02-24,day,8.2,8.2,computed,,,medium,
+len_inj,medicine,UGA,medicine_country,,registration_to_delivery,headline,M3,M5,2026-01-05,day,2026-02-24,day,1.6,1.6,computed,lower_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,COD,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,COD,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,COD,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6624,20 +6624,20 @@ len_inj,medicine,BFA,medicine_country,,approval_to_registration,headline,M1,M3,2
 len_inj,medicine,BFA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
 len_inj,medicine,BFA,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
 len_inj,medicine,ZMB,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
-len_inj,medicine,ZMB,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
+len_inj,medicine,ZMB,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-11-04,day,1.0,1.0,computed,upper_bound,,high,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,ZMB,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,ZMB,medicine_country,,D,core,M4,M5,,,2025-12-01,day,,,missing_M4,,,,
-len_inj,medicine,ZMB,medicine_country,national_programme,E,core,M5,M6,2025-12-01,day,2025-12-01,day,0.0,0.0,computed,lower_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,ZMB,medicine_country,,D,core,M4,M5,,,2025-11,month,,,missing_M4,,,,
+len_inj,medicine,ZMB,medicine_country,national_programme,E,core,M5,M6,2025-11,month,2025-12-01,day,0.0,1.0,computed,,coarse_precision,medium,
 len_inj,medicine,ZMB,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2025-12-01,day,5.5,5.5,computed,,,medium,
-len_inj,medicine,ZMB,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
-len_inj,medicine,ZMB,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2025-12-01,day,5.5,5.5,computed,upper_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
-len_inj,medicine,ZMB,medicine_country,,registration_to_delivery,headline,M3,M5,,,2025-12-01,day,,,missing_M3,,,,
+len_inj,medicine,ZMB,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2025-11-04,day,4.6,4.6,computed,upper_bound,,high,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
+len_inj,medicine,ZMB,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2025-11,month,4.5,5.4,computed,,coarse_precision,medium,
+len_inj,medicine,ZMB,medicine_country,,registration_to_delivery,headline,M3,M5,2025-11-04,day,2025-11,month,-0.1,0.9,computed,lower_bound,order_uncertain;coarse_precision,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,MOZ,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,MOZ,medicine_country,,B,core,M2,M3,2025-10-06,day,2026-01-13,day,3.3,3.3,computed,upper_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,MOZ,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
 len_inj,medicine,MOZ,medicine_country,,D,core,M4,M5,,,2026-04-14,day,,,missing_M4,,,,
-len_inj,medicine,MOZ,medicine_country,national_programme,E,core,M5,M6,2026-04-14,day,2026-04,month,-0.4,0.5,computed,lower_bound,order_uncertain;coarse_precision,low,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,medicine,MOZ,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-04,month,9.4,10.4,computed,,coarse_precision,low,
+len_inj,medicine,MOZ,medicine_country,national_programme,E,core,M5,M6,2026-04-14,day,2026-04-22,day,0.3,0.3,computed,lower_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,medicine,MOZ,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-04-22,day,10.1,10.1,computed,,,medium,
 len_inj,medicine,MOZ,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2026-01-13,day,6.9,6.9,computed,upper_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,MOZ,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04-14,day,9.9,9.9,computed,upper_bound,,medium,"M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
 len_inj,medicine,MOZ,medicine_country,,registration_to_delivery,headline,M3,M5,2026-01-13,day,2026-04-14,day,3.0,3.0,computed,unknown_bound,,medium,"M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded. M5: Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
@@ -6671,21 +6671,21 @@ len_inj,medicine,SEN,medicine_country,,registration_to_delivery,headline,M3,M5,,
 len_inj,medicine,ZAF,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,ZAF,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-10-20,day,0.5,0.5,computed,,,high,
 len_inj,medicine,ZAF,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,ZAF,medicine_country,,D,core,M4,M5,,,2026-04,month,,,missing_M4,,,,
-len_inj,medicine,ZAF,medicine_country,,E,core,M5,M6,2026-04,month,,,,,missing_M6,,,,
-len_inj,medicine,ZAF,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
+len_inj,medicine,ZAF,medicine_country,,D,core,M4,M5,,,2026-04-02,day,,,missing_M4,,,,
+len_inj,medicine,ZAF,medicine_country,national_programme,E,core,M5,M6,2026-04-02,day,2026-06-05,day,2.1,2.1,computed,,,high,
+len_inj,medicine,ZAF,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-06-05,day,11.6,11.6,computed,,,high,
 len_inj,medicine,ZAF,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2025-10-20,day,4.1,4.1,computed,,,high,
-len_inj,medicine,ZAF,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04,month,9.4,10.4,computed,,coarse_precision,medium,
-len_inj,medicine,ZAF,medicine_country,,registration_to_delivery,headline,M3,M5,2025-10-20,day,2026-04,month,5.4,6.3,computed,,coarse_precision,medium,
+len_inj,medicine,ZAF,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04-02,day,9.5,9.5,computed,,,high,
+len_inj,medicine,ZAF,medicine_country,,registration_to_delivery,headline,M3,M5,2025-10-20,day,2026-04-02,day,5.4,5.4,computed,,,high,
 len_inj,medicine,MWI,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
-len_inj,medicine,MWI,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
+len_inj,medicine,MWI,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-11-28,day,1.7,1.7,computed,upper_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,MWI,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
 len_inj,medicine,MWI,medicine_country,,D,core,M4,M5,,,2026-04,month,,,missing_M4,,,,
-len_inj,medicine,MWI,medicine_country,,E,core,M5,M6,2026-04,month,,,,,missing_M6,,,,
-len_inj,medicine,MWI,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
-len_inj,medicine,MWI,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
+len_inj,medicine,MWI,medicine_country,national_programme,E,core,M5,M6,2026-04,month,2026-07-01,day,2.0,3.0,computed,upper_bound,coarse_precision,medium,"M6: In use by 1 July 2026. A health ministry official, quoted by aidsmap from a conference in July 2026, put the start in May (https://www.aidsmap.com/node/40248)."
+len_inj,medicine,MWI,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-07-01,day,12.4,12.4,computed,upper_bound,,medium,"M6: In use by 1 July 2026. A health ministry official, quoted by aidsmap from a conference in July 2026, put the start in May (https://www.aidsmap.com/node/40248)."
+len_inj,medicine,MWI,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2025-11-28,day,5.4,5.4,computed,upper_bound,,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,MWI,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-04,month,9.4,10.4,computed,,coarse_precision,medium,
-len_inj,medicine,MWI,medicine_country,,registration_to_delivery,headline,M3,M5,,,2026-04,month,,,missing_M3,,,,
+len_inj,medicine,MWI,medicine_country,,registration_to_delivery,headline,M3,M5,2025-11-28,day,2026-04,month,4.1,5.0,computed,lower_bound,coarse_precision,medium,M3: Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
 len_inj,medicine,CIV,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,CIV,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,CIV,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6714,23 +6714,23 @@ len_inj,medicine,BWA,medicine_country,,approval_to_registration,headline,M1,M3,2
 len_inj,medicine,BWA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
 len_inj,medicine,BWA,medicine_country,,registration_to_delivery,headline,M3,M5,2025-12-04,day,,,,,missing_M5,,,,
 len_inj,medicine,NAM,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
-len_inj,medicine,NAM,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
+len_inj,medicine,NAM,medicine_country,,B,core,M2,M3,2025-10-06,day,2026-01-29,day,3.8,3.8,computed,upper_bound,,medium,"M3: Registered by 29 January 2026, the day of the ministry's statement; the registration date is not given."
 len_inj,medicine,NAM,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
 len_inj,medicine,NAM,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 len_inj,medicine,NAM,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
 len_inj,medicine,NAM,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
-len_inj,medicine,NAM,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
+len_inj,medicine,NAM,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2026-01-29,day,7.4,7.4,computed,upper_bound,,medium,"M3: Registered by 29 January 2026, the day of the ministry's statement; the registration date is not given."
 len_inj,medicine,NAM,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
-len_inj,medicine,NAM,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+len_inj,medicine,NAM,medicine_country,,registration_to_delivery,headline,M3,M5,2026-01-29,day,,,,,missing_M5,,,,
 len_inj,medicine,SWZ,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,SWZ,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,SWZ,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,SWZ,medicine_country,,D,core,M4,M5,,,2025-12-01,day,,,missing_M4,,,,
-len_inj,medicine,SWZ,medicine_country,national_programme,E,core,M5,M6,2025-12-01,day,2025-12-01,day,0.0,0.0,computed,lower_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,SWZ,medicine_country,,D,core,M4,M5,,,2025-11,month,,,missing_M4,,,,
+len_inj,medicine,SWZ,medicine_country,national_programme,E,core,M5,M6,2025-11,month,2025-12-01,day,0.0,1.0,computed,,coarse_precision,medium,
 len_inj,medicine,SWZ,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2025-12-01,day,5.5,5.5,computed,,,medium,
 len_inj,medicine,SWZ,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
-len_inj,medicine,SWZ,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2025-12-01,day,5.5,5.5,computed,upper_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
-len_inj,medicine,SWZ,medicine_country,,registration_to_delivery,headline,M3,M5,,,2025-12-01,day,,,missing_M3,,,,
+len_inj,medicine,SWZ,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2025-11,month,4.5,5.4,computed,,coarse_precision,medium,
+len_inj,medicine,SWZ,medicine_country,,registration_to_delivery,headline,M3,M5,,,2025-11,month,,,missing_M3,,,,
 len_inj,medicine,IND,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,IND,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,IND,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6786,14 +6786,14 @@ len_inj,medicine,VNM,medicine_country,,approval_to_registration,headline,M1,M3,2
 len_inj,medicine,VNM,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
 len_inj,medicine,VNM,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
 len_inj,medicine,BRA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
-len_inj,medicine,BRA,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
+len_inj,medicine,BRA,medicine_country,,B,core,M2,M3,2025-10-06,day,2026-01-12,day,3.2,3.2,computed,,,high,
 len_inj,medicine,BRA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
 len_inj,medicine,BRA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 len_inj,medicine,BRA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
 len_inj,medicine,BRA,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
-len_inj,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
+len_inj,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2026-01-12,day,6.8,6.8,computed,,,high,
 len_inj,medicine,BRA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
-len_inj,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+len_inj,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,2026-01-12,day,,,,,missing_M5,,,,
 len_inj,medicine,PER,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,PER,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,PER,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6851,12 +6851,12 @@ len_inj,medicine,MAR,medicine_country,,registration_to_delivery,headline,M3,M5,,
 len_inj,medicine,THA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,THA,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,THA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,THA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-len_inj,medicine,THA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-len_inj,medicine,THA,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
+len_inj,medicine,THA,medicine_country,,D,core,M4,M5,,,2026-11,month,,,missing_M4,,,,
+len_inj,medicine,THA,medicine_country,ministry_pilot,E,core,M5,M6,2026-11,month,2026-11,month,-1.0,1.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M5: The medicine had arrived when the service began in November 2026; its arrival date is not public.
+len_inj,medicine,THA,medicine_country,ministry_pilot,Total,core,M1,M6,2025-06-18,day,2026-11,month,16.5,17.4,computed,,coarse_precision,medium,
 len_inj,medicine,THA,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
-len_inj,medicine,THA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
-len_inj,medicine,THA,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+len_inj,medicine,THA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-11,month,16.5,17.4,computed,upper_bound,coarse_precision,medium,M5: The medicine had arrived when the service began in November 2026; its arrival date is not public.
+len_inj,medicine,THA,medicine_country,,registration_to_delivery,headline,M3,M5,,,2026-11,month,,,missing_M3,,,,
 len_inj,medicine,NPL,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,NPL,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,NPL,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6896,12 +6896,12 @@ len_inj,medicine,AGO,medicine_country,,registration_to_delivery,headline,M3,M5,,
 len_inj,medicine,BEN,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,BEN,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,BEN,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,BEN,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-len_inj,medicine,BEN,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-len_inj,medicine,BEN,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
+len_inj,medicine,BEN,medicine_country,,D,core,M4,M5,,,2026-12-23,day,,,missing_M4,,,,
+len_inj,medicine,BEN,medicine_country,national_programme,E,core,M5,M6,2026-12-23,day,2026-12-23,day,0.0,0.0,computed,lower_bound,,high,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,BEN,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-12-23,day,18.2,18.2,computed,,,high,
 len_inj,medicine,BEN,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
-len_inj,medicine,BEN,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
-len_inj,medicine,BEN,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+len_inj,medicine,BEN,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-12-23,day,18.2,18.2,computed,upper_bound,,high,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,BEN,medicine_country,,registration_to_delivery,headline,M3,M5,,,2026-12-23,day,,,missing_M3,,,,
 len_inj,medicine,MLI,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,MLI,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,MLI,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,

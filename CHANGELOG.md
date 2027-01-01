@@ -4,6 +4,15 @@ All notable releases and epistemic milestones of **Access Lag Atlas** are docume
 
 ## [Unreleased]
 
+- **Lenacapavir: 20 dates in twelve countries are new or more exact,** taken from ministries, WHO, the Global Fund, the Clinton Health Access Initiative and national newspapers, each saved with its SHA-256.
+  - First rollout dates: Benin (23 December 2026), Malawi (1 July 2026 at the latest), South Africa (5 June 2026) and Thailand (November 2026, a `ministry_pilot`).
+  - The day or month of the rollout instead of a latest-possible date or a month: Nigeria (24 March 2026), Zimbabwe (February 2026), Uganda (17 April 2026) and Mozambique (22 April 2026).
+  - First deliveries: Zambia and Eswatini (November 2025), Zimbabwe (19 February 2026 at the latest), Uganda (24 February 2026), Nigeria (10 March 2026), South Africa (2 April 2026), Thailand (November 2026 at the latest) and Benin (23 December 2026 at the latest).
+  - Registrations: Brazil (12 January 2026), and latest-possible dates for Zambia, Malawi and Namibia.
+- **Two more registrations from Brazil's own register:** long-acting cabotegravir (Apretude, 5 June 2023) and paediatric dolutegravir (Tivicay PD, 19 July 2021).
+- **Figures that move with these dates:** lenacapavir in national programmes, `8.9..9.4` (`n=6`) → `9.6` months (`n=10`); medicines, approval to registration, `22.0` (`n=36`) → `17.5` (`n=39`); medicines, approval to first delivery, `12.9..13.4` (`n=6`) → `9.1` (`n=10`). Medicines in national programmes stay at `40.6..52.6` months (`n=57` → `n=61`), ministry pilots at `44.2..52.6` (`n=17` → `n=18`).
+- **The research brief counts only national programmes in its lenacapavir figure.** Thailand's pilot would otherwise have been counted with them.
+- **`atlas check` looks up every quoted passage of every record in the saved source,** `288` in all. Until now it did so for `28`. `atlas verify` compares the same passages, and no longer refuses a record for the Atlas's own words beside a quote.
 - **Angola, Benin, Mali, Niger and Sierra Leone (`DEC-2026-12-30-01`):** the Atlas now covers `42` countries, with `171` more dates found.
 - **Figures that move with these five countries:** vaccines, completed first introductions, `84.5..93.0` (`n=90`) → `84.8..96.2` months (`n=108`); vaccines, counting countries still waiting, `162.8..172.3` → `160.3..162.8` (`92` → `101` waiting); Xpert MTB/RIF `32.1..45.0` (`n=17`) → `44.1..57.0` (`n=22`); biologics, approval to registration, `12.6..16.9` (`n=16`) → `13.4..20.4` (`n=17`). Medicines in national programmes stay at `40.6..52.6` months (`n=54` → `n=57`), ministry pilots at `44.2..52.6` (`n=15` → `n=17`).
 - **Prices at first delivery follow one rule in every country.** Four were off in the nine countries added since `1.3.1`: pyronaridine-artesunate in Benin, dolutegravir 50 mg in Sierra Leone, and injectable artesunate in Mali and Nepal.

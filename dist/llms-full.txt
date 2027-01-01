@@ -201,16 +201,16 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `to_first_doses`: clean n=33, median=134.4..134.9 mo, bounded/excluded=17 ({'lower_bound': 8, 'upper_bound': 9}), open=0
 
 ### Medicines (42 Countries)
-- Share of Total lag occurring AFTER WHO PQ (n=76): -17%..-6%
+- Share of Total lag occurring AFTER WHO PQ (n=81): 6%..28%
 - Segment `A`: clean n=336, median=14.8..14.8 mo, bounded/excluded=42 ({'lower_bound': 42})
-- Segment `B`: clean n=38, median=7.2..9.7 mo, bounded/excluded=82 ({'upper_bound': 82})
+- Segment `B`: clean n=41, median=6.4..8.0 mo, bounded/excluded=85 ({'upper_bound': 85})
 - Segment `C`: clean n=0, median=None..None mo, bounded/excluded=205 ({'upper_bound': 205})
 - Segment `D`: clean n=0, median=None..None mo, bounded/excluded=212 ({'unknown_bound': 212})
-- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=69 ({'lower_bound': 38, 'unknown_bound': 30, 'upper_bound': 1})
-- Segment `Total`: clean n=57, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
-- Segment `approval_to_delivery`: clean n=6, median=12.9..13.4 mo, bounded/excluded=221 ({'unknown_bound': 25, 'upper_bound': 196})
-- Segment `approval_to_registration`: clean n=36, median=22.0..22.0 mo, bounded/excluded=90 ({'lower_bound': 4, 'unknown_bound': 13, 'upper_bound': 73})
-- Segment `registration_to_delivery`: clean n=4, median=8.1..8.5 mo, bounded/excluded=85 ({'lower_bound': 1, 'unknown_bound': 69, 'upper_bound': 15})
+- Segment `E`: clean n=8, median=0.7..1.0 mo, bounded/excluded=67 ({'lower_bound': 37, 'unknown_bound': 28, 'upper_bound': 2})
+- Segment `Total`: clean n=61, median=40.6..52.6 mo, bounded/excluded=39 ({'upper_bound': 39})
+- Segment `approval_to_delivery`: clean n=10, median=9.1..9.1 mo, bounded/excluded=219 ({'unknown_bound': 25, 'upper_bound': 194})
+- Segment `approval_to_registration`: clean n=39, median=17.5..17.5 mo, bounded/excluded=93 ({'lower_bound': 4, 'unknown_bound': 13, 'upper_bound': 76})
+- Segment `registration_to_delivery`: clean n=4, median=8.1..8.1 mo, bounded/excluded=87 ({'lower_bound': 4, 'unknown_bound': 68, 'upper_bound': 15})
 - `E` and `Total` count national programmes only (DEC-2026-12-25-01); the other scopes are listed by `m6_scope` below.
 
 ### Diagnostics (42 Countries)
@@ -239,13 +239,13 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 
 ### Medicines Total Lag by `m6_scope`
 - `clinic_network_sample`: clean n=0, median=none (no clean pairs), bounded/excluded=7 ({'upper_bound': 7})
-- `ministry_pilot`: clean n=17, median=44.2..52.6 mo, bounded/excluded=6 ({'upper_bound': 6})
-- `national_programme`: clean n=57, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
+- `ministry_pilot`: clean n=18, median=44.2..52.6 mo, bounded/excluded=6 ({'upper_bound': 6})
+- `national_programme`: clean n=61, median=40.6..52.6 mo, bounded/excluded=39 ({'upper_bound': 39})
 - `policy_adoption`: clean n=8, median=88.1..101.0 mo, bounded/excluded=39 ({'lower_bound': 20, 'unknown_bound': 18, 'upper_bound': 1})
 
 ### Medicines Registration Lag by `regulatory_pathway`
-- `national_standard`: found=87, PQ->reg clean n=38 (med 7.2..9.7 mo), PQ->reg upper_bound n=43 (med <= 13.7 mo)
-- `who_crp`: found=39, PQ->reg clean n=0 (med None..None mo), PQ->reg upper_bound n=39 (med <= 43.0 mo)
+- `national_standard`: found=91, PQ->reg clean n=41 (med 6.4..8.0 mo), PQ->reg upper_bound n=44 (med <= 13.6 mo)
+- `who_crp`: found=41, PQ->reg clean n=0 (med None..None mo), PQ->reg upper_bound n=41 (med <= 42.6 mo)
 
 ## 7. Canonical Query Examples
 
@@ -269,4 +269,4 @@ WHERE product_id = 'len_inj' AND iso3 = 'KEN' AND milestone_code = 'M6';
 ```
 
 
-Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T11:34:29Z", "bundle_sha256": "7b3b0caa64e231c916710d5193e91735940bb83aaa05d119115bf4756c5f5623", "release_match": "unverified", "doi_scope": "concept"}`
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T11:44:39Z", "bundle_sha256": "798d8e8720030b75392b1fd965533213035099dd4d365009a1e03f2e722acd26", "release_match": "unverified", "doi_scope": "concept"}`

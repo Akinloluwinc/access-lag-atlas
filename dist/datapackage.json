@@ -4,7 +4,7 @@
   "id": "https://doi.org/10.5281/zenodo.25713537",
   "title": "Access Lag Atlas",
   "version": "1.3.1",
-  "created": "2027-01-01T11:34:29Z",
+  "created": "2027-01-01T11:44:39Z",
   "homepage": "https://accesslagatlas.org",
   "contributors": [
     {
@@ -173,8 +173,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 133342,
-      "hash": "sha256:40b7ae8bfa7e8abb43edd96ac9018196c272f34c3a7347427341227a77a4b071",
+      "bytes": 141356,
+      "hash": "sha256:c71361a4d6f62a2ae7e01a512b79b1609804982f05bf2a0f751a27b745f8a9ad",
       "description": "Complete registry of primary public sources with archival status and SHA-256 byte digests.",
       "schema": {
         "fields": [
@@ -220,7 +220,7 @@
           }
         ]
       },
-      "rowCount": 305
+      "rowCount": 322
     },
     {
       "profile": "tabular-data-resource",
@@ -229,8 +229,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1898939,
-      "hash": "sha256:051427ecf853c1a1610ce1f897ad4811481a3b976b29ca29ccc63e2917dbb121",
+      "bytes": 1903051,
+      "hash": "sha256:2fa6fb791cf4478559f620dafcbff5f9aa480dc914f764c3478dc0b6d8a19b37",
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "schema": {
         "fields": [
@@ -305,8 +305,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 193946,
-      "hash": "sha256:3af335ca919f1020423514287d893d4bfead70f71775c0475546b091035defda",
+      "bytes": 194112,
+      "hash": "sha256:b9296f3de8e67317451290584fceda45d16ee63f81f4c6bfe6b845b817e58ad0",
       "description": "Formal bound and exclusion caveats (upper_bound, exclude) preventing silent pooling of bounded dates.",
       "schema": {
         "fields": [
@@ -349,8 +349,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1659500,
-      "hash": "sha256:ab9d457bca08f24485ff84b1d123a35fe6e7b90e21e2f86e68eecd5a672a57de",
+      "bytes": 1660954,
+      "hash": "sha256:bbf821c211594421db77ad07505aa2d13a5942d63b3239716e5fc5f5fe198f93",
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "schema": {
         "fields": [
@@ -445,8 +445,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 4128,
-      "hash": "sha256:cbe95514382fb6273afbb399bff416e33b9edb14b0d2ed123a70927822ff0d89",
+      "bytes": 4127,
+      "hash": "sha256:8e173c300b67047cca157c1e5d5627eac9e76527e0fbb1b7d4b6e182d62d53ea",
       "description": "Clean unbounded median lags and bounded/excluded counts grouped by modality, segment, and role. Medicine rows mix every m6_scope; the medicines headline is the findings row 'm6_scope: national_programme'.",
       "schema": {
         "fields": [
@@ -601,8 +601,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 193819,
-      "hash": "sha256:b4b0fb4cf39d6d1e912f04789da40fd816017ecf4c2d85821adbc5b1c0e3d9eb",
+      "bytes": 193848,
+      "hash": "sha256:d47ab814fc0fc6b0966f698179eae92a72fc95417f0001bd0b20d3ff4f109b43",
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "schema": {
         "fields": [
@@ -705,8 +705,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 62637,
-      "hash": "sha256:1b356ff631a926042ab875d3b0d7bb3be1eafe6fac825e993d78bd0ad5399554",
+      "bytes": 63149,
+      "hash": "sha256:0998f0091f48438d9d936153f462911c7626cf2303817e7ca6948087c8c2ee0b",
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "schema": {
         "fields": [

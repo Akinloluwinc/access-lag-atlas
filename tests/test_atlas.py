@@ -1803,7 +1803,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 self.assertEqual((tr["date"], tr["m6_scope"]), (expected_date, "policy_adoption"), pid)
 
             # WHO WLA-CRP len_inj M3 carries who_crp + mandatory upper_bound
-            for iso, expected_date in (("MOZ", "2026-01-13"), ("UGA", "2026-01-05")):
+            for iso, expected_date in (("MOZ", "2026-01-13"), ("UGA", "2026-01-05"), ("ZMB", "2025-11-04"), ("MWI", "2025-11-28")):
                 tr = client.trace_provenance("len_inj", "M3", iso)
                 self.assertEqual((tr["milestone"]["date"], tr["milestone"]["regulatory_pathway"]), (expected_date, "who_crp"), iso)
                 self.assertTrue(any(c["caveat"] == "upper_bound" for c in tr["caveats"]), iso)

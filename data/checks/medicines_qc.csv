@@ -198,6 +198,7 @@ order,review,bdq,ZWE,M2>M5,M5 2018-08-28 precedes M2 2023-11-16 by 62.6 to 62.6 
 order,review,bdq,ZWE,M2>M6,M6 2018 precedes M2 2023-11-16 by 58.5 to 70.5 months
 order,review,bdq,ZWE,M3>M5,M5 2018-08-28 precedes M3 2021-07-27 by 35.0 to 35.0 months (M3 upper_bound; M5 upper_bound)
 order,review,bdq,ZWE,M3>M6,M6 2018 precedes M3 2021-07-27 by 30.9 to 42.8 months (M3 upper_bound)
+order,review,cab_la,BRA,M2>M3,M3 2023-06-05 precedes M2 2023-12-22 by 6.6 to 6.6 months
 order,review,cab_la,BWA,M2>M3,M3 2022-04-07 precedes M2 2023-12-22 by 20.5 to 20.5 months
 order,review,cab_la,NGA,M2>M3,M3 2023-09-28 precedes M2 2023-12-22 by 2.8 to 2.8 months (M3 upper_bound)
 order,review,cab_la,UGA,M2>M3,M3 2023-12-13 precedes M2 2023-12-22 by 0.3 to 0.3 months (M3 upper_bound)
