@@ -2,7 +2,7 @@
 
 WHO's introduction data say when a country added a vaccine type (PCV,
 rotavirus, HPV, ...) to its programme, not which brand it used. This script
-joins three things to get a date per product and country:
+joins four things to get a date per product and country:
 
   data/reference/m6_events.csv          curated launch events, one per product and
                                         country that was actually used: the date from a
@@ -12,6 +12,9 @@ joins three things to get a date per product and country:
                                         country and vaccine type (from build_m4_m5.py)
   data/extracted/unicef_gavi_shipments.csv
                                         which brands each country received, 2016 on
+  data/reference/vaccine_brand_by_country.csv
+                                        the brand a country uses, from a source that names it,
+                                        where the shipment label fits more than one brand
 
 Every pair gets one of seven roles:
 
@@ -20,8 +23,9 @@ Every pair gets one of seven roles:
                       PCV7 to PCV13 in 2011)
   addition            a second brand used alongside the first (Ghana's R21 next to
                       Mosquirix)
-  other_brand         the country uses another brand of the type, which m6_events.csv or the
-                      shipment reports name (status not_applicable)
+  other_brand         the country uses another brand of the type, which m6_events.csv,
+                      vaccine_brand_by_country.csv or the shipment reports name (status
+                      not_applicable)
   brand_unknown       the country introduced the vaccine type, but no brand is recorded there:
                       m6_events.csv has none, and the shipment reports, which cover only
                       supplies through Gavi, list none (status not_found)
@@ -47,12 +51,13 @@ Usage: python3 scripts/build_m6.py [--apply]
 from __future__ import annotations
 
 import argparse
+import calendar
 import collections
 import re
 import sys
 
-from build_m4_m5 import (EXTRACTED, MILESTONE_FIELDS, REPO, WHO_INTRO_NAME, append_to_milestones,
-                         read_csv, write_csv)
+from build_m4_m5 import (EXTRACTED, MILESTONE_FIELDS, REPO, WHO_INTRO_NAME, WHO_NAME_OF_TYPE, append_to_milestones,
+                         delivered_brand, named_brands, read_csv, write_csv)
 
 EVENTS = REPO / "data" / "reference" / "m6_events.csv"
 NOT_NEEDED = REPO / "data" / "reference" / "vaccine_not_needed.csv"
@@ -68,23 +73,27 @@ TYPE_LABEL = {
 DATE_FORMAT = {"day": r"\d{4}-\d{2}-\d{2}", "month": r"\d{4}-\d{2}", "year": r"\d{4}"}
 
 
-def brands_received(countries: dict, brand_names: dict) -> dict:
+def brands_received(countries: dict, brand_names: dict, named: dict) -> dict:
     """{(iso3, WHO vaccine name): {brand: first delivery date}} from every delivered shipment line."""
-    names = {r["product_raw"].strip(): r for r in read_csv(REPO / "data" / "reference" / "unicef_product_names.csv")}
+    labels = {r["product_raw"].strip(): r for r in read_csv(REPO / "data" / "reference" / "unicef_product_names.csv")}
     iso = {r["unicef_name"]: r["iso3"] for r in read_csv(REPO / "data" / "reference" / "unicef_country_names.csv")}
-    type_of = {"pcv": "PCV (Pneumococcal conjugate vaccine)", "rotavirus": "Rotavirus vaccine",
-               "hpv": "HPV (Human papillomavirus) vaccine",
-               "meningococcal_a": "Meningococcal meningitis vaccines (any strain)", "malaria": "Malaria vaccine",
-               "typhoid": "Typhoid conjugate vaccine"}
     out: dict = collections.defaultdict(dict)
     for r in read_csv(EXTRACTED / "unicef_gavi_shipments.csv"):
-        c, n, d = iso.get(r["country"].strip()), names.get(r["product_raw"].strip()), r["actual_delivery_date"]
+        c, n, d = iso.get(r["country"].strip()), labels.get(r["product_raw"].strip()), r["actual_delivery_date"]
         if c not in countries or not n or not d:
             continue
-        brand = brand_names.get(n["product_id"], n["brand_label"])
-        key = (c, type_of[n["vaccine_type"]])
+        pid, label = delivered_brand(n, c, d, named)
+        brand = brand_names.get(pid, label)
+        key = (c, WHO_NAME_OF_TYPE[n["vaccine_type"]])
         out[key][brand] = min(out[key].get(brand, d), d)
     return out
+
+
+def spoken_date(date: str) -> str:
+    """'2025-10-12' -> '12 October 2025'; a month or a year keeps its precision."""
+    parts = date.split("-")
+    month = calendar.month_name[int(parts[1])] if len(parts) > 1 else ""
+    return " ".join(x for x in (str(int(parts[2])) if len(parts) > 2 else "", month, parts[0]) if x)
 
 
 def build() -> tuple[list[dict], list[dict], list[str]]:
@@ -94,7 +103,8 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
     brand = {pid: r["brand_name"] for pid, r in products.items()}
     sources = {r["source_id"] for r in read_csv(REPO / "data" / "sources.csv")}
     intro = {(r["iso3"], r["who_vaccine"]): r for r in read_csv(EXTRACTED / "who_intro_pilot.csv")}
-    received = brands_received(countries, brand)
+    named = named_brands()
+    received = brands_received(countries, brand, named)
     approved = {r["product_id"]: r["date"][:4] for r in read_csv(REPO / "data" / "milestones.csv")
                 if r["milestone_code"] == "M1" and r["status"] == "found"}
     not_needed = {(r["iso3"], r["who_vaccine"]): r for r in read_csv(NOT_NEEDED)}
@@ -116,11 +126,24 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
     if problems:
         raise SystemExit("m6_events.csv problems:\n  " + "\n  ".join(problems))
     with_event = {(iso3, WHO_INTRO_NAME[pid]) for pid, iso3 in events}
+    for key, r in named.items():
+        if key[0] not in countries or key[1] not in TYPE_LABEL or r["source_id"] not in sources or not r["evidence"]:
+            problems.append(f"{key}: unknown country, vaccine or source, or no evidence")
+        if r["product_id"] and brand.get(r["product_id"]) != r["brand"]:
+            problems.append(f"{key}: {r['brand']!r} is not the brand name of {r['product_id']!r}")
+        if not r["product_id"] and not re.fullmatch(DATE_FORMAT.get(r["date_precision"], "x"), r["introduced"]):
+            problems.append(f"{key}: no date for the introduction of {r['brand']}")
+        firsts = {pid for (pid, iso3), e in events.items()
+                  if (iso3, WHO_INTRO_NAME[pid]) == key and e["event"] == "first_introduction"}
+        if firsts - {r["product_id"]}:
+            problems.append(f"{key}: m6_events.csv has the introduction with {sorted(firsts)}, not with {r['brand']}")
+    if problems:
+        raise SystemExit("vaccine_brand_by_country.csv problems:\n  " + "\n  ".join(problems))
     for key, r in not_needed.items():
         w = intro.get(key, {})
         if key[0] not in countries or key[1] not in TYPE_LABEL or r["source_id"] not in sources:
             problems.append(f"{key}: unknown country, vaccine or source")
-        if key in with_event or w.get("first_year_partial") or w.get("first_year_national"):
+        if key in with_event or key in named or w.get("first_year_partial") or w.get("first_year_national"):
             problems.append(f"{key}: the country has introduced this vaccine, so remove the row")
     if problems:
         raise SystemExit("vaccine_not_needed.csv problems:\n  " + "\n  ".join(problems))
@@ -142,6 +165,7 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
             got_text = ", ".join(f"{b} (first {d})" for b, d in sorted(got.items(), key=lambda kv: kv[1])) or "none"
             row = {"product_id": pid, "iso3": iso3, "milestone_code": "M6"}
             e = events.get((pid, iso3))
+            country_brand = named.get((iso3, who_name))
             if e:
                 role = e["event"]
                 row.update(date=e["date"], date_precision=e["date_precision"], status="found",
@@ -163,6 +187,14 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
                            evidence=why["evidence"], confidence="medium",
                            notes=f"Not needed: {why['reason']} So {country['name']} does not count as waiting "
                                  f"for a {label}.")
+            elif country_brand and not country_brand["product_id"]:
+                role = "other_brand"
+                row.update(date="", date_precision="", status="not_applicable", source_id=country_brand["source_id"],
+                           evidence=country_brand["evidence"], confidence=country_brand["confidence"],
+                           notes=" ".join(x for x in (
+                               f"Other brand: {country['name']} introduced {label} with {country_brand['brand']}, not "
+                               f"{brand[pid]} ({spoken_date(country_brand['introduced'])}).",
+                               country_brand["notes"], who_text) if x))
             elif first_year is None and not firsts:
                 role = "not_introduced"
                 extra = ""
@@ -176,14 +208,7 @@ def build() -> tuple[list[dict], list[dict], list[str]]:
             else:
                 intro_brands = [b for _, b in sorted(firsts)]
                 intro_year = min(d for d, _ in firsts)[:4] if firsts else first_year
-                if (pid, iso3) == ("typbar_tcv", "NPL"):
-                    # Post-2020 generic 'TCV Mono 5 ds vial' label actually delivered TyphiBEV (PMC12851488), not Typbar-TCV.
-                    role = "other_brand"
-                    row.update(date="", date_precision="", status="not_applicable", source_id="pmc12851488_npl_tcv",
-                               evidence="introduced TyphiBEV (Vi-CRM197), a typhoid conjugate vaccine, into its national immunization program on April 13, 2022.",
-                               confidence="high",
-                               notes=f"Not used: Nepal introduced TyphiBEV (Vi-CRM197), not {brand[pid]}, on 2022-04-13 (PMC12851488). {who_text}")
-                elif brand[pid] in got and first_year:
+                if brand[pid] in got and first_year:
                     role = "needs_review"
                     row.update(date="", date_precision="", status="not_found", source_id="who_intro_raw",
                                evidence=who_text, confidence="low",

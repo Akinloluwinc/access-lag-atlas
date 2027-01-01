@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2027-01-01T11:44:57Z",
+  "checked_at_utc": "2027-01-01T16:27:30Z",
   "passed": true,
   "totals": {
     "error": 0,
     "review": 703,
-    "note": 102
+    "note": 100
   },
   "by_scope": {
     "schema": {
@@ -15,7 +15,7 @@
     "vaccine": {
       "error": 0,
       "review": 111,
-      "note": 80
+      "note": 78
     },
     "medicine": {
       "error": 0,

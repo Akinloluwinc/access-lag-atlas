@@ -4,6 +4,8 @@ from the UNICEF Gavi shipment reports, with WHO introduction years as context.
 Inputs
   data/extracted/unicef_gavi_shipments.csv     from parse_unicef_gavi.py
   data/reference/unicef_product_names.csv      UNICEF product label -> product_id
+  data/reference/vaccine_brand_by_country.csv  the brand a country uses, where the label fits
+                                               more than one
   sources/who_intro/<snapshot>/vaccine-introduction-data.xlsx
   data/products.csv, data/countries.csv, data/milestones.csv (read only)
 
@@ -26,8 +28,14 @@ is only the true first delivery if nothing was delivered before 2016:
 
 Where a report's label fits a second prequalified brand from some date on
 (column certain_before of the name table, for example a typhoid conjugate
-vaccine in a 5-dose vial from December 2020), a first delivery on or after
-that date is marked medium and the note says the brand is probable.
+vaccine in a 5-dose vial from December 2020), the brand comes from
+data/reference/vaccine_brand_by_country.csv, if a source there names it for the
+country. Otherwise a first delivery on or after that date is marked medium and
+the note says the brand is probable.
+
+No report covers deliveries between 11 September and 31 December 2025
+(REPORT_GAP). A product first seen after that may have arrived earlier, so its
+first delivery is marked medium and needs an upper_bound caveat.
 
 Needs openpyxl (see requirements.txt).
 
@@ -71,6 +79,18 @@ SOURCE_IDS = {
 # WHO introduction data and unlabelled UNICEF types loaded from registry/products.json.
 WHO_INTRO_NAME = vaccine_who_intro_names()
 TYPE_WITHOUT_LABEL = vaccine_types_without_label()
+# vaccine_type of data/reference/unicef_product_names.csv -> name in WHO's introduction data
+WHO_NAME_OF_TYPE = {
+    "pcv": "PCV (Pneumococcal conjugate vaccine)",
+    "rotavirus": "Rotavirus vaccine",
+    "hpv": "HPV (Human papillomavirus) vaccine",
+    "meningococcal_a": "Meningococcal meningitis vaccines (any strain)",
+    "malaria": "Malaria vaccine",
+    "typhoid": "Typhoid conjugate vaccine",
+}
+BRAND_BY_COUNTRY = REPO / "data" / "reference" / "vaccine_brand_by_country.csv"
+# The report of August 2025 ends with deliveries of 10 September 2025; the next one starts in January 2026.
+REPORT_GAP = ("2025-09-11", "2025-12-31")
 
 
 def read_csv(path: pathlib.Path) -> list[dict]:
@@ -84,6 +104,23 @@ def write_csv(path: pathlib.Path, fields: list[str], rows: list[dict]) -> None:
         writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def named_brands() -> dict:
+    """{(iso3, WHO vaccine name): row} of data/reference/vaccine_brand_by_country.csv."""
+    return {(r["iso3"], r["who_vaccine"]): r for r in read_csv(BRAND_BY_COUNTRY)}
+
+
+def delivered_brand(mapping: dict, iso3: str, delivered: str, named: dict) -> tuple[str, str]:
+    """(product_id, brand label) of a delivered line. product_id is empty for a brand outside the Atlas.
+
+    The label decides, unless it fits more than one brand on that day and a source names the country's brand.
+    """
+    since = mapping.get("certain_before") or ""
+    country_brand = named.get((iso3, WHO_NAME_OF_TYPE[mapping["vaccine_type"]]))
+    if country_brand and since and delivered >= since:
+        return country_brand["product_id"], country_brand["product_id"] or country_brand["brand"]
+    return mapping["product_id"], mapping["brand_label"]
 
 
 def who_intro(countries: dict) -> dict:
@@ -199,6 +236,7 @@ def main() -> int:
     m2 = {r["product_id"]: r["date"] for r in read_csv(REPO / "data" / "milestones.csv")
           if r["milestone_code"] == "M2"}
     shipments = read_csv(EXTRACTED / "unicef_gavi_shipments.csv")
+    named = named_brands()
     intro = who_intro(countries)
     in_reports = {iso_by_name[r["country"]] for r in shipments if r["country"] in iso_by_name}
     for iso in countries:
@@ -217,8 +255,11 @@ def main() -> int:
         if mapping is None:
             unmapped[r["product_raw"]] += 1
             continue
-        if mapping["product_id"] and r["actual_delivery_date"]:
-            pilot_rows.append({"product_id": mapping["product_id"], "iso3": iso, **r})
+        if not r["actual_delivery_date"]:
+            continue
+        pid, _ = delivered_brand(mapping, iso, r["actual_delivery_date"], named)
+        if pid:
+            pilot_rows.append({"product_id": pid, "iso3": iso, **r})
     pilot_rows.sort(key=lambda r: (r["product_id"], r["iso3"], r["actual_delivery_date"], r["report_file"]))
     write_csv(EXTRACTED / "pilot_shipments.csv", ["product_id", "iso3"] + list(shipments[0].keys()), pilot_rows)
 
@@ -240,8 +281,9 @@ def main() -> int:
     for r in shipments:
         iso, m = iso_by_name.get(r["country"]), name_map.get(r["product_raw"])
         if iso and m and r["actual_delivery_date"]:
-            seen_first = brands[(iso, m["vaccine_type"])].get(m["brand_label"], "9999")
-            brands[(iso, m["vaccine_type"])][m["brand_label"]] = min(seen_first, r["actual_delivery_date"])
+            _, brand = delivered_brand(m, iso, r["actual_delivery_date"], named)
+            seen_first = brands[(iso, m["vaccine_type"])].get(brand, "9999")
+            brands[(iso, m["vaccine_type"])][brand] = min(seen_first, r["actual_delivery_date"])
     out = []
     for pid in products:
         whole_life_covered = m2.get(pid, "") >= f"{RECORDS_START_YEAR}-01-01"
@@ -256,6 +298,18 @@ def main() -> int:
             others_note = ("Same vaccine type delivered to the country in the reports: "
                            + ", ".join(f"{b} (from {d})" for b, d in sorted(others.items(), key=lambda x: x[1])) + "."
                            if others else "")
+            country_brand = named.get((iso, WHO_INTRO_NAME[pid]))
+            if not rows and country_brand and country_brand["product_id"] != pid:
+                arrived = others.get(country_brand["product_id"] or country_brand["brand"])
+                note = (f"{cname} uses another brand of this vaccine, {country_brand['brand']}. The UNICEF Gavi shipment "
+                        "reports give only the type of the vaccine, which fits more than one brand, so their deliveries to "
+                        f"{cname}{f' (from {arrived})' if arrived else ''} are not counted for this product. {intro_note}")
+                for code in ("M5", "M4"):
+                    out.append({"product_id": pid, "iso3": iso, "milestone_code": code, "date": "",
+                                "date_precision": "", "status": "not_found", "source_id": country_brand["source_id"],
+                                "evidence": country_brand["evidence"], "confidence": country_brand["confidence"],
+                                "notes": note})
+                continue
             if not rows:
                 if whole_life_covered:
                     why = ("The reports cover the product's whole prequalified life, so it has probably not been "
@@ -314,10 +368,18 @@ def main() -> int:
             # A label that fits a second brand from some date on (column certain_before of the name table)
             since = name_map[first["product_raw"]].get("certain_before") or ""
             if since and first["actual_delivery_date"] >= since:
+                if country_brand:
+                    caveat += (f" The report's label '{first['product_raw']}' fits more than one prequalified product; "
+                               f"{country_brand['source_id']} names {country_brand['brand']} for {cname}.")
+                else:
+                    confidence = "medium"
+                    caveat += (f" The brand is probable, not certain: from {since} the report's label "
+                               f"'{first['product_raw']}' fits more than one prequalified product. "
+                               f"{name_map[first['product_raw']]['basis']}.")
+            if first["actual_delivery_date"] > REPORT_GAP[1]:
                 confidence = "medium"
-                caveat += (f" The brand is probable, not certain: from {since} the report's label "
-                           f"'{first['product_raw']}' fits more than one prequalified product. "
-                           f"{name_map[first['product_raw']]['basis']}.")
+                caveat += (" No report covers deliveries between 11 September and 31 December 2025, so the first one "
+                           "may have come earlier.")
             out.append({"product_id": pid, "iso3": iso, "milestone_code": "M5",
                         "date": first["actual_delivery_date"], "date_precision": "day", "status": "found",
                         "source_id": SOURCE_IDS[first["report_file"]], "evidence": describe(first),
