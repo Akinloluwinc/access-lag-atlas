@@ -1,7 +1,7 @@
 {
   "benchmark": "access-lag-atlas-agent-eval-20q",
   "dataset_version": "1.3.1",
-  "evaluated_at_utc": "2027-01-01T06:26:36Z",
+  "evaluated_at_utc": "2027-01-01T09:23:19Z",
   "passed": 20,
   "total": 20,
   "pass_rate": 1.0,
@@ -13,28 +13,28 @@
       "category": "headline_median",
       "question": "What is the clean unbounded Total M1->M6 median lag for vaccine first introductions?",
       "passed": true,
-      "detail": "clean n=90, med=84.5..93.0 mo, 9 lower_bound excluded"
+      "detail": "clean n=108, med=84.8..96.2 mo, 10 lower_bound excluded"
     },
     {
       "id": "Q02",
       "category": "headline_median",
       "question": "What is the clean unbounded Total M1->M6 median lag for medicines (national programmes) across all tracked countries?",
       "passed": true,
-      "detail": "clean n=54, med=40.6..52.6 mo, 38 upper_bound excluded"
+      "detail": "clean n=57, med=40.6..52.6 mo, 40 upper_bound excluded"
     },
     {
       "id": "Q03",
       "category": "bound_trap",
       "question": "Does R21/Matrix-M have a clean unbounded Total lag median, or are all pairs lower-bounded/open?",
       "passed": true,
-      "detail": "r21 clean=0 (no fake median), 10 lower_bound, 21 open, anti-hallucination warning emitted"
+      "detail": "r21 clean=0 (no fake median), 11 lower_bound, 22 open, anti-hallucination warning emitted"
     },
     {
       "id": "Q04",
       "category": "bottleneck",
       "question": "What share of vaccine first-introduction Total lag occurs after WHO prequalification?",
       "passed": true,
-      "detail": "post-PQ share=78%..79% (n=90), PQ->M6=59.1 mo"
+      "detail": "post-PQ share=78%..80% (n=108), PQ->M6=57.3 mo"
     },
     {
       "id": "Q05",
@@ -48,7 +48,7 @@
       "category": "regulatory_pathway",
       "question": "How do WHO CRP registrations compare with national_standard registrations for medicines?",
       "passed": true,
-      "detail": "national_standard (79 found, 35 clean) separated from who_crp (39 found, 0 clean, 100% upper_bound)"
+      "detail": "national_standard (87 found, 38 clean) separated from who_crp (39 found, 0 clean, 100% upper_bound)"
     },
     {
       "id": "Q07",
@@ -69,7 +69,7 @@
       "category": "bound_trap",
       "question": "Can Global Fund M1->M5 medicine delivery lags be summarized as clean unbounded medians?",
       "passed": true,
-      "detail": "medicine M1->M5 isolates all 169 Global Fund upper_bound rows; 6 exact non-GF deliveries in clean median (12.9 mo)"
+      "detail": "medicine M1->M5 isolates all 196 Global Fund upper_bound rows; 6 exact non-GF deliveries in clean median (12.9 mo)"
     },
     {
       "id": "Q10",
@@ -118,7 +118,7 @@
       "category": "investment_context",
       "question": "Slice vaccine first-introduction Total lags for initial_self_financing Gavi countries.",
       "passed": true,
-      "detail": "initial_self_financing slice: ['BFA', 'COD', 'ETH', 'MOZ', 'MWI', 'RWA', 'UGA'], clean n=23, med=92.5..92.9 mo"
+      "detail": "initial_self_financing slice: ['BFA', 'COD', 'ETH', 'MLI', 'MOZ', 'MWI', 'NER', 'RWA', 'SLE', 'UGA'], clean n=35, med=92.9..96.2 mo"
     },
     {
       "id": "Q17",
@@ -139,7 +139,7 @@
       "category": "security_sql",
       "question": "Verify read-only SQL over v_clean_lags succeeds while write/DDL/PRAGMA/ATTACH SQL is blocked.",
       "passed": true,
-      "detail": "read-only SQL OK (v_clean_lags Total n=222); 4 write/admin SQL attacks blocked"
+      "detail": "read-only SQL OK (v_clean_lags Total n=250); 4 write/admin SQL attacks blocked"
     },
     {
       "id": "Q20",

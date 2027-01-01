@@ -262,3 +262,54 @@ xpert_mtb_xdr,LKA,2022,Xpert MTB/XDR cartridge,cartridge,19.8000,19.8000,19.8000
 xpert_mtb_xdr,THA,2023,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,0.75
 xpert_mtb_xdr,THA,2024,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
 xpert_mtb_xdr,THA,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
+oraquick_hiv_st,AGO,2023,OraQuick HIV Self-Test oral-fluid kit,test,2.4000,2.4000,2.4000,2.4000,1,0,1.20
+oraquick_hiv_st,BEN,2020,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,0.67
+oraquick_hiv_st,BEN,2021,OraQuick HIV Self-Test oral-fluid kit,test,4.0000,4.0000,4.0000,4.0000,1,0,2.00
+oraquick_hiv_st,BEN,2022,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,1.00
+oraquick_hiv_st,BEN,2023,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,1.00
+oraquick_hiv_st,BEN,2024,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,4,0,1.00
+oraquick_hiv_st,BEN,2026,OraQuick HIV Self-Test oral-fluid kit,test,2.0800,2.0800,2.0800,2.0800,1,0,1.00
+oraquick_hiv_st,MLI,2021,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,2,0,1.00
+oraquick_hiv_st,MLI,2023,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,1.00
+oraquick_hiv_st,MLI,2026,OraQuick HIV Self-Test oral-fluid kit,test,2.0800,2.0800,2.0800,2.0800,1,0,1.00
+oraquick_hiv_st,NER,2022,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,1.00
+oraquick_hiv_st,NER,2023,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,1,0,1.00
+oraquick_hiv_st,NER,2025,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,2,0,0.61
+oraquick_hiv_st,SLE,2022,OraQuick HIV Self-Test oral-fluid kit,test,2.0000,2.0000,2.0000,2.0000,3,0,1.00
+oraquick_hiv_st,SLE,2024,OraQuick HIV Self-Test oral-fluid kit,test,1.0000,1.5000,2.0000,1.9486,2,0,0.75
+xpert_mtb_rif,AGO,2018,Xpert MTB/RIF cartridge,cartridge,15.6000,15.6000,15.6000,15.6000,1,0,1.56
+xpert_mtb_rif,AGO,2019,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,BEN,2013,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,BEN,2015,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
+xpert_mtb_rif,BEN,2017,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,1,1.00
+xpert_mtb_rif,BEN,2021,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,MLI,2014,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,MLI,2015,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
+xpert_mtb_rif,MLI,2016,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,MLI,2018,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
+xpert_mtb_rif,NER,2014,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,NER,2015,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,NER,2017,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
+xpert_mtb_rif,NER,2022,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_rif,SLE,2016,Xpert MTB/RIF cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,2,0,1.00
+xpert_mtb_ultra,AGO,2020,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_ultra,AGO,2021,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_ultra,AGO,2022,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_ultra,AGO,2023,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_ultra,AGO,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,2,0,1.00
+xpert_mtb_ultra,AGO,2026,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,3,0,1.00
+xpert_mtb_ultra,BEN,2022,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_ultra,BEN,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
+xpert_mtb_ultra,MLI,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
+xpert_mtb_ultra,NER,2022,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.00
+xpert_mtb_ultra,NER,2024,Xpert MTB/RIF Ultra cartridge,cartridge,9.9800,9.9800,9.9800,9.9800,1,0,1.25
+xpert_mtb_ultra,NER,2025,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,2,0,1.00
+xpert_mtb_ultra,NER,2026,Xpert MTB/RIF Ultra cartridge,cartridge,7.9700,7.9700,7.9700,7.9700,1,0,1.00
+xpert_mtb_xdr,AGO,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
+xpert_mtb_xdr,BEN,2022,Xpert MTB/XDR cartridge,cartridge,19.8000,19.8000,19.8000,19.8000,1,0,1.00
+xpert_mtb_xdr,BEN,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
+xpert_mtb_xdr,MLI,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
+xpert_mtb_xdr,NER,2022,Xpert MTB/XDR cartridge,cartridge,19.8000,19.8000,19.8000,19.8000,1,0,1.00
+xpert_mtb_xdr,NER,2024,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00
+xpert_mtb_xdr,NER,2025,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,2,0,1.00
+xpert_mtb_xdr,NER,2026,Xpert MTB/XDR cartridge,cartridge,14.9000,14.9000,14.9000,14.9000,1,0,1.00

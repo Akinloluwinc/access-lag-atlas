@@ -1,4 +1,8 @@
 check,severity,product_id,iso3,milestone_code,detail
+order,review,as_inj,AGO,M4>M6,M6 2013 precedes M4 2018-10-22 by 57.7 to 69.7 months (M4 upper_bound; M6 upper_bound)
+order,review,as_inj,AGO,M5>M6,M6 2013 precedes M5 2019-02-11 by 61.4 to 73.3 months (M5 upper_bound; M6 upper_bound)
+order,review,as_inj,BEN,M4>M6,M6 2013 precedes M4 2020-01-17 by 72.5 to 84.5 months (M4 upper_bound; M6 upper_bound)
+order,review,as_inj,BEN,M5>M6,M6 2013 precedes M5 2020-08-24 by 79.8 to 91.7 months (M5 upper_bound; M6 upper_bound)
 order,review,as_inj,BFA,M4>M6,M6 2014 precedes M4 2015-03-23 by 2.7 to 14.7 months (M4 upper_bound; M6 upper_bound)
 order,review,as_inj,BFA,M5>M6,M6 2014 precedes M5 2016-03-25 by 14.8 to 26.7 months (M5 upper_bound; M6 upper_bound)
 order,review,as_inj,CMR,M2>M3,M3 2008-05-30 precedes M2 2010-11-05 by 29.2 to 29.2 months
@@ -21,6 +25,8 @@ order,review,as_inj,MWI,M3>M5,M5 2015-10-30 precedes M3 2021-06-05 by 67.2 to 67
 order,review,as_inj,MWI,M3>M6,M6 2013 precedes M3 2021-06-05 by 89.1 to 101.1 months (M3 upper_bound)
 order,review,as_inj,MWI,M4>M6,M6 2013 precedes M4 2015-01-09 by 12.3 to 24.2 months (M4 upper_bound)
 order,review,as_inj,MWI,M5>M6,M6 2013 precedes M5 2015-10-30 by 21.9 to 33.9 months (M5 upper_bound)
+order,review,as_inj,NER,M4>M6,M6 2013 precedes M4 2016-09-14 by 32.5 to 44.4 months (M4 upper_bound; M6 upper_bound)
+order,review,as_inj,NER,M5>M6,M6 2013 precedes M5 2017-04-11 by 39.3 to 51.3 months (M5 upper_bound; M6 upper_bound)
 order,review,as_inj,NGA,M3>M5,M5 2016-07-20 precedes M3 2022-06-17 by 70.9 to 70.9 months (M3 upper_bound; M5 upper_bound)
 order,review,as_inj,NGA,M3>M6,M6 2011 precedes M3 2022-06-17 by 125.5 to 137.5 months (M3 upper_bound)
 order,review,as_inj,NGA,M4>M6,M6 2011 precedes M4 2015-03-04 by 38.1 to 50.0 months (M4 upper_bound)
@@ -32,6 +38,10 @@ order,review,as_inj,RWA,M3>M5,M5 2013-10-25 precedes M3 2024-07-27 by 129.1 to 1
 order,review,as_inj,RWA,M3>M6,M6 2012 precedes M3 2024-07-27 by 138.8 to 150.8 months (M3 upper_bound)
 order,review,as_inj,RWA,M4>M6,M6 2012 precedes M4 2013-07-22 by 6.7 to 18.7 months (M4 upper_bound)
 order,review,as_inj,RWA,M5>M6,M6 2012 precedes M5 2013-10-25 by 9.8 to 21.8 months (M5 upper_bound)
+order,review,as_inj,SLE,M3>M5,M5 2018-07-13 precedes M3 2021-11-19 by 40.2 to 40.2 months (M3 upper_bound; M5 upper_bound)
+order,review,as_inj,SLE,M3>M6,M6 2013 precedes M3 2021-11-19 by 94.6 to 106.6 months (M3 upper_bound; M6 upper_bound)
+order,review,as_inj,SLE,M4>M6,M6 2013 precedes M4 2017-10-06 by 45.2 to 57.1 months (M4 upper_bound; M6 upper_bound)
+order,review,as_inj,SLE,M5>M6,M6 2013 precedes M5 2018-07-13 by 54.4 to 66.3 months (M5 upper_bound; M6 upper_bound)
 order,review,as_inj,TZA,M2>M3,M3 2007 precedes M2 2010-11-05 by 34.2 to 46.1 months (M3 upper_bound)
 order,review,as_inj,TZA,M4>M6,M6 2014 precedes M4 2015-03-25 by 2.8 to 14.7 months (M4 upper_bound)
 order,review,as_inj,TZA,M5>M6,M6 2014 precedes M5 2016-02-22 by 13.7 to 25.7 months (M5 upper_bound)
@@ -43,7 +53,15 @@ order,review,as_inj,ZMB,M4>M6,M6 2014 precedes M4 2016-02-25 by 13.8 to 25.8 mon
 order,review,as_inj,ZMB,M5>M6,M6 2014 precedes M5 2016-07-15 by 18.5 to 30.4 months (M5 upper_bound)
 order,review,as_inj,ZWE,M3>M5,M5 2019-05-29 precedes M3 2021-10-07 by 28.3 to 28.3 months (M3 upper_bound; M5 upper_bound)
 order,review,as_inj,ZWE,M3>M6,M6 2019 precedes M3 2021-10-07 by 21.2 to 33.2 months (M3 upper_bound; M6 upper_bound)
+order,review,bdq,AGO,M2>M4,M4 2019-02-20 precedes M2 2023-11-16 by 56.8 to 56.8 months (M4 upper_bound)
+order,review,bdq,AGO,M2>M5,M5 2019-07-12 precedes M2 2023-11-16 by 52.2 to 52.2 months (M5 upper_bound)
+order,review,bdq,AGO,M2>M6,M6 2019 precedes M2 2023-11-16 by 46.5 to 58.5 months
 order,review,bdq,ARG,M2>M6,M6 2019 precedes M2 2023-11-16 by 46.5 to 58.5 months
+order,review,bdq,BEN,M2>M4,M4 2017-05-10 precedes M2 2023-11-16 by 78.2 to 78.2 months (M4 upper_bound)
+order,review,bdq,BEN,M2>M5,M5 2017-06-23 precedes M2 2023-11-16 by 76.8 to 76.8 months (M5 upper_bound)
+order,review,bdq,BEN,M2>M6,M6 2015 precedes M2 2023-11-16 by 94.5 to 106.5 months
+order,review,bdq,BEN,M4>M6,M6 2015 precedes M4 2017-05-10 by 16.3 to 28.3 months (M4 upper_bound)
+order,review,bdq,BEN,M5>M6,M6 2015 precedes M5 2017-06-23 by 17.7 to 29.7 months (M5 upper_bound)
 order,review,bdq,BFA,M2>M4,M4 2017-05-12 precedes M2 2023-11-16 by 78.2 to 78.2 months (M4 upper_bound)
 order,review,bdq,BFA,M2>M5,M5 2017-07-31 precedes M2 2023-11-16 by 75.5 to 75.5 months (M5 upper_bound)
 order,review,bdq,BFA,M2>M6,M6 2020 precedes M2 2023-11-16 by 34.5 to 46.5 months
@@ -103,6 +121,9 @@ order,review,bdq,MAR,M2>M5,M5 2019-04-15 precedes M2 2023-11-16 by 55.1 to 55.1 
 order,review,bdq,MAR,M2>M6,M6 2019 precedes M2 2023-11-16 by 46.5 to 58.5 months
 order,review,bdq,MEX,M2>M3,M3 2019-01-31 precedes M2 2023-11-16 by 57.5 to 57.5 months
 order,review,bdq,MEX,M2>M6,M6 2019 precedes M2 2023-11-16 by 46.5 to 58.5 months
+order,review,bdq,MLI,M2>M6,M6 2021 precedes M2 2023-11-16 by 22.5 to 34.5 months
+order,review,bdq,MLI,M4>M6,M6 2021 precedes M4 2024-09-25 by 32.8 to 44.8 months (M4 upper_bound)
+order,review,bdq,MLI,M5>M6,M6 2021 precedes M5 2025-10-22 by 45.7 to 57.7 months (M5 upper_bound)
 order,review,bdq,MOZ,M2>M4,M4 2019-07-22 precedes M2 2023-11-16 by 51.8 to 51.8 months (M4 upper_bound)
 order,review,bdq,MOZ,M2>M5,M5 2019-10-02 precedes M2 2023-11-16 by 49.5 to 49.5 months (M5 upper_bound)
 order,review,bdq,MOZ,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
@@ -114,6 +135,10 @@ order,review,bdq,MWI,M2>M4,M4 2017-09-15 precedes M2 2023-11-16 by 74.0 to 74.0 
 order,review,bdq,MWI,M2>M5,M5 2018-03-09 precedes M2 2023-11-16 by 68.3 to 68.3 months (M5 upper_bound)
 order,review,bdq,MWI,M2>M6,M6 2018 precedes M2 2023-11-16 by 58.5 to 70.5 months
 order,review,bdq,NAM,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
+order,review,bdq,NER,M2>M4,M4 2023-10-13 precedes M2 2023-11-16 by 1.1 to 1.1 months (M4 upper_bound)
+order,review,bdq,NER,M2>M6,M6 2021 precedes M2 2023-11-16 by 22.5 to 34.5 months
+order,review,bdq,NER,M4>M6,M6 2021 precedes M4 2023-10-13 by 21.4 to 33.3 months (M4 upper_bound)
+order,review,bdq,NER,M5>M6,M6 2021 precedes M5 2023-11-29 by 22.9 to 34.9 months (M5 upper_bound)
 order,review,bdq,NGA,M2>M4,M4 2014-12-12 precedes M2 2023-11-16 by 107.1 to 107.1 months (M4 upper_bound)
 order,review,bdq,NGA,M2>M5,M5 2015-05-24 precedes M2 2023-11-16 by 101.8 to 101.8 months (M5 upper_bound)
 order,review,bdq,NGA,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
@@ -137,6 +162,7 @@ order,review,bdq,RWA,M3>M6,M6 2020 precedes M3 2024-05-06 by 40.1 to 52.1 months
 order,review,bdq,SEN,M2>M4,M4 2017-04-13 precedes M2 2023-11-16 by 79.1 to 79.1 months (M4 upper_bound)
 order,review,bdq,SEN,M2>M5,M5 2017-08-03 precedes M2 2023-11-16 by 75.4 to 75.4 months (M5 upper_bound)
 order,review,bdq,SEN,M2>M6,M6 2021 precedes M2 2023-11-16 by 22.5 to 34.5 months
+order,review,bdq,SLE,M2>M6,M6 2017 precedes M2 2023-11-16 by 70.5 to 82.5 months (M6 upper_bound)
 order,review,bdq,SWZ,M2>M6,M6 2013 precedes M2 2023-11-16 by 118.5 to 130.5 months (M6 upper_bound)
 order,review,bdq,THA,M2>M4,M4 2018-10-24 precedes M2 2023-11-16 by 60.7 to 60.7 months (M4 upper_bound)
 order,review,bdq,THA,M2>M5,M5 2019-05-07 precedes M2 2023-11-16 by 54.3 to 54.3 months (M5 upper_bound)
@@ -177,6 +203,10 @@ order,review,cab_la,NGA,M2>M3,M3 2023-09-28 precedes M2 2023-12-22 by 2.8 to 2.8
 order,review,cab_la,UGA,M2>M3,M3 2023-12-13 precedes M2 2023-12-22 by 0.3 to 0.3 months (M3 upper_bound)
 order,review,cab_la,ZAF,M2>M3,M3 2022-11-22 precedes M2 2023-12-22 by 13.0 to 13.0 months
 order,review,cab_la,ZWE,M2>M3,M3 2022-07-06 precedes M2 2023-12-22 by 17.5 to 17.5 months (M3 upper_bound)
+order,review,dlm,AGO,M2>M4,M4 2021-08-31 precedes M2 2022-11-24 by 14.8 to 14.8 months (M4 upper_bound)
+order,review,dlm,AGO,M2>M5,M5 2021-10-13 precedes M2 2022-11-24 by 13.4 to 13.4 months (M5 upper_bound)
+order,review,dlm,BEN,M2>M4,M4 2019-04-17 precedes M2 2022-11-24 by 43.3 to 43.3 months (M4 upper_bound)
+order,review,dlm,BEN,M2>M5,M5 2019-07-19 precedes M2 2022-11-24 by 40.2 to 40.2 months (M5 upper_bound)
 order,review,dlm,BGD,M2>M4,M4 2018-04-01 precedes M2 2022-11-24 by 55.8 to 55.8 months (M4 upper_bound)
 order,review,dlm,BGD,M2>M5,M5 2018-07-16 precedes M2 2022-11-24 by 52.3 to 52.3 months (M5 upper_bound)
 order,review,dlm,BGD,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
@@ -217,6 +247,8 @@ order,review,dlm,MAR,M2>M4,M4 2017-05-24 precedes M2 2022-11-24 by 66.0 to 66.0 
 order,review,dlm,MAR,M2>M5,M5 2017-07-11 precedes M2 2022-11-24 by 64.5 to 64.5 months (M5 upper_bound)
 order,review,dlm,MAR,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
 order,review,dlm,MEX,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
+order,review,dlm,MLI,M2>M4,M4 2017-03-01 precedes M2 2022-11-24 by 68.8 to 68.8 months (M4 upper_bound)
+order,review,dlm,MLI,M2>M5,M5 2017-03-22 precedes M2 2022-11-24 by 68.1 to 68.1 months (M5 upper_bound)
 order,review,dlm,MOZ,M2>M4,M4 2017-08-15 precedes M2 2022-11-24 by 63.3 to 63.3 months (M4 upper_bound)
 order,review,dlm,MOZ,M2>M5,M5 2017-11-09 precedes M2 2022-11-24 by 60.5 to 60.5 months (M5 upper_bound)
 order,review,dlm,MOZ,M2>M6,M6 2017 precedes M2 2022-11-24 by 58.8 to 70.7 months (M6 upper_bound)
@@ -224,6 +256,11 @@ order,review,dlm,MWI,M2>M4,M4 2017-09-15 precedes M2 2022-11-24 by 62.3 to 62.3 
 order,review,dlm,MWI,M2>M5,M5 2018-03-09 precedes M2 2022-11-24 by 56.5 to 56.5 months (M5 upper_bound)
 order,review,dlm,MWI,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
 order,review,dlm,NAM,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
+order,review,dlm,NER,M2>M4,M4 2022-01-31 precedes M2 2022-11-24 by 9.8 to 9.8 months (M4 upper_bound)
+order,review,dlm,NER,M2>M5,M5 2022-05-25 precedes M2 2022-11-24 by 6.0 to 6.0 months (M5 upper_bound)
+order,review,dlm,NER,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
+order,review,dlm,NER,M4>M6,M6 2018 precedes M4 2022-01-31 by 37.0 to 49.0 months (M4 upper_bound)
+order,review,dlm,NER,M5>M6,M6 2018 precedes M5 2022-05-25 by 40.8 to 52.7 months (M5 upper_bound)
 order,review,dlm,NGA,M2>M4,M4 2017-04-25 precedes M2 2022-11-24 by 67.0 to 67.0 months (M4 upper_bound)
 order,review,dlm,NGA,M2>M5,M5 2017-05-04 precedes M2 2022-11-24 by 66.7 to 66.7 months (M5 upper_bound)
 order,review,dlm,NGA,M2>M6,M6 2018 precedes M2 2022-11-24 by 46.8 to 58.7 months
@@ -286,6 +323,7 @@ order,review,dtg50,NGA,M3>M6,M6 2017-07 precedes M3 2020-01-30 by 30.0 to 31.0 m
 order,review,dtg50,NGA,M4>M6,M6 2017-07 precedes M4 2018-06-29 by 10.9 to 11.9 months (M4 upper_bound)
 order,review,dtg50,NGA,M5>M6,M6 2017-07 precedes M5 2019-03-11 by 19.3 to 20.3 months (M5 upper_bound)
 order,review,dtg50,RWA,M3>M5,M5 2019-10-02 precedes M3 2023-05-12 by 43.3 to 43.3 months (M3 upper_bound; M5 upper_bound)
+order,review,dtg50,SLE,M3>M5,M5 2021-03-23 precedes M3 2022-04-08 by 12.5 to 12.5 months (M3 upper_bound; M5 upper_bound)
 order,review,dtg50,UGA,M4>M6,M6 2017-07 precedes M4 2018-04-20 by 8.6 to 9.6 months (M4 upper_bound)
 order,review,dtg50,UGA,M5>M6,M6 2017-07 precedes M5 2018-11-21 by 15.7 to 16.7 months (M5 upper_bound)
 order,review,dtg50,ZMB,M3>M5,M5 2020-08-31 precedes M3 2022-08-11 by 23.3 to 23.3 months (M3 upper_bound; M5 upper_bound)
@@ -330,6 +368,7 @@ order,review,tld,GHA,M3>M6,M6 2019-07 precedes M3 2021-06-18 by 22.6 to 23.6 mon
 order,review,tld,GHA,M5>M6,M6 2019-07 precedes M5 2020-01-24 by 5.8 to 6.8 months (M5 upper_bound)
 order,review,tld,KEN,M3>M5,M5 2018-04-20 precedes M3 2019 by 8.4 to 20.4 months (M3 upper_bound; M5 upper_bound)
 order,review,tld,KEN,M3>M6,M6 2018 precedes M3 2019 by 0.0 to 24.0 months (M3 upper_bound)
+order,review,tld,MLI,M3>M5,M5 2020-01-09 precedes M3 2024 by 47.7 to 59.7 months (M3 upper_bound; M5 upper_bound)
 order,review,tld,MOZ,M3>M5,M5 2019-09-17 precedes M3 2020-05-25 by 8.2 to 8.2 months (M3 upper_bound; M5 upper_bound)
 order,review,tld,MOZ,M3>M6,M6 2019-05 precedes M3 2020-05-25 by 11.8 to 12.8 months (M3 upper_bound; M6 upper_bound)
 order,review,tld,MOZ,M5>M6,M6 2019-05 precedes M5 2019-09-17 by 3.6 to 4.6 months (M5 upper_bound; M6 upper_bound)
@@ -352,4 +391,4 @@ order,review,tld,ZMB,M3>M6,M6 2018-06 precedes M3 2019-06-27 by 11.9 to 12.8 mon
 order,review,tld,ZMB,M4>M6,M6 2018-06 precedes M4 2020-04-24 by 21.8 to 22.8 months (M4 upper_bound)
 order,review,tld,ZMB,M5>M6,M6 2018-06 precedes M5 2020-11-19 by 28.7 to 29.6 months (M5 upper_bound)
 order,review,tld,ZWE,M5>M6,M6 2019-02 precedes M5 2019-11-11 by 8.4 to 9.3 months (M5 upper_bound; M6 upper_bound)
-lags,note,,,,3330 of 3330 medicines lag rows match independent recalculation
+lags,note,,,,3780 of 3780 medicines lag rows match independent recalculation

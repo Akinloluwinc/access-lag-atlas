@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2027-01-01T06:26:12Z",
+  "checked_at_utc": "2027-01-01T11:34:32Z",
   "passed": true,
   "totals": {
     "error": 0,
-    "review": 635,
-    "note": 91
+    "review": 702,
+    "note": 102
   },
   "by_scope": {
     "schema": {
@@ -14,22 +14,22 @@
     },
     "vaccine": {
       "error": 0,
-      "review": 103,
-      "note": 69
+      "review": 111,
+      "note": 80
     },
     "medicine": {
       "error": 0,
-      "review": 353,
+      "review": 392,
       "note": 1
     },
     "diagnostic": {
       "error": 0,
-      "review": 136,
+      "review": 155,
       "note": 1
     },
     "biologic": {
       "error": 0,
-      "review": 43,
+      "review": 44,
       "note": 1
     },
     "unified": {

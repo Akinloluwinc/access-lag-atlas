@@ -580,7 +580,7 @@
     "/v1/countries": {
       "get": {
         "operationId": "listCountries",
-        "summary": "List all 37 tracked countries with regulator metadata and World Bank/Gavi context",
+        "summary": "List all 42 tracked countries with regulator metadata and World Bank/Gavi context",
         "responses": {
           "200": {
             "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
@@ -1881,8 +1881,8 @@
   "x-atlas-build": {
     "engine_version": "1.3.1",
     "dataset_version": "1.3.1",
-    "built_at_utc": "2027-01-01T06:25:50Z",
-    "bundle_sha256": "a38f97fa7bff7db2bbb2ec8d2548bbafda84fdf0677eb3635a2b67de4f1918e0",
+    "built_at_utc": "2027-01-01T11:34:29Z",
+    "bundle_sha256": "7b3b0caa64e231c916710d5193e91735940bb83aaa05d119115bf4756c5f5623",
     "release_match": "unverified",
     "doi_scope": "concept"
   }

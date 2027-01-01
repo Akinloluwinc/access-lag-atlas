@@ -84,7 +84,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "product_id": {"type": "string", "description": "Canonical product_id (e.g. 'r21', 'bdq', 'len_inj', 'xpert_mtb_rif', 'trastuzumab')."},
-                "iso3": {"type": "string", "description": "ISO3 country code across 37 tracked countries (e.g. 'KEN', 'NGA', 'ZAF', 'IND', 'BRA', 'MEX', 'COL', 'THA', 'NPL', 'KHM', 'LKA')."},
+                "iso3": {"type": "string", "description": "ISO3 country code across 42 tracked countries (e.g. 'KEN', 'NGA', 'ZAF', 'IND', 'BRA', 'MEX', 'COL', 'THA', 'NPL', 'KHM', 'LKA', 'AGO', 'BEN', 'MLI', 'NER', 'SLE')."},
                 "modality": {"type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"]},
                 "segment": {
                     "type": "string",
@@ -163,7 +163,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
     {
         "name": "get_country_dossier",
         "description": (
-            "Return the complete dossier for one tracked country (37 countries across Africa, Asia, Latin America, and MENA): "
+            "Return the complete dossier for one tracked country (42 countries across Africa, Asia, Latin America, and MENA): "
             "national regulator register forensics, World Bank/Gavi investment context, 4-modality summaries, and all 30 product timelines."
         ),
         "annotations": READ_ONLY_ANNOTATIONS,
@@ -171,7 +171,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "required": ["iso3"],
             "properties": {
-                "iso3": {"type": "string", "description": "ISO3 country code across 37 tracked countries (e.g. KEN, NGA, ZAF, IND, IDN, BRA, PER, COL, MEX, ARG, EGY, MAR, THA, NPL, KHM, LKA)."}
+                "iso3": {"type": "string", "description": "ISO3 country code across 42 tracked countries (e.g. KEN, NGA, ZAF, IND, IDN, BRA, PER, COL, MEX, ARG, EGY, MAR, THA, NPL, KHM, LKA, AGO, BEN, MLI, NER, SLE)."}
             },
             "additionalProperties": False,
         },
