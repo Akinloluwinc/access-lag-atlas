@@ -679,3 +679,173 @@ tocilizumab,SLE,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,No dated single-a
 tocilizumab,SLE,M4,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,SLE,M5,,,not_applicable,,,high,No global pooled donor procurement feed (Global Fund/Gavi) covers oncology/diabetes biologics.
 tocilizumab,SLE,M6,,,not_found,,,low,Public-sector national formulary/reimbursement introduction date not yet archived from primary national sources.
+semaglutide,,M1,2017-12-05,day,found,med_fda_2026_12_31,FDA ORIG AP 2017-12-05: ApplNo 209637 OZEMPIC (SEMAGLUTIDE SOLUTION;SUBCUTANEOUS 2MG/1.5ML (1.34MG/ML)),high,US FDA original approval of Ozempic SC injection for type 2 diabetes (NDA 209637; weight-loss Wegovy and oral Rybelsus excluded).
+semaglutide,,M2,2026-12-14,day,found,med_who_pq_2026_12_31,WHO PQ 2026-12-14: BT-DM008 Semaglutide Solution for injection 0.25mg (0.5mg/mL) (Novo Nordisk AS; Prequalification - Abridged),high,WHO prequalification biotherapeutic diabetes listing BT-DM008..014 (abridged EMA pathway; WHO CSV prints Product Type Finished Pharmaceutical Product).
+semaglutide,NGA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,NGA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NGA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NGA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,GHA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,GHA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,GHA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,GHA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,RWA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,RWA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,RWA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,RWA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ZWE,M3,2026-04-21,day,found,med_register_zwe,MCAZ 2026/17.14/7398 | OZEMPIC | SEMAGLUTIDE 1.34mg/ml 0.25mg | SOLUTION; INJECTION | NOVO NORDISK A/S | Date_Registered 2026-04-21,high,First diabetes injectable semaglutide (Ozempic; 7398-7401) in MCAZ; weight-loss Wegovy (2026-01-09) strictly excluded per DEC-2026-12-31-01.
+semaglutide,ZWE,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZWE,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZWE,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,TZA,M3,2025,year,found,med_register_tza,TMDA TAN 25 HM 0360 | Semalog 0.25 | Solution for injection 0.25 | Incepta Pharmaceuticals Ltd | number year 2025 (certificate_issue_date 2026-08-14),medium,Earliest injectable diabetes semaglutide in TMDA (number year 2025; weight-loss 2.4 mg/3.2 mg ROLMODL excluded; upper_bound per DEC-2026-12-28-07).
+semaglutide,TZA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,TZA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,TZA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,UGA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"Not in the April 2024 edition of Uganda's register; later registrations cannot be seen. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,UGA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,UGA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,UGA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,COD,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,COD,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COD,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COD,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BFA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. Not in Burkina Faso's own product list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,BFA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BFA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BFA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ZMB,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,ZMB,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZMB,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZMB,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MOZ,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,MOZ,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MOZ,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MOZ,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,KEN,M3,2024-03-04,day,found,med_register_ken,Kenya PPB H2024/CTD10866/24476 | Reglutide Solution For Injection | Semaglutide Injection | Beximco Pharmaceuticals Limited | registered 2024 March 04,medium,Earliest injectable diabetes semaglutide (Reglutide SC pen) in Kenya PPB snapshot (followed by Truglyx 0.25/0.5/1 mg in April-May 2026; upper_bound due to 2022 floor).
+semaglutide,KEN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KEN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KEN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ETH,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,ETH,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ETH,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ETH,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,SEN,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"The national register answers only to searches by name, and it has not been searched for this product yet. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,SEN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SEN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SEN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ZAF,M3,2020-07-07,day,found,med_register_zaf,"SAHPRA 53/21.13/0497 | OZEMPIC | EACH 1,0 ml SOLUTION CONTAINS SEMAGLUTIDE 1,34 mg | Novo Nordisk (Pty) Ltd | Date Registered 2020/07/07 (Registered)",high,First type-2 diabetes injectable semaglutide (Ozempic) in SAHPRA (lapsed_dropped=false); oral Rybelsus (2024-09-03) and weight-loss Wegovy (2025-02-11) excluded.
+semaglutide,ZAF,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZAF,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ZAF,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MWI,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,MWI,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MWI,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MWI,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,CIV,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,CIV,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CIV,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CIV,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,CMR,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"The national register answers only to searches by name, and it has not been searched for this product yet. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,CMR,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CMR,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,CMR,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BWA,M3,2026-11-06,day,found,med_register_bwa,BOMRA BOT2600317 | OZEMPIC 0.25MG | Semaglutide 1.34 mg/ml Injection | NOVO NORDISK A/S | registration_date 2026-11-06 (Biotherapeutics),high,"First diabetes injectable semaglutide (Ozempic 0.25/0.5/1/2 mg, BOT2600315-318) in BOMRA BRIMS (lapsed_dropped=false); weight-loss Wegovy excluded."
+semaglutide,BWA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BWA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BWA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,NAM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,NAM,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NAM,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NAM,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,SWZ,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,SWZ,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SWZ,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SWZ,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,IND,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,IND,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IND,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IND,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,IDN,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,IDN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IDN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,IDN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,PHL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,PHL,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PHL,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PHL,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BGD,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,BGD,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BGD,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BGD,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,PAK,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,PAK,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PAK,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PAK,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,VNM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,VNM,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,VNM,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,VNM,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BRA,M3,2018-08-06,day,found,bra_anvisa_meds_2026_12_31,ANVISA 117660036 OZEMPIC (semaglutida) | Biológico | DATA_FINALIZACAO_PROCESSO 06/08/2018,high,"Brazil ANVISA Open Data first registration of Ozempic (Biológico, 117660036; Wegovy and Rybelsus excluded)."
+semaglutide,BRA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BRA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BRA,M6,,,not_found,bra_conitec_2026_12_27,,low,"CONITEC's only decision on semaglutide is about obesity without diabetes (Nº 1033, Não incorporar, SECTICS/MS nº 65/2025, 2025-09-16); none on diabetes was found."
+semaglutide,PER,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,PER,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PER,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,PER,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,COL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,COL,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COL,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,COL,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MEX,M3,2019-07-03,day,found,mex_cofepris_register_2026_12_28,OZEMPIC | Semaglutida | solution | 096M2019 | Vigencia 03-jul-2024 (5-yr term -> issued 2019-07-03) [Alop_ticos_2019.pdf p.3] | Novo Nordisk A/S,high,"First diabetes injectable semaglutide in the lists; oral Rybelsus (135M2021) and weight-loss Wegovy (006M2023, 283M2026) excluded. COFEPRIS annual issued-registration PDF (EXPEDIDOS 2001-2026; renewals/prórrogas live in separate files). Issue date derived from 5-year Vigencia (Art. 376 LGS) where vig_year - reg_year == 5."
+semaglutide,MEX,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MEX,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MEX,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,ARG,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,ARG,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ARG,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,ARG,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,EGY,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national register could be read for this country. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,EGY,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,EGY,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,EGY,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MAR,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"The national register answers only to searches by name, and it has not been searched for this product yet. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,MAR,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MAR,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MAR,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,THA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Thai FDA pertento drug search returned HTTP 403 Forbidden (never bypassed). Not in WHO's collaborative-procedure list either.
+semaglutide,THA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,THA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,THA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,NPL,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Nepal DDA portal (dams.dda.gov.np) requires login and www.dda.gov.np timed out. Not in WHO's collaborative-procedure list either.
+semaglutide,NPL,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NPL,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NPL,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,KHM,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Cambodia DDF publishes EML PDFs only and CamPORS did not resolve. Not in WHO's collaborative-procedure list either.
+semaglutide,KHM,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KHM,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,KHM,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,LKA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Sri Lanka NMRA MEDICINE VALID REGISTRATIONS 16.12.2026.xls shows current licence-cycle dates only (never written as M3). It lists semaglutide as tablets only. Not in WHO's collaborative-procedure list either.
+semaglutide,LKA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,LKA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,LKA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,AGO,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Angola ARMED SPA API returns HTTP 401 Unauthorized without a bearer token (never bypassed). Not in WHO's collaborative-procedure list either.
+semaglutide,AGO,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,AGO,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,AGO,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,BEN,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"The national register answers only to searches by name, and it has not been searched for this product yet. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+semaglutide,BEN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BEN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,BEN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,MLI,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not listed in Mali DPM Nomenclature_2024.csv. Not in WHO's collaborative-procedure list either.
+semaglutide,MLI,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MLI,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,MLI,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,NER,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"Niger ANRP Nomenclature-2024.pdf (74.2 MB, 86 pp) is scanned image-only (0 text chars). Not in WHO's collaborative-procedure list either."
+semaglutide,NER,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NER,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,NER,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
+semaglutide,SLE,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,Not listed in PBSL allopathics PDF (2021-2022 snapshot). Not in WHO's collaborative-procedure list either.
+semaglutide,SLE,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SLE,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
+semaglutide,SLE,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.

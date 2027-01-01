@@ -15,7 +15,7 @@ Source: the Global Fund Price & Quality Reporting file already saved for M4 and 
 
 | File | What it holds |
 | --- | --- |
-| `data/medicines/prices/transactions.csv` | Every transaction for the ten medicines in the thirteen countries, with unit price, maker, supplier and flag |
+| `data/medicines/prices/transactions.csv` | Every transaction for the tracked medicines in the tracked countries, with unit price, maker, supplier and flag |
 | `data/medicines/prices/reference_by_year.csv` | Worldwide (every country in the Global Fund file): the typical price per product, strength and form, and delivery year |
 | `data/medicines/prices/by_year.csv` | The same per country of the slice, beside the worldwide median of that year |
 | `data/medicines/analysis/lag_prices.csv` | One row per product and country: the headline lags, the price at the first Global Fund delivery, the worldwide median that year, the worldwide median in the first year anyone received the product, the latest price, and the cost per person |
