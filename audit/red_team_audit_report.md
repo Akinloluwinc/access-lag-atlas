@@ -2,7 +2,7 @@
 
 - **Result:** **8/8 automated checks passed**
 - **What this is:** scripted assertions the project runs on its own data, one per reviewer lens in the protocol. No reviewer outside the project has audited the Atlas yet.
-- **Audited UTC:** `2027-01-01T16:28:05Z`
+- **Audited UTC:** `2027-01-01T16:41:42Z`
 - **Protocol for outside reviewers (not yet run by any):** [`audit/red_team_protocol.md`](red_team_protocol.md)
 
 | ID | Reviewer lens the check stands in for | Status | What the script checked |
