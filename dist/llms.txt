@@ -1,18 +1,19 @@
 # Access Lag Atlas (1.3.1)
 
-> Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 36 essential products (12 vaccines, 14 medicines, 5 diagnostics, 5 biologics) across 37 countries in Africa, Asia, and Latin America (1332 product-country pairs).
+> Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 36 essential products (12 vaccines, 14 medicines, 5 diagnostics, 5 biologics) across 42 countries in Africa, Asia, and Latin America (1512 product-country pairs).
 
 - Canonical URL: https://accesslagatlas.org
+- Project contact: hello@accesslagatlas.org
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 5400 milestones (1475 found, each tied to a source file recorded with its SHA-256), 292 primary sources, 12432 lag rows (3544 computed).
+- Corpus Coverage: 6120 milestones (1689 found, each tied to a source file recorded with its SHA-256), 342 primary sources, 14112 lag rows (4051 computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n=90 clean; 9 lower-bounded excluded): 84.5..93.0 months (range 9.1..238.3 mo). Completed introductions only.
-  - Vaccines counting the 92 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 162.8..172.3 months; 148.1..148.8 without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, 37 countries, n=56 clean; 55 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
-  - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=20 clean; 22 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
-  - Biologics Approval->Registration M1->M3 (n=17 clean, in 4 countries only; 20 upper-bounded excluded): 11.7..13.4 months (range -0.5..206.2 mo).
+  - Vaccines Total M1->M6 (first introductions, n=111 clean; 10 bounded or excluded): 88.7..96.2 months (range 9.1..238.3 mo). Completed introductions only.
+  - Vaccines counting the 95 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 150.8..160.3 months; 142.1..148.1 without meningococcal A. Quote this beside the clean median.
+  - Medicines Total M1->M6 (national programmes only, 42 countries, n=61 clean; 55 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
+  - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=25 clean; 22 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
+  - Biologics Approval->Registration M1->M3 (n=20 clean, in 5 countries only; 24 upper-bounded excluded): 14.3..23.4 months (range -0.5..206.2 mo).
 
 ## Mandatory Anti-Hallucination Rules for AI Agents
 
@@ -49,8 +50,11 @@
 - `query_lags`: Filtered lag intervals with guaranteed separation of clean vs. bounded/excluded/open rows.
 - `get_bottleneck_breakdown`: Bottleneck attribution by `segment`, `product`, `country`, `cohort`, `m6_scope`, or `regulatory_pathway`.
 - `get_product_dossier`: End-to-end M1-M6 timeline, clean lag summary, and price trajectory for one product.
-- `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 30 product timelines across 4 modalities.
+- `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 36 product timelines across 4 modalities.
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
-- `format_citation`: Pinned APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
+- `format_citation`: Build-aware APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
 - `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
+
+
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T20:32:05Z", "bundle_sha256": "a08ea8ce33e42a531f9a64b332e9387b0fb5e4b1e68d4479995c2df07004dec2", "release_match": "unverified", "doi_scope": "concept"}`

@@ -61,10 +61,12 @@ body:
     id: iso3
     attributes:
       label: Country (ISO3)
-      description: Select the tracked country (37 countries across Africa, Asia, and Latin America), or GLOBAL for M1/M2.
+      description: Select the tracked country (42 countries across Africa, Asia, and Latin America), or GLOBAL for M1/M2.
       options:
         - GLOBAL — Global Milestone (M1/M2)
+        - AGO — Angola
         - ARG — Argentina
+        - BEN — Benin
         - BFA — Burkina Faso
         - BGD — Bangladesh
         - BRA — Brazil
@@ -83,9 +85,11 @@ body:
         - LKA — Sri Lanka
         - MAR — Morocco
         - MEX — Mexico
+        - MLI — Mali
         - MOZ — Mozambique
         - MWI — Malawi
         - NAM — Namibia
+        - NER — Niger
         - NGA — Nigeria
         - NPL — Nepal
         - PAK — Pakistan
@@ -93,6 +97,7 @@ body:
         - PHL — Philippines
         - RWA — Rwanda
         - SEN — Senegal
+        - SLE — Sierra Leone
         - SWZ — Eswatini
         - THA — Thailand
         - TZA — Tanzania

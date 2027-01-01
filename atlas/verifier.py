@@ -36,7 +36,7 @@ from typing import Any
 
 from atlas import ARCHIVE_INCLUDED, REPO
 from atlas.build import sha256_file
-from atlas.evidence import check_passage, check_subject
+from atlas.evidence import check_evidence, check_passage, check_subject, quoted_passages
 from atlas.vaccines import read_csv
 
 RENEWAL_RE = re.compile(
@@ -176,6 +176,7 @@ def screen_milestone_submission(
     caveats: list[str] | None = None,
     country_register_meaning: str = "",
     archived_file: pathlib.Path | None = None,
+    named_files: list[pathlib.Path] | None = None,
     date_precision: str = "",
     product: dict[str, Any] | None = None,
     country: dict[str, Any] | None = None,
@@ -188,6 +189,8 @@ def screen_milestone_submission(
 
     Returns flags with severity `fail` (wrong, refuse it) or `review` (a person must check).
     `product` and `country` are registry entries; with a product, the passage must be about it.
+    `named_files` is given for a record of the Atlas, whose evidence marks what it quotes: the archived files of
+    the other sources that it names. A submitted passage is compared as a whole.
     """
     flags: list[dict[str, str]] = []
 
@@ -207,7 +210,10 @@ def screen_milestone_submission(
              f"Verbatim evidence quote is missing or too short ({len(ev)} chars; minimum 12).")
     else:
         if archived_file is not None and archived_file.exists():
-            flags += check_passage(ev, archived_file)
+            if named_files is not None and quoted_passages(ev):
+                flags += check_evidence(ev, [archived_file, *named_files])
+            else:
+                flags += check_passage(ev, archived_file)
         if product:
             flags += check_subject(ev, product["product_id"], product["display_name"], (country or {}).get("iso3", ""),
                                    country_name, date, date_precision)
@@ -490,6 +496,7 @@ def run_verify(
                             "message": f"Archived path {rel_copy} does not exist on disk.",
                         })
 
+            named = [cur_src[s]["archived_copy"] for s in re.findall(r"\w+", cur["evidence"]) if s in cur_src]
             sub_flags = screen_milestone_submission(
                 milestone_code=code,
                 date=cur["date"],
@@ -500,6 +507,7 @@ def run_verify(
                 caveats=cav_by_key.get((pid, iso, code), []),
                 country_register_meaning=country_map[iso]["register"]["date_meaning"] if iso in country_map else "",
                 archived_file=archived_file,
+                named_files=[repo_root / f for f in named if (repo_root / f).is_file()],
                 date_precision=cur["date_precision"],
                 product=product_map.get(pid),
                 country=country_map.get(iso),

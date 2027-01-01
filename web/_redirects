@@ -1,0 +1,8 @@
+# Exact interactive views first. Existing files shadow the non-forced 404.
+# Function paths are registered separately by netlify/functions/api.mts.
+/waterfall   /spa.html   200
+/cohorts     /spa.html   200
+/prices      /spa.html   200
+/sql         /spa.html   200
+/methodology /spa.html   200
+/*           /404.html   404

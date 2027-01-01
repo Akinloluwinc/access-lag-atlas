@@ -778,7 +778,7 @@
       "therapeutic_area": "TB",
       "specification": "Film-coated tablet, 600 mg",
       "definition": "Linezolid as the only active ingredient, 600 mg film-coated tablet (core MDR-TB/BPaLM backbone and WHO Watch/Reserve oxazolidinone antibiotic; excludes 150 mg dispersible tablets and IV solution).",
-      "approval_route": "stringent_first",
+      "approval_route": "who_pq_first",
       "ema_medicine_names": [],
       "price_unit": {
         "unit": "tablet",
@@ -813,7 +813,7 @@
       "entity_granularity": "inn_formulation",
       "therapeutic_area": "Maternal Health",
       "specification": "Solution for injection, 100 mcg/mL (heat-stable, store <=30 C)",
-      "definition": "Heat-stable carbetocin 100 mcg/mL single-dose ampoule for prevention of postpartum haemorrhage in all births (vaginal and caesarean; WHO PQ RH095). Strictly excludes older refrigerated Duratocin approvals (e.g., Brazil 2003).",
+      "definition": "Heat-stable carbetocin 100 mcg/mL single-dose ampoule for prevention of postpartum haemorrhage in all births (vaginal and caesarean; WHO PQ RH095, Carbetocin Ferring). Strictly excludes refrigerated Duratocin and caesarean-only Pabal formulations.",
       "approval_route": "stringent_first",
       "ema_medicine_names": [],
       "price_unit": {
@@ -849,7 +849,7 @@
       "entity_granularity": "inn_formulation",
       "therapeutic_area": "Diabetes",
       "specification": "Solution for subcutaneous injection, 0.25 mg / 0.5 mg / 1 mg / 2 mg (pre-filled syringe/pen)",
-      "definition": "Semaglutide single-agent injectable GLP-1 receptor agonist for type 2 diabetes (WHO PQ biotherapeutic series BT-DM008..014; Brazil ANVISA Biológico). Excludes oral tablets.",
+      "definition": "Semaglutide single-agent injectable GLP-1 receptor agonist for type 2 diabetes (Ozempic and diabetes biosimilars/generics; WHO PQ biotherapeutic series BT-DM008..014; Brazil ANVISA Biológico). Excludes weight-loss Wegovy and oral Rybelsus tablets.",
       "manufacturer": "Novo Nordisk AS",
       "nra_of_record": "US FDA",
       "approval_route": "stringent_first",

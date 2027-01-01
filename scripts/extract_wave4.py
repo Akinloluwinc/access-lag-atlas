@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic Wave 4 extractor: 6 priority products across 37 countries.
+"""Deterministic Wave 4 extractor: 6 priority products across all 42 countries.
 
-Products added (30 -> 36 products, 36 x 37 = 1,332 pairs):
+Products added (30 -> 36 products, 36 x 42 = 1,512 pairs):
   Medicines (4):
-    - lzd          (Linezolid 600 mg film-coated tablet; TB / AMR)
-    - sof          (Sofosbuvir 400 mg film-coated tablet; Hepatitis C)
-    - carbetocin   (Heat-stable carbetocin 100 mcg/mL injection; Maternal Health)
+    - lzd          (Linezolid 600 mg film-coated tablet; TB; M1=M2 2016-07-11 WHO PQ TB299 per DEC-2027-01-01-02)
+    - sof          (Sofosbuvir 400 mg single-agent film-coated tablet; Hepatitis C; FDCs excluded)
+    - carbetocin   (Heat-stable carbetocin 100 mcg/mL injection; Maternal Health; WHO PQ RH095; Pabal/Duratocin excluded)
     - cefiderocol  (Cefiderocol 1 g powder for infusion; AMR; WHO PQ MR001)
   Biologics (1):
-    - semaglutide  (Semaglutide SC injection; Diabetes; WHO PQ BT-DM008..014)
+    - semaglutide  (Semaglutide SC injection for type 2 diabetes; Ozempic & T2D biosimilars; Wegovy & Rybelsus excluded)
   Diagnostics (1):
     - bioline_hiv_syphilis_duo (Bioline HIV/Syphilis Duo; HIV & Syphilis; WHO PQ IVD 0179-012-00)
 
@@ -40,6 +40,8 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from scripts.build_med_prices import price_line
+
 SOURCES = REPO / "sources"
 MANIFEST = SOURCES / "manifest.csv"
 MED_REF = REPO / "data" / "medicines" / "reference"
@@ -53,7 +55,6 @@ WAVE4_MED = {"lzd", "sof", "carbetocin", "cefiderocol"}
 WAVE4_BIO = {"semaglutide"}
 WAVE4_DX = {"bioline_hiv_syphilis_duo"}
 
-MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 GF_BOUND = (
     "The Global Fund file shows only orders it financed; another buyer (the United States programme, "
     "the government or a donation) may have ordered or delivered earlier."
@@ -118,7 +119,7 @@ WAVE4_SOURCES = [
         "retrieved_on": "2026-12-31",
         "access_method": "Direct XLSX download (strict TLS)",
         "archived_copy": "sources/medicines/2026-12-31/ema_medicines.xlsx",
-        "notes": "Cross-check for EMA marketing authorisations (Sovaldi, Fetcroja, Ozempic).",
+        "notes": "Cross-check for EMA marketing authorisations (Sovaldi, Fetcroja, Ozempic; confirms zero standalone EMA TB authorisation for linezolid).",
     },
     {
         "source_id": "dx_who_pq_ivd_2026_12_31",
@@ -138,7 +139,7 @@ WAVE4_SOURCES = [
         "retrieved_on": "2026-12-31",
         "access_method": "Direct CSV download (strict TLS, stored gzip-compressed)",
         "archived_copy": "sources/registers/BRA/2026-12-31/anvisa_medicamentos.csv.gz",
-        "notes": "Brazil first-registration dates (DATA_FINALIZACAO_PROCESSO) for Wave 4 medicines and semaglutide (Biológico).",
+        "notes": "Brazil first-registration dates (DATA_FINALIZACAO_PROCESSO) for Wave 4 medicines and semaglutide (Ozempic, Biológico).",
     },
     {
         "source_id": "bra_anvisa_ivd_2026_12_31",
@@ -188,9 +189,285 @@ WAVE4_SOURCES = [
         "retrieved_on": "2026-12-29",
         "access_method": "Direct XLSX download (strict TLS)",
         "archived_copy": "sources/biologics/2026-12-29/who_wla_crp_registered.xlsx",
-        "notes": "Lists 7 tracked African countries with CARBETOCIN FERRING 100 mcg/mL (Swissmedic reference authority; Dec 2025 sheet omits registration dates).",
+        "notes": "Lists tracked African countries with CARBETOCIN FERRING 100 mcg/mL (Swissmedic reference authority; Dec 2025 sheet omits registration dates).",
+    },
+    # Existing national register sources mirrored into biologics/reference/extra_sources.csv for semaglutide
+    {
+        "source_id": "med_register_zaf",
+        "publisher": "South African Health Products Regulatory Authority (SAHPRA)",
+        "title": "SAHPRA Registered Health Products portal (snapshot 2026-12-22)",
+        "url": "https://medapps.sahpra.org.za:6006/",
+        "retrieved_on": "2026-12-22",
+        "access_method": "JSON API snapshot",
+        "archived_copy": "sources/registers/ZAF/2026-12-22/",
+        "notes": "SAHPRA first-registration dates (lapsed_dropped=false).",
+    },
+    {
+        "source_id": "med_register_bwa",
+        "publisher": "Botswana Medicines Regulatory Authority (BOMRA)",
+        "title": "BOMRA BRIMS Human Medicines register (snapshot 2026-12-22)",
+        "url": "https://brims.bomra.co.bw/#/public/human-medicines",
+        "retrieved_on": "2026-12-22",
+        "access_method": "JSON API snapshot",
+        "archived_copy": "sources/registers/BWA/2026-12-22/",
+        "notes": "BOMRA BRIMS human medicines register (lapsed_dropped=false; day kept when registration_date year agrees with BOT<YY>).",
+    },
+    {
+        "source_id": "med_register_ken",
+        "publisher": "Pharmacy and Poisons Board (Kenya)",
+        "title": "PPB Retention / Registered Products register (snapshot 2026-12-19)",
+        "url": "https://products.pharmacyboardkenya.org/ppb_admin/pages/public_view_retention_products.php",
+        "retrieved_on": "2026-12-19",
+        "access_method": "HTML snapshot",
+        "archived_copy": "sources/registers/KEN/2026-12-19/registered_products_start00000.html",
+        "notes": "PPB active-only register (floor_year=2022, lapsed_dropped=true -> upper_bound).",
+    },
+    {
+        "source_id": "med_register_tza",
+        "publisher": "Tanzania Medicines and Medical Devices Authority (TMDA)",
+        "title": "TMDA Registered Human Medicines register (snapshot 2026-12-10)",
+        "url": "https://imis2.tmda.go.tz/portal/#/public/registered-medicines",
+        "retrieved_on": "2026-12-10",
+        "access_method": "JSON API snapshot",
+        "archived_copy": "sources/registers/TZA/2026-12-10/registered_medicines_skip00000.json",
+        "notes": "TMDA active-only register (lapsed_dropped=true per DEC-2026-12-28-07; year from certificate number when issue date is renewal).",
+    },
+    {
+        "source_id": "med_register_zwe",
+        "publisher": "Medicines Control Authority of Zimbabwe (MCAZ)",
+        "title": "MCAZ Online Register of Human Medicines (snapshot 2026-12-10)",
+        "url": "https://onlineservices.mcaz.co.zw/onlineregister/",
+        "retrieved_on": "2026-12-10",
+        "access_method": "JSON snapshot",
+        "archived_copy": "sources/registers/ZWE/2026-12-10/human_medicines.json",
+        "notes": "MCAZ active-only register (lapsed_dropped=true per DEC-2026-12-28-07 -> upper_bound).",
     },
 ]
+
+# Forensically verified national-register M3 findings across archived snapshots
+# Tuple: (date, precision, source_id, evidence, confidence, upper_bound_reason_or_empty, notes)
+# Note: No quotation marks around structured pipe-delimited register summaries so atlas check's
+# quote checker only checks literal quoted passages.
+NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, str, str]] = {
+    # --- Linezolid 600 mg film-coated tablet (lzd) ---
+    ("lzd", "ZAF"): (
+        "2002-02-08", "day", "med_register_zaf",
+        "SAHPRA 35/20.1.1/0310 | ZYVOXID 600 mg | EACH TABLET CONTAINS LINEZOLID 600,0 mg | Pfizer Laboratories (Pty) Ltd | Date Registered 2002/02/08 (Registered)",
+        "high", "",
+        "First linezolid 600 mg tablet registration in SAHPRA (lapsed_dropped=false). Precedes WHO PQ TB299 M1 (2016-07-11) because Zyvoxid was first registered for other bacterial infections (negative M1->M3 lag preserved per METHODOLOGY Axiom 6).",
+    ),
+    ("lzd", "UGA"): (
+        "2004", "year", "med_register_uga",
+        "Uganda NDA NDA/MAL/HDP/0510 | LIZOLID-600 | LINEZOLID 600MG | ORAL SOLID ORDINARY TABLETS | registration_date 2004 (1 July placeholder; year only)",
+        "medium",
+        "Uganda NDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Earliest linezolid 600 mg tablet in Uganda NDA April 2024 register (1 July placeholder -> year precision; upper_bound per DEC-2026-12-28-07).",
+    ),
+    ("lzd", "BWA"): (
+        "2012-09-17", "day", "med_register_bwa",
+        "BOMRA BOT1202199A | ZYVOXID | LINEZOLID 600MG TABLETS | PFIZER LABORATORIES | registration_date 2012-09-17 (matches BOT12 prefix)",
+        "high", "",
+        "Earliest linezolid 600 mg tablet in BOMRA BRIMS (lapsed_dropped=false; registration_date agrees with BOT12 prefix). Precedes WHO PQ TB299 M1 (2016-07-11).",
+    ),
+    ("lzd", "ZWE"): (
+        "2016-01-06", "day", "med_register_zwe",
+        "MCAZ 2016/7.2.5/5149 | ZOLID | LINEZOLID 600 MG | TABLET; ORAL | HETERO LABS LTD | Date_Registered 2016-01-06",
+        "high",
+        "Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Earliest linezolid 600 mg tablet in MCAZ (earlier than WHO CRP 2017-10-11; upper_bound per DEC-2026-12-28-07).",
+    ),
+    ("lzd", "TZA"): (
+        "2021", "year", "med_register_tza",
+        "TMDA TAN 21 HM 0048 | BACTOLID | Tablet, Film-coated 600 mg | Hetero Labs Limited Unit-V | number year 2021 (certificate_issue_date 2025-12-23 is renewal)",
+        "medium",
+        "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "First-registration year taken from TAN 21 HM 0048 (certificate_issue_date 2025-12-23 is a renewal, never written as M3); upper_bound per DEC-2026-12-28-07.",
+    ),
+    ("lzd", "KEN"): (
+        "2025-10-21", "day", "med_register_ken",
+        "Kenya PPB H2025/CTD12267/26049 | LINAZA 600 | Linezolid Coated Tablet | NATIONAL PHARMACY LTD | registered 2025 October 21",
+        "medium",
+        "Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded.",
+        "Earliest linezolid 600 mg tablet in PPB snapshot (IV infusion LINAZA INJECTION excluded; upper_bound due to 2022 floor).",
+    ),
+    ("lzd", "ETH"): (
+        "2026-10-15", "day", "med_register_eth",
+        "Ethiopia EFDA 12396/NMR/2024 | ZOLID | Linezolid - 600 mg - FILM COATED TABLET | registration_date 2026-10-15",
+        "medium",
+        "Ethiopia EFDA register starts in late 2021 and lists only licences in force (floor_year=2021), so earlier registrations cannot be excluded.",
+        "Earliest NMR (new marketing registration) for linezolid 600 mg tablet in EFDA; 08836/VAR/2023 Lizomac 600 (variation) and IV Linestar excluded.",
+    ),
+
+    # --- Sofosbuvir 400 mg single-agent tablet (sof) ---
+    ("sof", "ZWE"): (
+        "2017-03-22", "day", "med_register_zwe",
+        "MCAZ 2017/7.13/5328 | MYHEP | SOFOSBUVIR 400MG | TABLET, COATED; ORAL | MYLAN LABORATORIES LTD | Date_Registered 2017-03-22",
+        "high",
+        "Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Earliest single-agent sofosbuvir 400 mg tablet in MCAZ (earlier than WHO CRP 2018-12-17; MYHEP ALL and MYHEP DVIR FDCs excluded).",
+    ),
+    ("sof", "UGA"): (
+        "2017", "year", "med_register_uga",
+        "Uganda NDA NDA/MAL/HDP/8133 | MYHEP | SOFOSBUVIR 400MG | ORAL SOLID ORDINARY FILM- COATED TABLETS | MYLAN LABORATORIES LIMITED | registration_date 2017 (1 July placeholder; year only)",
+        "medium",
+        "Uganda NDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Earliest single-agent sofosbuvir 400 mg tablet in Uganda NDA register (EPCLUSA and MYHEP DVIR FDCs excluded; 1 July placeholder -> year precision).",
+    ),
+    ("sof", "MLI"): (
+        "2017", "year", "mli_dpm_nomenclature_2026_12_30",
+        "Mali DPM Nomenclature_2024.csv | SSB 400 mg comprime, boite de 28 | Sofosbuvir | LABORATOIRE PHARMA 5 MAROC | visa 2017-000325 (valid 13/03/2027)",
+        "medium",
+        "Mali DPM Nomenclature_2024.csv has sparse years and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07).",
+        "Earliest single-agent sofosbuvir 400 mg tablet in Mali DPM Nomenclature_2024.csv (SOFO-VEL FDC excluded; visa year with upper_bound).",
+    ),
+    ("sof", "BWA"): (
+        "2018-05-30", "day", "med_register_bwa",
+        "BOMRA BOT1803381A | MYHEP | SOFOSBUVIR 400MG TABLET | MYLAN LABORATORIES LIMITED | registration_date 2018-05-30 (matches BOT18 prefix and WHO CRP HP001)",
+        "high", "",
+        "Earliest single-agent sofosbuvir 400 mg tablet in BOMRA BRIMS (lapsed_dropped=false; exact day matches BOT18 prefix and WHO CRP HP001; MYHEP ALL FDC excluded).",
+    ),
+    ("sof", "TZA"): (
+        "2021", "year", "med_register_tza",
+        "TMDA TAN 21 HM 0096 | Myhep | Tablets 400 mg | Mylan Laboratories Limited | number year 2021 (certificate_issue_date 2026-03-28 is 5-year renewal)",
+        "medium",
+        "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "First-registration year taken from TAN 21 HM 0096 (certificate_issue_date 2026-03-28 is a 5-year renewal; MyHep ALL and MyHep DVIR FDCs excluded).",
+    ),
+    ("sof", "RWA"): (
+        "2023-05-12", "day", "med_register_rwa",
+        "Rwanda FDA Rwanda FDA-HMP-MA-0228 | MYHEP 400 | Sofosbuvir, 400mg Film-coated tablets | MYLAN LABORATORIES LIMITED | registered 12/05/2023",
+        "medium",
+        "Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded.",
+        "Earliest single-agent sofosbuvir 400 mg tablet in Rwanda FDA register (EPCLUSA, MYHEP ALL, and LISOF FDCs excluded).",
+    ),
+
+    # --- Heat-stable carbetocin 100 mcg/mL (carbetocin; WHO PQ RH095 / Carbetocin Ferring ONLY) ---
+    ("carbetocin", "TZA"): (
+        "2020", "year", "med_register_tza",
+        "TMDA TAN 20 HM 0601 | carbetocin Ferring | Solution for Intramuscular Injection | Ferring Pharmaceuticals (China) Co., Limited | number year 2020 (certificate_issue_date 2025-11-18 is 5-year renewal)",
+        "medium",
+        "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site); first-registration year taken from TAN 20 HM 0601 (2025-11-18 is 5-year renewal). TZ 20 H 0094 PABAL RTS excluded.",
+    ),
+    ("carbetocin", "UGA"): (
+        "2021-10-05", "day", "med_register_uga",
+        "Uganda NDA NDA/MAL/HDP/9769 | CARBETOCIN FERRING, 100 ug/ML | FERRING INTERNATIONAL CENTER SA | M/S STERIL-GENE LIFE SCIENCES (P) LTD India | registration_date 2021-10-05",
+        "high",
+        "Uganda NDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring (Steril-Gene India site); NDA/MAL/HDP/7611 PABAL (2017) excluded.",
+    ),
+    ("carbetocin", "KEN"): (
+        "2022-11-09", "day", "med_register_ken",
+        "Kenya PPB H2022/CTD8553/18655 | Carbetocin Ferring | Solution For Injection | China | FERRING INTERNATIONAL CENTER SA | registered 2022 November 09",
+        "medium",
+        "Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded.",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring (China site; upper_bound due to 2022 floor).",
+    ),
+    ("carbetocin", "RWA"): (
+        "2022-12-21", "day", "med_register_rwa",
+        "Rwanda FDA Rwanda FDA-HBP-MA-007 | CARBETOCIN FERRING | CARBETOCIN 100MICROGRAMS/ML | FERRING PHARMACEUTICALS (CHINA) Co., Ltd / FERRING INTERNATIONAL CENTER SA | registered 21/12/2022",
+        "high",
+        "Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded.",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site; upper_bound due to 2021 floor vs May 2020 global M1).",
+    ),
+    ("carbetocin", "MLI"): (
+        "2024", "year", "mli_dpm_nomenclature_2026_12_30",
+        "Mali DPM Nomenclature_2024.csv | CARBETOCIN FERRING 100 ug/mL, solution injectable | FERRING INTERNATIONAL CENTER S.A. Suisse | FERRING PHARMACEUTICALS (China) / STERIL-GENE LIFE SCIENCES India | visa 2024-0001302",
+        "medium",
+        "Mali DPM Nomenclature_2024.csv has sparse years and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07).",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China / Steril-Gene India sites); visa year with upper_bound.",
+    ),
+    ("carbetocin", "ZWE"): (
+        "2026-07-13", "day", "med_register_zwe",
+        "MCAZ 2026/21.1.2/7476 | CARBETOCIN FERRING | CARBETOCIN 100MCG/ML | SOLUTION; INJECTION | FERRING PHARMACEUTICALS | Date_Registered 2026-07-13",
+        "high",
+        "Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring in MCAZ (upper_bound per DEC-2026-12-28-07).",
+    ),
+    ("carbetocin", "BWA"): (
+        "2026-08-06", "day", "med_register_bwa",
+        "BOMRA BOT2600190 | CARBETOCIN FERRING | Carbetocin 100 micrograms/ml Solution for injection | FERRING INTERNATIONAL CENTER SA / FERRING PHARMACEUTICAL (CHINA) CO., LTD | registration_date 2026-08-06",
+        "high", "",
+        "Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site) in BOMRA BRIMS (lapsed_dropped=false; registration_date agrees with BOT26 prefix).",
+    ),
+}
+
+# Forensically verified national-register M3 findings for semaglutide (diabetes SC injection ONLY; Wegovy & Rybelsus excluded)
+NATIONAL_REGISTER_BIO_M3: dict[str, tuple[str, str, str, str, str, str, str]] = {
+    "ZAF": (
+        "2020-07-07", "day", "med_register_zaf",
+        "SAHPRA 53/21.13/0497 | OZEMPIC | EACH 1,0 ml SOLUTION CONTAINS SEMAGLUTIDE 1,34 mg | Novo Nordisk (Pty) Ltd | Date Registered 2020/07/07 (Registered)",
+        "high", "",
+        "First type-2 diabetes injectable semaglutide (Ozempic) in SAHPRA (lapsed_dropped=false); oral Rybelsus (2024-09-03) and weight-loss Wegovy (2025-02-11) excluded.",
+    ),
+    "KEN": (
+        "2024-03-04", "day", "med_register_ken",
+        "Kenya PPB H2024/CTD10866/24476 | Reglutide Solution For Injection | Semaglutide Injection | Beximco Pharmaceuticals Limited | registered 2024 March 04",
+        "medium",
+        "Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded.",
+        "Earliest injectable diabetes semaglutide (Reglutide SC pen) in Kenya PPB snapshot (followed by Truglyx 0.25/0.5/1 mg in April-May 2026; upper_bound due to 2022 floor).",
+    ),
+    "TZA": (
+        "2025", "year", "med_register_tza",
+        "TMDA TAN 25 HM 0360 | Semalog 0.25 | Solution for injection 0.25 | Incepta Pharmaceuticals Ltd | number year 2025 (certificate_issue_date 2026-08-14)",
+        "medium",
+        "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "Earliest injectable diabetes semaglutide in TMDA (number year 2025; weight-loss 2.4 mg/3.2 mg ROLMODL excluded; upper_bound per DEC-2026-12-28-07).",
+    ),
+    "ZWE": (
+        "2026-04-21", "day", "med_register_zwe",
+        "MCAZ 2026/17.14/7398 | OZEMPIC | SEMAGLUTIDE 1.34mg/ml 0.25mg | SOLUTION; INJECTION | NOVO NORDISK A/S | Date_Registered 2026-04-21",
+        "high",
+        "Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
+        "First diabetes injectable semaglutide (Ozempic; 7398-7401) in MCAZ; weight-loss Wegovy (2026-01-09) strictly excluded per DEC-2026-12-31-01.",
+    ),
+    "BWA": (
+        "2026-11-06", "day", "med_register_bwa",
+        "BOMRA BOT2600317 | OZEMPIC 0.25MG | Semaglutide 1.34 mg/ml Injection | NOVO NORDISK A/S | registration_date 2026-11-06 (Biotherapeutics)",
+        "high", "",
+        "First diabetes injectable semaglutide (Ozempic 0.25/0.5/1/2 mg, BOT2600315-318) in BOMRA BRIMS (lapsed_dropped=false); weight-loss Wegovy excluded.",
+    ),
+}
+
+# Forensic exclusion notes for countries where non-qualifying register entries exist
+EXCLUDED_REGISTER_NOTES: dict[tuple[str, str], tuple[str, str]] = {
+    ("carbetocin", "BRA"): (
+        "bra_anvisa_meds_2026_12_31",
+        "ANVISA lists refrigerated originator DURATOCIN (128760012, 2003-12-24) plus later Ferring entries (128760024, 2021-08-09; 128760025, 2025-08-18) without a heat-stable label; excluded to avoid conflating formulations.",
+    ),
+    ("carbetocin", "ETH"): (
+        "med_register_eth",
+        "Ethiopia EFDA lists 09027/NMR/2021 PABAL (2022-05-31, caesarean-only Pabal formulation) and 10392/VAR/2026 Carbetocin Ferring (variation VAR, not an initial NMR); excluded from M3.",
+    ),
+    ("carbetocin", "NGA"): (
+        "med_register_nga",
+        "Nigeria NAFDAC lists B4-9085 Pabal Injection (caesarean-only Pabal formulation and 4-digit renewal-cycle number); excluded from M3.",
+    ),
+    ("carbetocin", "ZAF"): (
+        "med_register_zaf",
+        "South Africa SAHPRA lists 42/19/0383 PABAL (2013-06-20, caesarean-only Pabal formulation); no heat-stable Carbetocin Ferring entry found.",
+    ),
+    ("sof", "ETH"): (
+        "med_register_eth",
+        "Ethiopia EFDA lists 10365/REN/2026 MYHEP and 10037/REN/2026 NUCLEOBUVIR as renewals (REN, never written as M3) plus FDCs (EPCLUSA, MYHEP ALL, MYHEP DVIR); no qualifying initial NMR found.",
+    ),
+    ("sof", "NGA"): (
+        "med_register_nga",
+        "Nigeria NAFDAC lists B4-8329 MyHep Tablets under a 4-digit renewal-cycle number (never written as M3) plus FDCs; not listed in WHO CRP.",
+    ),
+    ("sof", "ZAF"): (
+        "med_register_zaf",
+        "South Africa SAHPRA lists only sofosbuvir fixed-dose combinations (HARVONI 2020-01-09, EPCLUSA 2020-01-09); no single-agent sofosbuvir 400 mg tablet found.",
+    ),
+    ("lzd", "MLI"): (
+        "mli_dpm_nomenclature_2026_12_30",
+        "Mali DPM Nomenclature_2024.csv lists only LINEZOLID DENK 2 mg/mL IV infusion (visa 2020--001231); no 600 mg film-coated tablet found.",
+    ),
+    ("bioline_hiv_syphilis_duo", "NGA"): (
+        "dx_who_crp_ivd_2026_12_29",
+        "Nigeria NAFDAC lists SD Bioline HIV/Syphilis Duo under 4-digit renewal-cycle number 03-3522 (approval_date 2022-05-27; 4-digit numbers are renewals, never written as M3); not in WHO PQ CRP IVD.",
+    ),
+}
 
 
 def read_csv(path: pathlib.Path) -> list[dict[str, str]]:
@@ -280,13 +557,11 @@ def parse_crp_date(raw: object) -> str:
     if not m:
         return s[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s[:10]) else ""
     a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-    # Sheet 1 (Dec 25) mixes DD/MM/YYYY with occasional M/D/YYYY in 2024-2025.
     if a > 12:
         day, month = a, b
     elif b > 12:
         month, day = a, b
     else:
-        # Default Sheet 1 convention is DD/MM/YYYY (verified against WHO CRP export).
         day, month = a, b
     return f"{y:04d}-{month:02d}-{day:02d}"
 
@@ -403,8 +678,8 @@ def extract_anvisa_meds() -> dict[str, tuple[str, str]]:
                 pid = "sof"
             elif prin == "cefiderocol" or "cefiderocol" in prin:
                 pid = "cefiderocol"
-            elif prin == "semaglutida" and nl in ("ozempic", "wegovy"):
-                # Strictly exclude oral Rybelsus; Ozempic/Wegovy are SC injectables (Biológico)
+            elif prin == "semaglutida" and nl == "ozempic":
+                # Strictly diabetes SC injection only (exclude oral Rybelsus and weight-loss Wegovy)
                 pid = "semaglutide"
             if pid:
                 ev = f"ANVISA {reg} {nome} ({prin}) | {r.get('CATEGORIA_REGULATORIA','')} | DATA_FINALIZACAO_PROCESSO {raw_d}"
@@ -432,9 +707,9 @@ def extract_anvisa_ivd_duo() -> tuple[str, str]:
     return hits[0]
 
 
-def extract_gf_pqr(countries: list[dict]):
+def extract_gf_pqr(countries: list[dict], med_floors: dict[str, str]):
     gf_to_iso = {c["global_fund_name"]: c["iso3"] for c in countries}
-    tx_map: dict[str, dict] = {}
+    tx_map: dict[str, dict | None] = {}
     with gzip.open(SOURCES / "medicines" / "2026-12-29" / "gf_pqr_transactions.csv.gz", "rt", encoding="utf-8-sig", errors="replace", newline="") as f:
         for r in csv.DictReader(f):
             pk = r.get("Primary Key") or ""
@@ -457,6 +732,7 @@ def extract_gf_pqr(countries: list[dict]):
                 form_clean = re.sub(r"\s+", " ", form).strip(" .").lower()
                 form_clean = {"tab": "tablet", "dispers tab": "dispersible tablet"}.get(form_clean, form_clean)
                 pres = f"{strength.strip()} | {form_clean}" if mod == "medicine" else "Bioline HIV/Syphilis Duo rapid test"
+                del_d = parse_gf_date(r.get("Actual Delivery Date", ""))
                 tx_map[pk] = {
                     "product_id": pid,
                     "modality": mod,
@@ -471,7 +747,8 @@ def extract_gf_pqr(countries: list[dict]):
                     "supplier": (r.get("Supplier/Agent/Manufacturer/Intermediatry  ") or "").strip(),
                     "grant": (r.get("Grant Name") or "").strip(),
                     "po_date": parse_gf_date(r.get("Purchase Order Date", "")),
-                    "del_date": parse_gf_date(r.get("Actual Delivery Date", "")),
+                    "del_date": del_d,
+                    "actual_delivery_date": del_d,
                     "po_no": (r.get("Purchase Order Number") or "").strip(),
                     "freight": (r.get("Freight Cost ") or "").strip(),
                     "invoice_currency": (r.get("Invoice Currency Name") or "").strip(),
@@ -502,6 +779,10 @@ def extract_gf_pqr(countries: list[dict]):
         rec["flag"] = "" if usable else "no_price"
         if usable and total_usd and abs(packs * pack_usd - total_usd) > max(1.0, 0.02 * total_usd):
             rec["flag"] = "total_does_not_match"
+        # METHODOLOGY 5.1 & scripts/build_med_prices.py: flag deliveries before min(M1, M2)
+        floor = med_floors.get(rec["product_id"], "")
+        if rec["del_date"] and floor and rec["del_date"] < floor and not rec["flag"]:
+            rec["flag"] = "before_first_approval"
         (med_txs if rec["modality"] == "medicine" else dx_txs).append(rec)
 
     # Outlier rule DEC-2026-12-22-02: >4x or <0.25x worldwide yearly median (groups n >= 5)
@@ -520,7 +801,7 @@ def extract_gf_pqr(countries: list[dict]):
 
 
 def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
-    """Read WHO TB mdrxdr_bpalm_used / mdrxdr_bpalm_tx identically to scripts/extract_wave3b.py (5e941d2)."""
+    """Read WHO TB mdrxdr_bpalm_used / mdrxdr_bpalm_tx identically to scripts/extract_wave3b.py (PR #16)."""
     isos = {c["iso3"] for c in countries}
     by_iso: dict[str, list[tuple[int, str, str]]] = collections.defaultdict(list)
     with (SOURCES / "medicines" / "2026-12-29" / "who_tb_notifications.csv").open(encoding="utf-8-sig") as f:
@@ -541,7 +822,6 @@ def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
         )
         counts = {y: int(tx) for y, u, tx in rows if tx.isdigit() and int(tx) > 0}
         enough = [y for y in sorted(counts) if counts[y] >= TB_ROLLOUT_PATIENTS]
-        # As in build_medicines.py & extract_wave3b.py (5e941d2): a "yes" counts unless WHO's file gives 0 patients.
         started = [y for y, u, tx in rows if (tx.isdigit() and int(tx) > 0) or (u == "1" and tx != "0")]
         if enough:
             first = enough[0]
@@ -550,8 +830,8 @@ def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
                 f"linezolid was used in individualized MDR-TB regimens prior to BPaLM."
             ]
             if any(u == "1" and not tx for y, u, tx in rows if y < first):
-                reasons.append("An earlier year has 'yes' without a patient count.")
-            below = {y: ("'no'" if u == "0" else f"{tx} patients") for y, u, tx in rows if y < first and (u == "0" or (tx.isdigit() and int(tx) < TB_ROLLOUT_PATIENTS))}
+                reasons.append("An earlier year has yes without a patient count.")
+            below = {y: ("no" if u == "0" else f"{tx} patients") for y, u, tx in rows if y < first and (u == "0" or (tx.isdigit() and int(tx) < TB_ROLLOUT_PATIENTS))}
             last = max(below, default=0)
             if last < first - 1:
                 gap = f"{last + 1}" if last + 2 == first else f"{last + 1} to {first - 1}"
@@ -576,7 +856,7 @@ def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
                 "Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); "
                 "linezolid was used in individualized MDR-TB regimens prior to BPaLM."
             ]
-            none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, tx in rows if y < first and (u == "0" or tx == "0")}
+            none_yet = {y: "no" if u == "0" else "answer of 0 patients" for y, u, tx in rows if y < first and (u == "0" or tx == "0")}
             last = max(none_yet, default=0)
             if last < first - 1:
                 gap = f"{last + 1}" if last + 2 == first else f"{last + 1} to {first - 1}"
@@ -593,7 +873,8 @@ def extract_tb_bpalm(countries: list[dict]) -> dict[str, dict[str, str]]:
                     f"Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
                     if counts else
                     "First year in which the national TB programme told WHO that patients had been started on BPaLM (containing linezolid 600 mg). "
-                    "WHO's file gives no number of patients. Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
+                    "WHO's file gives no number of patients, so it counts as an early start under the programme, not a national rollout (DEC-2026-12-28-08). "
+                    "Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
                 ),
                 "reason": " ".join(reasons),
             }
@@ -649,7 +930,7 @@ def merge_med_prices(med_txs: list[dict], countries: list[dict], ms_lookup: dict
             })
     write_csv(MED_PRICES / "transactions.csv", tx_fields, old_tx + new_tx)
 
-    # 2. reference_by_year.csv (worldwide)
+    # 2. reference_by_year.csv (worldwide; excludes flagged including before_first_approval)
     ref_fields = [
         "product_id", "presentation", "year", "unit", "countries", "transactions", "flagged",
         "units", "median_unit_price_usd", "lowest_unit_price_usd", "highest_unit_price_usd",
@@ -670,7 +951,7 @@ def merge_med_prices(med_txs: list[dict], countries: list[dict], ms_lookup: dict
             world_meds[(pid, pres, yr)] = med_p
         new_ref.append({
             "product_id": pid, "presentation": pres, "year": yr, "unit": grp[0]["unit"],
-            "countries": len({t["country"] for t in grp}), "transactions": len(grp),
+            "countries": len({t["country"] for t in good}), "transactions": len(good),
             "flagged": len(grp) - len(good), "units": tot_u or "",
             "median_unit_price_usd": med_p,
             "lowest_unit_price_usd": min(t["unit_price_usd"] for t in good) if good else "",
@@ -696,10 +977,10 @@ def merge_med_prices(med_txs: list[dict], countries: list[dict], ms_lookup: dict
         tot_u = sum(t["units"] for t in good) if good else 0
         med_p = round(statistics.median(t["unit_price_usd"] for t in good), 5) if good else ""
         wmed = world_meds.get((pid, pres, yr), "")
-        ratio = round(float(med_p) / float(wmed), 3) if med_p != "" and wmed not in ("", 0) else ""
+        ratio = round(float(med_p) / float(wmed), 2) if med_p != "" and wmed not in ("", 0) else ""
         new_by.append({
             "product_id": pid, "iso3": iso, "presentation": pres, "year": yr, "unit": grp[0]["unit"],
-            "transactions": len(grp), "flagged": len(grp) - len(good), "units": tot_u or "",
+            "transactions": len(good), "flagged": len(grp) - len(good), "units": tot_u or "",
             "median_unit_price_usd": med_p,
             "lowest_unit_price_usd": min(t["unit_price_usd"] for t in good) if good else "",
             "highest_unit_price_usd": max(t["unit_price_usd"] for t in good) if good else "",
@@ -708,55 +989,21 @@ def merge_med_prices(med_txs: list[dict], countries: list[dict], ms_lookup: dict
         })
     write_csv(MED_PRICES / "by_year.csv", by_fields, old_by + new_by)
 
-    # 4. lag_prices.csv (add all 4 x 37 = 148 Wave 4 rows; atlas build refreshes lag columns)
+    # 4. lag_prices.csv using scripts/build_med_prices.py price_line (uniform rule across all countries)
     lp_path = MED_ANALYSIS / "lag_prices.csv"
     old_lp = read_csv(lp_path)
     lp_fields = list(old_lp[0])
     old_lp = [r for r in old_lp if r["product_id"] not in WAVE4_MED]
-    first_yr_world = {}
-    for (pid, pres, yr), med_p in sorted(world_meds.items()):
-        if (pid, pres) not in first_yr_world:
-            first_yr_world[(pid, pres)] = (yr, med_p)
+    per_person = {r["product_id"]: r for r in read_csv(MED_REF / "price_units.csv")}
     new_lp = []
     for pid in ("lzd", "sof", "carbetocin", "cefiderocol"):
+        priced = [t for t in med_txs if t["product_id"] == pid and t["del_date"] and t["flag"] != "before_first_approval"]
         for c in countries:
             iso = c["iso3"]
-            ctxs = sorted([t for t in med_txs if t["product_id"] == pid and t["iso3"] == iso and t["del_date"] and not t["flag"]], key=lambda x: x["del_date"])
+            line = price_line(pid, iso, [t for t in priced if t["iso3"] == iso], world_meds, per_person)
             row = {f: "" for f in lp_fields}
-            row["product_id"] = pid
-            row["iso3"] = iso
-            if ctxs:
-                first_d = ctxs[0]["del_date"]
-                pres = ctxs[0]["presentation"]
-                same_d = [t for t in ctxs if t["del_date"] == first_d and t["presentation"] == pres]
-                fp = round(statistics.median(t["unit_price_usd"] for t in same_d), 5)
-                yr = first_d[:4]
-                wmed = world_meds.get((pid, pres, yr), "")
-                fy, fwmed = first_yr_world.get((pid, pres), ("", ""))
-                same_pres = [t for t in ctxs if t["presentation"] == pres]
-                lat_yr = max(t["del_date"][:4] for t in same_pres)
-                lat_p = round(statistics.median(t["unit_price_usd"] for t in same_pres if t["del_date"][:4] == lat_yr), 5)
-                row.update({
-                    "first_delivery_in_dataset": ms_lookup.get((pid, iso, "M5"), {}).get("date", ""),
-                    "first_global_fund_delivery": first_d,
-                    "presentation": pres,
-                    "unit": ctxs[0]["unit"],
-                    "pack": ctxs[0]["pack"],
-                    "manufacturer": ctxs[0]["manufacturer"],
-                    "transactions_in_first_delivery": len(same_d),
-                    "unit_price_first_delivery_usd": fp,
-                    "worldwide_median_that_year_usd": wmed,
-                    "ratio_to_worldwide_median": round(fp / wmed, 3) if wmed else "",
-                    "first_year_anywhere": fy,
-                    "worldwide_median_first_year_usd": fwmed,
-                    "price_change_since_first_year_pct": round(100 * (fp / fwmed - 1), 1) if fwmed else "",
-                    "latest_year": lat_yr,
-                    "latest_unit_price_usd": lat_p,
-                    "price_change_first_to_latest_pct": round(100 * (lat_p / fp - 1), 1) if fp else "",
-                    "price_note": "Global Fund PQR delivery-year nominal USD unit price.",
-                })
-            else:
-                row["price_note"] = "No priced Global Fund PQR delivery recorded for this country."
+            row.update(line)
+            row["first_delivery_in_dataset"] = ms_lookup.get((pid, iso, "M5"), {}).get("date", "")
             new_lp.append(row)
     write_csv(lp_path, lp_fields, old_lp + new_lp)
 
@@ -822,13 +1069,21 @@ def merge_dx_prices(dx_txs: list[dict]) -> None:
     write_csv(DX_PRICES / "by_year.csv", by_fields, old_by + new_by)
 
 
+def _date_sort_key(d: str) -> str:
+    if len(d) == 4:
+        return f"{d}-12-31"
+    if len(d) == 7:
+        return f"{d}-28"
+    return d
+
+
 def main() -> int:
     added_manifest = update_manifest()
     countries = json.loads((REPO / "registry" / "countries.json").read_text(encoding="utf-8"))["countries"]
     isos = [c["iso3"] for c in countries]
 
     # Global M1 / M2 from live-archived snapshots
-    lzd_m1, lzd_m1_ev = extract_fda_orig("021130", lambda p: "600MG" in p["Strength"].upper() and "TABLET" in p["Form"].upper())
+    lzd_fda_d, lzd_fda_ev = extract_fda_orig("021130", lambda p: "600MG" in p["Strength"].upper() and "TABLET" in p["Form"].upper())
     sof_m1, sof_m1_ev = extract_fda_orig("204671", lambda p: "400MG" in p["Strength"].upper())
     cef_m1, cef_m1_ev = extract_fda_orig("209445", lambda p: "CEFIDEROCOL" in p["ActiveIngredient"].upper())
     sema_m1, sema_m1_ev = extract_fda_orig("209637", lambda p: "SOLUTION" in p["Form"].upper())
@@ -839,10 +1094,13 @@ def main() -> int:
     cef_m2, cef_m2_ev = extract_who_pq("MR001")
     sema_m2, sema_m2_ev = extract_who_pq("BT-DM008")
 
+    # Ratified DEC-2027-01-01-02: Linezolid M1 clock starts on 2016-07-11 (WHO PQ TB299)
+    lzd_m1 = lzd_m2
+    lzd_m1_ev = lzd_m2_ev
+
     # Verify verbatim PMC quotes directly against archived XMLs
     q_carb_m1 = "Heat-stable carbetocin Purposely developed for postpartum haemorrhage Approved by EMA (April, 2015); approved by Swissmedic under the Marketing Authorisation for Global Health Products procedure (May, 2020)"
     assert q_carb_m1 in xml_plain(SOURCES / "web" / "2026-12-31" / "pmc11194164.xml"), "carbetocin M1 quote mismatch"
-    q_carb_m6 = "between May and December 2022"
     carb_m6_txt = xml_plain(SOURCES / "web" / "2026-12-31" / "pmc11583826.xml")
     m_rush = re.search(
         r"We conducted a mixed methods pilot implementation study in selected facilities across Burkina Faso, Ethiopia, Ghana, Sierra Leone, and Uganda between May and December 2022\. We compared baseline data obtained from patient registers with data collected during implementation on the safe and appropriate use of HSC and TXA",
@@ -850,45 +1108,63 @@ def main() -> int:
     )
     assert m_rush, "Rushwan 2024 pilot quote mismatch"
     q_carb_pilot = m_rush.group(0)
-    assert q_carb_m6 in carb_m6_txt
     q_duo_m1 = "Bioline™ HIV/Syphilis Duo rapid test, developed by Standard Diagnostics (now Abbott), received WHO prequalification in November 2015, becoming the first dual HIV–syphilis point-of-care assay approved for global use"
     assert q_duo_m1 in xml_plain(SOURCES / "web" / "2026-12-31" / "pmc12964639.xml"), "Bioline Duo M1 quote mismatch"
+
+    # Floors for Global Fund PQR before_first_approval filter (min(M1, M2))
+    med_floors = {
+        "lzd": min(lzd_m1, lzd_m2),
+        "sof": min(sof_m1, sof_m2),
+        "carbetocin": "2020-05-01",
+        "cefiderocol": min(cef_m1, cef_m2),
+        "bioline_hiv_syphilis_duo": "2015-01-01",
+    }
 
     # Extract WHO CRP, WLA-CRP, ANVISA, GF PQR, WHO TB BPaLM
     crp_med = extract_who_crp_med(countries)
     wla_carb = extract_wla_crp_carbetocin(countries)
     anvisa_meds = extract_anvisa_meds()
     duo_bra_d, duo_bra_ev = extract_anvisa_ivd_duo()
-    med_txs, dx_txs = extract_gf_pqr(countries)
+    med_txs, dx_txs = extract_gf_pqr(countries, med_floors)
     bpalm = extract_tb_bpalm(countries)
 
-    # First PO (M4) and delivery (M5) per (pid, iso)
+    # First PO (M4) and delivery (M5) per (pid, iso), skipping before_first_approval rows
     gf_first: dict[tuple[str, str], dict[str, str]] = {}
     for t in med_txs + dx_txs:
-        if not t["iso3"] or not t["del_date"]:
+        if not t["iso3"] or not t["del_date"] or t["flag"] == "before_first_approval":
             continue
         key = (t["product_id"], t["iso3"])
         rec = gf_first.setdefault(key, {"po": "", "po_ev": "", "del": "", "del_ev": ""})
-        if t["po_date"] and (not rec["po"] or t["po_date"] < rec["po"]):
+        floor = med_floors.get(t["product_id"], "")
+        if t["po_date"] and (not floor or t["po_date"] >= floor) and (not rec["po"] or t["po_date"] < rec["po"]):
             rec["po"] = t["po_date"]
             rec["po_ev"] = f"Global Fund PQR PO {t['po_no']} ({t['po_date']}): {t['country']} | {t['desc']} | {t['pack']}"
         if not rec["del"] or t["del_date"] < rec["del"]:
             rec["del"] = t["del_date"]
             rec["del_ev"] = f"Global Fund PQR delivery {t['del_date']} (PO {t['po_no']}): {t['country']} | {t['desc']} | {t['pack']}"
 
-    # ---------- MEDICINES (4 x 150 = 600 rows) ----------
+    # ---------- MEDICINES (4 x (2 + 4*42) = 680 rows) ----------
     med_ms, med_cav = [], []
     med_globals = {
         "lzd": (
-            (lzd_m1, "day", "med_fda_2026_12_31", lzd_m1_ev, "US FDA original approval of Zyvox 600 mg film-coated tablet (NDA 021130)."),
-            (lzd_m2, "day", "med_who_pq_2026_12_31", lzd_m2_ev, "Earliest WHO prequalified 600 mg linezolid tablet listed in the 2026-12-31 export (TB299; note TB297/TB321 also listed)."),
+            (
+                lzd_m1, "day", "med_who_pq_2026_12_31", lzd_m1_ev,
+                f"Clock starts on 2016-07-11 (first WHO PQ linezolid 600 mg tablet for TB, TB299) per owner-ratified DEC-2027-01-01-02 (same reasoning as DEC-2026-12-12-02: verified zero standalone FDA/EMA TB marketing authorisations). Earlier US FDA approval for other bacterial infections: {lzd_fda_ev} ({lzd_fda_d}).",
+            ),
+            (
+                lzd_m2, "day", "med_who_pq_2026_12_31", lzd_m2_ev,
+                "Earliest WHO prequalified 600 mg linezolid tablet for TB listed in the 2026-12-31 export (TB299, Hetero Labs; note TB297/TB321 also listed).",
+            ),
         ),
         "sof": (
             (sof_m1, "day", "med_fda_2026_12_31", sof_m1_ev, "US FDA original approval of Sovaldi 400 mg tablet (NDA 204671)."),
             (sof_m2, "day", "med_who_pq_2026_12_31", sof_m2_ev, "Earliest WHO prequalified 400 mg sofosbuvir tablet (HP001)."),
         ),
         "carbetocin": (
-            ("2020-05", "month", "pmc11194164_carbetocin_m1", q_carb_m1, "Swissmedic MAGHP marketing authorisation for heat-stable carbetocin (all births, store <=30 C). Carries upper_bound noting April 2015 EU MRP approval of room-temperature-stable Pabal (caesarean section only)."),
+            (
+                "2020-05", "month", "pmc11194164_carbetocin_m1", f'"{q_carb_m1}"',
+                "Swissmedic MAGHP marketing authorisation for heat-stable carbetocin (all births, store <=30 C). Carries upper_bound noting April 2015 EU MRP approval of room-temperature-stable Pabal (caesarean section only).",
+            ),
             (carb_m2, "day", "med_who_pq_2026_12_31", carb_m2_ev, "WHO PQ reproductive health listing for heat-stable carbetocin 100 mcg/mL (RH095; store <=30 C)."),
         ),
         "cefiderocol": (
@@ -909,7 +1185,9 @@ def main() -> int:
                 "source_id": g[2], "evidence": g[3], "confidence": "high", "notes": g[4],
             })
         for iso in isos:
-            # M3
+            # M3: pick earliest qualifying registration across BRA ANVISA, archived national registers, and WHO CRP
+            nat = NATIONAL_REGISTER_MED_M3.get((pid, iso))
+            crp = crp_med.get((pid, iso))
             if iso == "BRA" and pid in anvisa_meds:
                 d_iso, ev = anvisa_meds[pid]
                 med_ms.append({
@@ -918,12 +1196,23 @@ def main() -> int:
                     "source_id": "bra_anvisa_meds_2026_12_31", "evidence": ev,
                     "confidence": "high", "notes": "Brazil ANVISA Open Data first registration (DATA_FINALIZACAO_PROCESSO).",
                 })
-            elif (pid, iso) in crp_med:
-                rec = crp_med[(pid, iso)]
+            elif nat and (not crp or _date_sort_key(nat[0]) <= crp["date"]):
+                d_iso, prec, sid, ev, conf, ub_reason, note = nat
                 med_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M3",
-                    "date": rec["date"], "date_precision": "day", "status": "found",
-                    "source_id": "med_who_crp_2026_12_29", "evidence": rec["evidence"],
+                    "date": d_iso, "date_precision": prec, "status": "found",
+                    "source_id": sid, "evidence": ev, "confidence": conf, "notes": note,
+                })
+                if ub_reason:
+                    med_cav.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M3",
+                        "caveat": "upper_bound", "segments": "", "reason": ub_reason,
+                    })
+            elif crp:
+                med_ms.append({
+                    "product_id": pid, "iso3": iso, "milestone_code": "M3",
+                    "date": crp["date"], "date_precision": "day", "status": "found",
+                    "source_id": "med_who_crp_2026_12_29", "evidence": crp["evidence"],
                     "confidence": "medium", "notes": "Registered via WHO Collaborative Registration Procedure (upper_bound: earlier non-CRP registration cannot be excluded).",
                 })
                 med_cav.append({
@@ -931,19 +1220,20 @@ def main() -> int:
                     "reason": "Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.",
                 })
             else:
-                note = "Not found in WHO PQ CRP or Brazil ANVISA open data."
-                sid = "med_who_crp_2026_12_29"
-                if pid == "carbetocin" and iso == "BRA":
-                    note = "ANVISA lists refrigerated originator DURATOCIN (128760012, 2003-12-24) plus later Ferring entries (128760024, 2021-08-09; 128760025, 2025-08-18) without a heat-stable label; excluded to avoid conflating formulations."
-                    sid = "bra_anvisa_meds_2026_12_31"
+                if (pid, iso) in EXCLUDED_REGISTER_NOTES:
+                    sid, note = EXCLUDED_REGISTER_NOTES[(pid, iso)]
                 elif pid == "carbetocin" and iso in wla_carb:
-                    note = "Listed in WHO WLA-CRP Dec 2025 sheet (Swissmedic reference authority) as CARBETOCIN FERRING 100 mcg/mL, but that sheet omits registration dates; kept not_found rather than inventing a date."
                     sid = "bio_who_wla_crp_2026_12_29"
+                    note = "Listed in WHO WLA-CRP Dec 2025 sheet (Swissmedic reference authority) as CARBETOCIN FERRING 100 mcg/mL, but that sheet omits registration dates; kept not_found rather than inventing a date."
+                else:
+                    sid = "med_who_crp_2026_12_29"
+                    note = "Not found in archived national registers searched, WHO PQ CRP, or Brazil ANVISA open data."
                 med_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M3",
                     "date": "", "date_precision": "", "status": "not_found",
                     "source_id": sid, "evidence": "", "confidence": "low", "notes": note,
                 })
+
             # M4 & M5
             gf = gf_first.get((pid, iso))
             if pid in ("carbetocin", "cefiderocol"):
@@ -959,7 +1249,7 @@ def main() -> int:
                     "product_id": pid, "iso3": iso, "milestone_code": "M4",
                     "date": gf["po"], "date_precision": "day", "status": "found",
                     "source_id": "med_gf_pqr_2026_12_29", "evidence": gf["po_ev"],
-                    "confidence": "medium", "notes": "Earliest Global Fund PQR purchase order (upper_bound).",
+                    "confidence": "medium", "notes": "Earliest Global Fund PQR purchase order on or after M1/M2 (upper_bound).",
                 })
                 med_cav.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M4", "caveat": "upper_bound", "segments": "",
@@ -969,7 +1259,7 @@ def main() -> int:
                     "product_id": pid, "iso3": iso, "milestone_code": "M5",
                     "date": gf["del"], "date_precision": "day", "status": "found",
                     "source_id": "med_gf_pqr_2026_12_29", "evidence": gf["del_ev"],
-                    "confidence": "medium", "notes": "Earliest Global Fund PQR delivery (upper_bound).",
+                    "confidence": "medium", "notes": "Earliest Global Fund PQR delivery on or after M1/M2 (upper_bound).",
                 })
                 med_cav.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M5", "caveat": "upper_bound", "segments": "",
@@ -980,13 +1270,13 @@ def main() -> int:
                     "product_id": pid, "iso3": iso, "milestone_code": "M4",
                     "date": "", "date_precision": "", "status": "not_found",
                     "source_id": "med_gf_pqr_2026_12_29", "evidence": "", "confidence": "medium",
-                    "notes": "No Global Fund PQR purchase order date printed on delivered row.",
+                    "notes": "No Global Fund PQR purchase order date on or after M1/M2 printed on delivered row.",
                 })
                 med_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M5",
                     "date": gf["del"], "date_precision": "day", "status": "found",
                     "source_id": "med_gf_pqr_2026_12_29", "evidence": gf["del_ev"],
-                    "confidence": "medium", "notes": "Earliest Global Fund PQR delivery (upper_bound).",
+                    "confidence": "medium", "notes": "Earliest Global Fund PQR delivery on or after M1/M2 (upper_bound).",
                 })
                 med_cav.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M5", "caveat": "upper_bound", "segments": "",
@@ -998,8 +1288,9 @@ def main() -> int:
                         "product_id": pid, "iso3": iso, "milestone_code": code,
                         "date": "", "date_precision": "", "status": "not_found",
                         "source_id": "med_gf_pqr_2026_12_29", "evidence": "", "confidence": "medium",
-                        "notes": "No matching Global Fund PQR transaction recorded for this country.",
+                        "notes": "No matching Global Fund PQR transaction on or after M1/M2 recorded for this country.",
                     })
+
             # M6
             if pid == "lzd" and iso in bpalm:
                 bp = bpalm[iso]
@@ -1021,11 +1312,11 @@ def main() -> int:
                         "source_id": "med_who_tb_2026_12_29", "evidence": bp["evidence"],
                         "confidence": "medium", "notes": bp["notes"],
                     })
-            elif pid == "carbetocin" and iso in {"BFA", "ETH", "GHA", "UGA"}:
+            elif pid == "carbetocin" and iso in {"BFA", "ETH", "GHA", "SLE", "UGA"}:
                 med_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M6",
                     "date": "2022", "date_precision": "year", "status": "found",
-                    "source_id": "pmc11583826_rushwan_carbetocin", "evidence": q_carb_pilot,
+                    "source_id": "pmc11583826_rushwan_carbetocin", "evidence": f'"{q_carb_pilot}"',
                     "confidence": "medium",
                     "notes": "Ministry-supported 5-country pilot implementation study (May-Dec 2022, Rushwan et al. 2024; m6_scope=ministry_pilot). Year precision used because baseline occupied the first two months.",
                 })
@@ -1037,19 +1328,19 @@ def main() -> int:
                     "notes": "Country-level public programme rollout date not yet archived from primary national sources.",
                 })
 
-    # ---------- BIOLOGICS (1 x 150 = 150 rows: semaglutide) ----------
+    # ---------- BIOLOGICS (1 x (2 + 4*42) = 170 rows: semaglutide) ----------
     bio_ms, bio_cav = [], []
     bio_ms.append({
         "product_id": "semaglutide", "iso3": "", "milestone_code": "M1",
         "date": sema_m1, "date_precision": "day", "status": "found",
         "source_id": "med_fda_2026_12_31", "evidence": sema_m1_ev,
-        "confidence": "high", "notes": "US FDA original approval of Ozempic SC injection (NDA 209637; oral Rybelsus excluded).",
+        "confidence": "high", "notes": "US FDA original approval of Ozempic SC injection for type 2 diabetes (NDA 209637; weight-loss Wegovy and oral Rybelsus excluded).",
     })
     bio_ms.append({
         "product_id": "semaglutide", "iso3": "", "milestone_code": "M2",
         "date": sema_m2, "date_precision": "day", "status": "found",
         "source_id": "med_who_pq_2026_12_31", "evidence": sema_m2_ev,
-        "confidence": "high", "notes": "WHO prequalification biotherapeutic diabetes listing BT-DM008..014 (abridged EMA pathway; WHO CSV prints Product Type 'Finished Pharmaceutical Product').",
+        "confidence": "high", "notes": "WHO prequalification biotherapeutic diabetes listing BT-DM008..014 (abridged EMA pathway; WHO CSV prints Product Type Finished Pharmaceutical Product).",
     })
     for iso in isos:
         if iso == "BRA" and "semaglutide" in anvisa_meds:
@@ -1058,14 +1349,26 @@ def main() -> int:
                 "product_id": "semaglutide", "iso3": iso, "milestone_code": "M3",
                 "date": d_iso, "date_precision": "day", "status": "found",
                 "source_id": "bra_anvisa_meds_2026_12_31", "evidence": ev,
-                "confidence": "high", "notes": "Brazil ANVISA Open Data first registration of Ozempic (Biológico, 117660036).",
+                "confidence": "high", "notes": "Brazil ANVISA Open Data first registration of Ozempic (Biológico, 117660036; Wegovy and Rybelsus excluded).",
             })
+        elif iso in NATIONAL_REGISTER_BIO_M3:
+            d_iso, prec, sid, ev, conf, ub_reason, note = NATIONAL_REGISTER_BIO_M3[iso]
+            bio_ms.append({
+                "product_id": "semaglutide", "iso3": iso, "milestone_code": "M3",
+                "date": d_iso, "date_precision": prec, "status": "found",
+                "source_id": sid, "evidence": ev, "confidence": conf, "notes": note,
+            })
+            if ub_reason:
+                bio_cav.append({
+                    "product_id": "semaglutide", "iso3": iso, "milestone_code": "M3",
+                    "caveat": "upper_bound", "segments": "", "reason": ub_reason,
+                })
         else:
             bio_ms.append({
                 "product_id": "semaglutide", "iso3": iso, "milestone_code": "M3",
                 "date": "", "date_precision": "", "status": "not_found",
                 "source_id": "bio_who_wla_crp_2026_12_29", "evidence": "", "confidence": "low",
-                "notes": "Not found in WHO WLA-CRP or Brazil ANVISA open data.",
+                "notes": "Not found in archived national registers searched, WHO WLA-CRP, or Brazil ANVISA open data.",
             })
         for code in ("M4", "M5"):
             bio_ms.append({
@@ -1081,14 +1384,14 @@ def main() -> int:
             "notes": "Public-sector national programme rollout date not yet archived.",
         })
 
-    # ---------- DIAGNOSTICS (1 x 150 = 150 rows: bioline_hiv_syphilis_duo) ----------
+    # ---------- DIAGNOSTICS (1 x (2 + 4*42) = 170 rows: bioline_hiv_syphilis_duo) ----------
     dx_ms, dx_cav = [], []
     with (SOURCES / "diagnostics" / "2026-12-31" / "who_pq_ivd.csv").open(encoding="utf-8-sig") as f:
         duo_pq_row = next(r for r in csv.DictReader(f) if r.get("WHO Product ID") == "0179-012-00")
     dx_ms.append({
         "product_id": "bioline_hiv_syphilis_duo", "iso3": "", "milestone_code": "M1",
         "date": "2015-11", "date_precision": "month", "status": "found",
-        "source_id": "pmc12964639_bioline_duo_pq", "evidence": q_duo_m1,
+        "source_id": "pmc12964639_bioline_duo_pq", "evidence": f'"{q_duo_m1}"',
         "confidence": "medium", "notes": "Anchored to WHO PQ (Nov 2015) with upper_bound because pre-PQ approvals (including Brazil ANVISA 2015-05-25) preceded WHO PQ.",
     })
     dx_cav.append({
@@ -1111,11 +1414,14 @@ def main() -> int:
                 "confidence": "high", "notes": "Brazil ANVISA IVD registration (10071770852; preceded WHO PQ Nov 2015).",
             })
         else:
+            sid, note = EXCLUDED_REGISTER_NOTES.get(
+                ("bioline_hiv_syphilis_duo", iso),
+                ("dx_who_crp_ivd_2026_12_29", "No registration for tracked country in WHO PQ CRP IVD export or Brazil ANVISA IVD."),
+            )
             dx_ms.append({
                 "product_id": "bioline_hiv_syphilis_duo", "iso3": iso, "milestone_code": "M3",
                 "date": "", "date_precision": "", "status": "not_found",
-                "source_id": "dx_who_crp_ivd_2026_12_29", "evidence": "", "confidence": "low",
-                "notes": "No registration for tracked country in WHO PQ CRP IVD export or Brazil ANVISA IVD.",
+                "source_id": sid, "evidence": "", "confidence": "low", "notes": note,
             })
         gf = gf_first.get(("bioline_hiv_syphilis_duo", iso))
         if gf and gf["po"]:
@@ -1163,7 +1469,7 @@ def main() -> int:
 
     # Write declarative extras + prices
     med_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "med_ema_2026_12_31", "bra_anvisa_meds_2026_12_31", "pmc11194164_carbetocin_m1", "pmc11583826_rushwan_carbetocin", "bio_who_wla_crp_2026_12_29"}
-    bio_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "bra_anvisa_meds_2026_12_31"}
+    bio_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "bra_anvisa_meds_2026_12_31", "med_register_zaf", "med_register_bwa", "med_register_ken", "med_register_tza", "med_register_zwe"}
     dx_src_ids = {"dx_who_pq_ivd_2026_12_31", "bra_anvisa_ivd_2026_12_31", "pmc12964639_bioline_duo_pq"}
 
     merge_slice_extras(MED_REF, WAVE4_MED, med_ms, med_cav, MED_SRC_FIELDS, med_src_ids)
@@ -1175,9 +1481,9 @@ def main() -> int:
     merge_dx_prices(dx_txs)
 
     print(
-        f"Wave 4 extracted: +{added_manifest} manifest rows | "
+        f"Wave 4 extracted (42 countries): +{added_manifest} manifest rows | "
         f"med={len(med_ms)} ({sum(r['status']=='found' for r in med_ms)} found, {len(med_cav)} cav) | "
-        f"bio={len(bio_ms)} ({sum(r['status']=='found' for r in bio_ms)} found) | "
+        f"bio={len(bio_ms)} ({sum(r['status']=='found' for r in bio_ms)} found, {len(bio_cav)} cav) | "
         f"dx={len(dx_ms)} ({sum(r['status']=='found' for r in dx_ms)} found, {len(dx_cav)} cav) | "
         f"gf_tx med={len(med_txs)} dx={len(dx_txs)}"
     )

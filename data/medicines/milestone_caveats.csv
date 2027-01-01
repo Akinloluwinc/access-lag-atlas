@@ -439,13 +439,8 @@ tld,TZA,M6,upper_bound,,Earliest use seen at the clinics of one research network
 tld,COD,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
 tld,MOZ,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
 cab_la,ZMB,M5,upper_bound,,The first consignment had arrived by the launch month; its arrival date is not public.
-len_inj,ZMB,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
-len_inj,NGA,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,ZWE,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,UGA,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
+len_inj,ZWE,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
 len_inj,MOZ,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
-len_inj,NGA,M6,upper_bound,,"Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
-len_inj,ZWE,M6,upper_bound,,"Roll-out had started by 14 April 2026, the date of the announcement; the start date is not given."
 cab_la,NGA,M6,upper_bound,,The first injections were given between December 2024 and January 2025; the exact start is not stated.
 cab_la,UGA,M5,upper_bound,,"In stock by 18 September 2024, the date of the report; the delivery date is not given."
 tld,BFA,M6,upper_bound,,Earliest use seen at one research-network clinic; clinics outside it could have started earlier.
@@ -455,7 +450,6 @@ dtg_ped,ZWE,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the 
 dtg_ped,ZWE,M6,upper_bound,,"In use by 4 October 2021, the date of the report; the start date (May 2021 or later) is not given."
 dtg_ped,KEN,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
 tld,SEN,M6,upper_bound,,"National ISAARV TLD switch in 2020; Senegalese guidelines and Global Fund deliveries began in mid-2019, so routine use may have started earlier."
-len_inj,SWZ,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
 dtg_ped,MWI,M5,upper_bound,,"Delivered between May 2021 and 4 October 2021, the date of the report."
 tld,CIV,M6,upper_bound,,Earliest use seen at one research-network clinic; clinics outside it could have started earlier.
 as_inj,,M1,upper_bound,,"The clock starts at WHO prequalification (November 2010) because no stringent approval existed; national approvals and use elsewhere came earlier, so the true first approval is on or before this date."
@@ -517,6 +511,86 @@ as_inj,KHM,M6,upper_bound,,Already recommended in this WMR edition (or prior edi
 as_inj,LKA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,LKA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 as_inj,LKA,M6,upper_bound,,"WHO's tables for 2016 and 2017 have no row for Sri Lanka, so artesunate was adopted by 2018 at the latest, possibly in 2016."
+dtg50,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,SLE,M3,upper_bound,,Sierra Leone PBSL allopathics PDF covers 2021-2022 only (floor_year=2021); earlier registrations may have existed.
+dtg50,SLE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg50,SLE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,MLI,M3,upper_bound,,"Mali DPM Nomenclature_2024.csv has sparse years (2019=32, 2022=15, 2023=17) and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07)."
+tld,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,SLE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+tld,SLE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,SLE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dtg_ped,SLE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bdq,SLE,M6,upper_bound,,"No answer for [2016]: the last year known below 10 patients is 2015, and the first at or above is 2017."
+dlm,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+dlm,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pa,SLE,M6,upper_bound,,"2022 is the first year with a number in WHO's file, so 10 patients could have been reached earlier."
+as_inj,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,AGO,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
+as_inj,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,BEN,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
+as_inj,MLI,M3,upper_bound,,"Mali DPM Nomenclature_2024.csv has sparse years (2019=32, 2022=15, 2023=17) and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07)."
+as_inj,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,NER,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
+as_inj,SLE,M3,upper_bound,,Sierra Leone PBSL allopathics PDF covers 2021-2022 only (floor_year=2021); earlier registrations may have existed.
+as_inj,SLE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,SLE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+as_inj,SLE,M6,upper_bound,,Already recommended in WMR 2014 (policy 2013) with no adoption year in the country profile; policy adoption may be earlier.
+pyras,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+pyras,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+len_inj,ZMB,M3,upper_bound,,Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
+len_inj,BEN,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,MWI,M3,upper_bound,,Registration via WHO SRA/WLA Collaborative Registration Procedure (who_crp); an earlier non-CRP national registration cannot be excluded.
+len_inj,MWI,M6,upper_bound,,"In use by 1 July 2026. A health ministry official, quoted by aidsmap from a conference in July 2026, put the start in May (https://www.aidsmap.com/node/40248)."
+len_inj,NAM,M3,upper_bound,,"Registered by 29 January 2026, the day of the ministry's statement; the registration date is not given."
+len_inj,THA,M5,upper_bound,,The medicine had arrived when the service began in November 2026; its arrival date is not public.
 carbetocin,,M1,upper_bound,,Swissmedic MAGHP (May 2020) is the first global-health approval for heat-stable carbetocin across all births; EU MRP approval for room-temperature-stable Pabal (caesarean section) occurred in April 2015 (PMC11194164).
 lzd,NGA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,NGA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -524,12 +598,14 @@ lzd,NGA,M5,upper_bound,,"The Global Fund file shows only orders it financed; ano
 lzd,NGA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,GHA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,RWA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
-lzd,ZWE,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
+lzd,ZWE,M3,upper_bound,,"Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
 lzd,ZWE,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,ZWE,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,ZWE,M6,upper_bound,,Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
+lzd,TZA,M3,upper_bound,,"Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
 lzd,TZA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,TZA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,UGA,M3,upper_bound,,"Uganda NDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
 lzd,UGA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,UGA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,COD,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -542,13 +618,14 @@ lzd,ZMB,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure;
 lzd,MOZ,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,MOZ,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,MOZ,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,KEN,M3,upper_bound,,"Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded."
 lzd,KEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,KEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,ETH,M3,upper_bound,,"Ethiopia EFDA register starts in late 2021 and lists only licences in force (floor_year=2021), so earlier registrations cannot be excluded."
 lzd,ETH,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,ETH,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,SEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,SEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,ZAF,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,ZAF,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
 lzd,MWI,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,MWI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -558,7 +635,6 @@ lzd,CIV,M5,upper_bound,,"The Global Fund file shows only orders it financed; ano
 lzd,CIV,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
 lzd,CMR,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,CMR,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-lzd,BWA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,BWA,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2023 is the first year with an answer to WHO's question.
 lzd,NAM,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 lzd,NAM,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
@@ -596,12 +672,23 @@ lzd,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; ano
 lzd,KHM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 lzd,LKA,M6,upper_bound,,Derived from WHO TB BPaLM reporting (DEC-2026-12-28-02/08); linezolid was used in individualized MDR-TB regimens prior to BPaLM.
+lzd,AGO,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,AGO,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,BEN,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,BEN,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,MLI,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,MLI,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,NER,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,NER,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+lzd,SLE,M6,upper_bound,,Derived from first year with >=10 BPaLM starts (DEC-2026-12-28-08); linezolid was used in individualized MDR-TB regimens prior to BPaLM. 2022 is the first year with an answer to WHO's question.
+sof,RWA,M3,upper_bound,,"Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded."
 sof,RWA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,RWA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-sof,ZWE,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
+sof,ZWE,M3,upper_bound,,"Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+sof,TZA,M3,upper_bound,,"Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+sof,UGA,M3,upper_bound,,"Uganda NDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
 sof,ZMB,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,MWI,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
-sof,BWA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,PHL,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,VNM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,VNM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -610,3 +697,10 @@ sof,NPL,M4,upper_bound,,"The Global Fund file shows only orders it financed; ano
 sof,NPL,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,KHM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,KHM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+sof,MLI,M3,upper_bound,,Mali DPM Nomenclature_2024.csv has sparse years and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07).
+carbetocin,RWA,M3,upper_bound,,"Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded."
+carbetocin,ZWE,M3,upper_bound,,"Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+carbetocin,TZA,M3,upper_bound,,"Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+carbetocin,UGA,M3,upper_bound,,"Uganda NDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+carbetocin,KEN,M3,upper_bound,,"Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded."
+carbetocin,MLI,M3,upper_bound,,Mali DPM Nomenclature_2024.csv has sparse years and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07).

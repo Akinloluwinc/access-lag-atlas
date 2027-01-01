@@ -2905,3 +2905,248 @@ THA,tld,full,119313,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+30
 THA,tld,full,125011,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Celltrion Pharm. Inc.,THA-C-DDC,2024-02-29,,2024-09-18,Published
 THA,tld,full,133812,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,THA-C-DDC,2024-11-25,,2025-07-09,Published
 THA,tld,full,133813,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,THA-C-DDC,2024-11-25,,2025-07-09,Published
+AGO,as_inj,full,83266,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-M-MOH,2018-10-22,,2019-02-11,Published
+AGO,as_inj,full,91437,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-M-MOH,2019-12-07,,2020-04-14,Published
+AGO,as_inj,full,102104,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2020-10-30,,2021-05-05,Published
+AGO,as_inj,full,102105,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2020-10-30,,2021-05-10,Published
+AGO,as_inj,full,102088,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2020-10-30,,2021-05-12,Published
+AGO,as_inj,full,102089,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2020-10-30,,2021-05-12,Published
+AGO,as_inj,full,110203,Artesunate,60mg | powder for inj,Macleods Pharmaceuticals Ltd,AGO-Z-UNDP,2021-10-14,,2022-03-10,Published
+AGO,as_inj,full,112467,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2022-06-20,,2022-12-04,Published
+AGO,as_inj,full,116150,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2022-12-29,,2023-05-17,Published
+AGO,as_inj,full,121016,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2023-05-25,,2023-08-10,Published
+AGO,as_inj,full,124615,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2023-09-03,,2024-01-31,Published
+AGO,as_inj,full,124616,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2023-12-01,,2024-03-08,Published
+AGO,as_inj,full,124618,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2023-12-01,,2024-04-10,Published
+AGO,as_inj,full,128131,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2024-05-31,,2024-07-04,Published
+AGO,as_inj,full,128135,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-05-22,,2024-11-07,Published
+AGO,as_inj,full,128156,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2024-12-03,Published
+AGO,as_inj,full,128155,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2024-12-10,Published
+AGO,as_inj,full,128161,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2024-12-20,Published
+AGO,as_inj,full,133861,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2025-02-25,Published
+AGO,as_inj,full,133862,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2025-04-23,Published
+AGO,as_inj,full,133863,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2025-04-26,Published
+AGO,as_inj,full,133864,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,AGO-Z-UNDP,2024-09-11,,2025-04-30,Published
+AGO,as_inj,full,140006,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,AGO-Z-UNDP,2025-11-04,,2026-03-05,Published
+BEN,as_inj,full,94249,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,BEN-M-PNLP,2020-01-17,,2020-08-24,Published
+BEN,as_inj,full,112067,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,BEN-M-PNLP,2022-01-06,,2023-01-13,Published
+BEN,as_inj,full,121583,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,BEN-M-PNLP,2022-10-21,,2024-02-16,Published
+BEN,as_inj,full,128074,Artesunate,60mg | powder for inj,Macleods Pharmaceuticals Ltd,BEN-Z-CNLS-TP,2024-04-11,,2025-02-07,Published
+BEN,as_inj,full,128077,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,BEN-Z-CNLS-TP,2024-04-11,,2025-02-07,Published
+MLI,as_inj,full,74330,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-PSI,2017-09-13,,2017-09-29,Admin-Publish
+MLI,as_inj,full,74331,Artesunate,30mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-PSI,2017-09-13,,2017-11-14,Admin-Publish
+MLI,as_inj,full,92491,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-PSI,2019-09-05,,2020-04-08,Published
+MLI,as_inj,full,97019,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-PSI,2019-09-05,,2020-04-08,Published
+MLI,as_inj,full,111176,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,MLI-M-CRS,2022-02-14,,2022-09-14,Published
+MLI,as_inj,full,111172,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2022-02-24,,2022-10-11,Published
+MLI,as_inj,full,115831,Artesunate,30mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2023-01-23,,2023-06-05,Published
+MLI,as_inj,full,125293,Artesunate,30mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2024-05-29,,2024-10-08,Published
+MLI,as_inj,full,125294,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2024-05-29,,2024-10-08,Published
+MLI,as_inj,full,125816,Artesunate,30mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2024-07-21,,2024-10-24,Published
+MLI,as_inj,full,125817,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2024-07-21,,2024-10-24,Published
+MLI,as_inj,full,136022,Artesunate,30mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2025-04-04,,2025-11-12,Published
+MLI,as_inj,full,136023,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,MLI-M-CRS,2025-04-04,,2025-11-12,Published
+NER,as_inj,full,69088,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NGR-708-G07-M,2016-09-14,,2017-04-11,Published
+NER,as_inj,full,71439,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2016-11-17,,2017-08-27,Published
+NER,as_inj,full,72647,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2016-12-02,,2017-10-25,Published
+NER,as_inj,full,77439,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2017-11-28,,2018-06-04,Published
+NER,as_inj,full,87691,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2018-09-13,,2019-03-20,Published
+NER,as_inj,full,86534,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2019-02-12,,2019-07-15,Published
+NER,as_inj,full,91209,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2019-10-02,,2020-03-01,Published
+NER,as_inj,full,95391,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2020-10-13,,2020-12-24,Published
+NER,as_inj,full,106679,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2021-03-02,,2021-07-29,Published
+NER,as_inj,full,105926,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2021-08-09,,2022-01-13,Admin-Publish
+NER,as_inj,full,120154,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2023-05-01,,2023-12-26,Published
+NER,as_inj,full,120158,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2023-05-01,,2023-12-26,Published
+NER,as_inj,full,125265,Artesunate,60mg | powder for inj,Macleods Pharmaceuticals Ltd,NER-M-CRS,2024-02-14,,2024-10-10,Published
+NER,as_inj,full,125266,Artesunate,30mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2024-02-14,,2024-10-10,Published
+NER,as_inj,full,125267,Artesunate,60mg | powder for inj,IPCA Laboratories Ltd,NER-M-CRS,2024-02-14,,2024-10-10,Published
+NER,as_inj,full,127231,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2024-07-21,,2024-12-26,Published
+NER,as_inj,full,133712,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2025-01-02,,2025-07-02,Published
+NER,as_inj,full,136276,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2025-08-13,,2025-12-20,Published
+NER,as_inj,full,138342,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,NER-M-CRS,2025-09-30,,2026-03-09,Published
+SLE,as_inj,full,77852,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,SLE-Z-MOH,2017-10-06,,2018-07-13,Published
+SLE,as_inj,full,111123,Artesunate,60mg | powder for inj,Macleods Pharmaceuticals Ltd,SLE-Z-MOH,2022-01-07,,2022-10-04,Published
+SLE,as_inj,full,111124,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,SLE-Z-MOH,2022-01-07,,2022-10-04,Published
+SLE,as_inj,full,123370,Artesunate,60mg | powder for inj,Guilin Pharmaceutical Co. Ltd-FOSUN Pharma,SLE-Z-MOH,2023-09-26,,2024-05-23,Published
+SLE,as_inj,full,123371,Artesunate,60mg | powder for inj,Macleods Pharmaceuticals Ltd,SLE-Z-MOH,2023-09-26,,2024-05-23,Published
+SLE,as_inj,full,138964,Artesunate,60mg | powder for inj,Macleods Pharmaceuticals Ltd,SLE-Z-MOH,2024-12-20,,2026-05-29,Published
+AGO,bdq,full,86082,Bedaquiline,100mg | tab,Janssen,AGO-T-MOH,2019-02-20,,2019-07-12,Admin-Publish
+AGO,bdq,full,106587,Bedaquiline,100mg | tab,Janssen,AGO-Z-UNDP,2021-08-31,,2021-10-13,Published
+AGO,bdq,full,112443,Bedaquiline,100mg | tab,Janssen,AGO-Z-UNDP,2022-06-22,,2022-10-14,Published
+AGO,bdq,full,121040,Bedaquiline,100mg | tab,Janssen,AGO-Z-UNDP,2023-07-06,,2023-12-20,Published
+AGO,bdq,full,124633,Bedaquiline,100mg | tab,Janssen,AGO-Z-UNDP,2024-04-19,,2024-06-05,Published
+BEN,bdq,full,70579,Bedaquiline,100mg | tab,Kemwell  Biopharma Pvt. Ltd,BEN-T-PNT,2017-05-10,,2017-06-23,Published
+BEN,bdq,full,80617,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2018-03-05,,2018-07-23,Published
+BEN,bdq,full,86357,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2019-04-17,,2019-07-19,Admin-Publish
+BEN,bdq,full,96912,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2020-04-08,,2020-07-16,Published
+BEN,bdq,full,107610,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2021-03-29,,2021-10-19,Published
+BEN,bdq,full,114380,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2022-08-15,,2022-10-24,Published
+BEN,bdq,full,124647,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2023-05-30,,2023-11-07,Published
+BEN,bdq,full,127542,Bedaquiline,100mg | tab,Janssen,BEN-T-PNT,2024-08-05,,2024-12-27,Published
+BEN,bdq,full,136690,Bedaquiline,100mg | tab,Lupin Ltd,BEN-Z-CNLS-TP,2025-03-13,,2025-10-22,Published
+MLI,bdq,full,138251,Bedaquiline,100mg | tab,Janssen,MLI-C-PLAN,2024-09-25,,2025-10-22,Published
+MLI,bdq,full,138263,Bedaquiline,100mg | tab,Janssen,MLI-C-PLAN,2024-09-25,,2025-10-22,Published
+NER,bdq,full,121032,Bedaquiline,100mg | tab,Janssen,NER-T-MSP,2023-10-13,,2023-11-29,Published
+NER,bdq,full,121039,Bedaquiline,100mg | tab,Janssen,NER-T-MSP,2023-10-19,,2023-12-05,Published
+NER,bdq,full,128442,Bedaquiline,100mg | tab,Janssen,NER-T-MSP,2024-10-15,,2024-12-17,Published
+NER,bdq,full,135471,Bedaquiline,100mg | tab,Janssen,NER-T-MSP,2025-07-07,,2025-09-10,Published
+AGO,dlm,full,106590,Delamanid,50mg | tab,Otsuka Novel Products GmbH,AGO-Z-UNDP,2021-08-31,,2021-10-13,Published
+AGO,dlm,full,112458,Delamanid,50mg | tab,Otsuka Novel Products GmbH,AGO-Z-UNDP,2022-06-22,,2022-10-14,Published
+AGO,dlm,full,116185,Delamanid,50mg | tab,Otsuka Novel Products GmbH,AGO-Z-UNDP,2023-04-23,,2023-06-15,Published
+BEN,dlm,full,86359,Delamanid,50mg | tab,Otsuka Novel Products GmbH,BEN-T-PNT,2019-04-17,,2019-07-19,Published
+BEN,dlm,full,136694,Delamanid,50mg | tab,Otsuka Novel Products GmbH,BEN-Z-CNLS-TP,2025-03-13,,2025-10-22,Published
+MLI,dlm,full,76785,Delamanid,50mg | tab,Otsuka Novel Products GmbH,MLI-T-CRS,2017-03-01,,2017-03-22,Published
+NER,dlm,full,126691,Delamanid,50mg | tab,Otsuka Novel Products GmbH,NER-T-MSP,2022-04-01,,2022-05-25,Published
+NER,dlm,full,114968,Delamanid,50mg | tab,Otsuka Novel Products GmbH,NER-T-MSP,2022-01-31,,2023-03-06,Published
+NER,dlm,full,135476,Delamanid,50mg | tab,Otsuka Novel Products GmbH,NER-T-MSP,2025-07-07,,2025-09-10,Published
+AGO,dtg50,full,99602,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,AGO-Z-UNDP,2020-10-06,,2020-11-15,Admin-Publish
+AGO,dtg50,full,106650,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,AGO-Z-UNDP,2021-08-25,,2021-12-30,Published
+AGO,dtg50,full,112422,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,AGO-Z-UNDP,2022-03-03,,2022-06-15,Published
+AGO,dtg50,full,137024,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,AGO-Z-UNDP,2025-05-27,,2025-08-11,Published
+AGO,dtg50,full,139855,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,AGO-Z-UNDP,2025-10-20,,2026-02-04,Published
+BEN,dtg50,full,95287,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,BEN-H-PSLS,2020-03-19,,2020-11-27,Published
+BEN,dtg50,full,95298,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,BEN-H-PSLS,2020-03-19,,2020-11-27,Published
+BEN,dtg50,full,104173,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,BEN-H-PSLS,2021-03-12,,2021-10-09,Published
+BEN,dtg50,full,104178,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,BEN-H-PSLS,2021-03-12,,2021-10-09,Published
+BEN,dtg50,full,111431,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,BEN-H-PSLS,2022-04-28,,2022-10-31,Published
+BEN,dtg50,full,119008,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,BEN-H-PSLS,2023-01-09,,2023-10-19,Published
+BEN,dtg50,full,122053,Dolutegravir (as sodium salt),50mg | tab,Cipla Ltd,BEN-H-PSLS,2023-05-31,,2024-02-15,Published
+BEN,dtg50,full,127728,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,dtg50,full,127729,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,dtg50,full,135576,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,BEN-Z-CNLS-TP,2025-04-04,,2025-10-09,Published
+MLI,dtg50,full,95582,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,MLI-H-HCNLS,2020-02-06,,2020-12-31,Published
+MLI,dtg50,full,111110,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,MLI-C-MOH,2021-03-08,,2021-11-24,Published
+MLI,dtg50,full,109167,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,MLI-C-MOH,2021-11-15,,2022-06-30,Published
+MLI,dtg50,full,109185,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,MLI-C-MOH,2021-12-02,,2022-06-30,Published
+MLI,dtg50,full,112310,Dolutegravir (as sodium salt),50mg | tab,Laurus Labs,MLI-C-MOH,2022-09-19,,2023-01-30,Published
+MLI,dtg50,full,135611,Dolutegravir (as sodium salt),50mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-PLAN,2024-12-17,,2025-10-16,Published
+NER,dtg50,full,92016,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,NER-H-CNCTRN,2019-10-07,,2020-06-29,Published
+NER,dtg50,full,108296,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,NER-H-MSP,2021-05-21,,2022-04-20,Published
+NER,dtg50,full,111169,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,NER-H-MSP,2022-03-13,,2022-09-19,Published
+NER,dtg50,full,112277,Dolutegravir (as sodium salt),50mg | tab,Sun Pharmaceuticals (formerly: Ranbaxy),NER-H-MSP,2022-05-19,,2023-01-24,Published
+NER,dtg50,full,118777,Dolutegravir (as sodium salt),50mg | tab,Emcure Pharmaceuticals Limited,NER-H-MSP,2022-12-14,,2023-09-28,Published
+NER,dtg50,full,134389,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,NER-H-MSP,2025-01-13,,2025-07-21,Published
+SLE,dtg50,full,100191,Dolutegravir (as sodium salt),50mg | tab,Aurobindo Pharma Ltd,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,dtg50,full,100375,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,dtg50,full,100383,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,dtg50,full,100384,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,dtg50,full,111696,Dolutegravir (as sodium salt),50mg | tab,Mylan Laboratories,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,dtg50,full,111701,Dolutegravir (as sodium salt),50mg | tab,"Shanghai Desano Bio-pharmaceutical Co., Ltd",SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,dtg50,full,111710,Dolutegravir (as sodium salt),50mg | tab,"Shanghai Desano Bio-pharmaceutical Co., Ltd",SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,dtg50,full,123036,Dolutegravir (as sodium salt),50mg | tab,"Shanghai Desano Bio-pharmaceutical Co., Ltd",SLE-Z-MOH,2023-04-18,,2024-04-12,Published
+SLE,dtg50,full,123047,Dolutegravir (as sodium salt),50mg | tab,Hetero labs Limited,SLE-Z-MOH,2023-04-18,,2024-04-12,Published
+SLE,dtg50,full,124344,Dolutegravir (as sodium salt),50mg | tab,Macleods Pharmaceuticals Ltd,SLE-Z-MOH,2023-12-14,,2024-07-23,Published
+AGO,dtg_ped,full,106648,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,AGO-Z-UNDP,2021-07-27,,2021-11-22,Admin-Publish
+AGO,dtg_ped,full,116155,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,AGO-Z-UNDP,2022-06-21,,2023-05-01,Published
+AGO,dtg_ped,full,121010,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,AGO-Z-UNDP,2023-03-13,,2023-08-09,Published
+AGO,dtg_ped,full,137022,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,AGO-Z-UNDP,2025-05-27,,2025-07-18,Published
+AGO,dtg_ped,full,139854,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,AGO-Z-UNDP,2025-10-20,,2026-01-30,Published
+BEN,dtg_ped,full,104897,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,BEN-H-PSLS,2021-03-12,,2021-08-24,Admin-Publish
+BEN,dtg_ped,full,111435,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,BEN-H-PSLS,2022-04-28,,2022-10-31,Published
+BEN,dtg_ped,full,119007,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,BEN-H-PSLS,2023-01-09,,2023-10-19,Published
+BEN,dtg_ped,full,122048,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,BEN-H-PSLS,2023-05-31,,2024-02-15,Published
+BEN,dtg_ped,full,127719,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,dtg_ped,full,135570,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,BEN-Z-CNLS-TP,2025-04-04,,2025-10-09,Published
+MLI,dtg_ped,full,110687,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,MLI-C-MOH,2021-03-08,,2021-11-24,Published
+MLI,dtg_ped,full,109188,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2021-12-02,,2022-06-30,Published
+MLI,dtg_ped,full,112307,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,MLI-C-MOH,2022-09-19,,2023-01-30,Published
+MLI,dtg_ped,full,119218,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,MLI-C-MOH,2022-11-21,,2023-11-01,Published
+MLI,dtg_ped,full,119721,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2023-05-22,,2023-12-13,Published
+MLI,dtg_ped,full,132020,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+NER,dtg_ped,full,111168,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,NER-H-MSP,2022-03-13,,2022-09-19,Published
+NER,dtg_ped,full,112273,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,NER-H-MSP,2022-05-19,,2023-01-24,Published
+NER,dtg_ped,full,118776,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,NER-H-MSP,2022-12-14,,2023-09-28,Published
+NER,dtg_ped,full,120454,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,NER-H-MSP,2023-08-09,,2024-01-16,Published
+NER,dtg_ped,full,126351,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,NER-H-MSP,2024-06-19,,2024-10-28,Published
+NER,dtg_ped,full,134394,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,NER-H-MSP,2025-01-13,,2025-07-21,Published
+SLE,dtg_ped,full,111695,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,dtg_ped,full,111705,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,dtg_ped,full,123046,Dolutegravir (as sodium salt),10mg | dispers tab,Mylan Laboratories Limited,SLE-Z-MOH,2023-04-18,,2024-04-12,Published
+SLE,dtg_ped,full,124336,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,SLE-Z-MOH,2023-12-14,,2024-07-23,Published
+SLE,dtg_ped,full,134841,Dolutegravir (as sodium salt),10mg | dispers tab,Macleods Pharmaceuticals Ltd,SLE-Z-MOH,2024-11-13,,2025-08-14,Published
+BEN,pa,full,136705,Pretomanid,200mg | tab,Mylan Laboratories,BEN-Z-CNLS-TP,2025-03-13,,2025-10-22,Published
+MLI,pa,full,138261,Pretomanid,200mg | tab,Mylan Laboratories,MLI-C-PLAN,2024-09-25,,2025-10-22,Published
+NER,pa,full,135588,Pretomanid,200mg | tab,Macleods Pharmaceuticals Ltd,NER-T-MSP,2024-10-15,,2024-12-17,Published
+NER,pa,full,135485,Pretomanid,200mg | tab,Mylan Laboratories,NER-T-MSP,2025-07-07,,2025-09-10,Published
+BEN,pyras,full,128078,Artesunate+Pyronaridine tetraphosphate,20mg+60mg | Granule for oral suspension,Shin Poong Pharmaceutical,BEN-Z-CNLS-TP,2024-04-11,,2025-02-07,Published
+BEN,pyras,full,128079,Artesunate+Pyronaridine tetraphosphate,60mg+180mg | Tablet.,Shin Poong Pharmaceutical,BEN-Z-CNLS-TP,2024-04-11,,2025-02-07,Published
+BEN,pyras,full,138555,Artesunate+Pyronaridine tetraphosphate,20mg+60mg | Granule for oral suspension,Shin Poong Pharmaceutical,BEN-Z-CNLS-TP,2025-08-20,,2026-04-01,Published
+BEN,pyras,full,138556,Artesunate+Pyronaridine tetraphosphate,60mg+180mg | Tablet.,Shin Poong Pharmaceutical,BEN-Z-CNLS-TP,2025-08-20,,2026-04-01,Published
+AGO,tld,full,99740,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2020-10-02,,2020-12-03,Admin-Publish
+AGO,tld,full,99741,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2020-10-02,,2020-12-03,Admin-Publish
+AGO,tld,full,99742,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2020-10-02,,2020-12-03,Admin-Publish
+AGO,tld,full,99743,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2020-10-02,,2020-12-03,Admin-Publish
+AGO,tld,full,99744,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2020-10-02,,2020-12-03,Admin-Publish
+AGO,tld,full,106642,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Emcure Pharmaceuticals Limited,AGO-Z-UNDP,2021-08-25,,2022-01-09,Published
+AGO,tld,full,112466,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2022-03-03,,2022-12-01,Published
+AGO,tld,full,116159,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,AGO-Z-UNDP,2022-12-22,,2023-03-10,Published
+AGO,tld,full,116164,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,AGO-Z-UNDP,2022-12-22,,2023-06-06,Published
+AGO,tld,full,116160,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Cipla Ltd,AGO-Z-UNDP,2022-12-22,,2023-06-28,Published
+AGO,tld,full,137028,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Emcure Pharmaceuticals Limited,AGO-Z-UNDP,2025-06-17,,2025-10-27,Published
+AGO,tld,full,139856,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Emcure Pharmaceuticals Limited,AGO-Z-UNDP,2025-06-17,,2026-03-01,Published
+BEN,tld,full,87952,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo Pharma Ltd,BEN-H-PSLS,2018-12-14,,2019-09-08,Published
+BEN,tld,full,95276,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,BEN-H-PSLS,2020-03-19,,2020-11-27,Published
+BEN,tld,full,95295,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,BEN-H-PSLS,2020-03-19,,2020-11-27,Published
+BEN,tld,full,104170,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,BEN-H-PSLS,2021-03-12,,2021-10-09,Published
+BEN,tld,full,111432,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,BEN-H-PSLS,2022-04-28,,2022-10-31,Published
+BEN,tld,full,119009,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,BEN-H-PSLS,2023-01-09,,2023-10-19,Published
+BEN,tld,full,119010,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,BEN-H-PSLS,2023-01-09,,2023-10-19,Published
+BEN,tld,full,119011,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Celltrion Pharm. Inc.,BEN-H-PSLS,2023-01-09,,2023-10-19,Published
+BEN,tld,full,122049,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Cipla Ltd,BEN-H-PSLS,2023-05-31,,2024-02-15,Published
+BEN,tld,full,127713,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,tld,full,127716,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,tld,full,127724,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,tld,full,127725,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,BEN-Z-CNLS-TP,2024-03-12,,2025-01-17,Published
+BEN,tld,full,135577,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Emcure Pharmaceuticals Limited,BEN-Z-CNLS-TP,2025-04-04,,2025-10-09,Published
+BEN,tld,full,135578,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Emcure Pharmaceuticals Limited,BEN-Z-CNLS-TP,2025-04-04,,2025-10-09,Published
+BEN,tld,full,135580,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Cipla Ltd,BEN-Z-CNLS-TP,2025-04-04,,2025-10-09,Published
+BEN,tld,full,138222,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,BEN-Z-CNLS-TP,2025-09-16,,2026-02-23,Published
+BEN,tld,full,138223,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,BEN-Z-CNLS-TP,2025-09-16,,2026-02-23,Published
+MLI,tld,full,106173,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-H-HCNLS,2019-05-31,,2020-01-09,Published
+MLI,tld,full,95570,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Cipla Ltd,MLI-H-HCNLS,2020-02-06,,2020-12-31,Published
+MLI,tld,full,111111,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2021-03-08,,2021-11-24,Published
+MLI,tld,full,109169,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-MOH,2021-11-15,,2022-06-30,Published
+MLI,tld,full,109170,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2021-11-15,,2022-06-30,Published
+MLI,tld,full,112308,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-MOH,2022-09-19,,2023-01-30,Published
+MLI,tld,full,112311,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2022-09-19,,2023-01-30,Published
+MLI,tld,full,119219,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo Pharma Ltd,MLI-C-MOH,2022-11-21,,2023-11-01,Published
+MLI,tld,full,119220,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo Pharma Ltd,MLI-C-MOH,2022-11-21,,2023-11-01,Published
+MLI,tld,full,119722,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2023-05-22,,2023-12-13,Published
+MLI,tld,full,119723,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-MOH,2023-05-22,,2023-12-13,Published
+MLI,tld,full,132014,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,132015,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,132016,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,132017,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,132019,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,132021,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,132022,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,MLI-C-PLAN,2024-07-21,,2025-04-17,Published
+MLI,tld,full,135613,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo/APL Healthcare,MLI-C-PLAN,2024-12-17,,2025-10-16,Published
+MLI,tld,full,135614,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo/APL Healthcare,MLI-C-PLAN,2024-12-17,,2025-10-16,Published
+MLI,tld,full,135615,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo/APL Healthcare,MLI-C-PLAN,2024-12-17,,2025-10-16,Published
+NER,tld,full,91999,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,NER-H-CNCTRN,2019-10-07,,2020-06-29,Published
+NER,tld,full,108297,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Aurobindo Pharma Ltd,NER-H-MSP,2021-05-21,,2022-04-20,Published
+NER,tld,full,111165,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,NER-H-MSP,2022-03-13,,2022-09-19,Published
+NER,tld,full,112278,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Sun Pharmaceuticals (formerly: Ranbaxy),NER-H-MSP,2022-05-19,,2023-01-24,Published
+NER,tld,full,118778,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,NER-H-MSP,2022-12-14,,2023-09-28,Published
+NER,tld,full,120455,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Strides Pharma Science Limited,NER-H-MSP,2023-08-09,,2024-01-16,Published
+NER,tld,full,126356,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,NER-H-MSP,2024-06-19,,2024-10-28,Published
+NER,tld,full,134383,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Strides Pharma Science Limited,NER-H-MSP,2025-01-13,,2025-07-21,Published
+NER,tld,full,134384,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Strides Pharma Science Limited,NER-H-MSP,2025-01-13,,2025-07-21,Published
+SLE,tld,full,89151,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-H-NAS,2019-10-15,,2019-12-28,Admin-Publish
+SLE,tld,full,100188,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,tld,full,100377,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Laurus Labs,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,tld,full,100381,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Macleods Pharmaceuticals Ltd,SLE-H-NAS,2020-02-12,,2021-03-23,Published
+SLE,tld,full,100675,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Cipla Ltd,SLE-H-NAS,2020-05-11,,2021-04-19,Published
+SLE,tld,full,106687,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Celltrion Pharm. Inc.,SLE-Z-MOH,2021-08-13,,2022-02-01,Published
+SLE,tld,full,111698,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,tld,full,111699,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,tld,full,111700,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,tld,full,111704,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Lupin Ltd,SLE-Z-MOH,2022-01-20,,2022-12-15,Published
+SLE,tld,full,115775,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-Z-MOH,2023-03-13,,2023-05-22,Published
+SLE,tld,full,115776,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-Z-MOH,2023-03-13,,2023-05-22,Published
+SLE,tld,full,123042,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Sun Pharmaceuticals (formerly: Ranbaxy),SLE-Z-MOH,2023-04-18,,2024-04-12,Published
+SLE,tld,full,123044,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Celltrion Pharm. Inc.,SLE-Z-MOH,2023-04-18,,2024-04-12,Published
+SLE,tld,full,124337,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Mylan Laboratories,SLE-Z-MOH,2023-12-14,,2024-07-23,Published
+SLE,tld,full,124341,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Hetero labs Limited,SLE-Z-MOH,2023-12-14,,2024-07-23,Published
+SLE,tld,full,134842,Dolutegravir + Lamivudine + Tenofovir DF - FDC,50mg+300mg+300mg | tab,Strides Pharma Science Limited,SLE-Z-MOH,2024-11-13,,2025-08-14,Published

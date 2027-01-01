@@ -22,6 +22,7 @@ from typing import Any
 
 from atlas import (
     CANONICAL_URL,
+    CONTACT_EMAIL,
     CITATION_AUTHORS,
     DATA_LICENSE,
     DATASET_VERSION,
@@ -490,6 +491,7 @@ def _write_datapackage(tables: dict[str, list[dict[str, Any]]], built_at: str) -
         "version": DATASET_VERSION,
         "created": built_at,
         "homepage": CANONICAL_URL,
+        "contributors": [{"title": "Access Lag Atlas Contributors", "role": "maintainer", "email": CONTACT_EMAIL}],
         "description": (
             "Provenance-verified global health database measuring regulatory, financing, "
             "procurement, and rollout access lags (M1-M6) and price trajectories across "
@@ -602,6 +604,7 @@ def _write_croissant(tables: dict[str, list[dict[str, Any]]], built_at: str, has
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "citeAs": f"Access Lag Atlas ({DATASET_VERSION}, {RELEASE_DATE}). https://doi.org/{DOI}",
         "isLiveDataset": True,
+        "maintainer": {"@type": "Organization", "name": "Access Lag Atlas Contributors", "email": CONTACT_EMAIL},
         "distribution": distribution,
         "recordSet": record_sets,
     }
@@ -638,7 +641,13 @@ def _sync_web_assets(web_dir: pathlib.Path, out_dir: pathlib.Path) -> int:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest)
             count += 1
-    return count
+    # Serve only registry search terms. Do not index untracked products.
+    names = json.loads((REPO / "registry/names.json").read_text(encoding="utf8"))
+    aliases = {"countries": names["countries"], "products": {
+        pid: item["exact"] + item.get("wider", []) for pid, item in names["products"].items()
+    }}
+    (out_dir / "js/search.json").write_text(json.dumps(aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    return count + 1
 
 
 def _write_release_manifest(tables: dict[str, list[dict[str, Any]]], built_at: str, has_duckdb: bool) -> dict[str, Any]:
@@ -682,6 +691,8 @@ def run_compile(include_duckdb: bool = True) -> dict[str, Any]:
     _write_bundle(tables, built_at)
     write_discovery_files(sqlite_path, TABLE_SPECS, TABLE_DESCRIPTIONS, out_dir=DIST)
     web_files = _sync_web_assets(REPO / "web", DIST)
+    from atlas.pages import write_pages
+    write_pages(DIST)
     manifest = _write_release_manifest(tables, built_at, has_duckdb)
 
     pq_note = "DuckDB + 12 Parquet files" if has_duckdb else "DuckDB/Parquet skipped (install duckdb or run via `uv run --with duckdb`)"

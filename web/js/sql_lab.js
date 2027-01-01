@@ -7,8 +7,7 @@
  *
  * Automatic Graceful Fallback:
  * If CDN access to DuckDB-WASM is blocked/offline, seamlessly delegates read-only
- * SELECT/WITH queries to the local `/mcp` (`run_sql`) endpoint so the SQL Explorer
- * works 100% reliably both on Cloudflare Edge (WASM) and offline local previews!
+ * SELECT/WITH queries to the local MCP endpoint when it is available.
  */
 
 const TABLES = [
@@ -164,21 +163,24 @@ export class BrowserSqlEngine {
   constructor() {
     this.mode = "uninitialized"; // 'duckdb-wasm' | 'mcp-sqlite' | 'unavailable'
     this.duckdbConn = null;
+    this.parquetDigests = {};
     this.initPromise = null;
   }
 
   async init(onStatus) {
     if (this.initPromise) return this.initPromise;
     this.initPromise = (async () => {
+      let worker;
+      let workerUrl;
       try {
         onStatus?.("Initializing DuckDB-WASM (loading Parquet tables)…");
         const duckdb = await import("https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm");
         const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
         const bundle = await duckdb.selectBundle(JSDELIVR_BUNDLES);
-        const workerUrl = URL.createObjectURL(
+        workerUrl = URL.createObjectURL(
           new Blob([`importScripts("${bundle.mainWorker}");`], { type: "text/javascript" })
         );
-        const worker = new Worker(workerUrl);
+        worker = new Worker(workerUrl);
         const logger = new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING);
         const db = new duckdb.AsyncDuckDB(logger, worker);
         await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
@@ -186,15 +188,21 @@ export class BrowserSqlEngine {
 
         // Register all 12 compiled Parquet files from the same origin
         const origin = window.location.origin;
-        await Promise.all(
-          TABLES.map(async (name) => {
-            const resp = await fetch(`${origin}/parquet/${name}.parquet`);
-            if (!resp.ok) throw new Error(`Parquet fetch failed for ${name} (${resp.status})`);
-            const buf = new Uint8Array(await resp.arrayBuffer());
-            await db.registerFileBuffer(`${name}.parquet`, buf);
-            await conn.query(`CREATE TABLE "${name}" AS SELECT * FROM read_parquet('${name}.parquet')`);
-          })
-        );
+        const loadTable = async (name) => {
+          const resp = await fetch(`${origin}/parquet/${name}.parquet`);
+          if (!resp.ok) throw new Error(`Parquet fetch failed for ${name} (${resp.status})`);
+          const buf = new Uint8Array(await resp.arrayBuffer());
+          if (globalThis.crypto?.subtle) {
+            const digest = await crypto.subtle.digest("SHA-256", buf);
+            this.parquetDigests[name] = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+          }
+          await db.registerFileBuffer(`${name}.parquet`, buf);
+          await conn.query(`CREATE TABLE "${name}" AS SELECT * FROM read_parquet('${name}.parquet')`);
+        };
+        // The first read autoloads DuckDB's Parquet extension. Do not queue
+        // eleven more reads on a failed worker if the extension is blocked.
+        await loadTable(TABLES[0]);
+        await Promise.all(TABLES.slice(1).map(loadTable));
         for (const vsql of VIEW_SQL) {
           await conn.query(vsql);
         }
@@ -203,6 +211,8 @@ export class BrowserSqlEngine {
         onStatus?.("Ready · DuckDB-WASM (12 Parquet tables + 6 epistemic views loaded in browser)");
         return this.mode;
       } catch (err) {
+        worker?.terminate();
+        this.parquetDigests = {};
         // Fallback: probe local /mcp read-only SQLite endpoint (`run_sql`)
         try {
           const probe = await fetch("/mcp", {
@@ -229,6 +239,8 @@ export class BrowserSqlEngine {
         this.mode = "unavailable";
         onStatus?.(`SQL engine offline (${err instanceof Error ? err.message : String(err)})`);
         return this.mode;
+      } finally {
+        if (workerUrl) URL.revokeObjectURL(workerUrl);
       }
     })();
     return this.initPromise;
@@ -258,6 +270,9 @@ export class BrowserSqlEngine {
         engine: "DuckDB-WASM (Browser Parquet)",
         elapsedMs: Math.round(performance.now() - t0),
         totalRows: rawRows.length,
+        query: { sql: cleaned, limit },
+        truncated: rawRows.length > limit,
+        parquet_sha256: this.parquetDigests,
         rows: rawRows.slice(0, limit),
       };
     }
@@ -285,6 +300,10 @@ export class BrowserSqlEngine {
         elapsedMs: Math.round(performance.now() - t0),
         totalRows: sc.truncated ? `more than ${sc.row_count}` : sc.row_count,
         rows: sc.results,
+        query: sc.query,
+        warnings: sc.warnings,
+        truncated: sc.truncated,
+        citation: sc.citation,
       };
     }
 
@@ -300,4 +319,40 @@ export function exportRowsToCsv(rows) {
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\n") + "\n";
+}
+
+// Use the executed statement, never the potentially edited SQL Lab textarea.
+export function queryMetadata(result, store) {
+  const b = store.bundle;
+  const warnings = [...(result.warnings || [])];
+  const projected = [...new Set(result.rows.map((r) => r.source_id).filter(Boolean))];
+  const mismatch = result.citation && (!store.bundleSha256 || result.citation.bundle_sha256 !== store.bundleSha256);
+  if (mismatch) warnings.push("Server and page builds could not be matched. Source lookup omitted.");
+  const references = mismatch ? [] : projected.flatMap((id) => {
+    const src = store.sourceById.get(id);
+    return src ? [{ source_id: id, publisher: src.publisher, title: src.title, url: src.url, sha256: src.sha256 }] : [];
+  });
+  if (result.truncated) warnings.push("The download contains only the returned rows.");
+  if (!result.citation && !Object.keys(result.parquet_sha256 || {}).length) {
+    warnings.push("Parquet file digests unavailable.");
+  }
+  warnings.push("Source references match returned source_id values against the page bundle. They do not establish SQL lineage.",
+    "Preserve scope, bounds and exclusions. Missing evidence does not establish non-introduction.",
+    "Source rights remain with their publishers. Digests identify bytes and do not establish factual accuracy.");
+  return {
+    exported_at_utc: new Date().toISOString(),
+    query: result.query,
+    engine: result.engine,
+    returned_rows: result.rows.length,
+    truncated: result.truncated,
+    page_build: {
+      engine_version: b.engine_version, dataset_version: b.dataset_version,
+      built_at_utc: b.built_at_utc, bundle_sha256: store.bundleSha256 || null,
+      release_match: "unverified", concept_doi: b.doi, license: b.license,
+    },
+    query_citation: result.citation || null,
+    loaded_parquet_sha256: result.parquet_sha256 || null,
+    source_references: references,
+    warnings,
+  };
 }

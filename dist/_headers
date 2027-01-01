@@ -1,0 +1,25 @@
+/*
+  Access-Control-Allow-Origin: *
+  X-Atlas-Dataset-Version: 1.3.1
+  X-Atlas-Built-At-UTC: 2027-01-01T20:32:05Z
+  X-Atlas-Bundle-SHA256: a08ea8ce33e42a531f9a64b332e9387b0fb5e4b1e68d4479995c2df07004dec2
+
+/parquet/*
+  Cache-Control: public, max-age=3600
+  Content-Type: application/octet-stream
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/openapi.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/atlas_bundle.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300

@@ -112,6 +112,7 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         rp_all = client.get_bottleneck_breakdown(group_by="regulatory_pathway")
         r21_dos = client.get_product_dossier("r21")
         len_dos = client.get_product_dossier("len_inj")
+        len_sum = client.query_lags(product_id="len_inj", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
 
         med_prices = client.run_sql(
             """
@@ -202,7 +203,6 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
     bio_countries = len({r["iso3"] for r in bio_reg["results"]})
     vax_seg_map = {b["group"]: b for b in vax_seg["breakdown"]}
     med_seg_map = {b["group"]: b for b in med_seg["breakdown"]}
-    len_sum = len_dos["total_lag_summary"]
     r21_sum = r21_dos["total_lag_summary"]
     med_coh_map = {b["group"]: b for b in med_coh["breakdown"]}
     med_2012 = med_coh_map.get("2012", {})
@@ -419,7 +419,7 @@ def generate_brief_markdown(db_path: pathlib.Path | None = None) -> str:
         "",
         "### 3.3 Contrasting Modern Launches: Lenacapavir (`len_inj`) vs. R21/Matrix-M (`r21`)",
         "",
-        f"- **Lenacapavir injection (`len_inj`, HIV PrEP, M1 `2025-06-18`):** Achieves a clean national-programme Total median of **{_fmt_interval(len_sum['median_low_months'], len_sum['median_high_months'])}** across `n={len_sum['clean_pairs']}` African countries (`{len_sum['bounded_or_excluded_count']}` upper-bounded), led by Zambia (`5.5` mo, `2025-12-01`) and Kenya (`8.3` mo, `2026-02-26`). These launches coincided with parallel regulatory review, early voluntary licensing and coordinated PEPFAR/Global Fund supply; the Atlas measures the timing and does not show which of these caused it.",
+        f"- **Lenacapavir injection (`len_inj`, HIV PrEP, M1 `2025-06-18`):** Achieves a clean national-programme Total median of **{_fmt_interval(len_sum['median_low_months'], len_sum['median_high_months'])}** across `n={len_sum['clean_pairs']}` African countries (`{len_sum['bounded_or_excluded_count']}` upper-bounded), from `{len_sum['shortest_low_months']}` to `{len_sum['longest_high_months']}` mo. These launches coincided with parallel regulatory review, early voluntary licensing and coordinated PEPFAR/Global Fund supply; the Atlas measures the timing and does not show which of these caused it.",
         f"- **R21/Matrix-M (`r21`, Malaria vaccine, M1 CDSCO India `2023-12-26`):** Demonstrates why Access Lag Atlas never fabricates clean averages. Because the earliest publicly verifiable CDSCO Form 28D/28DA manufacturing licence date (`2023-12-26`) may post-date an earlier new-drug permission, `r21` `M1` carries an `upper_bound` caveat — which propagates formally into **`lower_bound`** (`≥`) on all `{r21_sum['bounded_or_excluded_count']}` computed country rollouts, while `{r21_sum['open_count']}` tracked countries remain `open`. Investors see the exact `≥` lower bounds per country without polluting clean vaccine medians.",
         "",
         "---",

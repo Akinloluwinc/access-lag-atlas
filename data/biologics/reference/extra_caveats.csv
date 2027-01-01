@@ -9,3 +9,7 @@ insulin_glargine,MEX,M6,upper_bound,,IMSS primary-care cohort starts January 201
 trastuzumab,IDN,M6,upper_bound,,"The article dates trastuzumab's place in Indonesia's national formulary ('since 2010') in passing and cites no formulary record. Use in public hospitals before that listing cannot be ruled out, so 2010 is a latest-possible date (DEC-2026-12-28-10)."
 rituximab,IDN,M6,upper_bound,,"The article dates National Health Insurance coverage ('since 2014'), not first use. Rituximab could have been given in public hospitals before that coverage began, so 2014 is a latest-possible date (DEC-2026-12-28-10)."
 rituximab,BWA,M6,upper_bound,,"The article says regimens were updated 'for all patients' starting in 2014. Some patients could have received rituximab in public centres before that, so 2014 is a latest-possible date (DEC-2026-12-28-10)."
+rituximab,SLE,M3,upper_bound,,PBSL allopathics PDF covers 2021-2022 only (floor_year=2021); earlier registrations may have existed.
+semaglutide,ZWE,M3,upper_bound,,"Zimbabwe MCAZ register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+semaglutide,TZA,M3,upper_bound,,"Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded."
+semaglutide,KEN,M3,upper_bound,,"Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded."

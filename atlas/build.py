@@ -142,9 +142,10 @@ def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
     if sid in {"med_web_romo_2022", "med_web_bmjgh_2025_west_africa"}:
         return "clinic_network_sample"
     if sid.startswith("med_who_tb_"):
-        # DEC-2026-12-28-08: fewer than 10 patients in every year with a number is an early start, not a rollout.
+        # DEC-2026-12-28-08: a year with at least 10 patients makes a rollout. Fewer, or a "yes" without a number, is an
+        # early start.
         started = [int(n) for n in re.findall(r"\((\d+) started\)", row.get("evidence", ""))]
-        if any(started) and max(started) < TB_ROLLOUT_PATIENTS:
+        if max(started, default=0) < TB_ROLLOUT_PATIENTS:
             return "ministry_pilot"
     if sid.startswith(("med_who_wmr", "bra_conitec_")) or (pid, iso) in {("as_inj", "COD"), ("pyras", "GHA")}:
         return "policy_adoption"
@@ -165,7 +166,7 @@ def classify_regulatory_pathway(modality: str, row: dict[str, str]) -> str:
     if row["milestone_code"] != "M3" or row["status"] != "found":
         return ""
     pid, iso, sid = row["product_id"], row["iso3"], row["source_id"]
-    if sid.startswith(("med_who_crp", "who_wla_crp", "who_crp_ivd")):
+    if sid.startswith(("med_who_crp", "who_wla_crp", "bio_who_wla_crp", "who_crp_ivd", "dx_who_crp_ivd")):
         return "who_crp"
     if (pid, iso) in {("mosquirix", "GHA"), ("r21", "GHA"), ("mosquirix", "MWI")}:
         return "special_or_emergency_auth"
@@ -1151,6 +1152,11 @@ def compile_context() -> list[dict[str, str]]:
         "NPL": "Nepal",
         "KHM": "Cambodia",
         "LKA": "Sri Lanka",
+        "AGO": "Angola",
+        "BEN": "Benin",
+        "MLI": "Mali",
+        "NER": "Niger",
+        "SLE": "Sierra Leone",
     }
     who_regions = {
         "IND": "SEARO",

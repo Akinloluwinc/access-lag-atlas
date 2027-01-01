@@ -24,7 +24,7 @@ prevenar13,IDN,PCV (Pneumococcal conjugate vaccine),first_introduction,2017,2017
 prevenar13,PHL,PCV (Pneumococcal conjugate vaccine),switch,2015,2013,2020,none
 prevenar13,BGD,PCV (Pneumococcal conjugate vaccine),other_brand,,2015,2015,Synflorix (first 2016-01-26)
 prevenar13,PAK,PCV (Pneumococcal conjugate vaccine),switch,2020,2012,2014,"Synflorix (first 2016-01-27), Prevenar 13 (first 2020-11-26)"
-prevenar13,VNM,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+prevenar13,VNM,PCV (Pneumococcal conjugate vaccine),first_introduction,2026-12,,,none
 prevenar13,BRA,PCV (Pneumococcal conjugate vaccine),other_brand,,2004,2010,none
 prevenar13,PER,PCV (Pneumococcal conjugate vaccine),switch,2015-06,2007,2009,none
 prevenar13,COL,PCV (Pneumococcal conjugate vaccine),other_brand,,2007,2011,none
@@ -32,10 +32,15 @@ prevenar13,MEX,PCV (Pneumococcal conjugate vaccine),switch,2010,2006,2009,none
 prevenar13,ARG,PCV (Pneumococcal conjugate vaccine),first_introduction,2012,2007,2012,none
 prevenar13,EGY,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
 prevenar13,MAR,PCV (Pneumococcal conjugate vaccine),first_introduction,2010-10,2010,2010,none
-prevenar13,THA,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+prevenar13,THA,PCV (Pneumococcal conjugate vaccine),other_brand,,,,none
 prevenar13,NPL,PCV (Pneumococcal conjugate vaccine),other_brand,,2015,2015,Synflorix (first 2016-03-01)
 prevenar13,KHM,PCV (Pneumococcal conjugate vaccine),first_introduction,2015-01,2015,2015,Prevenar 13 (first 2016-02-21)
 prevenar13,LKA,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+prevenar13,AGO,PCV (Pneumococcal conjugate vaccine),first_introduction,2013,2013,2013,Prevenar 13 (first 2016-01-20)
+prevenar13,BEN,PCV (Pneumococcal conjugate vaccine),first_introduction,2011,2011,2011,Prevenar 13 (first 2016-01-18)
+prevenar13,MLI,PCV (Pneumococcal conjugate vaccine),first_introduction,2011-03,2011,2011,Prevenar 13 (first 2016-03-07)
+prevenar13,NER,PCV (Pneumococcal conjugate vaccine),first_introduction,2014,2014,2014,Prevenar 13 (first 2016-03-15)
+prevenar13,SLE,PCV (Pneumococcal conjugate vaccine),first_introduction,2011,2011,2011,Prevenar 13 (first 2016-02-02)
 synflorix,NGA,PCV (Pneumococcal conjugate vaccine),first_introduction,2014-12-22,2015,2017,"Synflorix (first 2016-02-11), Pneumosil (first 2026-01-07)"
 synflorix,GHA,PCV (Pneumococcal conjugate vaccine),other_brand,,2012,2012,Prevenar 13 (first 2016-03-15)
 synflorix,RWA,PCV (Pneumococcal conjugate vaccine),other_brand,,2009,2009,Prevenar 13 (first 2016-03-01)
@@ -61,7 +66,7 @@ synflorix,IDN,PCV (Pneumococcal conjugate vaccine),other_brand,,2017,2022,none
 synflorix,PHL,PCV (Pneumococcal conjugate vaccine),first_introduction,2013,2013,2020,none
 synflorix,BGD,PCV (Pneumococcal conjugate vaccine),first_introduction,2015,2015,2015,Synflorix (first 2016-01-26)
 synflorix,PAK,PCV (Pneumococcal conjugate vaccine),first_introduction,2012,2012,2014,"Synflorix (first 2016-01-27), Prevenar 13 (first 2020-11-26)"
-synflorix,VNM,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+synflorix,VNM,PCV (Pneumococcal conjugate vaccine),other_brand,,,,none
 synflorix,BRA,PCV (Pneumococcal conjugate vaccine),first_introduction,2010,2004,2010,none
 synflorix,PER,PCV (Pneumococcal conjugate vaccine),switch,2011,2007,2009,none
 synflorix,COL,PCV (Pneumococcal conjugate vaccine),first_introduction,2012,2007,2011,none
@@ -69,10 +74,15 @@ synflorix,MEX,PCV (Pneumococcal conjugate vaccine),other_brand,,2006,2009,none
 synflorix,ARG,PCV (Pneumococcal conjugate vaccine),other_brand,,2007,2012,none
 synflorix,EGY,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
 synflorix,MAR,PCV (Pneumococcal conjugate vaccine),switch,2012-07,2010,2010,none
-synflorix,THA,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+synflorix,THA,PCV (Pneumococcal conjugate vaccine),other_brand,,,,none
 synflorix,NPL,PCV (Pneumococcal conjugate vaccine),first_introduction,2015,2015,2015,Synflorix (first 2016-03-01)
 synflorix,KHM,PCV (Pneumococcal conjugate vaccine),other_brand,,2015,2015,Prevenar 13 (first 2016-02-21)
 synflorix,LKA,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+synflorix,AGO,PCV (Pneumococcal conjugate vaccine),other_brand,,2013,2013,Prevenar 13 (first 2016-01-20)
+synflorix,BEN,PCV (Pneumococcal conjugate vaccine),other_brand,,2011,2011,Prevenar 13 (first 2016-01-18)
+synflorix,MLI,PCV (Pneumococcal conjugate vaccine),other_brand,,2011,2011,Prevenar 13 (first 2016-03-07)
+synflorix,NER,PCV (Pneumococcal conjugate vaccine),other_brand,,2014,2014,Prevenar 13 (first 2016-03-15)
+synflorix,SLE,PCV (Pneumococcal conjugate vaccine),other_brand,,2011,2011,Prevenar 13 (first 2016-02-02)
 rotarix,NGA,Rotavirus vaccine,other_brand,,2022,2022,Rotavac (first 2022-08-10)
 rotarix,GHA,Rotavirus vaccine,first_introduction,2012-04-26,2012,2012,"Rotarix (first 2016-03-10), Rotavac (first 2020-02-20)"
 rotarix,RWA,Rotavirus vaccine,switch,2017,2012,2012,"RotaTeq (first 2016-02-15), Rotarix (first 2017-07-13)"
@@ -108,8 +118,13 @@ rotarix,EGY,Rotavirus vaccine,not_introduced,,,,none
 rotarix,MAR,Rotavirus vaccine,first_introduction,2010-10,2010,2010,none
 rotarix,THA,Rotavirus vaccine,brand_unknown,,2017,2020,none
 rotarix,NPL,Rotavirus vaccine,first_introduction,2020-07,2020,2020,Rotarix (first 2020-06-16)
-rotarix,KHM,Rotavirus vaccine,not_introduced,,,,Rotarix (first 2025-06-09)
+rotarix,KHM,Rotavirus vaccine,first_introduction,2025-12-10,,,Rotarix (first 2025-06-09)
 rotarix,LKA,Rotavirus vaccine,not_introduced,,,,none
+rotarix,AGO,Rotavirus vaccine,first_introduction,2014-04-28,2014,2014,Rotarix (first 2016-01-05)
+rotarix,BEN,Rotavirus vaccine,other_brand,,2019,2019,Rotavac (first 2019-08-13)
+rotarix,MLI,Rotavirus vaccine,other_brand,,2014,2015,"RotaTeq (first 2016-01-20), Rotasiil (first 2020-10-26), Rotasiil-Liquid (first 2025-06-17)"
+rotarix,NER,Rotavirus vaccine,first_introduction,2014-08-05,2014,2014,Rotarix (first 2016-03-08)
+rotarix,SLE,Rotavirus vaccine,first_introduction,2014-03-28,2014,2014,Rotarix (first 2016-02-10)
 rotateq,NGA,Rotavirus vaccine,other_brand,,2022,2022,Rotavac (first 2022-08-10)
 rotateq,GHA,Rotavirus vaccine,other_brand,,2012,2012,"Rotarix (first 2016-03-10), Rotavac (first 2020-02-20)"
 rotateq,RWA,Rotavirus vaccine,first_introduction,2012-05-25,2012,2012,"RotaTeq (first 2016-02-15), Rotarix (first 2017-07-13)"
@@ -145,8 +160,13 @@ rotateq,EGY,Rotavirus vaccine,not_introduced,,,,none
 rotateq,MAR,Rotavirus vaccine,other_brand,,2010,2010,none
 rotateq,THA,Rotavirus vaccine,brand_unknown,,2017,2020,none
 rotateq,NPL,Rotavirus vaccine,other_brand,,2020,2020,Rotarix (first 2020-06-16)
-rotateq,KHM,Rotavirus vaccine,not_introduced,,,,Rotarix (first 2025-06-09)
+rotateq,KHM,Rotavirus vaccine,other_brand,,,,Rotarix (first 2025-06-09)
 rotateq,LKA,Rotavirus vaccine,not_introduced,,,,none
+rotateq,AGO,Rotavirus vaccine,other_brand,,2014,2014,Rotarix (first 2016-01-05)
+rotateq,BEN,Rotavirus vaccine,other_brand,,2019,2019,Rotavac (first 2019-08-13)
+rotateq,MLI,Rotavirus vaccine,first_introduction,2014-01-14,2014,2015,"RotaTeq (first 2016-01-20), Rotasiil (first 2020-10-26), Rotasiil-Liquid (first 2025-06-17)"
+rotateq,NER,Rotavirus vaccine,other_brand,,2014,2014,Rotarix (first 2016-03-08)
+rotateq,SLE,Rotavirus vaccine,other_brand,,2014,2014,Rotarix (first 2016-02-10)
 gardasil4,NGA,HPV (Human papillomavirus) vaccine,first_introduction,2023-10-24,2023,2024,Gardasil (first 2023-06-29)
 gardasil4,GHA,HPV (Human papillomavirus) vaccine,first_introduction,2025-10-08,2025,2025,Gardasil (first 2025-06-18)
 gardasil4,RWA,HPV (Human papillomavirus) vaccine,first_introduction,2011-04-26,2011,2011,Gardasil (first 2016-03-10)
@@ -167,7 +187,7 @@ gardasil4,CMR,HPV (Human papillomavirus) vaccine,first_introduction,2020,2020,20
 gardasil4,BWA,HPV (Human papillomavirus) vaccine,first_introduction,2015,2015,2015,none
 gardasil4,NAM,HPV (Human papillomavirus) vaccine,brand_unknown,,2025,2025,none
 gardasil4,SWZ,HPV (Human papillomavirus) vaccine,brand_unknown,,2023,2023,none
-gardasil4,IND,HPV (Human papillomavirus) vaccine,not_introduced,,,,Gardasil (first 2025-06-04)
+gardasil4,IND,HPV (Human papillomavirus) vaccine,first_introduction,2026-02-28,,,Gardasil (first 2025-06-04)
 gardasil4,IDN,HPV (Human papillomavirus) vaccine,first_introduction,2016,2016,2023,Gardasil (first 2017-09-04)
 gardasil4,PHL,HPV (Human papillomavirus) vaccine,brand_unknown,,2016,,none
 gardasil4,BGD,HPV (Human papillomavirus) vaccine,other_brand,,2023,2024,Cervarix or Cecolin (first 2016-04-11)
@@ -184,6 +204,11 @@ gardasil4,THA,HPV (Human papillomavirus) vaccine,brand_unknown,,2017,2017,none
 gardasil4,NPL,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Cervarix or Cecolin (first 2016-02-10)
 gardasil4,KHM,HPV (Human papillomavirus) vaccine,other_brand,,2023,2023,"Cervarix or Cecolin (first 2016-12-26), Cervarix (first 2017-11-16)"
 gardasil4,LKA,HPV (Human papillomavirus) vaccine,first_introduction,2017-07,2017,2017,Gardasil (first 2017-09-25)
+gardasil4,AGO,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Cervarix or Cecolin (first 2025-01-30)
+gardasil4,BEN,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Cervarix or Cecolin (first 2016-03-25)
+gardasil4,MLI,HPV (Human papillomavirus) vaccine,first_introduction,2024,2024,2024,Gardasil (first 2016-11-01)
+gardasil4,NER,HPV (Human papillomavirus) vaccine,not_introduced,,,,none
+gardasil4,SLE,HPV (Human papillomavirus) vaccine,first_introduction,2022-10-03,2022,2022,Gardasil (first 2021-08-10)
 menafrivac,NGA,Meningococcal meningitis vaccines (any strain),first_introduction,2019-08-09,2019,2019,MenAfriVac (first 2019-05-07)
 menafrivac,GHA,Meningococcal meningitis vaccines (any strain),first_introduction,2016,2016,2016,MenAfriVac (first 2016-05-23)
 menafrivac,RWA,Meningococcal meningitis vaccines (any strain),not_introduced,,,,none
@@ -221,6 +246,11 @@ menafrivac,THA,Meningococcal meningitis vaccines (any strain),brand_unknown,,200
 menafrivac,NPL,Meningococcal meningitis vaccines (any strain),not_introduced,,,,none
 menafrivac,KHM,Meningococcal meningitis vaccines (any strain),not_introduced,,,,none
 menafrivac,LKA,Meningococcal meningitis vaccines (any strain),not_introduced,,,,none
+menafrivac,AGO,Meningococcal meningitis vaccines (any strain),not_introduced,,,,none
+menafrivac,BEN,Meningococcal meningitis vaccines (any strain),first_introduction,2022,2022,2022,MenAfriVac (first 2020-08-04)
+menafrivac,MLI,Meningococcal meningitis vaccines (any strain),first_introduction,2017,2017,2017,MenAfriVac (first 2016-07-30)
+menafrivac,NER,Meningococcal meningitis vaccines (any strain),first_introduction,2017,2017,2017,MenAfriVac (first 2017-06-20)
+menafrivac,SLE,Meningococcal meningitis vaccines (any strain),not_introduced,,,,none
 mosquirix,NGA,Malaria vaccine,other_brand,,2024,,R21/Matrix-M (first 2024-09-28)
 mosquirix,GHA,Malaria vaccine,first_introduction,2019-04-30,2019,,"Mosquirix (first 2023-11-30), R21/Matrix-M (first 2024-08-30)"
 mosquirix,RWA,Malaria vaccine,not_introduced,,,,none
@@ -258,6 +288,11 @@ mosquirix,THA,Malaria vaccine,not_introduced,,,,none
 mosquirix,NPL,Malaria vaccine,not_introduced,,,,none
 mosquirix,KHM,Malaria vaccine,not_introduced,,,,none
 mosquirix,LKA,Malaria vaccine,not_needed,,,,none
+mosquirix,AGO,Malaria vaccine,not_introduced,,,,none
+mosquirix,BEN,Malaria vaccine,first_introduction,2024,2024,,Mosquirix (first 2024-01-15)
+mosquirix,MLI,Malaria vaccine,other_brand,,2025,,R21/Matrix-M (first 2025-03-13)
+mosquirix,NER,Malaria vaccine,first_introduction,2024,2024,,Mosquirix (first 2023-12-06)
+mosquirix,SLE,Malaria vaccine,first_introduction,2024,2024,,Mosquirix (first 2023-12-18)
 r21,NGA,Malaria vaccine,first_introduction,2024-12,2024,,R21/Matrix-M (first 2024-09-28)
 r21,GHA,Malaria vaccine,addition,2024-09-25,2019,,"Mosquirix (first 2023-11-30), R21/Matrix-M (first 2024-08-30)"
 r21,RWA,Malaria vaccine,not_introduced,,,,none
@@ -295,6 +330,11 @@ r21,THA,Malaria vaccine,not_introduced,,,,none
 r21,NPL,Malaria vaccine,not_introduced,,,,none
 r21,KHM,Malaria vaccine,not_introduced,,,,none
 r21,LKA,Malaria vaccine,not_needed,,,,none
+r21,AGO,Malaria vaccine,not_introduced,,,,none
+r21,BEN,Malaria vaccine,other_brand,,2024,,Mosquirix (first 2024-01-15)
+r21,MLI,Malaria vaccine,first_introduction,2025,2025,,R21/Matrix-M (first 2025-03-13)
+r21,NER,Malaria vaccine,other_brand,,2024,,Mosquirix (first 2023-12-06)
+r21,SLE,Malaria vaccine,other_brand,,2024,,Mosquirix (first 2023-12-18)
 pneumosil,NGA,PCV (Pneumococcal conjugate vaccine),switch,2026,2015,2017,"Synflorix (first 2016-02-11), Pneumosil (first 2026-01-07)"
 pneumosil,GHA,PCV (Pneumococcal conjugate vaccine),other_brand,,2012,2012,Prevenar 13 (first 2016-03-15)
 pneumosil,RWA,PCV (Pneumococcal conjugate vaccine),other_brand,,2009,2009,Prevenar 13 (first 2016-03-01)
@@ -320,7 +360,7 @@ pneumosil,IDN,PCV (Pneumococcal conjugate vaccine),other_brand,,2017,2022,none
 pneumosil,PHL,PCV (Pneumococcal conjugate vaccine),other_brand,,2013,2020,none
 pneumosil,BGD,PCV (Pneumococcal conjugate vaccine),other_brand,,2015,2015,Synflorix (first 2016-01-26)
 pneumosil,PAK,PCV (Pneumococcal conjugate vaccine),other_brand,,2012,2014,"Synflorix (first 2016-01-27), Prevenar 13 (first 2020-11-26)"
-pneumosil,VNM,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+pneumosil,VNM,PCV (Pneumococcal conjugate vaccine),other_brand,,,,none
 pneumosil,BRA,PCV (Pneumococcal conjugate vaccine),other_brand,,2004,2010,none
 pneumosil,PER,PCV (Pneumococcal conjugate vaccine),other_brand,,2007,2009,none
 pneumosil,COL,PCV (Pneumococcal conjugate vaccine),other_brand,,2007,2011,none
@@ -328,10 +368,15 @@ pneumosil,MEX,PCV (Pneumococcal conjugate vaccine),other_brand,,2006,2009,none
 pneumosil,ARG,PCV (Pneumococcal conjugate vaccine),other_brand,,2007,2012,none
 pneumosil,EGY,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
 pneumosil,MAR,PCV (Pneumococcal conjugate vaccine),other_brand,,2010,2010,none
-pneumosil,THA,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+pneumosil,THA,PCV (Pneumococcal conjugate vaccine),first_introduction,2026-11-06,,,none
 pneumosil,NPL,PCV (Pneumococcal conjugate vaccine),other_brand,,2015,2015,Synflorix (first 2016-03-01)
 pneumosil,KHM,PCV (Pneumococcal conjugate vaccine),other_brand,,2015,2015,Prevenar 13 (first 2016-02-21)
 pneumosil,LKA,PCV (Pneumococcal conjugate vaccine),not_introduced,,,,none
+pneumosil,AGO,PCV (Pneumococcal conjugate vaccine),other_brand,,2013,2013,Prevenar 13 (first 2016-01-20)
+pneumosil,BEN,PCV (Pneumococcal conjugate vaccine),other_brand,,2011,2011,Prevenar 13 (first 2016-01-18)
+pneumosil,MLI,PCV (Pneumococcal conjugate vaccine),other_brand,,2011,2011,Prevenar 13 (first 2016-03-07)
+pneumosil,NER,PCV (Pneumococcal conjugate vaccine),other_brand,,2014,2014,Prevenar 13 (first 2016-03-15)
+pneumosil,SLE,PCV (Pneumococcal conjugate vaccine),other_brand,,2011,2011,Prevenar 13 (first 2016-02-02)
 rotavac,NGA,Rotavirus vaccine,first_introduction,2022-08-22,2022,2022,Rotavac (first 2022-08-10)
 rotavac,GHA,Rotavirus vaccine,switch,2020,2012,2012,"Rotarix (first 2016-03-10), Rotavac (first 2020-02-20)"
 rotavac,RWA,Rotavirus vaccine,other_brand,,2012,2012,"RotaTeq (first 2016-02-15), Rotarix (first 2017-07-13)"
@@ -367,8 +412,13 @@ rotavac,EGY,Rotavirus vaccine,not_introduced,,,,none
 rotavac,MAR,Rotavirus vaccine,other_brand,,2010,2010,none
 rotavac,THA,Rotavirus vaccine,brand_unknown,,2017,2020,none
 rotavac,NPL,Rotavirus vaccine,other_brand,,2020,2020,Rotarix (first 2020-06-16)
-rotavac,KHM,Rotavirus vaccine,not_introduced,,,,Rotarix (first 2025-06-09)
+rotavac,KHM,Rotavirus vaccine,other_brand,,,,Rotarix (first 2025-06-09)
 rotavac,LKA,Rotavirus vaccine,not_introduced,,,,none
+rotavac,AGO,Rotavirus vaccine,other_brand,,2014,2014,Rotarix (first 2016-01-05)
+rotavac,BEN,Rotavirus vaccine,first_introduction,2019-12-01,2019,2019,Rotavac (first 2019-08-13)
+rotavac,MLI,Rotavirus vaccine,other_brand,,2014,2015,"RotaTeq (first 2016-01-20), Rotasiil (first 2020-10-26), Rotasiil-Liquid (first 2025-06-17)"
+rotavac,NER,Rotavirus vaccine,other_brand,,2014,2014,Rotarix (first 2016-03-08)
+rotavac,SLE,Rotavirus vaccine,other_brand,,2014,2014,Rotarix (first 2016-02-10)
 gardasil9,NGA,HPV (Human papillomavirus) vaccine,other_brand,,2023,2024,Gardasil (first 2023-06-29)
 gardasil9,GHA,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Gardasil (first 2025-06-18)
 gardasil9,RWA,HPV (Human papillomavirus) vaccine,other_brand,,2011,2011,Gardasil (first 2016-03-10)
@@ -389,7 +439,7 @@ gardasil9,CMR,HPV (Human papillomavirus) vaccine,other_brand,,2020,2020,Gardasil
 gardasil9,BWA,HPV (Human papillomavirus) vaccine,other_brand,,2015,2015,none
 gardasil9,NAM,HPV (Human papillomavirus) vaccine,brand_unknown,,2025,2025,none
 gardasil9,SWZ,HPV (Human papillomavirus) vaccine,brand_unknown,,2023,2023,none
-gardasil9,IND,HPV (Human papillomavirus) vaccine,not_introduced,,,,Gardasil (first 2025-06-04)
+gardasil9,IND,HPV (Human papillomavirus) vaccine,other_brand,,,,Gardasil (first 2025-06-04)
 gardasil9,IDN,HPV (Human papillomavirus) vaccine,other_brand,,2016,2023,Gardasil (first 2017-09-04)
 gardasil9,PHL,HPV (Human papillomavirus) vaccine,brand_unknown,,2016,,none
 gardasil9,BGD,HPV (Human papillomavirus) vaccine,other_brand,,2023,2024,Cervarix or Cecolin (first 2016-04-11)
@@ -406,6 +456,11 @@ gardasil9,THA,HPV (Human papillomavirus) vaccine,brand_unknown,,2017,2017,none
 gardasil9,NPL,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Cervarix or Cecolin (first 2016-02-10)
 gardasil9,KHM,HPV (Human papillomavirus) vaccine,other_brand,,2023,2023,"Cervarix or Cecolin (first 2016-12-26), Cervarix (first 2017-11-16)"
 gardasil9,LKA,HPV (Human papillomavirus) vaccine,other_brand,,2017,2017,Gardasil (first 2017-09-25)
+gardasil9,AGO,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Cervarix or Cecolin (first 2025-01-30)
+gardasil9,BEN,HPV (Human papillomavirus) vaccine,other_brand,,2025,2025,Cervarix or Cecolin (first 2016-03-25)
+gardasil9,MLI,HPV (Human papillomavirus) vaccine,other_brand,,2024,2024,Gardasil (first 2016-11-01)
+gardasil9,NER,HPV (Human papillomavirus) vaccine,not_introduced,,,,none
+gardasil9,SLE,HPV (Human papillomavirus) vaccine,other_brand,,2022,2022,Gardasil (first 2021-08-10)
 typbar_tcv,NGA,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,GHA,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,RWA,Typhoid conjugate vaccine,not_introduced,,,,none
@@ -413,14 +468,14 @@ typbar_tcv,ZWE,Typhoid conjugate vaccine,first_introduction,2021-05-24,2021,2021
 typbar_tcv,TZA,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,UGA,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,COD,Typhoid conjugate vaccine,not_introduced,,,,none
-typbar_tcv,BFA,Typhoid conjugate vaccine,first_introduction,2025,2025,2025,Typbar-TCV (first 2024-08-21)
+typbar_tcv,BFA,Typhoid conjugate vaccine,other_brand,,2025,2025,TYPHIBEV (first 2024-08-21)
 typbar_tcv,ZMB,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,MOZ,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,KEN,Typhoid conjugate vaccine,first_introduction,2025-07,2025,2025,Typbar-TCV (first 2025-03-15)
 typbar_tcv,ETH,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,SEN,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,ZAF,Typhoid conjugate vaccine,not_introduced,,,,none
-typbar_tcv,MWI,Typhoid conjugate vaccine,first_introduction,2023-05,2024,2024,Typbar-TCV (first 2023-02-10)
+typbar_tcv,MWI,Typhoid conjugate vaccine,other_brand,,2024,2024,TYPHIBEV (first 2023-02-10)
 typbar_tcv,CIV,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,CMR,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,BWA,Typhoid conjugate vaccine,not_introduced,,,,none
@@ -429,7 +484,7 @@ typbar_tcv,SWZ,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,IND,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,IDN,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,PHL,Typhoid conjugate vaccine,not_introduced,,,,none
-typbar_tcv,BGD,Typhoid conjugate vaccine,not_introduced,,,,Typbar-TCV (first 2025-01-21)
+typbar_tcv,BGD,Typhoid conjugate vaccine,other_brand,,,,TYPHIBEV (first 2025-01-21)
 typbar_tcv,PAK,Typhoid conjugate vaccine,first_introduction,2019-11,2021,2023,Typbar-TCV (first 2019-10-16)
 typbar_tcv,VNM,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,BRA,Typhoid conjugate vaccine,not_introduced,,,,none
@@ -440,6 +495,11 @@ typbar_tcv,ARG,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,EGY,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,MAR,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,THA,Typhoid conjugate vaccine,not_introduced,,,,none
-typbar_tcv,NPL,Typhoid conjugate vaccine,other_brand,,2022,2022,Typbar-TCV (first 2022-03-16)
+typbar_tcv,NPL,Typhoid conjugate vaccine,other_brand,,2022,2022,TYPHIBEV (first 2022-03-16)
 typbar_tcv,KHM,Typhoid conjugate vaccine,not_introduced,,,,none
 typbar_tcv,LKA,Typhoid conjugate vaccine,not_introduced,,,,none
+typbar_tcv,AGO,Typhoid conjugate vaccine,not_introduced,,,,none
+typbar_tcv,BEN,Typhoid conjugate vaccine,not_introduced,,,,none
+typbar_tcv,MLI,Typhoid conjugate vaccine,not_introduced,,,,none
+typbar_tcv,NER,Typhoid conjugate vaccine,first_introduction,2025-11-24,,,Typbar-TCV (first 2026-04-14)
+typbar_tcv,SLE,Typhoid conjugate vaccine,not_introduced,,,,none

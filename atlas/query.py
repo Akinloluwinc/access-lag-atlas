@@ -7,11 +7,13 @@ Every analytical response returns an Anti-Hallucination Epistemic Envelope:
   - Clean unbounded summary statistics NEVER silently pool bounded/excluded lags
   - Interval uncertainty [lag_low_months, lag_high_months] preserved everywhere
   - Explicit counts of excluded/bounded/open rows + small-n & mixed-m6_scope warnings
-  - Byte-level SHA-256 provenance and pinned version citations
+  - Byte-level SHA-256 provenance and build-aware citations
 """
 from __future__ import annotations
 
 import collections
+import hashlib
+import json
 import datetime as dt
 import pathlib
 import re
@@ -21,6 +23,7 @@ import threading
 from typing import Any
 
 from atlas import (
+    __version__,
     CANONICAL_URL,
     CITATION_AUTHORS,
     DATA_LICENSE,
@@ -168,6 +171,23 @@ class AtlasClient:
                 f"Compiled database not found at {self.db_path}. Run `python3 -m atlas compile` first."
             )
 
+        # Only link a local database to a bundle when its bytes match the sibling manifest.
+        self.build = {"doi_scope": "concept", "release_match": "unverified", "engine_version": __version__}
+        hasher = hashlib.sha256()
+        with self.db_path.open("rb") as database:
+            for chunk in iter(lambda: database.read(1024 * 1024), b""):
+                hasher.update(chunk)
+        digest = hasher.hexdigest()
+        self.build["sqlite_sha256"] = digest
+        try:
+            manifest = json.loads(self.db_path.with_name("release_manifest.json").read_text(encoding="utf8"))
+            artifacts = manifest["artifacts"]
+            if artifacts["atlas.sqlite"]["sha256"] == digest and manifest["dataset_version"] == DATASET_VERSION:
+                self.build.update(bundle_sha256=artifacts["atlas_bundle.json"]["sha256"],
+                                  built_at_utc=manifest["built_at_utc"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # Standalone SQLite files may have no matching manifest.
+
     def close(self) -> None:
         """No persistent connection is held open; provided for API symmetry."""
         return None
@@ -254,21 +274,27 @@ class AtlasClient:
         year = RELEASE_DATE[:4]
         doi_url = f"https://doi.org/{DOI}"
         ctx_suffix = f" [Query: {context}]" if context else ""
+        # Two builds can carry the same version, so the build date stands beside it.
+        # A database file without its manifest has no known build date.
+        day = self.build.get("built_at_utc", "")[:10]
+        built = f", built {day}" if day else ""
+        note = f"Built {day}; " if day else ""
         cites = {
+            **self.build,
             "dataset_version": DATASET_VERSION,
             "license": DATA_LICENSE,
             "accessed": today_str,
             "doi": DOI,
-            "inline": f"Access Lag Atlas ({DATASET_VERSION}){ctx_suffix}",
+            "inline": f"Access Lag Atlas ({DATASET_VERSION}{built}){ctx_suffix}",
             "apa": (
-                f"{CITATION_AUTHORS['apa']}. ({year}). Access Lag Atlas (Version {DATASET_VERSION}) "
-                f"[Data set]. Zenodo. {doi_url} (Website: {CANONICAL_URL}; Repository: {REPO_URL}; License: {DATA_LICENSE})."
+                f"{CITATION_AUTHORS['apa']}. ({year}). Access Lag Atlas (Version {DATASET_VERSION}{built}) "
+                f"[Data set]. Zenodo. {doi_url} (Website: {CANONICAL_URL}; Repository: {REPO_URL}; License: {DATA_LICENSE}).{ctx_suffix}"
             ),
             "lancet_nature": (
-                f"Access Lag Atlas, version {DATASET_VERSION} ({year}; {doi_url}; accessed {today_str})."
+                f"Access Lag Atlas, version {DATASET_VERSION}{built} ({year}; {doi_url}; accessed {today_str}).{ctx_suffix}"
             ),
             "investment_memo_footnote": (
-                f"Source: Access Lag Atlas {DATASET_VERSION} ({DATA_LICENSE}, {doi_url}){ctx_suffix}. "
+                f"Source: Access Lag Atlas {DATASET_VERSION}{built} ({DATA_LICENSE}, {doi_url}){ctx_suffix}. "
                 f"Clean medians exclude bounded/excluded milestones; intervals preserve source precision."
             ),
             "bibtex": (
@@ -280,7 +306,7 @@ class AtlasClient:
                 f"  publisher = {{Zenodo}},\n"
                 f"  doi       = {{{DOI}}},\n"
                 f"  url       = {{{CANONICAL_URL}}},\n"
-                f"  note      = {{Repository: {REPO_URL}; License: {DATA_LICENSE}}}\n"
+                f"  note      = {{{note}Repository: {REPO_URL}; License: {DATA_LICENSE}{ctx_suffix}}}\n"
                 f"}}"
             ),
         }
@@ -299,6 +325,8 @@ class AtlasClient:
         warnings: list[str] | None = None,
         cite_context: str | None = None,
     ) -> dict[str, Any]:
+        if query.get("tool") == "query_lags":
+            cite_context = json.dumps(query, sort_keys=True)
         return {
             "dataset_version": DATASET_VERSION,
             "license": DATA_LICENSE,
@@ -478,6 +506,7 @@ class AtlasClient:
                 "include_bounded": include_bounded,
                 "include_open": include_open,
                 "include_rows": include_rows,
+                "limit": limit,
             },
             {
                 "summary": summary,
@@ -486,7 +515,6 @@ class AtlasClient:
                 "results": returned,
             },
             warnings=warnings,
-            cite_context=f"lags(modality={modality}, product={product_id}, iso3={iso3}, segment={segment})",
         )
 
     # ------------------------------------------------------------------

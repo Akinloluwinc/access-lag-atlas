@@ -51,7 +51,6 @@ pneumosil,KEN,M4,upper_bound,,"Gavi approval year printed on the first Pneumosil
 rotavac,KEN,M4,upper_bound,,"Earliest Gavi approval year printed on a Rotavac delivery in UNICEF shipment reports (2021): allocation year, so Gavi's decision came in or before that year."
 rotavac,SEN,M4,upper_bound,,"Gavi approval year printed on the first Rotavac delivery in UNICEF shipment reports (2022): allocation year, so Gavi's decision came in or before that year."
 rotavac,ZMB,M4,upper_bound,,"Earliest Gavi approval year printed on a Rotavac delivery in UNICEF shipment reports (2021): allocation year, so Gavi's decision came in or before that year."
-typbar_tcv,BFA,M4,upper_bound,,"Gavi approval year printed on the first TCV delivery in UNICEF shipment reports (2024): allocation year, so Gavi's decision came in or before that year."
 typbar_tcv,KEN,M4,upper_bound,,"Gavi approval year printed on the first TCV delivery in UNICEF shipment reports (2024): allocation year, so Gavi's decision came in or before that year."
 r21,BFA,M6,exclude,E,"The addition year is inferred from the first R21 delivery, so the gap from that delivery to rollout is circular."
 rotarix,COD,M6,exclude,E,"The switch year is inferred from the first Rotarix delivery, so the gap from that delivery to the switch is circular."
@@ -73,7 +72,6 @@ menafrivac,CMR,M4,upper_bound,,"Gavi approval year printed on the MenAfriVac del
 mosquirix,CMR,M4,upper_bound,,"Gavi approval year printed on the first Mosquirix delivery in UNICEF shipment reports (2024): allocation year, so Gavi's decision came in or before that year."
 r21,CIV,M4,upper_bound,,"Gavi approval year printed on the first R21 delivery in UNICEF shipment reports (2024): allocation year, so Gavi's decision came in or before that year."
 rotavac,CMR,M4,upper_bound,,"Gavi approval year printed on the first Rotavac delivery in UNICEF shipment reports (2022): allocation year, so Gavi's decision came in or before that year."
-typbar_tcv,MWI,M4,upper_bound,,"Gavi approval year printed on the first TCV delivery in UNICEF shipment reports (2022): allocation year, so Gavi's decision came in or before that year."
 rotarix,CIV,M6,exclude,E,"The switch year is inferred from the first Rotarix delivery, so the gap from that delivery to the switch is circular."
 rotavac,CMR,M6,exclude,E,"The switch year is inferred from the first Rotavac delivery, so the gap from that delivery to the switch is circular."
 prevenar13,IND,M4,upper_bound,,"Gavi approval year printed on the first Prevenar 13 delivery in UNICEF shipment reports (2018): allocation year, so Gavi's decision came in or before that year."
@@ -84,7 +82,6 @@ gardasil4,IDN,M4,upper_bound,,"Gavi approval year printed on the first Gardasil 
 gardasil4,IND,M4,upper_bound,,"Gavi approval year printed on the first Gardasil delivery in UNICEF shipment reports (2024): allocation year, so Gavi's decision came in or before that year."
 pneumosil,IND,M4,upper_bound,,"Gavi approval year printed on the first Pneumosil delivery in UNICEF shipment reports (2021): allocation year, so Gavi's decision came in or before that year."
 rotavac,IND,M4,upper_bound,,"Gavi approval year printed on the first Rotavac delivery in UNICEF shipment reports (2018): allocation year, so Gavi's decision came in or before that year."
-typbar_tcv,BGD,M4,upper_bound,,"Gavi approval year printed on the first Typbar-TCV delivery in UNICEF shipment reports (2024): allocation year, so Gavi's decision came in or before that year."
 typbar_tcv,PAK,M4,upper_bound,,"Gavi approval year printed on the first Typbar-TCV delivery in UNICEF shipment reports (2019): allocation year, so Gavi's decision came in or before that year."
 prevenar13,PAK,M6,exclude,E,"The switch year is inferred from the first Prevenar 13 delivery, so the gap from that delivery to the switch is circular."
 prevenar13,ZWE,M3,upper_bound,,"Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
@@ -121,3 +118,18 @@ gardasil9,THA,M3,upper_bound,,Thai FDA vaccine_spc-name_0.xlsx lists currently a
 rotarix,NPL,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
 rotarix,KHM,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
 gardasil4,LKA,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+rotarix,SLE,M3,upper_bound,,"PBSL registered-products PDFs cover 2021-2022 only (floor_year=2021); Sierra Leone introduced Rotarix in March 2014, so an earlier registration existed."
+gardasil4,SLE,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+menafrivac,BEN,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+menafrivac,NER,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+mosquirix,BEN,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+mosquirix,NER,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+mosquirix,SLE,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+r21,MLI,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+rotavac,BEN,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+typbar_tcv,NER,M4,upper_bound,,Gavi allocation year read from a UNICEF shipment line rather than the Gavi decision letter (DEC-2026-12-12-04).
+pneumosil,NGA,M5,upper_bound,,"No UNICEF shipment report covers deliveries between 11 September and 31 December 2025. The report of August 2025 shows 3,331,500 doses on order for delivery to Nigeria in September 2025, so the first delivery probably came before the first one on record (7 January 2026)."
+pneumosil,NGA,M6,upper_bound,,"The switch year is inferred from the first Pneumosil delivery on record (7 January 2026), and no UNICEF shipment report covers deliveries between 11 September and 31 December 2025, so the switch may have come in 2025."
+r21,KEN,M5,upper_bound,,"No UNICEF shipment report covers deliveries between 11 September and 31 December 2025, so the first delivery may have come before the first one on record (9 February 2026)."
+r21,KEN,M6,upper_bound,,"The addition year is inferred from the first R21 delivery on record (9 February 2026), and no UNICEF shipment report covers deliveries between 11 September and 31 December 2025, so the addition may have come in 2025."
+typbar_tcv,NER,M5,upper_bound,,"No UNICEF shipment report covers deliveries between 11 September and 31 December 2025. The report of August 2025 shows 16,118,000 doses on order for Niger's campaign of November 2025, 12,118,000 of them for September, so the first delivery came before the first one on record (14 April 2026)."

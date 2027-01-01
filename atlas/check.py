@@ -7,7 +7,8 @@ Validates:
      explicit m6_scope (M6) and regulatory_pathway (M3)
   4. Source resolution, archived_copy existence, and SHA-256 verification against
      sources/manifest.csv
-  5. Programmatic quote verification against archived HTML/XML/JSON/text sources
+  5. Every quoted passage of every record: it must stand in an archived source that the
+     record names (PDF when pdfplumber is installed)
   6. Caveat targets, vaccine roles/events, and delivery alignment (UNICEF & Global Fund)
   7. Chronological milestone order audit across both modalities
   8. Independent lag recalculation across vaccines (720), medicines (1,170),
@@ -26,7 +27,6 @@ from __future__ import annotations
 
 import collections
 import datetime as dt
-import html
 import json
 import pathlib
 import re
@@ -42,6 +42,7 @@ from atlas.build import (
     months,
     sha256_file,
 )
+from atlas.evidence import holds, quoted_passages
 from atlas.registry import load_countries, load_countries_doc, load_products, load_products_doc
 from atlas.schema import load_schema, validate_instance, validate_rows
 from atlas.vaccines import MILESTONE_FIELDS, build_vaccine_milestones, read_csv, write_csv
@@ -64,25 +65,42 @@ ORDER_PAIRS = [
 USED_ROLES = {"first_introduction", "switch", "addition"}
 
 
-def _squash(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+def check_quotes(rows: list[dict], sources: dict[str, dict], m3_findings: list[dict], add, root: pathlib.Path = REPO) -> collections.Counter:
+    """Look up every quoted passage in the archived sources that its record names, and report each one that is in none.
 
+    A record names a source by its id: in `source_id`, in the evidence, or in m3_public_findings.csv for the same
+    product and country. Returns how many passages were found, not found, not readable here and not archived here.
+    """
+    passages, listed = [], collections.defaultdict(list)
+    for r in m3_findings:
+        listed[r["product_id"], r["iso3"], "M3"].append(r["source_id"])
+        if r["check"] == "quote" and r["text"]:
+            passages.append(([r["source_id"]], r["text"], "vaccine", r["product_id"], r["iso3"], "M3"))
+    for r in rows:
+        if r["status"] == "found":
+            key = (r["product_id"], r["iso3"], r["milestone_code"])
+            named = [r["source_id"], *re.findall(r"\w+", r["evidence"]), *listed[key]]
+            passages += [(named, text, r["modality"], *key) for text in quoted_passages(r["evidence"])]
 
-def _plain_text(path: pathlib.Path) -> str | None:
-    suf = path.suffix.lower()
-    if suf in {".html", ".htm", ".xml", ".json", ".txt", ".csv"}:
-        raw = path.read_text(encoding="utf-8", errors="replace")
-        raw = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
-        return _squash(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
-    if suf == ".pdf":
-        try:
-            import pdfplumber
-        except ImportError:
-            return None
-        with pdfplumber.open(path) as pdf:
-            text = " ".join(page.extract_text() or "" for page in pdf.pages)
-        return _squash(re.sub(r"\(cid:\d+\)", " ", text))
-    return None
+    tally: collections.Counter = collections.Counter()
+    for named, text, modality, *key in sorted(passages):
+        files = list(dict.fromkeys(sources[s]["archived_copy"] for s in named if s in sources))
+        here = [root / f for f in files if (root / f).exists()]
+        answers = set()
+        for path in here:
+            answers.add(holds(path, text))
+            if True in answers:  # the other files need no reading: a large PDF takes a while
+                break
+        if True in answers:
+            tally["found"] += 1
+        elif len(here) < len(files):
+            tally["absent"] += 1
+        elif None in answers:
+            tally["unread"] += 1
+        else:
+            tally["missing"] += 1
+            add(modality, "quotes", "error", f"quoted passage is not in {' or '.join(files)}: {text[:160]!r}", *key)
+    return tally
 
 
 def _check_medicines(add_med) -> None:
@@ -497,35 +515,10 @@ def run_check(strict_sha: bool = False) -> int:
             not_covered.append(f"{listed_sha} archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv")
             add("unified", "sha256", "note", not_covered[-1])
 
-        # Programmatic quote check on m3_public_findings.csv (HTML/text via stdlib; PDF when pdfplumber installed)
-        m3_pf = read_csv(DATA / "reference" / "m3_public_findings.csv")
-        q_ok, q_skip, q_fail, q_absent = 0, 0, 0, 0
-        text_cache: dict[str, str | None] = {}
-        for pf in m3_pf:
-            if pf.get("check") != "quote" or not pf.get("text"):
-                continue
-            src = u_src.get(pf["source_id"], {})
-            arch = src.get("archived_copy", "")
-            if arch in manifest_hashes and not (REPO / arch).is_file():
-                q_absent += 1
-                continue
-            if not arch or arch == "none yet" or not (REPO / arch).is_file():
-                q_skip += 1
-                continue
-            if arch not in text_cache:
-                text_cache[arch] = _plain_text(REPO / arch)
-            body = text_cache[arch]
-            if body is None:
-                q_skip += 1
-                continue
-            if _squash(pf["text"]).lower() in body.lower():
-                q_ok += 1
-            else:
-                q_fail += 1
-                add("vaccine", "quotes", "error", f"quote in m3_public_findings.csv not found in {arch}", pf["product_id"], pf["iso3"], "M3")
-        add("unified", "quotes", "note", f"programmatic quote checks: {q_ok} verified, {q_skip} skipped (PDF/unarchived), {q_fail} failed")
-        if q_absent:
-            not_covered.append(f"{q_absent} quote checks not run: the archived file is not in this repository")
+        quotes = check_quotes(u_ms, u_src, read_csv(DATA / "reference" / "m3_public_findings.csv"), add)
+        add("unified", "quotes", "note", f"programmatic quote checks: {quotes['found']} verified, {quotes['unread']} skipped (file type not readable here), {quotes['missing']} failed")
+        if quotes["absent"]:
+            not_covered.append(f"{quotes['absent']} quote checks not run: the archived file is not in this repository")
             add("unified", "quotes", "note", not_covered[-1])
 
         # Independent lag parity & full 4-modality lag recalculation check

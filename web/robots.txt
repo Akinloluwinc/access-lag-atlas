@@ -7,3 +7,5 @@ Allow: /
 # https://accesslagatlas.org/openapi.json
 # https://accesslagatlas.org/croissant.json
 # https://accesslagatlas.org/datapackage.json
+
+Sitemap: https://accesslagatlas.org/sitemap.xml

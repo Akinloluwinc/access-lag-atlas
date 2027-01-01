@@ -28,7 +28,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 import build_m4_m5 as m45
 import registers_wave3b as w3b
 from build_diagnostics import _parse_gf_date, _parse_num, classify_gf_dx
-from build_med_prices import FAR, MIN_GROUP, iso_date, number, presentation, unit_of
+from build_med_prices import FAR, MIN_GROUP, iso_date, number, presentation, price_line, unit_of
 from med_products import classify as classify_med
 
 WAVE_ISOS = ("THA", "NPL", "KHM", "LKA")
@@ -699,7 +699,6 @@ def update_medicines() -> None:
         if t["actual_delivery_date"]:
             world_grp[(t["product_id"], t["presentation"], t["actual_delivery_date"][:4])].append(t)
     world_meds: dict[tuple[str, str, str], float] = {}
-    first_world_year: dict[tuple[str, str], str] = {}
     for key, grp in world_grp.items():
         usable = [t["unit_price_usd"] for t in grp if not t["flag"]]
         if len(usable) >= MIN_GROUP:
@@ -710,8 +709,6 @@ def update_medicines() -> None:
         clean = [t["unit_price_usd"] for t in grp if not t["flag"]]
         if clean:
             world_meds[key] = round(statistics.median(clean), 5)
-            pp = (key[0], key[1])
-            first_world_year[pp] = min(first_world_year.get(pp, "9999"), key[2])
 
     wave_tx = [t for t in all_tx if t["iso3"] in WAVE_ISOS]
     wave_tx.sort(key=lambda t: (t["product_id"], t["iso3"], t["actual_delivery_date"] or "9", int(t["transaction"])))
@@ -751,44 +748,14 @@ def update_medicines() -> None:
     upsert_rows(REPO / "data/medicines/prices/by_year.csv", by_yr_fields, by_yr_new, lambda r: (r["product_id"], r["iso3"], r["presentation"], r["year"]))
 
     # Append analysis/lag_prices.csv (Wave 3B only; lag columns filled automatically by atlas build -> refresh_lags)
-    course = {r["product_id"]: float(r["units_per_person"]) for r in read_csv(REPO / "data/medicines/reference/price_units.csv") if r.get("units_per_person")}
-    course_basis = {r["product_id"]: r["basis"] for r in read_csv(REPO / "data/medicines/reference/price_units.csv") if r.get("units_per_person")}
+    per_person = {r["product_id"]: r for r in read_csv(REPO / "data/medicines/reference/price_units.csv")}
     lp_fields = list(read_csv(REPO / "data/medicines/analysis/lag_prices.csv")[0].keys())
     lp_new = []
     for pid in med_prods:
         for iso in WAVE_ISOS:
-            good_del = sorted([t for t in wave_tx if t["product_id"] == pid and t["iso3"] == iso and t["actual_delivery_date"] and not t["flag"]], key=lambda x: x["actual_delivery_date"])
-            if not good_del:
-                lp_new.append({f: "" for f in lp_fields} | {"product_id": pid, "iso3": iso, "price_note": "No Global Fund PQR delivery recorded."})
-                continue
-            d0 = good_del[0]["actual_delivery_date"]
-            first_rows = [t for t in good_del if t["actual_delivery_date"] == d0]
-            pres = first_rows[0]["presentation"]
-            unit = first_rows[0]["unit"]
-            p0 = round(statistics.median(t["unit_price_usd"] for t in first_rows), 5)
-            wmed0 = world_meds.get((pid, pres, d0[:4]))
-            fy = first_world_year.get((pid, pres), "")
-            wmed_fy = world_meds.get((pid, pres, fy)) if fy else None
-            same_pres = [t for t in good_del if t["presentation"] == pres]
-            ly = max(t["actual_delivery_date"][:4] for t in same_pres)
-            p_last = round(statistics.median(t["unit_price_usd"] for t in same_pres if t["actual_delivery_date"][:4] == ly), 5)
-            cpp_u = course.get(pid)
-            lp_new.append({
-                "product_id": pid, "iso3": iso,
-                "first_delivery_in_dataset": d0, "first_global_fund_delivery": d0,
-                "presentation": pres, "unit": unit, "pack": first_rows[0]["pack"],
-                "manufacturer": first_rows[0]["manufacturer"], "transactions_in_first_delivery": len(first_rows),
-                "unit_price_first_delivery_usd": p0, "worldwide_median_that_year_usd": wmed0 or "",
-                "ratio_to_worldwide_median": round(p0 / wmed0, 2) if wmed0 else "",
-                "first_year_anywhere": fy, "worldwide_median_first_year_usd": wmed_fy or "",
-                "price_change_since_first_year_pct": round((p0 / wmed_fy - 1) * 100, 1) if wmed_fy else "",
-                "latest_year": ly, "latest_unit_price_usd": p_last,
-                "price_change_first_to_latest_pct": round((p_last / p0 - 1) * 100, 1) if p0 else "",
-                "cost_per_person_first_delivery_usd": round(p0 * cpp_u, 2) if cpp_u else "",
-                "cost_per_person_latest_usd": round(p_last * cpp_u, 2) if cpp_u else "",
-                "cost_per_person_basis": course_basis.get(pid, "") if cpp_u else "",
-                "price_note": "Nominal USD per unit from Global Fund PQR delivery (freight status in transactions.csv).",
-            })
+            mine = [t for t in wave_tx if t["product_id"] == pid and t["iso3"] == iso and t["actual_delivery_date"]
+                    and t["flag"] != "before_first_approval"]
+            lp_new.append({f: "" for f in lp_fields} | price_line(pid, iso, mine, world_meds, per_person))
     upsert_rows(REPO / "data/medicines/analysis/lag_prices.csv", lp_fields, lp_new, lambda r: (r["product_id"], r["iso3"]))
 
     # 3. WHO TB notifications (DEC-2026-12-28-08: >= 10 patients started for national_programme)
@@ -934,7 +901,8 @@ def update_medicines() -> None:
                         "date": str(first), "date_precision": "year", "status": "found",
                         "source_id": f"med_who_tb_{SRC_TAG}", "evidence": ev, "confidence": "medium",
                         "notes": f"Early start (< {TB_THRESHOLD} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08)." if counts else
-                                 f"First year in which the national TB programme told WHO that patients had been started on {label}. WHO's file gives no number of patients.",
+                                 f"First year in which the national TB programme told WHO that patients had been started on {label}. "
+                                 f"WHO's file gives no number of patients, so it counts as an early start under the programme, not a national rollout (DEC-2026-12-28-08).",
                     })
                     none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, tx in mine_tb if y < first and (u == "0" or tx == "0")}
                     last = max(none_yet, default=0)

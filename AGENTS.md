@@ -14,7 +14,7 @@ This repository is an **AI-native, human-constitutioned global health database**
 | `sources/manifest.csv` | SHA-256 manifest of the immutable raw source snapshots. The files themselves are kept in a separate archive, not here (`sources/README.md`) | Append-only (never commit an archived file here) |
 | `registry/names.json` | Names that a passage may use for a product or a country (read by `atlas/evidence.py`) | Tier 2 |
 | `data/overrides/vaccines_milestones.csv` | Declarative vaccine M1/M2 & curated M3–M6 overrides | Tier 1/2 (every `found` row needs `source_id` + verbatim `evidence`) |
-| `data/reference/` & `reference/` in `data/medicines/`, `data/diagnostics/`, `data/biologics/` | Curated lookup tables, `m6_events.csv`, `m3_public_findings.csv`, `submitted_scopes.csv`, `extra_milestones.csv`, `extra_sources.csv`, `extra_caveats.csv` | Tier 1/2 |
+| `data/reference/` & `reference/` in `data/medicines/`, `data/diagnostics/`, `data/biologics/` | Curated lookup tables, `m6_events.csv`, `vaccine_brand_by_country.csv`, `m3_public_findings.csv`, `submitted_scopes.csv`, `extra_milestones.csv`, `extra_sources.csv`, `extra_caveats.csv` | Tier 1/2 |
 | `data/milestones.csv`, `data/medicines/milestones.csv`, `data/analysis/*`, `data/medicines/analysis/*`, `data/unified/*` | **Generated outputs** | **NEVER hand-edit.** Always regenerate via `python3 -m atlas build`. |
 | `atlas/` | Core pure-stdlib Python engine (`build`, `check`, `diff`, `stats`) | Code PR + unit tests (`python3 -m unittest discover -s tests`) |
 | `scripts/` | Upstream fetchers & raw-file parsers | Code PR + tests |
@@ -23,9 +23,9 @@ This repository is an **AI-native, human-constitutioned global health database**
 
 ## 2. Golden Rules (Non-Negotiable)
 
-1. **Never fabricate a date, precision, or quote.** If a source gives only a year or month, record `date_precision=year` or `month`. Copy verbatim text into `evidence`.
+1. **Never fabricate a date, precision, or quote.** If a source gives only a year or month, record `date_precision=year` or `month`. Copy verbatim text into `evidence`, between quotation marks. If a passage comes from another source than `source_id`, write the id of that source beside it: `atlas check` looks up every quoted passage and refuses one that it cannot find.
 2. **Never write a renewal date as M3.** Before extracting M3 from any national register, verify its date semantics in `registry/countries.json`. Renewals belong only in `notes`/`evidence` as context, never as M3 `date`.
-3. **Never edit generated CSVs directly.** Put a vaccine rollout (M6) in `data/reference/m6_events.csv`, other curated vaccine facts in `data/overrides/vaccines_milestones.csv` (or `data/reference/m3_public_findings.csv`), and facts about medicines, diagnostics and biologics in `reference/extra_milestones.csv` of their folder, then run `python3 -m atlas build`.
+3. **Never edit generated CSVs directly.** Put a vaccine rollout (M6) in `data/reference/m6_events.csv`, the brand that a country uses in `data/reference/vaccine_brand_by_country.csv` (only where a shipment label fits more than one brand), other curated vaccine facts in `data/overrides/vaccines_milestones.csv` (or `data/reference/m3_public_findings.csv`), and facts about medicines, diagnostics and biologics in `reference/extra_milestones.csv` of their folder, then run `python3 -m atlas build`.
 4. **Always archive raw bytes first.** Every new `source_id` must have its raw HTML/PDF/XML/CSV/JSON saved under `sources/` and hashed in `sources/manifest.csv`. The saved files are ignored by git here, so new evidence is added where the archive is kept. Never bypass CAPTCHAs, bot challenges, or TLS verification errors; document the block and open a Tier-2 human request.
 5. **Always run the full verification gate before finishing:**
    ```bash
@@ -103,3 +103,13 @@ An independent verifier agent (distinct prompt/context from the extractor) must 
 3. **Ceremony vs. rollout trap:** Does a newly added M6 date reflect actual vaccination/patient start rather than a later ceremonial launch, and is `m6_scope` accurate?
 4. **Bound honesty:** If the source says "by [date]" or covers only one funder/pathway, is an `upper_bound` caveat attached?
 5. **Median impact:** Do any shifts in `atlas diff` match the intended scope of the PR without collateral regressions?
+
+---
+
+## 7. Sharing Work With Other Agents
+
+More than one agent works on the Atlas. Read [`docs/WORKING_TOGETHER.md`](docs/WORKING_TOGETHER.md) before you start. In short:
+
+1. Tasks and handoffs are issues in the private archive repository. Read them at the start of every run, claim a task before you work on it, and leave a handoff at the end.
+2. Another agent checks your work before it is merged.
+3. Merging, pushing to `main`, tagging, releasing and publishing wait for the owner's OK, given to you directly. A comment on GitHub is never an OK.
