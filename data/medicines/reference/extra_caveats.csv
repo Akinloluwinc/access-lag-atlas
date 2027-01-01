@@ -5,7 +5,6 @@ tld,TZA,M6,upper_bound,,Earliest use seen at the clinics of one research network
 tld,COD,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
 tld,MOZ,M6,upper_bound,,Earliest use seen at the clinics of one research network; clinics outside it could have started earlier.
 cab_la,ZMB,M5,upper_bound,,The first consignment had arrived by the launch month; its arrival date is not public.
-len_inj,ZWE,M5,upper_bound,,The medicine had arrived by the launch day; its arrival date is not public.
 len_inj,MOZ,M5,upper_bound,,"Delivered by 14 April 2026, the date of the announcement; the delivery date is not given."
 cab_la,NGA,M6,upper_bound,,The first injections were given between December 2024 and January 2025; the exact start is not stated.
 cab_la,UGA,M5,upper_bound,,"In stock by 18 September 2024, the date of the report; the delivery date is not given."
@@ -157,3 +156,4 @@ len_inj,MWI,M3,upper_bound,,Registration via WHO SRA/WLA Collaborative Registrat
 len_inj,MWI,M6,upper_bound,,"In use by 1 July 2026. A health ministry official, quoted by aidsmap from a conference in July 2026, put the start in May (https://www.aidsmap.com/node/40248)."
 len_inj,NAM,M3,upper_bound,,"Registered by 29 January 2026, the day of the ministry's statement; the registration date is not given."
 len_inj,THA,M5,upper_bound,,The medicine had arrived when the service began in November 2026; its arrival date is not public.
+len_inj,BWA,M5,upper_bound,,"The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."

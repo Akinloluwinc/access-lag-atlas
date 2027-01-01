@@ -7,11 +7,11 @@
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)
-- Corpus Coverage: 5100 milestones (1525 found, each tied to a source file recorded with its SHA-256), 333 primary sources, 11844 lag rows (3540 computed).
+- Corpus Coverage: 5100 milestones (1528 found, each tied to a source file recorded with its SHA-256), 336 primary sources, 11844 lag rows (3545 computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n=111 clean; 10 bounded or excluded): 88.7..96.2 months (range 9.1..238.3 mo). Completed introductions only.
   - Vaccines counting the 95 country and vaccine-type combinations still waiting (Kaplan-Meier estimate): 150.8..160.3 months; 142.1..148.1 without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, 42 countries, n=61 clean; 39 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
+  - Medicines Total M1->M6 (national programmes only, 42 countries, n=62 clean; 39 upper-bounded excluded): 40.6..52.6 months (range 5.0..108.1 mo).
   - Diagnostics Total M1->M6 (national programmes only): national programmes only, n=25 clean; 22 bounded excluded: 32.1..45.0 months (pilots and policy adoption reported separately per DEC-2026-12-28-05).
   - Biologics Approval->Registration M1->M3 (n=17 clean, in 5 countries only; 21 upper-bounded excluded): 13.4..20.4 months (range -0.5..206.2 mo).
 
@@ -57,4 +57,4 @@
 - `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
 
 
-Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T17:20:23Z", "bundle_sha256": "cfc7f2a577ee6832a1513eaa790cdacdce1957d36d9eed4c58be114479f7b399", "release_match": "unverified", "doi_scope": "concept"}`
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T17:45:25Z", "bundle_sha256": "11e4c56a9eab128c08a2d0378468c5e2efe585cdadf9688e22be778916a4cc87", "release_match": "unverified", "doi_scope": "concept"}`

@@ -6581,12 +6581,12 @@ len_inj,medicine,RWA,medicine_country,,registration_to_delivery,headline,M3,M5,2
 len_inj,medicine,ZWE,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,ZWE,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-11-19,day,1.4,1.4,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,medicine,ZWE,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,ZWE,medicine_country,,D,core,M4,M5,,,2026-02-19,day,,,missing_M4,,,,
-len_inj,medicine,ZWE,medicine_country,national_programme,E,core,M5,M6,2026-02-19,day,2026-02,month,-0.6,0.3,computed,lower_bound,order_uncertain;coarse_precision,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,medicine,ZWE,medicine_country,,D,core,M4,M5,,,2026-02,month,,,missing_M4,,,,
+len_inj,medicine,ZWE,medicine_country,national_programme,E,core,M5,M6,2026-02,month,2026-02,month,-0.9,0.9,computed,,order_uncertain;coarse_precision,medium,
 len_inj,medicine,ZWE,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-02,month,7.5,8.4,computed,,coarse_precision,medium,
 len_inj,medicine,ZWE,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2025-11-19,day,5.1,5.1,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
-len_inj,medicine,ZWE,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-02-19,day,8.1,8.1,computed,upper_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
-len_inj,medicine,ZWE,medicine_country,,registration_to_delivery,headline,M3,M5,2025-11-19,day,2026-02-19,day,3.0,3.0,computed,unknown_bound,,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date. M5: The medicine had arrived by the launch day; its arrival date is not public."
+len_inj,medicine,ZWE,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-02,month,7.5,8.4,computed,,coarse_precision,medium,
+len_inj,medicine,ZWE,medicine_country,,registration_to_delivery,headline,M3,M5,2025-11-19,day,2026-02,month,2.4,3.3,computed,lower_bound,coarse_precision,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,medicine,TZA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,TZA,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-12-24,day,2.6,2.6,computed,upper_bound,,high,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,medicine,TZA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6707,12 +6707,12 @@ len_inj,medicine,CMR,medicine_country,,registration_to_delivery,headline,M3,M5,,
 len_inj,medicine,BWA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,BWA,medicine_country,,B,core,M2,M3,2025-10-06,day,2025-12-04,day,1.9,1.9,computed,,,high,
 len_inj,medicine,BWA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,BWA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-len_inj,medicine,BWA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-len_inj,medicine,BWA,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
+len_inj,medicine,BWA,medicine_country,,D,core,M4,M5,,,2026-12-01,day,,,missing_M4,,,,
+len_inj,medicine,BWA,medicine_country,national_programme,E,core,M5,M6,2026-12-01,day,2026-12,month,0.0,1.0,computed,lower_bound,coarse_precision,medium,"M5: The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."
+len_inj,medicine,BWA,medicine_country,national_programme,Total,core,M1,M6,2025-06-18,day,2026-12,month,17.4,18.4,computed,,coarse_precision,medium,
 len_inj,medicine,BWA,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,2025-12-04,day,5.6,5.6,computed,,,high,
-len_inj,medicine,BWA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
-len_inj,medicine,BWA,medicine_country,,registration_to_delivery,headline,M3,M5,2025-12-04,day,,,,,missing_M5,,,,
+len_inj,medicine,BWA,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-12-01,day,17.4,17.4,computed,upper_bound,,medium,"M5: The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."
+len_inj,medicine,BWA,medicine_country,,registration_to_delivery,headline,M3,M5,2025-12-04,day,2026-12-01,day,11.9,11.9,computed,upper_bound,,medium,"M5: The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."
 len_inj,medicine,NAM,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,NAM,medicine_country,,B,core,M2,M3,2025-10-06,day,2026-01-29,day,3.8,3.8,computed,upper_bound,,medium,"M3: Registered by 29 January 2026, the day of the ministry's statement; the registration date is not given."
 len_inj,medicine,NAM,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
@@ -6842,12 +6842,12 @@ len_inj,medicine,EGY,medicine_country,,registration_to_delivery,headline,M3,M5,,
 len_inj,medicine,MAR,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,MAR,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,MAR,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
-len_inj,medicine,MAR,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-len_inj,medicine,MAR,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
+len_inj,medicine,MAR,medicine_country,,D,core,M4,M5,,,2026-11,month,,,missing_M4,,,,
+len_inj,medicine,MAR,medicine_country,,E,core,M5,M6,2026-11,month,,,,,missing_M6,,,,
 len_inj,medicine,MAR,medicine_country,,Total,core,M1,M6,2025-06-18,day,,,,,missing_M6,,,,
 len_inj,medicine,MAR,medicine_country,,approval_to_registration,headline,M1,M3,2025-06-18,day,,,,,missing_M3,,,,
-len_inj,medicine,MAR,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,,,,,missing_M5,,,,
-len_inj,medicine,MAR,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+len_inj,medicine,MAR,medicine_country,,approval_to_delivery,headline,M1,M5,2025-06-18,day,2026-11,month,16.5,17.4,computed,,coarse_precision,medium,
+len_inj,medicine,MAR,medicine_country,,registration_to_delivery,headline,M3,M5,,,2026-11,month,,,missing_M3,,,,
 len_inj,medicine,THA,medicine_country,,A,core,M1,M2,2025-06-18,day,2025-10-06,day,3.6,3.6,computed,,,high,
 len_inj,medicine,THA,medicine_country,,B,core,M2,M3,2025-10-06,day,,,,,missing_M3,,,,
 len_inj,medicine,THA,medicine_country,,C,core,M2,M4,2025-10-06,day,,,,,missing_M4,,,,
