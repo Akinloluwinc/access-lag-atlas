@@ -39,7 +39,7 @@ Per `sources/README.md`, raw source files stay in the local gitignored `sources/
 
 ## 3. Milestones Added (`+600` rows vs `main` `236c497`, `0` removed, `0` changed; **171 newly `found`**)
 
-Aligned `scripts/extract_wave3c.py` with the corrected `scripts/extract_wave3b.py` rules (PR #10): WHO intro `val.startswith("Yes")`, WHO TB `started` rule (`(tx.isdigit() and int(tx) > 0) or (u == "1" and tx != "0")` with gap `upper_bound` checks — capturing **`NER` `dlm` `2018`** clean `national_programme`), WMR `(yr, sid, ev, bound_reason)` tuples, and exact per-snapshot BEN ABMed `source_id`s with verbatim HTML row text:
+Aligned `scripts/extract_wave3c.py` with the corrected `scripts/extract_wave3b.py` rules (PR #10): WHO intro `val.startswith("Yes")`, WHO TB `started` rule (`(tx.isdigit() and int(tx) > 0) or (u == "1" and tx != "0")` with gap `upper_bound` checks — capturing **`NER` `dlm` `2018`**, a `ministry_pilot` because WHO's file gives no number of patients), WMR `(yr, sid, ev, bound_reason)` tuples, and exact per-snapshot BEN ABMed `source_id`s with verbatim HTML row text:
 
 | Modality | Country | M3 | M4 | M5 | M6 | Notes |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
@@ -75,3 +75,10 @@ Aligned `scripts/extract_wave3c.py` with the corrected `scripts/extract_wave3b.p
   - `vaccine` `E_M5_to_M6` (`all first introductions`): `pairs` `33 → 41`; median `1.8..3.2 → 1.6..4.5` mo.
   - `vaccine` `B_M2_to_M3` (`all first introductions`): `pairs` `17 → 19`; median `-8.1..-4.6 → -4.3..-4.3` mo (`BEN` ABMed clean M3s).
   - `vaccine` `PQ_to_rollout_M2_to_M6` (`product: Mosquirix`): `pairs` `5 → 8`; median `-34.0..-34.0 → 17.6..18.5` mo (`BEN`/`NER`/`SLE` 2024 routine rollouts).
+
+## 6. Repairs After the Check Against the Sources (1 January 2027)
+
+All `171` new dates match the archived sources. These details were corrected before the merge:
+
+- **Prices at first delivery:** the scripts of waves 3B and 3C took the median of everything delivered on the first day and skipped flagged prices. They now call `price_line` in `scripts/build_med_prices.py`, so all 42 countries follow one rule. Four prices changed: pyronaridine-artesunate in Benin (`0.18145` → `0.13578` USD), dolutegravir 50 mg in Sierra Leone (`0.10833` → `0.10572` USD), and injectable artesunate in Mali and Nepal, where the row now shows the true first delivery (`2017-09-29` and `2012-10-31`) with its flagged price. A price change is left blank when only one year has a price.
+- **Quote for Prevenar 13 in Mali:** it was only "Mali (March, 2011)" and now gives the whole sentence, which names the vaccine.

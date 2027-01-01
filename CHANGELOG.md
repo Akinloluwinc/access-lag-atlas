@@ -4,6 +4,10 @@ All notable releases and epistemic milestones of **Access Lag Atlas** are docume
 
 ## [Unreleased]
 
+- **Angola, Benin, Mali, Niger and Sierra Leone (`DEC-2026-12-30-01`):** the Atlas now covers `42` countries, with `171` more dates found.
+- **Figures that move with these five countries:** vaccines, completed first introductions, `84.5..93.0` (`n=90`) → `84.8..96.2` months (`n=108`); vaccines, counting countries still waiting, `162.8..172.3` → `160.3..162.8` (`92` → `101` waiting); Xpert MTB/RIF `32.1..45.0` (`n=17`) → `44.1..57.0` (`n=22`); biologics, approval to registration, `12.6..16.9` (`n=16`) → `13.4..20.4` (`n=17`). Medicines in national programmes stay at `40.6..52.6` months (`n=54` → `n=57`), ministry pilots at `44.2..52.6` (`n=15` → `n=17`).
+- **Prices at first delivery follow one rule in every country.** Four were off in the nine countries added since `1.3.1`: pyronaridine-artesunate in Benin, dolutegravir 50 mg in Sierra Leone, and injectable artesunate in Mali and Nepal.
+- **Nine quotes corrected to the exact words of their sources;** no date changes. Lenacapavir: delivery in Nigeria, Zimbabwe, Uganda and Mozambique, rollout in Nigeria and Zimbabwe. Vaccines: Prevenar 13 in Senegal and Mali, Gardasil 4 in Burkina Faso.
 - **Thailand, Nepal, Cambodia and Sri Lanka (`DEC-2026-12-29-01`):** the Atlas now covers `37` countries.
 - **Five records of these countries corrected** against WHO's files:
   - MenAfriVac in Thailand: WHO lists a meningococcal vaccine for risk groups, "Yes (R)", from 2005 to 2025. The pair is `brand_unknown` instead of `not_introduced`, as in Argentina and Brazil, and no longer counts as waiting.

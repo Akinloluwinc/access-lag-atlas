@@ -157,6 +157,54 @@ def stats(rows: list[dict]) -> dict:
     return out
 
 
+def price_line(pid: str, iso: str, mine: list[dict], ref_median: dict, per_person: dict) -> dict:
+    """One row of lag_prices.csv: the prices of a product in a country at its first delivery and in its latest year.
+
+    `mine` holds the country's deliveries without those before the first approval. The script of a new wave calls
+    this too, so every country follows one rule: where several presentations arrive on the first day, the one with
+    the most units is priced, weighted by volume; a flagged first price stays, with a note, so the first delivery
+    keeps its date; a change needs two different years."""
+    line = {"product_id": pid, "iso3": iso}
+    if not mine:
+        line["price_note"] = "No Global Fund delivery of this product to this country in the file, so no price."
+        return line
+    first_date = min(t["actual_delivery_date"] for t in mine)
+    first = [t for t in mine if t["actual_delivery_date"] == first_date]
+    pres = max(sorted({t["presentation"] for t in first}), key=lambda q: sum(t["units"] or 0 for t in first if t["presentation"] == q))
+    first = [t for t in first if t["presentation"] == pres]
+    clean = [t for t in first if not t["flag"]]
+    use = clean or [t for t in first if t["unit_price_usd"] != ""]
+    price = round(sum(t["unit_price_usd"] * t["units"] for t in use) / sum(t["units"] for t in use), 5) if use else ""
+    if use and not clean:
+        line["price_note"] = ("The first delivery's price is flagged (" + ", ".join(sorted({t["flag"] for t in first}))
+                              + "); read it with care.")
+    year = first_date[:4]
+    world_median = ref_median.get((pid, pres, year), "")
+    first_year = min((y for (q, r, y), v in ref_median.items() if q == pid and r == pres and v != ""), default="")
+    first_year_median = ref_median.get((pid, pres, first_year), "")
+    later = [t for t in mine if t["presentation"] == pres and not t["flag"]]
+    last_year = max(t["actual_delivery_date"][:4] for t in later) if later else ""
+    latest = round(statistics.median(t["unit_price_usd"] for t in later if t["actual_delivery_date"][:4] == last_year), 5) if later else ""
+    line.update(
+        first_global_fund_delivery=first_date, presentation=pres, unit=first[0]["unit"],
+        pack="; ".join(sorted({t["pack"] for t in first})), manufacturer="; ".join(sorted({t["manufacturer"] for t in first})),
+        transactions_in_first_delivery=len(first), unit_price_first_delivery_usd=price,
+        worldwide_median_that_year_usd=world_median,
+        ratio_to_worldwide_median=round(price / world_median, 2) if price != "" and world_median else "",
+        first_year_anywhere=first_year, worldwide_median_first_year_usd=first_year_median,
+        price_change_since_first_year_pct=(round(100 * (price / first_year_median - 1), 1)
+                                           if first_year_median != "" and price != "" and first_year != year else ""),
+        latest_year=last_year, latest_unit_price_usd=latest,
+        price_change_first_to_latest_pct=round(100 * (latest / price - 1), 1) if latest != "" and price != "" and last_year != year else "")
+    dose = per_person.get(pid, {})
+    if dose.get("units_per_person"):
+        n = float(dose["units_per_person"])
+        line.update(cost_per_person_first_delivery_usd=round(price * n, 2) if price != "" else "",
+                    cost_per_person_latest_usd=round(latest * n, 2) if latest != "" else "",
+                    cost_per_person_basis=f"{dose['period']}: {dose['basis']}")
+    return line
+
+
 def join_lags(pair_rows: list[dict], ms: dict) -> None:
     """Fill the lag and first-delivery columns, and say where the first delivery is not the priced one."""
     lags = {(r["product_id"], r["iso3"], r["segment"]): r for r in read_csv(MED / "analysis" / "lags.csv")}
@@ -292,50 +340,11 @@ def main() -> int:
         priced = [t for t in rows if t["product_id"] == pid and t["actual_delivery_date"] and t["flag"] != "before_first_approval"]
         for c in countries():
             iso = c["iso3"]
-            line = {"product_id": pid, "iso3": iso}
             m5 = ms.get((pid, iso, "M5"), {})
-            mine = [t for t in priced if t["iso3"] == iso]
-            if not mine:
-                line["price_note"] = "No Global Fund delivery of this product to this country in the file, so no price."
-                pair_rows.append(line)
-                continue
-            first_date = min(t["actual_delivery_date"] for t in mine)
-            first = [t for t in mine if t["actual_delivery_date"] == first_date]
-            # where several presentations arrive on the first day, price the one with the most units
-            pres = max({t["presentation"] for t in first}, key=lambda q: sum(t["units"] or 0 for t in first if t["presentation"] == q))
-            first = [t for t in first if t["presentation"] == pres]
-            clean = [t for t in first if not t["flag"]]
-            use = clean or [t for t in first if t["unit_price_usd"] != ""]
-            price = round(sum(t["unit_price_usd"] * t["units"] for t in use) / sum(t["units"] for t in use), 5) if use else ""
-            if m5.get("source_id", "").startswith("med_gf_pqr") and m5.get("date") != first_date:
+            line = price_line(pid, iso, [t for t in priced if t["iso3"] == iso], ref_median, per_person)
+            first_date = line.get("first_global_fund_delivery", "")
+            if first_date and m5.get("source_id", "").startswith("med_gf_pqr") and m5.get("date") != first_date:
                 mismatches.append(f"{pid} {iso}: M5 {m5.get('date')} but first priced delivery {first_date}")
-            if use and not clean:
-                line["price_note"] = ("The first delivery's price is flagged (" + ", ".join(sorted({t["flag"] for t in first}))
-                                      + "); read it with care.")
-            year = first_date[:4]
-            world_median = ref_median.get((pid, pres, year), "")
-            first_year = min((y for (q, r, y), v in ref_median.items() if q == pid and r == pres and v != ""), default="")
-            first_year_median = ref_median.get((pid, pres, first_year), "")
-            later = [t for t in mine if t["presentation"] == pres and not t["flag"]]
-            last_year = max(t["actual_delivery_date"][:4] for t in later) if later else ""
-            latest = round(statistics.median(t["unit_price_usd"] for t in later if t["actual_delivery_date"][:4] == last_year), 5) if later else ""
-            line.update(
-                first_global_fund_delivery=first_date, presentation=pres, unit=first[0]["unit"],
-                pack="; ".join(sorted({t["pack"] for t in first})), manufacturer="; ".join(sorted({t["manufacturer"] for t in first})),
-                transactions_in_first_delivery=len(first), unit_price_first_delivery_usd=price,
-                worldwide_median_that_year_usd=world_median,
-                ratio_to_worldwide_median=round(price / world_median, 2) if price != "" and world_median else "",
-                first_year_anywhere=first_year, worldwide_median_first_year_usd=first_year_median,
-                price_change_since_first_year_pct=(round(100 * (price / first_year_median - 1), 1)
-                                                   if first_year_median != "" and price != "" and first_year != year else ""),
-                latest_year=last_year, latest_unit_price_usd=latest,
-                price_change_first_to_latest_pct=round(100 * (latest / price - 1), 1) if latest != "" and price != "" and last_year != year else "")
-            dose = per_person.get(pid, {})
-            if dose.get("units_per_person"):
-                n = float(dose["units_per_person"])
-                line.update(cost_per_person_first_delivery_usd=round(price * n, 2) if price != "" else "",
-                            cost_per_person_latest_usd=round(latest * n, 2) if latest != "" else "",
-                            cost_per_person_basis=f"{dose['period']}: {dose['basis']}")
             pair_rows.append(line)
     if mismatches:
         raise SystemExit("first deliveries disagree with milestones.csv (rerun build_medicines.py first?):\n  " + "\n  ".join(mismatches))

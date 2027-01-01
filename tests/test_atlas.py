@@ -1361,6 +1361,25 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         for r in read_csv(MED / "analysis" / "price_summary.csv"):
             self.assertEqual(int(r["pairs_with_price"]), priced.count(r["product_id"]), r["product_id"])
 
+    def test_first_prices_follow_one_rule_in_every_country(self) -> None:
+        """A wave's own script once averaged two presentations of one day, and skipped a flagged first delivery."""
+        if str(REPO / "scripts") not in sys.path:
+            sys.path.insert(0, str(REPO / "scripts"))
+        import build_med_prices
+
+        deliveries: dict[tuple[str, str], list[dict]] = {}
+        for t in read_csv(MED / "prices" / "transactions.csv"):
+            if t["actual_delivery_date"] and t["flag"] != "before_first_approval":
+                t["unit_price_usd"] = float(t["unit_price_usd"]) if t["unit_price_usd"] else ""
+                t["units"] = int(t["units"]) if t["units"] else ""
+                deliveries.setdefault((t["product_id"], t["iso3"]), []).append(t)
+        fields = ("first_global_fund_delivery", "presentation", "transactions_in_first_delivery",
+                  "unit_price_first_delivery_usd", "latest_year", "latest_unit_price_usd")
+        for r in read_csv(MED / "analysis" / "lag_prices.csv"):
+            pair = (r["product_id"], r["iso3"])
+            want = build_med_prices.price_line(*pair, deliveries.get(pair, []), {}, {})
+            self.assertEqual({f: r[f] for f in fields}, {f: str(want.get(f, "")) for f in fields}, pair)
+
     def test_reproducible_launch_brief_and_8_persona_red_team_audit(self) -> None:
         md_path = REPO / "reports" / "launch_investment_research_brief.md"
         html_path = REPO / "reports" / "launch_investment_research_brief.html"
