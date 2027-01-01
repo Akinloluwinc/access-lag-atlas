@@ -258,6 +258,22 @@ def check_passage(passage: str, source: pathlib.Path) -> list[dict[str, str]]:
     return out
 
 
+def check_evidence(evidence: str, files: list[pathlib.Path]) -> list[dict[str, str]]:
+    """The evidence of a record: is every passage that it quotes in one of the archived files that it names?
+
+    The words outside the quotation marks are the Atlas's own, such as who said it and when. No source holds them,
+    so a person reads them.
+    """
+    out = []
+    for passage in quoted_passages(evidence):
+        looked = [check_passage(passage, path) for path in files]
+        out += next((found for found in looked if all(f["severity"] != "fail" for f in found)), looked[0])
+    own = " ".join(_QUOTED.sub(" ", evidence).split())
+    if words(own).strip():
+        out.append(_finding("review", "words_outside_quotes", f"These words are the Atlas's own, not the source's: {own[:200]!r}."))
+    return out
+
+
 def _plain_json(text: str) -> str:
     """Undo JSON escapes, so that caf\\u00e9 reads as café."""
     text = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), text)

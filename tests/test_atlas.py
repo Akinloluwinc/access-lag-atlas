@@ -1111,6 +1111,23 @@ class TestSubmittedEvidence(unittest.TestCase):
         self.assertEqual(tally, {"missing": 1})
         self.assertEqual(errors[0][:3] + errors[0][4:], ("vaccine", "quotes", "error", "r21", "GHA", "M3"))
 
+    def test_a_record_is_compared_by_what_it_quotes(self) -> None:
+        from atlas.evidence import check_evidence
+
+        story = self.source("<p>Rwanda began vaccination in 2026, the ministry's spokesperson said.</p>")
+        other = self.source("<p>The first child was vaccinated in Kigali.</p>", "other.html")
+        said = "Ministry, 3 May 2026: 'Rwanda began vaccination in 2026, the ministry's spokesperson said'"
+        both = "'Rwanda began vaccination in 2026'; 'The first child was vaccinated in Kigali'"
+        for evidence, files, expected in (
+            ("'Rwanda began vaccination in 2026'", [story], []),
+            (said, [story], ["words_outside_quotes"]),
+            (said.replace("2026,", "2019,"), [story], ["quote_not_in_archive", "words_outside_quotes"]),
+            (both, [story, other], []),
+            (both, [story], ["quote_not_in_archive"]),
+        ):
+            with self.subTest(evidence, files=len(files)):
+                self.assertEqual([f["code"] for f in check_evidence(evidence, files)], expected)
+
     def test_every_pdf_goes_to_a_person(self) -> None:
         from atlas.evidence import check_passage
 
