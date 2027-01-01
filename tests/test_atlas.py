@@ -1608,21 +1608,25 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertNotIn(f"{r['date']}:yes(0 started)", r["evidence"], key)
 
     def test_tb_rollout_needs_ten_patients_in_a_year(self) -> None:
-        """DEC-2026-12-28-08: one patient is not a national rollout."""
+        """DEC-2026-12-28-08: one patient is not a national rollout, and neither is a "yes" without a number."""
         rows = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
                 if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
         bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
                    if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
         for key, r in rows.items():
-            counts = {y: int(n) for y, n in re.findall(r"(\d{4}):yes\((\d+) started\)", r["evidence"])}
-            if r["m6_scope"] == "national_programme" and counts:
-                self.assertGreaterEqual(counts.get(r["date"], 10), 10, key)
-            if counts and max(counts.values()) < 10:
+            counts = {y: int(n) for y, n in re.findall(r"(\d{4}):yes ?\((\d+) started\)", r["evidence"])}
+            if max(counts.values(), default=0) < 10:
                 self.assertEqual(r["m6_scope"], "ministry_pilot", key)
+            else:
+                self.assertEqual(r["m6_scope"], "national_programme", key)
+                self.assertGreaterEqual(counts.get(r["date"], 0), 10, key)
         # Argentina: 1 patient in 2018, 15 in 2019. Kenya: 1 in 2015, no answer for 2016, 10 in 2017.
         self.assertEqual((rows[("bdq", "ARG")]["date"], ("bdq", "ARG") in bounded), ("2019", False))
         self.assertEqual((rows[("bdq", "KEN")]["date"], ("bdq", "KEN") in bounded), ("2017", True))
         self.assertEqual((rows[("dlm", "CMR")]["date"], rows[("dlm", "CMR")]["m6_scope"]), ("2017", "ministry_pilot"))
+        # Zimbabwe and Sri Lanka: "yes" to the pretomanid regimen for 2023, and no number.
+        for iso in ("ZWE", "LKA"):
+            self.assertEqual((rows[("pa", iso)]["date"], rows[("pa", iso)]["m6_scope"]), ("2023", "ministry_pilot"))
 
     def test_who_tb_answers_are_read_alike_in_every_country(self) -> None:
         """A "yes" is a start unless WHO's file gives 0 patients. A date after a year without an answer is a latest-possible one."""

@@ -4,7 +4,7 @@
   "id": "https://doi.org/10.5281/zenodo.25713537",
   "title": "Access Lag Atlas",
   "version": "1.3.1",
-  "created": "2026-12-30T07:20:42Z",
+  "created": "2027-01-01T06:25:50Z",
   "homepage": "https://accesslagatlas.org",
   "description": "Provenance-verified global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and price trajectories across 30 essential vaccines, medicines, diagnostics, and biologics in 37 countries across Africa, Asia, and Latin America.",
   "licenses": [
@@ -222,8 +222,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1686510,
-      "hash": "sha256:b94e2e2f7ed1f003b1884a515c237e491e6fa5b91fe715f894736c3d676b84b6",
+      "bytes": 1686734,
+      "hash": "sha256:19271ea2a0b9a5d441f5695a29f69b3c6cc371f64fc5297695deeb6eefb17a81",
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "schema": {
         "fields": [
@@ -342,8 +342,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1463157,
-      "hash": "sha256:41b0b93cf75d2fec2181e6df5f582b6b0e9a3be771340d6d61d805ec0fa97fc6",
+      "bytes": 1463141,
+      "hash": "sha256:9af9d6da98b22198848320762f0a99fbae5ee422680559c547de206a5b158954",
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "schema": {
         "fields": [
@@ -698,8 +698,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 56406,
-      "hash": "sha256:5fdf18074f4b06f9a63561c232dcc92d448c827f0e8cb9196465cb9342ebe381",
+      "bytes": 56486,
+      "hash": "sha256:5f9a3767a789ba158667038ed3831b14b1d47f8408fd1eb17310a962dcfa9d58",
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "schema": {
         "fields": [
