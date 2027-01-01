@@ -47,7 +47,7 @@ The unified Atlas tracks health products across modalities with explicit `modali
 To enable rigorous cross-modality comparisons without conflating different types of first use, every `found` M6 row in the unified Atlas carries an explicit `m6_scope`:
 
 - `national_programme`: Routine national rollout, national switch, national addition, or the first year with at least 10 patients started on a TB medicine in the national programme (`DEC-2026-12-28-08`).
-- `ministry_pilot`: Sub-national pilot or early-adopter implementation run with the Ministry of Health / national programme (e.g., MVIP Mosquirix in Ghana, CAB-LA in Rwanda/Mozambique, single-tablet DTG early-adopter sites in Nigeria/Uganda, Kaya HD Pyras pilot in Burkina Faso, 13-site pDTG in Zimbabwe), and TB medicine starts that never reach 10 patients in a year (`DEC-2026-12-28-08`).
+- `ministry_pilot`: Sub-national pilot or early-adopter implementation run with the Ministry of Health / national programme (e.g., MVIP Mosquirix in Ghana, CAB-LA in Rwanda/Mozambique, single-tablet DTG early-adopter sites in Nigeria/Uganda, Kaya HD Pyras pilot in Burkina Faso, 13-site pDTG in Zimbabwe), and TB medicine starts that never reach 10 patients in a year, or for which WHO's file gives no number (`DEC-2026-12-28-08`).
 - `policy_adoption`: Official national treatment guideline/policy adoption year (e.g., WHO World Malaria Report severe-malaria or uncomplicated-malaria policy tables), where clinic/hospital deployment may follow later.
 - `clinic_network_sample`: Earliest documented patient use in a multi-clinic research cohort (e.g., IeDEA HIV clinics), recorded at `low` confidence with an `upper_bound` caveat.
 

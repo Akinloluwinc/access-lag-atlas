@@ -934,7 +934,8 @@ def update_medicines() -> None:
                         "date": str(first), "date_precision": "year", "status": "found",
                         "source_id": f"med_who_tb_{SRC_TAG}", "evidence": ev, "confidence": "medium",
                         "notes": f"Early start (< {TB_THRESHOLD} patients in every reported year; m6_scope=ministry_pilot per DEC-2026-12-28-08)." if counts else
-                                 f"First year in which the national TB programme told WHO that patients had been started on {label}. WHO's file gives no number of patients.",
+                                 f"First year in which the national TB programme told WHO that patients had been started on {label}. "
+                                 f"WHO's file gives no number of patients, so it counts as an early start under the programme, not a national rollout (DEC-2026-12-28-08).",
                     })
                     none_yet = {y: "'no'" if u == "0" else "answer of 0 patients" for y, u, tx in mine_tb if y < first and (u == "0" or tx == "0")}
                     last = max(none_yet, default=0)

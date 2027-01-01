@@ -764,15 +764,15 @@ def main() -> int:
             counts = {y: int(t) for y, u, t in mine if t.isdigit()}
             enough = [y for y in sorted(counts) if counts[y] >= TB_ROLLOUT_PATIENTS]
             if not enough:
-                # Fewer than the threshold in every year with a number: an early start, not a rollout (atlas.build gives it
-                # the scope ministry_pilot). A 'yes' with no number at all stays as it was.
+                # Fewer than the threshold in every year with a number, or a 'yes' with no number at all: an early start, not
+                # a rollout (atlas.build gives it the scope ministry_pilot).
                 first = yes[0]
                 before = [y for y in none_yet if y < first]
-                small = any(0 < n < TB_ROLLOUT_PATIENTS for n in counts.values())
+                reason = (f"No year in the file reaches {TB_ROLLOUT_PATIENTS} patients, so this is" if any(counts.values())
+                          else "WHO's file gives no number of patients, so it counts as")
                 put(pid, iso, "M6", str(first), "year", "found", source, f"{var}_used by year: {answers}", "medium",
-                    f"First year in which the national TB programme told WHO that patients had been started on {label}."
-                    + (f" No year in the file reaches {TB_ROLLOUT_PATIENTS} patients, so this is an early start under the "
-                       f"programme, not a national rollout (DEC-2026-12-28-08)." if small else ""))
+                    f"First year in which the national TB programme told WHO that patients had been started on {label}. "
+                    f"{reason} an early start under the programme, not a national rollout (DEC-2026-12-28-08).")
                 if not before:
                     bound(pid, iso, "M6", f"{first} is the first year with an answer to WHO's question, so patients could have been started earlier.")
                 elif before[-1] < first - 1:
