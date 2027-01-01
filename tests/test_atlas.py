@@ -4,6 +4,7 @@ Run via: python3 -m unittest discover -s tests -v
 """
 from __future__ import annotations
 
+import ast
 import csv
 import datetime as dt
 import io
@@ -247,7 +248,17 @@ class TestWeek3CompilationAndDiscovery(unittest.TestCase):
             mt = client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
         self.assertIn(f"{vt['median_low_months']}..{vt['median_high_months']}", llms_txt)
         self.assertIn(f"{mt['median_low_months']}..{mt['median_high_months']}", llms_txt)
-        self.assertGreater(len((DIST / "llms-full.txt").read_text(encoding="utf-8")), 5000)
+        omitted = vt["bounded_or_excluded_count"]
+        self.assertIn(f"Vaccines Total M1->M6 (first introductions, n={vt['clean_pairs']} clean; "
+                      f"{omitted} bounded or excluded)", llms_txt)
+        full = (DIST / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertGreater(len(full), 5000)
+        vaccines = full.split("### Vaccines (First Introductions)", 1)[1].split("\n\n", 1)[0]
+        total = next(line for line in vaccines.splitlines() if "Segment `Total`" in line)
+        self.assertIn(f"clean n={vt['clean_pairs']}, median={vt['median_low_months']}.."
+                      f"{vt['median_high_months']} mo, bounded/excluded={omitted}", total)
+        breakdown = total.split("(", 1)[1].split(")", 1)[0]
+        self.assertEqual(ast.literal_eval(breakdown), vt["bound_breakdown"])
 
     def test_sqlite_tables_and_epistemic_views(self) -> None:
         with AtlasClient() as client:
@@ -498,6 +509,14 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             self.assertIn(f"({RELEASE_DATE[:4]}", later[style], style)
         self.assertIn(f"year      = {{{RELEASE_DATE[:4]}}}", later["bibtex"])
         self.assertIn("accessed 2031-01-02", later["lancet_nature"])
+        # Reference managers read the DOI and the publisher only from their own BibTeX fields.
+        self.assertIn(f"  doi       = {{{DOI}}},\n", later["bibtex"])
+        self.assertIn("  publisher = {Zenodo},\n", later["bibtex"])
+        self.assertIn(f"[Data set]. Zenodo. https://doi.org/{DOI} ", later["apa"])
+        built = json.loads((DIST / "atlas_bundle.json").read_bytes())["built_at_utc"][:10]
+        for style in (*styles, "inline"):
+            self.assertIn(f"uilt {built}", later[style], style)
+            self.assertNotIn("unverified", later[style], style)
 
         def texts(cites: dict) -> dict:
             return {style: re.sub(r"accessed [\d-]+", "accessed", cites[style]) for style in styles}
@@ -508,7 +527,10 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             [shutil.which("node"), "--no-warnings", "--input-type=module", "-e", """
                 import { readFileSync } from "node:fs";
                 import { AtlasStore } from "./web/js/epistemic.js";
-                const store = new AtlasStore(JSON.parse(readFileSync("dist/atlas_bundle.json", "utf8")));
+                import { createHash } from "node:crypto";
+                const bytes = readFileSync("dist/atlas_bundle.json");
+                const store = new AtlasStore(JSON.parse(bytes));
+                store.bundleSha256 = createHash("sha256").update(bytes).digest("hex");
                 console.log(JSON.stringify(store.formatCitations()));
             """],
             capture_output=True, text=True, cwd=REPO, timeout=60,
@@ -582,7 +604,11 @@ class TestWeek4InteractiveWebAtlas(unittest.TestCase):
             dst = DIST / rel
             self.assertTrue(src.is_file(), f"Missing web source {rel}")
             self.assertTrue(dst.is_file(), f"Missing compiled dist web asset {rel}")
-            self.assertEqual(sha256_file(src), sha256_file(dst), f"dist/{rel} out of sync with web/{rel}")
+            if rel == "index.html":
+                self.assertNotIn("{{", (DIST / "spa.html").read_text(encoding="utf8"))
+                self.assertIn("atlas-generated", dst.read_text(encoding="utf8"))
+            else:
+                self.assertEqual(sha256_file(src), sha256_file(dst), f"dist/{rel} out of sync with web/{rel}")
             self.assertIn(rel, manifest["artifacts"])
 
             # Guard against manually typed headline medians in the Web Atlas source
@@ -1323,7 +1349,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         countries = len(load_countries())
         pairs = f"{countries * len(load_products()):,}"
         with_pairs = ("README.md", "CITATION.cff", ".zenodo.json", "distribution/huggingface/README.md", "notebooks/01_headline_findings.ipynb")
-        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "web/index.html"):
+        for rel in (*with_pairs, "codemeta.json", "distribution/mcp-registry/server.json", "dist/spa.html", "dist/index.html"):
             text = (REPO / rel).read_text(encoding="utf-8")
             self.assertEqual({int(n) for n in re.findall(r"\b(\d\d)\W{0,2}(?:-country|countries)\b", text)}, {countries}, rel)
             if rel in with_pairs:
@@ -1582,21 +1608,25 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertNotIn(f"{r['date']}:yes(0 started)", r["evidence"], key)
 
     def test_tb_rollout_needs_ten_patients_in_a_year(self) -> None:
-        """DEC-2026-12-28-08: one patient is not a national rollout."""
+        """DEC-2026-12-28-08: one patient is not a national rollout, and neither is a "yes" without a number."""
         rows = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
                 if r["milestone_code"] == "M6" and r["status"] == "found" and r["source_id"].startswith("med_who_tb")}
         bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
                    if c["milestone_code"] == "M6" and c["caveat"] == "upper_bound"}
         for key, r in rows.items():
-            counts = {y: int(n) for y, n in re.findall(r"(\d{4}):yes\((\d+) started\)", r["evidence"])}
-            if r["m6_scope"] == "national_programme" and counts:
-                self.assertGreaterEqual(counts.get(r["date"], 10), 10, key)
-            if counts and max(counts.values()) < 10:
+            counts = {y: int(n) for y, n in re.findall(r"(\d{4}):yes ?\((\d+) started\)", r["evidence"])}
+            if max(counts.values(), default=0) < 10:
                 self.assertEqual(r["m6_scope"], "ministry_pilot", key)
+            else:
+                self.assertEqual(r["m6_scope"], "national_programme", key)
+                self.assertGreaterEqual(counts.get(r["date"], 0), 10, key)
         # Argentina: 1 patient in 2018, 15 in 2019. Kenya: 1 in 2015, no answer for 2016, 10 in 2017.
         self.assertEqual((rows[("bdq", "ARG")]["date"], ("bdq", "ARG") in bounded), ("2019", False))
         self.assertEqual((rows[("bdq", "KEN")]["date"], ("bdq", "KEN") in bounded), ("2017", True))
         self.assertEqual((rows[("dlm", "CMR")]["date"], rows[("dlm", "CMR")]["m6_scope"]), ("2017", "ministry_pilot"))
+        # Zimbabwe and Sri Lanka: "yes" to the pretomanid regimen for 2023, and no number.
+        for iso in ("ZWE", "LKA"):
+            self.assertEqual((rows[("pa", iso)]["date"], rows[("pa", iso)]["m6_scope"]), ("2023", "ministry_pilot"))
 
     def test_who_tb_answers_are_read_alike_in_every_country(self) -> None:
         """A "yes" is a start unless WHO's file gives 0 patients. A date after a year without an answer is a latest-possible one."""
@@ -1880,7 +1910,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
             self.assertEqual(client.trace_provenance("rotavac", "M6", "BEN")["milestone"]["date"], "2019-12-01")
             self.assertEqual(client.trace_provenance("gardasil4", "M6", "SLE")["milestone"]["date"], "2022-10-03")
             ner_dlm = client.trace_provenance("dlm", "M6", "NER")
-            self.assertEqual((ner_dlm["milestone"]["date"], ner_dlm["milestone"]["status"], ner_dlm["milestone"]["m6_scope"]), ("2018", "found", "national_programme"))
+            self.assertEqual((ner_dlm["milestone"]["date"], ner_dlm["milestone"]["status"], ner_dlm["milestone"]["m6_scope"]), ("2018", "found", "ministry_pilot"))
+            self.assertIn("WHO's file gives no number of patients", ner_dlm["milestone"]["notes"])
             self.assertEqual(ner_dlm["caveats"], [])
             for iso in ("AGO", "BEN", "NER", "SLE"):
                 as_tr = client.trace_provenance("as_inj", "M6", iso)

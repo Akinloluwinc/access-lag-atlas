@@ -19,12 +19,13 @@ Exposes:
     * GET  /v1/prices            Price trajectories joined with access lags
     * GET  /v1/findings          Pre-computed headline findings table
     * GET  /v1/provenance/{product_id}/{milestone_code}?iso3=...  SHA-256 byte provenance
-    * GET  /v1/citation          Version-pinned citations
+    * GET  /v1/citation          Build-aware citations
 """
 from __future__ import annotations
 
 import http.server
 import json
+import re
 import mimetypes
 import pathlib
 import sys
@@ -42,6 +43,7 @@ from atlas import (
 )
 from atlas.cache import resolve_db_path, resolve_dist_dir, sync_cache
 from atlas.query import AtlasClient
+from atlas.contracts import OUTPUTS
 
 PROTOCOL_VERSION = "2025-03-26"
 
@@ -211,7 +213,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "format_citation",
-        "description": "Generate version-pinned inline, APA, Lancet/Nature, BibTeX, or investment-memo footnote citations.",
+        "description": "Generate build-aware inline, APA, Lancet/Nature, BibTeX, or investment-memo footnote citations.",
         "annotations": READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
@@ -246,6 +248,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
         },
     },
 ]
+
+
+for tool in MCP_TOOLS:
+    if tool["name"] in OUTPUTS:
+        tool["outputSchema"] = OUTPUTS[tool["name"]]
 
 
 class AtlasMCPServer:
@@ -605,6 +612,7 @@ def create_http_server(
             static_prefixes = (
                 "/styles.css",
                 "/robots.txt",
+                "/sitemap.xml",
                 "/js/",
                 "/atlas_bundle.json",
                 "/datapackage.json",
@@ -618,15 +626,17 @@ def create_http_server(
             )
 
             try:
-                # 1. Interactive Web Atlas SPA routes (served from compiled dist/index.html)
-                is_spa = (
-                    (path == "/" and "text/html" in accept)
-                    or path in spa_routes
-                    or path.startswith("/products/")
-                    or path.startswith("/countries/")
-                )
-                if is_spa:
-                    idx = out_dist / "index.html"
+                # Resolve only public page routes. Never fall back to the home page for a bad slug.
+                if path.startswith(("/products/", "/countries/", "/evidence/")) or path in ("/products", "/countries"):
+                    if re.fullmatch(r"/(?:products|countries)(?:/[A-Za-z0-9_-]+)?|/evidence/[A-Za-z0-9_-]+/[A-Za-z]{3}/[Mm][1-6]", path):
+                        page = (out_dist / path[1:].lower() / "index.html").resolve()
+                        if out_dist.resolve() in page.parents and page.is_file():
+                            self._send_bytes(200, "text/html; charset=utf-8", page.read_bytes(), cache_max_age=60)
+                            return
+                    self._send_json(404, {"error": "Unknown Atlas page"})
+                    return
+                if (path == "/" and "text/html" in accept) or path in spa_routes:
+                    idx = out_dist / ("index.html" if path == "/" else "spa.html")
                     if idx.is_file():
                         self._send_bytes(200, "text/html; charset=utf-8", idx.read_bytes(), cache_max_age=60)
                         return

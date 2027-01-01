@@ -1,7 +1,7 @@
 # Wave Run Report: `wave-3c-africa` (2026-12-30)
 
 - **Repository:** `https://github.com/Akinloluwinc/access-lag-atlas`
-- **Branch:** `wave/wave-3c-africa` (merged newest `origin/main` `236c497` — PR #10 Thailand/Sri Lanka & `extract_wave3b.py` fixes, PR #11 public-text country-count sync & test, PR #12 automatic `price_summary.csv` renewal — into `wave/wave-3c-africa`; **not merged into `main`**)
+- **Branch:** `wave/wave-3c-africa` (merged newest `origin/main` `ac3f2f1` — PR #10–#16 including website/citation/SQL export updates, `docs/WORKING_TOGETHER.md`, and `DEC-2026-12-28-08` TB `"yes"`-without-number `ministry_pilot` classification — into `wave/wave-3c-africa`; **not merged into `main`**)
 - **Autonomy Tier:** **Tier 2** (`ESCALATE_TIER2` — explicit human PR approval required)
 - **Proposed ADR:** `DEC-2026-12-30-01` (`status: "proposed"`, appended to `DECISIONS.jsonl`)
 - **Scope:** Expand Access Lag Atlas from **37 → 42 countries** (`AGO`, `BEN`, `MLI`, `NER`, `SLE`; `AFRO`) across all 4 modalities (**30 products × 42 countries = 1,260 pairs**, **5,100 total milestone rows**, **1,516 `found`**).
@@ -44,31 +44,32 @@ Aligned `scripts/extract_wave3c.py` with the corrected `scripts/extract_wave3b.p
 | Modality | Country | M3 | M4 | M5 | M6 | Notes |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | `vaccine` | `AGO`/`BEN`/`MLI`/`NER`/`SLE` | 6 | 9 | 9 | 19 | **M3:** `BEN` ABMed clean (5: `rotarix` 2018, `synflorix` 2012, `menafrivac` 2012 [`MENAFRIV AC`], `pneumosil` 2020, `mosquirix` 2024); `SLE` PBSL `upper_bound` (1: `rotarix` `2022-04-08`). **M4/M5:** UNICEF Gavi deliveries (`BEN` 3+3 incl. `rotavac` `2019-08-13`; `MLI` 1+1 `r21`; `NER` 3+3 incl. `typbar_tcv` `2026-04-14` probable `TCV-5`; `SLE` 2+2 `gardasil4` & `mosquirix`). **M6:** 11 primary-source events (`AGO`/`BEN`/`MLI`/`NER`/`SLE` `prevenar13` & rotavirus; `SLE` `gardasil4` `2022-10-03` Gavi) + 8 `who_intro_raw` events (`MLI` `gardasil4`/`r21`/`menafrivac`, `BEN` `menafrivac`/`mosquirix`, `NER` `menafrivac`/`mosquirix`, `SLE` `mosquirix`). |
-| `medicine` | `AGO`/`BEN`/`MLI`/`NER`/`SLE` | 8 | 32 | 32 | 12 | **M3:** `BEN` ABMed clean (4: `as_inj` 2012, `pyras` 2016, `tld` 2018, `dtg50` 2020); `MLI` DPM `upper_bound` (2: `as_inj` 2017, `tld` 2024); `SLE` PBSL `upper_bound` (2: `as_inj` `2021-11-19`, `dtg50` `2022-04-08`). **M4/M5:** Global Fund PQR (`upper_bound`, 32 pairs incl. `BEN` `pyras`). **M6:** WHO TB (`DEC-2026-12-28-08` & PR #10: `AGO` `bdq` 2019, `BEN` `bdq` 2015 `ministry_pilot`, `MLI` `bdq` 2021, `NER` `bdq` 2021, **`NER` `dlm` 2018 clean `national_programme`** [`2017:no`, `2018:yes` without count], `SLE` `bdq` 2017 `upper_bound`, `SLE` `pa` 2022 `upper_bound`) + WMR policy (`MLI` `as_inj` 2019 clean; `AGO`/`BEN`/`NER`/`SLE` `as_inj` 2013 `upper_bound`). |
+| `medicine` | `AGO`/`BEN`/`MLI`/`NER`/`SLE` | 8 | 32 | 32 | 12 | **M3:** `BEN` ABMed clean (4: `as_inj` 2012, `pyras` 2016, `tld` 2018, `dtg50` 2020); `MLI` DPM `upper_bound` (2: `as_inj` 2017, `tld` 2024); `SLE` PBSL `upper_bound` (2: `as_inj` `2021-11-19`, `dtg50` `2022-04-08`). **M4/M5:** Global Fund PQR (`upper_bound`, 32 pairs incl. `BEN` `pyras`). **M6:** WHO TB (`DEC-2026-12-28-08` & PR #16: `AGO` `bdq` 2019, `BEN` `bdq` 2015 `ministry_pilot`, `MLI` `bdq` 2021, `NER` `bdq` 2021, **`NER` `dlm` 2018 `ministry_pilot`** [`2017:no`, `2018:yes` without count], `SLE` `bdq` 2017 `upper_bound`, `SLE` `pa` 2022 `upper_bound`) + WMR policy (`MLI` `as_inj` 2019 clean; `AGO`/`BEN`/`NER`/`SLE` `as_inj` 2013 `upper_bound`). |
 | `diagnostic` | `AGO`/`BEN`/`MLI`/`NER`/`SLE` | 1 | 18 | 18 | 5 | **M3:** `BEN` `oraquick_hiv_st` via WHO PQ IVD CRP (`2026-10-09`, `AMM_2026_23294`, `upper_bound`). **M4/M5:** Global Fund PQR (`upper_bound`, 18 pairs). **M6:** **All 5** `xpert_mtb_rif` starts are clean post-2011 (`AGO` 2014, `BEN` 2012, `MLI` 2014, `NER` 2013, `SLE` 2016). |
 | `biologic` | `AGO`/`BEN`/`MLI`/`NER`/`SLE` | 2 | 0 | 0 | 0 | **M3:** `BEN` `insulin_glargine` (`BASALOG 10142/15`, 2015, clean); `SLE` `rituximab` (`Mabthera 500mg/50ml`, `2022-12-15`, `upper_bound`). `Herceptin 600mg/5ml` SC excluded (`DEC-2026-12-28-01`). |
 
 ## 4. Verification Gate Results
 
 - `python3 -m atlas build`: **PASS** (`30 products`, `42 countries`, `5,100 milestones`, `1,516 found`, `11,844 lag rows`, `1,597 annual prices`, `209 findings`; auto-renewed `data/medicines/analysis/price_summary.csv` across all 42 countries per PR #12).
-- `uv run --no-project --with duckdb python3 -m atlas compile`: **PASS** (`atlas.sqlite` 6,483,968 B, DuckDB + 12 Parquet files, 51 total artifacts).
-- `python3 -m atlas brief`: **PASS** (`launch_investment_research_brief.md` 35,720 chars + HTML).
+- `uv run --no-project --with duckdb python3 -m atlas compile`: **PASS** (`atlas.sqlite` 6,483,968 B, DuckDB + 12 Parquet files, 134 total artifacts incl. 5 new country pages).
+- `python3 -m atlas brief`: **PASS** (`launch_investment_research_brief.md` 35,924 chars + HTML).
 - `python3 benchmarks/red_team_audit.py`: **8/8 PASS** (renewed `audit/red_team_audit_report.{json,md}`).
 - `python3 benchmarks/agent_eval_20q.py`: **20/20 PASS** (`zero_misquoted_bounds=True`, `provenance_100pct=True`; updated Q16 `initial_self_financing` set to include `MLI`, `NER`, `SLE`).
+- `node --no-warnings tests/evidence.mjs`: **PASS** (verified 42 countries / 1,260 pairs / 5,100 milestones / 1,516 found / 134 dist artifacts).
 - `python3 -m atlas check`: **PASS** (**`0 errors`**, `702 reviews`, `102 notes`; 244 older archived files reside in the separate archive, all Wave 3C local snapshots SHA-256 verified).
-- `python3 -m atlas verify --base-ref main --markdown`: **`Tier 2 · ESCALATE_TIER2`** (`quote_fidelity: REVIEW`, `renewal_trap: PASS`, `ceremony_rollout_trap: PASS`, `bound_honesty: PASS`, `median_regression: PASS`; **0 constitutional violations**).
-- `python3 -m unittest discover -s tests`: **PASS** (`Ran 70 tests in 39.278s — OK (skipped=3)`), including PR #10's `test_who_tb_answers_are_read_alike_in_every_country`, PR #11's `test_public_texts_name_the_present_number_of_countries` (synced `README.md`, `CITATION.cff`, `.zenodo.json`, `codemeta.json`, `distribution/huggingface/README.md`, `distribution/mcp-registry/server.json`, `notebooks/01_headline_findings.ipynb`, `web/index.html` to 42 countries / 1,260 pairs), PR #12's `test_price_summary_covers_every_country_with_a_price`, and `test_wave3c_africa_and_ben_mli_sle_registers`.
-- **Note on `scripts/build_medicines.py`:** Not re-run globally because prior gitignored `sources/` archives for the 37 existing countries live in the separate archive; all 200 Wave 3C medicine rows were added declaratively via `data/medicines/reference/extra_milestones.csv`, `extra_sources.csv`, and `extra_caveats.csv`, preserving all 37 existing countries byte-for-byte (verified by `atlas diff` against `main` `236c497`: `0 changed`).
+- `python3 -m atlas verify --base-ref origin/main --markdown`: **`Tier 2 · ESCALATE_TIER2`** (`quote_fidelity: REVIEW`, `renewal_trap: PASS`, `ceremony_rollout_trap: PASS`, `bound_honesty: PASS`, `median_regression: PASS`; **0 constitutional violations**).
+- `python3 -m unittest discover -s tests`: **PASS** (`Ran 77 tests — OK (skipped=5)`), including PR #10–#16 tests and `test_wave3c_africa_and_ben_mli_sle_registers`.
+- **37-country parity check vs `origin/main` `ac3f2f1`:** `0` non-`source_sha256` field changes across all 37 older countries and global rows (`source_sha256` updated only on `vax_register_unavailable_2026_12_22` which hashes `registry/countries.json`).
 - **PII / Hygiene Audit:** `0` personal emails or phone numbers added; `0` raw files under `sources/` staged (`sources.zip` left untracked and excluded).
 
-## 5. `atlas diff` Median Impact Summary (vs `main` `236c497`)
+## 5. `atlas diff` Median Impact Summary (vs `origin/main` `ac3f2f1`)
 
-- **Milestones:** `+600` added, `-0` removed, `0` changed (zero historical regressions).
-- **Headline Findings:** `+22` added, `-12` removed (country-group label refresh `37 -> 42`), `70` shifted:
+- **Milestones:** `+600` added, `-0` removed, `0` data/date/scope/bound changes to the 37 older countries (zero historical regressions).
+- **Headline Findings:** `+22` added, `-12` removed (country-group label refresh `37 -> 42`):
   - `biologic` `approval_to_registration_M1_to_M3` (`product: Insulin glargine`): `pairs` `4 → 5`; median `7.6..13.5 → 8.4..20.4` mo (`BEN` `BASALOG` 2015); `Rituximab` bounded `6 → 7` (`SLE` `Mabthera` `2022-12-15`); all biologics `n=16 → 17`, median `12.6..16.9 → 13.4..20.4` mo across 5 countries.
   - `diagnostic` `total_M1_to_M6` (`m6_scope: national_programme`): `pairs` `20 → 25`.
   - `diagnostic` `total_M1_to_M6` (`product: Xpert MTB/RIF`): `pairs` `17 → 22`; median `32.1..45.0 → 44.1..57.0` mo (`AGO`/`MLI` 2014, `BEN` 2012, `NER` 2013, `SLE` 2016 all clean). *Per `DEC-2026-12-28-10`, each Xpert MTB/RIF lag timed from April 2009 CE-IVD would be 20 months shorter if timed from WHO endorsement (Dec 2010).*
-  - `medicine` `total_M1_to_M6` (`m6_scope: national_programme`): `pairs` `56 → 60` (median unchanged at `40.6..52.6` mo); bounded `38 → 40`; `TB` `pairs` `43 → 48`, median `49.3..56.1 → 51.0..60.3` mo; `Bedaquiline` `pairs` `21 → 25` (`bounded` `16 → 17`); `Delamanid` `pairs` `12 → 13` (`NER` `dlm` 2018); `Pretomanid` `bounded` `11 → 12`; `ministry_pilot` `pairs` `13 → 14`, `median_high_months` `56.1 → 54.4` mo (`BEN` `bdq` 2015); `policy_adoption` `bounded` `34 → 39`.
+  - `medicine` `total_M1_to_M6` (`m6_scope: national_programme`): `pairs` `54 → 57` (median unchanged at `40.6..52.6` mo); bounded `38 → 40`; `ministry_pilot` `pairs` `15 → 17`, median `44.2..52.6` mo (`BEN` `bdq` 2015, `NER` `dlm` 2018); `policy_adoption` `bounded` `34 → 39`.
   - `vaccine` `total_M1_to_M6` (`all first introductions`): `pairs` `90 → 108`; median `84.5..93.0 → 84.8..96.2` mo; counting waiting `162.8..172.3 → 160.3..162.8` mo (`101` waiting).
   - `vaccine` `PQ_to_rollout_M2_to_M6` (`all first introductions`): `pairs` `99 → 118`; median `59.1..61.7 → 57.3..61.2` mo.
   - `vaccine` `E_M5_to_M6` (`all first introductions`): `pairs` `33 → 41`; median `1.8..3.2 → 1.6..4.5` mo.

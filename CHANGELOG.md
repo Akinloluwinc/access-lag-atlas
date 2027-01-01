@@ -12,8 +12,10 @@ All notable releases and epistemic milestones of **Access Lag Atlas** are docume
   - Delamanid in Sri Lanka: 2017 is a latest-possible date, because WHO's file has no answer for 2016.
   - Pretomanid in Sri Lanka: 2023, from a "yes" with no number of patients, as in Zimbabwe. It was `not_found`.
 - **Figures that move with them:** vaccines, counting countries still waiting, `172.3..173.3` → `162.8..172.3` months (`93` → `92` waiting); medicines, ministry pilots, `44.2..54.4` (`n=14`) → `44.2..56.1` (`n=13`); medicines, share of the lag after WHO PQ, all rollout scopes, `2%..15%` → `6%..28%` (`n=71`). Medicines in national programmes stay at `40.6..52.6` months, with one more pair (`n=56`).
+- **TB medicines: a "yes" without a number of patients is an early start (`DEC-2026-12-28-08`).** Pretomanid in Zimbabwe and Sri Lanka, both 2023, now count as `ministry_pilot`, because WHO's file does not say that 10 patients were started. Medicines in national programmes stay at `40.6..52.6` months (`n=56` → `n=54`); ministry pilots go from `44.2..56.1` (`n=13`) to `44.2..52.6` (`n=15`).
 - **Scripts:** a dated source folder that holds only some of the files is no longer read as the newest complete one.
 - **Medicine price summary:** `data/medicines/analysis/price_summary.csv` still described `33` countries. It now covers every country in `lag_prices.csv`, and `atlas build` renews it.
+- **Citations** copied from the website, the API or Python give the build date beside the version, because two builds can carry the same version number. Zenodo and the DOI stay in their own BibTeX fields.
 
 ## [1.3.1] — 2026-12-28
 

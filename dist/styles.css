@@ -944,3 +944,20 @@ table.data-table tbody tr:hover {
   .container { padding: 18px 14px 48px; }
   .two-col { grid-template-columns: 1fr; }
 }
+
+.atlas-search { max-width: 36rem; margin: 16px 0; }
+.atlas-search label { display: block; font-weight: 600; margin-bottom: 6px; }
+.atlas-search input[type="search"] { width: 100%; min-height: 44px; font-size: 16px; }
+#search-count { font-size: 13px; color: var(--ink-subtle); }
+#search-results { max-height: 35vh; overflow: auto; }
+#search-results a { display: block; padding: 12px 4px; }
+.entry-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.entry-links .btn { min-height: 44px; }
+.snapshot { margin-top: 24px; overflow-wrap: anywhere; }
+.snapshot table { min-width: 760px; width: 100%; }
+.snapshot td, .snapshot th { white-space: normal; text-align: left; vertical-align: top; padding: 12px; }
+.snapshot td { min-width: 150px; }
+.snapshot tr:nth-child(even) { background: var(--surface); }
+.snapshot ul { columns: 16rem; }
+.snapshot li { break-inside: avoid; margin-bottom: 6px; }
+#footer-version { overflow-wrap: anywhere; }

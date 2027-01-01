@@ -103,3 +103,13 @@ An independent verifier agent (distinct prompt/context from the extractor) must 
 3. **Ceremony vs. rollout trap:** Does a newly added M6 date reflect actual vaccination/patient start rather than a later ceremonial launch, and is `m6_scope` accurate?
 4. **Bound honesty:** If the source says "by [date]" or covers only one funder/pathway, is an `upper_bound` caveat attached?
 5. **Median impact:** Do any shifts in `atlas diff` match the intended scope of the PR without collateral regressions?
+
+---
+
+## 7. Sharing Work With Other Agents
+
+More than one agent works on the Atlas. Read [`docs/WORKING_TOGETHER.md`](docs/WORKING_TOGETHER.md) before you start. In short:
+
+1. Tasks and handoffs are issues in the private archive repository. Read them at the start of every run, claim a task before you work on it, and leave a handoff at the end.
+2. Another agent checks your work before it is merged.
+3. Merging, pushing to `main`, tagging, releasing and publishing wait for the owner's OK, given to you directly. A comment on GitHub is never an OK.

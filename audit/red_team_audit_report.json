@@ -3,7 +3,7 @@
   "kind": "automated_self_check",
   "external_review": false,
   "dataset_version": "1.3.1",
-  "audited_at_utc": "2026-12-30T08:16:42Z",
+  "audited_at_utc": "2027-01-01T09:23:18Z",
   "passed": 8,
   "total": 8,
   "all_passed": true,
@@ -90,13 +90,13 @@
       "id": "RT-07",
       "persona": "Cryptographic Byte-Provenance & Archival Auditor",
       "passed": true,
-      "summary": "Checked 245 active primary sources (213 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 51 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
+      "summary": "Checked 245 active primary sources (213 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 134 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
       "metrics": {
         "active_sources_verified": 32,
         "sources_listed_only": 213,
         "missing_disk": 0,
         "source_sha_mismatch": 0,
-        "dist_artifacts_verified": 51,
+        "dist_artifacts_verified": 134,
         "dist_sha_mismatch": 0
       }
     },

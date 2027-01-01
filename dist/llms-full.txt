@@ -205,8 +205,8 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `B`: clean n=38, median=7.2..9.7 mo, bounded/excluded=82 ({'upper_bound': 82})
 - Segment `C`: clean n=0, median=None..None mo, bounded/excluded=205 ({'upper_bound': 205})
 - Segment `D`: clean n=0, median=None..None mo, bounded/excluded=212 ({'unknown_bound': 212})
-- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=71 ({'lower_bound': 40, 'unknown_bound': 30, 'upper_bound': 1})
-- Segment `Total`: clean n=60, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
+- Segment `E`: clean n=3, median=0.9..0.9 mo, bounded/excluded=69 ({'lower_bound': 38, 'unknown_bound': 30, 'upper_bound': 1})
+- Segment `Total`: clean n=57, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
 - Segment `approval_to_delivery`: clean n=6, median=12.9..13.4 mo, bounded/excluded=221 ({'unknown_bound': 25, 'upper_bound': 196})
 - Segment `approval_to_registration`: clean n=36, median=22.0..22.0 mo, bounded/excluded=90 ({'lower_bound': 4, 'unknown_bound': 13, 'upper_bound': 73})
 - Segment `registration_to_delivery`: clean n=4, median=8.1..8.5 mo, bounded/excluded=85 ({'lower_bound': 1, 'unknown_bound': 69, 'upper_bound': 15})
@@ -238,8 +238,8 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 
 ### Medicines Total Lag by `m6_scope`
 - `clinic_network_sample`: clean n=0, median=none (no clean pairs), bounded/excluded=7 ({'upper_bound': 7})
-- `ministry_pilot`: clean n=14, median=44.2..54.4 mo, bounded/excluded=6 ({'upper_bound': 6})
-- `national_programme`: clean n=60, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
+- `ministry_pilot`: clean n=17, median=44.2..52.6 mo, bounded/excluded=6 ({'upper_bound': 6})
+- `national_programme`: clean n=57, median=40.6..52.6 mo, bounded/excluded=40 ({'upper_bound': 40})
 - `policy_adoption`: clean n=8, median=88.1..101.0 mo, bounded/excluded=39 ({'lower_bound': 20, 'unknown_bound': 18, 'upper_bound': 1})
 
 ### Medicines Registration Lag by `regulatory_pathway`
@@ -266,3 +266,6 @@ SELECT product_id, iso3, milestone_code, date, m6_scope, evidence, source_url, s
 FROM v_milestone_provenance
 WHERE product_id = 'len_inj' AND iso3 = 'KEN' AND milestone_code = 'M6';
 ```
+
+
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T09:22:36Z", "bundle_sha256": "c56e6347de3d3700dbb907d9713a2276c29b624c67235f9638863044e4e28732", "release_match": "unverified", "doi_scope": "concept"}`
