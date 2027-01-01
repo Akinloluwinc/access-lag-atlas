@@ -697,7 +697,7 @@ semaglutide,ZWE,M3,2026-04-21,day,found,med_register_zwe,MCAZ 2026/17.14/7398 | 
 semaglutide,ZWE,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,ZWE,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,ZWE,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
-semaglutide,TZA,M3,2025,year,found,med_register_tza,TMDA TAN 25 HM 0360 | Semalog 0.25 | Solution for injection 0.25 | Incepta Pharmaceuticals Ltd | number year 2025 (certificate_issue_date 2026-08-14),medium,Earliest injectable diabetes semaglutide in TMDA (number year 2025; weight-loss 2.4 mg/3.2 mg ROLMODL excluded; upper_bound per DEC-2026-12-28-07).
+semaglutide,TZA,M3,2025,year,found,tmda_register_2026_12_10,TMDA TAN 25 HM 0360 | Semalog 0.25 | Solution for injection 0.25 | Incepta Pharmaceuticals Ltd | year in certificate number; certificate_issue_date 2026-08-14,medium,Earliest injectable diabetes semaglutide in TMDA (number year 2025; weight-loss 2.4 mg/3.2 mg ROLMODL excluded; upper_bound per DEC-2026-12-28-07).
 semaglutide,TZA,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,TZA,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,TZA,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
@@ -721,7 +721,7 @@ semaglutide,MOZ,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"No national regi
 semaglutide,MOZ,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,MOZ,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,MOZ,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.
-semaglutide,KEN,M3,2024-03-04,day,found,med_register_ken,Kenya PPB H2024/CTD10866/24476 | Reglutide Solution For Injection | Semaglutide Injection | Beximco Pharmaceuticals Limited | registered 2024 March 04,medium,Earliest injectable diabetes semaglutide (Reglutide SC pen) in Kenya PPB snapshot (followed by Truglyx 0.25/0.5/1 mg in April-May 2026; upper_bound due to 2022 floor).
+semaglutide,KEN,M3,2024-03-04,day,found,ppb_ken_register_2026_12_19,H2024/CTD10866/24476 | Reglutide Solution For Injection | Semaglutide | Injection | Bangladesh | Beximco Pharmaceuticals Limited | 2024 March 04,medium,Earliest injectable diabetes semaglutide (Reglutide SC pen) in Kenya PPB snapshot (followed by Truglyx 0.25/0.5/1 mg in April-May 2026; upper_bound due to 2022 floor).
 semaglutide,KEN,M4,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,KEN,M5,,,not_applicable,,,high,No global pooled donor feed (Global Fund/Gavi) covers GLP-1 biotherapeutics.
 semaglutide,KEN,M6,,,not_found,,,low,Public-sector national programme rollout date not yet archived.

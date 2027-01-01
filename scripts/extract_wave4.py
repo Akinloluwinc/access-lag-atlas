@@ -191,20 +191,6 @@ WAVE4_SOURCES = [
         "archived_copy": "sources/biologics/2026-12-29/who_wla_crp_registered.xlsx",
         "notes": "Lists tracked African countries with CARBETOCIN FERRING 100 mcg/mL (Swissmedic reference authority; Dec 2025 sheet omits registration dates).",
     },
-    # Uganda's register as the vaccines cite it: the saved PDF. med_register_uga names our table made from it.
-    {
-        "source_id": "nda_uga_register_2024_04",
-        "publisher": "National Drug Authority, Uganda",
-        "title": "National Drug Register of Uganda, Human Medicines, April 2024 (PDF)",
-        "url": "https://www.nda.or.ug/human-medicines/",
-        "retrieved_on": "2026-12-10",
-        "access_method": (
-            "copy downloaded by the project owner in a browser; the file name's numeric prefix suggests a document-sharing site, "
-            "so the NDA original is not confirmed. Agrees with the 2022-02 edition on the year for 2,632 of 2,696 shared numbers"
-        ),
-        "archived_copy": "sources/registers/UGA/2024-04/",
-        "notes": "",
-    },
     # Existing national register sources mirrored into biologics/reference/extra_sources.csv for semaglutide
     {
         "source_id": "med_register_zaf",
@@ -227,26 +213,6 @@ WAVE4_SOURCES = [
         "notes": "BOMRA BRIMS human medicines register (lapsed_dropped=false; day kept when registration_date year agrees with BOT<YY>).",
     },
     {
-        "source_id": "med_register_ken",
-        "publisher": "Pharmacy and Poisons Board (Kenya)",
-        "title": "PPB Retention / Registered Products register (snapshot 2026-12-19)",
-        "url": "https://products.pharmacyboardkenya.org/ppb_admin/pages/public_view_retention_products.php",
-        "retrieved_on": "2026-12-19",
-        "access_method": "HTML snapshot",
-        "archived_copy": "sources/registers/KEN/2026-12-19/registered_products_start00000.html",
-        "notes": "PPB active-only register (floor_year=2022, lapsed_dropped=true -> upper_bound).",
-    },
-    {
-        "source_id": "med_register_tza",
-        "publisher": "Tanzania Medicines and Medical Devices Authority (TMDA)",
-        "title": "TMDA Registered Human Medicines register (snapshot 2026-12-10)",
-        "url": "https://imis2.tmda.go.tz/portal/#/public/registered-medicines",
-        "retrieved_on": "2026-12-10",
-        "access_method": "JSON API snapshot",
-        "archived_copy": "sources/registers/TZA/2026-12-10/registered_medicines_skip00000.json",
-        "notes": "TMDA active-only register (lapsed_dropped=true per DEC-2026-12-28-07; year from certificate number when issue date is renewal).",
-    },
-    {
         "source_id": "med_register_zwe",
         "publisher": "Medicines Control Authority of Zimbabwe (MCAZ)",
         "title": "MCAZ Online Register of Human Medicines (snapshot 2026-12-10)",
@@ -257,6 +223,14 @@ WAVE4_SOURCES = [
         "notes": "MCAZ active-only register (lapsed_dropped=true per DEC-2026-12-28-07 -> upper_bound).",
     },
 ]
+
+# These registers were saved in several parts, or as a PDF that we made a table from. The medicines' own records
+# (med_register_tza, _ken, _eth, _nga, _uga) name only the first part or the table, so the entry of a later part would
+# stand beside the wrong file. The vaccines' records, in data/sources.csv, name the whole folder.
+WHOLE_REGISTERS = (
+    "nda_uga_register_2024_04", "tmda_register_2026_12_10", "ppb_ken_register_2026_12_19",
+    "efda_eth_register_2026_12_19", "nafdac_greenbook_2026_12_10",
+)
 
 # Forensically verified national-register M3 findings across archived snapshots
 # Tuple: (date, precision, source_id, evidence, confidence, upper_bound_reason_or_empty, notes)
@@ -297,21 +271,21 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
         "Earliest linezolid 600 mg tablet in MCAZ (earlier than WHO CRP 2017-10-11; upper_bound per DEC-2026-12-28-07).",
     ),
     ("lzd", "TZA"): (
-        "2021", "year", "med_register_tza",
+        "2021", "year", "tmda_register_2026_12_10",
         "TMDA TAN 21 HM 0048 | BACTOLID | Tablet, Film-coated 600 mg | Hetero Labs Limited Unit-V | year in certificate number; certificate_issue_date 2025-12-23",
         "medium",
         "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
         "First-registration year taken from TAN 21 HM 0048 (certificate_issue_date 2025-12-23 is a renewal, never written as M3); upper_bound per DEC-2026-12-28-07.",
     ),
     ("lzd", "KEN"): (
-        "2025-10-21", "day", "med_register_ken",
-        "Kenya PPB H2025/CTD12267/26049 | LINAZA 600 | Linezolid Coated Tablet | NATIONAL PHARMACY LTD | registered 2025 October 21",
+        "2025-10-21", "day", "ppb_ken_register_2026_12_19",
+        "H2025/CTD12267/26049 | LINAZA 600 | Linezolid | Coated Tablet | Kenya | NATIONAL PHARMACY LTD | 2025 October 21",
         "medium",
         "Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded.",
         "Earliest linezolid 600 mg tablet in PPB snapshot (IV infusion LINAZA INJECTION excluded; upper_bound due to 2022 floor).",
     ),
     ("lzd", "ETH"): (
-        "2026-10-15", "day", "med_register_eth",
+        "2026-10-15", "day", "efda_eth_register_2026_12_19",
         "Ethiopia EFDA 12396/NMR/2024 | ZOLID | Linezolid - 600 mg - FILM COATED TABLET | registration_date 2026-10-15",
         "medium",
         "Ethiopia EFDA register starts in late 2021 and lists only licences in force (floor_year=2021), so earlier registrations cannot be excluded.",
@@ -361,7 +335,7 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
         "Earliest single-agent sofosbuvir 400 mg tablet in BOMRA BRIMS (lapsed_dropped=false; exact day matches BOT18 prefix and WHO CRP HP001; MYHEP ALL FDC excluded).",
     ),
     ("sof", "TZA"): (
-        "2021", "year", "med_register_tza",
+        "2021", "year", "tmda_register_2026_12_10",
         "TMDA TAN 21 HM 0096 | Myhep | Tablets 400 mg | Mylan Laboratories Limited | year in certificate number; certificate_issue_date 2026-03-28",
         "medium",
         "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
@@ -369,7 +343,7 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
     ),
     ("sof", "RWA"): (
         "2023-05-12", "day", "med_register_rwa",
-        "Rwanda FDA Rwanda FDA-HMP-MA-0228 | MYHEP 400 | Sofosbuvir, 400mg Film-coated tablets | MYLAN LABORATORIES LIMITED | registered 12/05/2023",
+        "Rwanda FDA-HMP-MA-0228 | MYHEP 400 | Sofosbuvir, 400mg | Film-coated tablets | MYLAN LABORATORIES LIMITED | 12/05/2023",
         "medium",
         "Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded.",
         "Earliest single-agent sofosbuvir 400 mg tablet in Rwanda FDA register (EPCLUSA, MYHEP ALL, and LISOF FDCs excluded).",
@@ -377,7 +351,7 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
 
     # --- Heat-stable carbetocin 100 mcg/mL (carbetocin; WHO PQ RH095 / Carbetocin Ferring ONLY) ---
     ("carbetocin", "TZA"): (
-        "2020", "year", "med_register_tza",
+        "2020", "year", "tmda_register_2026_12_10",
         "TMDA TAN 20 HM 0601 | carbetocin Ferring | Solution for Intramuscular Injection | Ferring Pharmaceuticals (China) Co., Limited | year in certificate number; certificate_issue_date 2025-11-18",
         "medium",
         "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
@@ -398,15 +372,15 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
         "Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site), PBSL allopathics PDF p.46 (floor_year=2021 -> upper_bound).",
     ),
     ("carbetocin", "KEN"): (
-        "2022-11-09", "day", "med_register_ken",
-        "Kenya PPB H2022/CTD8553/18655 | Carbetocin Ferring | Solution For Injection | China | FERRING INTERNATIONAL CENTER SA | registered 2022 November 09",
+        "2022-11-09", "day", "ppb_ken_register_2026_12_19",
+        "H2022/CTD8553/18655 | Carbetocin Ferring | Carbetocin | Solution For Injection | China | FERRING INTERNATIONAL CENTER SA | 2022 November 09",
         "medium",
         "Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded.",
         "Heat-stable WHO PQ RH095 Carbetocin Ferring (China site; upper_bound due to 2022 floor).",
     ),
     ("carbetocin", "RWA"): (
         "2022-12-21", "day", "med_register_rwa",
-        "Rwanda FDA Rwanda FDA-HBP-MA-007 | CARBETOCIN FERRING | CARBETOCIN 100MICROGRAMS/ML | FERRING PHARMACEUTICALS (CHINA) Co., Ltd / FERRING INTERNATIONAL CENTER SA | registered 21/12/2022",
+        "Rwanda FDA-HBP-MA-007 | CARBETOCIN FERRING | CARBETOCIN 100MICROGRAMS/ML | SOLUTION FOR INJECTION | FERRING PHARMACEUTICALS (CHINA) Co., Ltd | FERRING INTERNATIONAL CENTER SA | 21/12/2022",
         "high",
         "Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded.",
         "Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site; upper_bound due to 2021 floor vs May 2020 global M1).",
@@ -448,15 +422,15 @@ NATIONAL_REGISTER_BIO_M3: dict[str, tuple[str, str, str, str, str, str, str]] = 
         f"First diabetes injectable semaglutide in the lists; oral Rybelsus (135M2021) and weight-loss Wegovy (006M2023, 283M2026) excluded. {MEX_NOTE}",
     ),
     "KEN": (
-        "2024-03-04", "day", "med_register_ken",
-        "Kenya PPB H2024/CTD10866/24476 | Reglutide Solution For Injection | Semaglutide Injection | Beximco Pharmaceuticals Limited | registered 2024 March 04",
+        "2024-03-04", "day", "ppb_ken_register_2026_12_19",
+        "H2024/CTD10866/24476 | Reglutide Solution For Injection | Semaglutide | Injection | Bangladesh | Beximco Pharmaceuticals Limited | 2024 March 04",
         "medium",
         "Kenya PPB retention register starts in 2022 and lists only licences in force (floor_year=2022), so earlier registrations cannot be excluded.",
         "Earliest injectable diabetes semaglutide (Reglutide SC pen) in Kenya PPB snapshot (followed by Truglyx 0.25/0.5/1 mg in April-May 2026; upper_bound due to 2022 floor).",
     ),
     "TZA": (
-        "2025", "year", "med_register_tza",
-        "TMDA TAN 25 HM 0360 | Semalog 0.25 | Solution for injection 0.25 | Incepta Pharmaceuticals Ltd | number year 2025 (certificate_issue_date 2026-08-14)",
+        "2025", "year", "tmda_register_2026_12_10",
+        "TMDA TAN 25 HM 0360 | Semalog 0.25 | Solution for injection 0.25 | Incepta Pharmaceuticals Ltd | year in certificate number; certificate_issue_date 2026-08-14",
         "medium",
         "Tanzania TMDA register lists only licences in force (DEC-2026-12-28-07), so an earlier lapsed registration cannot be excluded.",
         "Earliest injectable diabetes semaglutide in TMDA (number year 2025; weight-loss 2.4 mg/3.2 mg ROLMODL excluded; upper_bound per DEC-2026-12-28-07).",
@@ -509,11 +483,11 @@ EXCLUDED_REGISTER_NOTES: dict[tuple[str, str], tuple[str, str]] = {
         "ANVISA lists refrigerated originator DURATOCIN (128760012, 2003-12-24) plus later Ferring entries (128760024, 2021-08-09; 128760025, 2025-08-18) without a heat-stable label; excluded to avoid conflating formulations.",
     ),
     ("carbetocin", "ETH"): (
-        "med_register_eth",
+        "efda_eth_register_2026_12_19",
         "Ethiopia EFDA lists 09027/NMR/2021 PABAL (2022-05-31, caesarean-only Pabal formulation) and 10392/VAR/2026 Carbetocin Ferring (variation VAR, not an initial NMR); excluded from M3.",
     ),
     ("carbetocin", "NGA"): (
-        "med_register_nga",
+        "nafdac_greenbook_2026_12_10",
         "Nigeria NAFDAC lists B4-9085 Pabal Injection (caesarean-only Pabal formulation and 4-digit renewal-cycle number); excluded from M3.",
     ),
     ("carbetocin", "ZAF"): (
@@ -521,11 +495,11 @@ EXCLUDED_REGISTER_NOTES: dict[tuple[str, str], tuple[str, str]] = {
         "South Africa SAHPRA lists 42/19/0383 PABAL (2013-06-20, caesarean-only Pabal formulation); no heat-stable Carbetocin Ferring entry found.",
     ),
     ("sof", "ETH"): (
-        "med_register_eth",
+        "efda_eth_register_2026_12_19",
         "Ethiopia EFDA lists 10365/REN/2026 MYHEP and 10037/REN/2026 NUCLEOBUVIR as renewals (REN, never written as M3) plus FDCs (EPCLUSA, MYHEP ALL, MYHEP DVIR); no qualifying initial NMR found.",
     ),
     ("sof", "NGA"): (
-        "med_register_nga",
+        "nafdac_greenbook_2026_12_10",
         "Nigeria NAFDAC lists B4-8329 MyHep Tablets under a 4-digit renewal-cycle number (never written as M3) plus FDCs; not listed in WHO CRP.",
     ),
     ("sof", "ZAF"): (
@@ -546,8 +520,8 @@ EXCLUDED_REGISTER_NOTES: dict[tuple[str, str], tuple[str, str]] = {
 # Registers saved as a whole and searched for every product of this wave, and the source each one is cited by.
 # Uganda's is the April 2024 edition.
 SEARCHED_REGISTERS = {
-    "BRA": "bra_anvisa_meds_2026_12_31", "BWA": "med_register_bwa", "ETH": "med_register_eth", "KEN": "med_register_ken",
-    "MEX": "med_register_mex", "NGA": "med_register_nga", "RWA": "med_register_rwa", "TZA": "med_register_tza",
+    "BRA": "bra_anvisa_meds_2026_12_31", "BWA": "med_register_bwa", "ETH": "efda_eth_register_2026_12_19", "KEN": "ppb_ken_register_2026_12_19",
+    "MEX": "med_register_mex", "NGA": "nafdac_greenbook_2026_12_10", "RWA": "med_register_rwa", "TZA": "tmda_register_2026_12_10",
     "UGA": "nda_uga_register_2024_04", "ZAF": "med_register_zaf", "ZWE": "med_register_zwe",
 }
 # These answer only to a search by name, and the saved answers are for the Atlas's older products.
@@ -1023,7 +997,8 @@ def merge_slice_extras(slice_dir_ref: pathlib.Path, drop_pids: set[str], new_ms:
     src_p = slice_dir_ref / "extra_sources.csv"
     old_src = read_csv(src_p)
     known = {r["source_id"] for r in old_src}
-    add_src = [{f: s.get(f, "") for f in src_fields} for s in WAVE4_SOURCES if s["source_id"] in src_ids and s["source_id"] not in known]
+    whole = [r for r in read_csv(REPO / "data" / "sources.csv") if r["source_id"] in WHOLE_REGISTERS]
+    add_src = [{f: s.get(f, "") for f in src_fields} for s in [*WAVE4_SOURCES, *whole] if s["source_id"] in src_ids and s["source_id"] not in known]
     if add_src:
         write_csv(src_p, src_fields, old_src + add_src)
 
@@ -1619,8 +1594,8 @@ def main() -> int:
         })
 
     # Write declarative extras + prices
-    med_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "med_ema_2026_12_31", "bra_anvisa_meds_2026_12_31", "pmc11194164_carbetocin_m1", "pmc11583826_rushwan_carbetocin", "bio_who_wla_crp_2026_12_29", "nda_uga_register_2024_04"}
-    bio_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "bra_anvisa_meds_2026_12_31", "med_register_zaf", "med_register_bwa", "med_register_ken", "med_register_tza", "med_register_zwe"}
+    med_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "med_ema_2026_12_31", "bra_anvisa_meds_2026_12_31", "pmc11194164_carbetocin_m1", "pmc11583826_rushwan_carbetocin", "bio_who_wla_crp_2026_12_29", *WHOLE_REGISTERS}
+    bio_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "bra_anvisa_meds_2026_12_31", "med_register_zaf", "med_register_bwa", "med_register_zwe"}
     dx_src_ids = {"dx_who_pq_ivd_2026_12_31", "bra_anvisa_ivd_2026_12_31", "pmc12964639_bioline_duo_pq"}
 
     merge_slice_extras(MED_REF, WAVE4_MED, med_ms, med_cav, MED_SRC_FIELDS, med_src_ids)

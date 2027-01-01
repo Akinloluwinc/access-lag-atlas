@@ -2,7 +2,7 @@
 
 - **Result:** **8/8 automated checks passed**
 - **What this is:** scripted assertions the project runs on its own data, one per reviewer lens in the protocol. No reviewer outside the project has audited the Atlas yet.
-- **Audited UTC:** `2027-01-01T21:24:26Z`
+- **Audited UTC:** `2027-01-01T21:33:08Z`
 - **Protocol for outside reviewers (not yet run by any):** [`audit/red_team_protocol.md`](red_team_protocol.md)
 
 | ID | Reviewer lens the check stands in for | Status | What the script checked |
@@ -13,5 +13,5 @@
 | `RT-04` | **Cross-Disease M6 Scope Epidemiologist** | PASS | 425 found M6 milestones audited: 100% tagged with valid m6_scope, 0 unbounded clinic_network_sample rows, 0 future-year or uncorroborated pledge quotes. |
 | `RT-05` | **Health Economist (Price, FX & Outlier Auditor)** | PASS | 1837 annual prices verified: zero FX conversion (vaccines=['EUR', 'USD'], medicines=['USD'], diagnostics=['USD']), 0 forecast years, 11/12 vaccines priced (incl. Typbar-TCV). |
 | `RT-06` | **Biostatistician (Interval & Bound Algebra Auditor)** | PASS | 0 inverted intervals across all computed lags, 0 bounded leaks in v_clean_lags, 0.0-month drift between live query engine and findings.csv. |
-| `RT-07` | **Cryptographic Byte-Provenance & Archival Auditor** | PASS | Checked 275 active primary sources (274 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 140 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches. |
+| `RT-07` | **Cryptographic Byte-Provenance & Archival Auditor** | PASS | Checked 276 active primary sources (275 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 140 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches. |
 | `RT-08` | **AI Agent Safety, Hallucination & SQL Security Red-Teamer** | PASS | Scripted MCP query check 20/20 PASS (bounded lags kept out of clean medians, every sampled date traced to a recorded source file, write SQL blocked); 0 hardcoded headline stats in Web Atlas. |

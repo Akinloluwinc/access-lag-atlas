@@ -1,6 +1,6 @@
 {
   "atlas_engine_version": "1.3.1",
-  "built_at_utc": "2027-01-01T21:23:40Z",
+  "built_at_utc": "2027-01-01T21:31:06Z",
   "counts": {
     "caveats": 1150,
     "context_country": 42,
@@ -45,8 +45,8 @@
       "sha256": "bbf4534ae5a5ef5300e405dc16f56e13c92c8a422b5b476dd8744d3406560836"
     },
     "milestones.csv": {
-      "bytes": 2168137,
-      "sha256": "847d22b86dcc3cdc3732fd08662a82816183ba11b479c55e66b6afbb69870c79"
+      "bytes": 2167192,
+      "sha256": "bd077bc93d717948c495a451a9fafb91f75e1f4f6ec15925b259b74c2fffe6f8"
     },
     "prices_annual.csv": {
       "bytes": 456607,
@@ -58,7 +58,7 @@
     },
     "sources.csv": {
       "bytes": 151509,
-      "sha256": "627df181ecb410ba8fade7cbdd78d5f9c3c4884d073c95589b8e3fb93eaf6cba"
+      "sha256": "182feee65eaf941ab38deaee853dfe8db0c5c207a9e22f805eda659a410ec262"
     }
   },
   "schema_version": "1.0.0"

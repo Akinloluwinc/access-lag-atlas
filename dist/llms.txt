@@ -57,4 +57,4 @@
 - `run_sql`: Safe read-only `SELECT`/`WITH` SQL against all 12 tables and 6 epistemic views, for up to 5 seconds and 500 rows.
 
 
-Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T21:23:40Z", "bundle_sha256": "7bf2555f43bd3e97272bce771dbbb5c81d61932aa70f9f16980727ce272c4d1e", "release_match": "unverified", "doi_scope": "concept"}`
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-01T21:31:06Z", "bundle_sha256": "db53ed0cd5dec556604c715b1290f05433f2d7a1cb3fd14fb9969d775bcbdb9f", "release_match": "unverified", "doi_scope": "concept"}`

@@ -1717,7 +1717,7 @@ lzd,ZWE,M3,2016-01-06,day,found,med_register_zwe,MCAZ 2016/7.2.5/5149 | ZOLID | 
 lzd,ZWE,M4,2015-05-07,day,found,med_gf_pqr_2026_12_29,Global Fund PQR PO ZWE/DP/15/4660-GSQ15090 (2015-05-07): Zimbabwe | 600mg | tab | Blister-20,medium,"Earliest Global Fund PQR purchase order (upper_bound). It came before the clock starts on 2016-07-11 (DEC-2027-01-01-02), so a lag counted from there is negative."
 lzd,ZWE,M5,2016-01-18,day,found,med_gf_pqr_2026_12_29,Global Fund PQR delivery 2016-01-18 (PO ZWE/DP/15/4660-GSQ15090): Zimbabwe | 600mg | tab | Blister-20,medium,"Earliest Global Fund PQR delivery (upper_bound). It came before the clock starts on 2016-07-11 (DEC-2027-01-01-02), so a lag counted from there is negative."
 lzd,ZWE,M6,2023,year,found,med_who_tb_2026_12_29,WHO TB mdrxdr_bpalm_used: 2022:no 2023:yes,medium,"First year in which the national TB programme told WHO that patients had been started on BPaLM (containing linezolid 600 mg). WHO's file gives no number of patients, so it counts as an early start under the programme, not a national rollout (DEC-2026-12-28-08). Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM."
-lzd,TZA,M3,2021,year,found,med_register_tza,"TMDA TAN 21 HM 0048 | BACTOLID | Tablet, Film-coated 600 mg | Hetero Labs Limited Unit-V | year in certificate number; certificate_issue_date 2025-12-23",medium,"First-registration year taken from TAN 21 HM 0048 (certificate_issue_date 2025-12-23 is a renewal, never written as M3); upper_bound per DEC-2026-12-28-07."
+lzd,TZA,M3,2021,year,found,tmda_register_2026_12_10,"TMDA TAN 21 HM 0048 | BACTOLID | Tablet, Film-coated 600 mg | Hetero Labs Limited Unit-V | year in certificate number; certificate_issue_date 2025-12-23",medium,"First-registration year taken from TAN 21 HM 0048 (certificate_issue_date 2025-12-23 is a renewal, never written as M3); upper_bound per DEC-2026-12-28-07."
 lzd,TZA,M4,2015-03-15,day,found,med_gf_pqr_2026_12_29,Global Fund PQR PO TZA/DP/15/4666-GS15132 (2015-03-15): Tanzania (United Republic) | 600mg | tab | Blister-20,medium,"Earliest Global Fund PQR purchase order (upper_bound). It came before the clock starts on 2016-07-11 (DEC-2027-01-01-02), so a lag counted from there is negative."
 lzd,TZA,M5,2015-07-25,day,found,med_gf_pqr_2026_12_29,Global Fund PQR delivery 2015-07-25 (PO TZA/DP/15/4666-GS15132): Tanzania (United Republic) | 600mg | tab | Blister-20,medium,"Earliest Global Fund PQR delivery (upper_bound). It came before the clock starts on 2016-07-11 (DEC-2027-01-01-02), so a lag counted from there is negative."
 lzd,TZA,M6,,,not_found,med_who_tb_2026_12_29,WHO TB mdrxdr_bpalm_used: 2022:no 2023:no,medium,No reported year with >=1 patient started on BPaLM in WHO TB notifications (DEC-2026-12-28-02/08).
@@ -1741,11 +1741,11 @@ lzd,MOZ,M3,2018-04-03,day,found,med_who_crp_2026_12_29,"WHO CRP TB321 | Linezoli
 lzd,MOZ,M4,2017-08-15,day,found,med_gf_pqr_2026_12_29,Global Fund PQR PO MOZ/DP/16/6355 (2017-08-15): Mozambique | 600mg | tab | Blister-10,medium,Earliest Global Fund PQR purchase order (upper_bound).
 lzd,MOZ,M5,2017-11-09,day,found,med_gf_pqr_2026_12_29,Global Fund PQR delivery 2017-11-09 (PO MOZ/DP/16/6355): Mozambique | 600mg | tab | Blister-10,medium,Earliest Global Fund PQR delivery (upper_bound).
 lzd,MOZ,M6,,,not_found,med_who_tb_2026_12_29,WHO TB mdrxdr_bpalm_used: 2022:no 2023:no,medium,No reported year with >=1 patient started on BPaLM in WHO TB notifications (DEC-2026-12-28-02/08).
-lzd,KEN,M3,2025-10-21,day,found,med_register_ken,Kenya PPB H2025/CTD12267/26049 | LINAZA 600 | Linezolid Coated Tablet | NATIONAL PHARMACY LTD | registered 2025 October 21,medium,Earliest linezolid 600 mg tablet in PPB snapshot (IV infusion LINAZA INJECTION excluded; upper_bound due to 2022 floor).
+lzd,KEN,M3,2025-10-21,day,found,ppb_ken_register_2026_12_19,H2025/CTD12267/26049 | LINAZA 600 | Linezolid | Coated Tablet | Kenya | NATIONAL PHARMACY LTD | 2025 October 21,medium,Earliest linezolid 600 mg tablet in PPB snapshot (IV infusion LINAZA INJECTION excluded; upper_bound due to 2022 floor).
 lzd,KEN,M4,2016-09-23,day,found,med_gf_pqr_2026_12_29,Global Fund PQR PO 814701/814654 (2016-09-23): Kenya | 600mg | tab | Bottle-20,medium,Earliest Global Fund PQR purchase order (upper_bound).
 lzd,KEN,M5,2017-03-14,day,found,med_gf_pqr_2026_12_29,Global Fund PQR delivery 2017-03-14 (PO 814701/814654): Kenya | 600mg | tab | Bottle-20,medium,Earliest Global Fund PQR delivery (upper_bound).
 lzd,KEN,M6,,,not_found,med_who_tb_2026_12_29,WHO TB mdrxdr_bpalm_used: 2022:no 2023:no,medium,No reported year with >=1 patient started on BPaLM in WHO TB notifications (DEC-2026-12-28-02/08).
-lzd,ETH,M3,2026-10-15,day,found,med_register_eth,Ethiopia EFDA 12396/NMR/2024 | ZOLID | Linezolid - 600 mg - FILM COATED TABLET | registration_date 2026-10-15,medium,Earliest NMR (new marketing registration) for linezolid 600 mg tablet in EFDA; 08836/VAR/2023 Lizomac 600 (variation) and IV Linestar excluded.
+lzd,ETH,M3,2026-10-15,day,found,efda_eth_register_2026_12_19,Ethiopia EFDA 12396/NMR/2024 | ZOLID | Linezolid - 600 mg - FILM COATED TABLET | registration_date 2026-10-15,medium,Earliest NMR (new marketing registration) for linezolid 600 mg tablet in EFDA; 08836/VAR/2023 Lizomac 600 (variation) and IV Linestar excluded.
 lzd,ETH,M4,2016-11-27,day,found,med_gf_pqr_2026_12_29,Global Fund PQR PO ETH/DP/16/6142 (2016-11-27): Ethiopia | 600mg | tab | Blister-20,medium,Earliest Global Fund PQR purchase order (upper_bound).
 lzd,ETH,M5,2017-07-12,day,found,med_gf_pqr_2026_12_29,Global Fund PQR delivery 2017-07-12 (PO ETH/DP/17/6903): Ethiopia | 600mg | tab | Blister-10,medium,Earliest Global Fund PQR delivery (upper_bound).
 lzd,ETH,M6,,,not_found,med_who_tb_2026_12_29,WHO TB mdrxdr_bpalm_used: 2022:no 2023:no,medium,No reported year with >=1 patient started on BPaLM in WHO TB notifications (DEC-2026-12-28-02/08).
@@ -1871,7 +1871,7 @@ lzd,SLE,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR
 lzd,SLE,M6,2022,year,found,med_who_tb_2026_12_29,WHO TB mdrxdr_bpalm_used: 2022:yes (15 started) 2023:yes (89 started),medium,First year national TB programme reported >=10 patients started on BPaLM (containing linezolid 600 mg; 15 started in 2022; m6_scope=national_programme). Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM.
 sof,,M1,2013-12-06,day,found,med_fda_2026_12_31,FDA ORIG AP 2013-12-06: ApplNo 204671 SOVALDI (SOFOSBUVIR TABLET;ORAL 400MG),high,US FDA original approval of Sovaldi 400 mg tablet (NDA 204671).
 sof,,M2,2017-07-20,day,found,med_who_pq_2026_12_31,"WHO PQ 2017-07-20: HP001 Sofosbuvir Tablet, Film-coated 400mg (Mylan Laboratories Ltd.; Prequalification - Full)",high,Earliest WHO prequalified 400 mg sofosbuvir tablet (HP001).
-sof,NGA,M3,,,not_found,med_register_nga,,low,Nigeria NAFDAC lists B4-8329 MyHep Tablets under a 4-digit renewal-cycle number (never written as M3) plus FDCs; not listed in WHO CRP.
+sof,NGA,M3,,,not_found,nafdac_greenbook_2026_12_10,,low,Nigeria NAFDAC lists B4-8329 MyHep Tablets under a 4-digit renewal-cycle number (never written as M3) plus FDCs; not listed in WHO CRP.
 sof,NGA,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,NGA,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,NGA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -1879,7 +1879,7 @@ sof,GHA,M3,,,not_found,med_who_crp_2026_12_29,,low,"No national register could b
 sof,GHA,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,GHA,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,GHA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-sof,RWA,M3,2023-05-12,day,found,med_register_rwa,"Rwanda FDA Rwanda FDA-HMP-MA-0228 | MYHEP 400 | Sofosbuvir, 400mg Film-coated tablets | MYLAN LABORATORIES LIMITED | registered 12/05/2023",medium,"Earliest single-agent sofosbuvir 400 mg tablet in Rwanda FDA register (EPCLUSA, MYHEP ALL, and LISOF FDCs excluded)."
+sof,RWA,M3,2023-05-12,day,found,med_register_rwa,"Rwanda FDA-HMP-MA-0228 | MYHEP 400 | Sofosbuvir, 400mg | Film-coated tablets | MYLAN LABORATORIES LIMITED | 12/05/2023",medium,"Earliest single-agent sofosbuvir 400 mg tablet in Rwanda FDA register (EPCLUSA, MYHEP ALL, and LISOF FDCs excluded)."
 sof,RWA,M4,2019-04-25,day,found,med_gf_pqr_2026_12_29,Global Fund PQR PO 107913 (2019-04-25): Rwanda | 400mg | tab | Bottle-28,medium,Earliest Global Fund PQR purchase order (upper_bound).
 sof,RWA,M5,2019-06-14,day,found,med_gf_pqr_2026_12_29,Global Fund PQR delivery 2019-06-14 (PO 107913): Rwanda | 400mg | tab | Bottle-28,medium,Earliest Global Fund PQR delivery (upper_bound).
 sof,RWA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -1887,7 +1887,7 @@ sof,ZWE,M3,2017-03-22,day,found,med_register_zwe,"MCAZ 2017/7.13/5328 | MYHEP | 
 sof,ZWE,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,ZWE,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,ZWE,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-sof,TZA,M3,2021,year,found,med_register_tza,TMDA TAN 21 HM 0096 | Myhep | Tablets 400 mg | Mylan Laboratories Limited | year in certificate number; certificate_issue_date 2026-03-28,medium,First-registration year taken from TAN 21 HM 0096 (certificate_issue_date 2026-03-28 is a 5-year renewal; MyHep ALL and MyHep DVIR FDCs excluded).
+sof,TZA,M3,2021,year,found,tmda_register_2026_12_10,TMDA TAN 21 HM 0096 | Myhep | Tablets 400 mg | Mylan Laboratories Limited | year in certificate number; certificate_issue_date 2026-03-28,medium,First-registration year taken from TAN 21 HM 0096 (certificate_issue_date 2026-03-28 is a 5-year renewal; MyHep ALL and MyHep DVIR FDCs excluded).
 sof,TZA,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,TZA,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,TZA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -1911,11 +1911,11 @@ sof,MOZ,M3,,,not_found,med_who_crp_2026_12_29,,low,"No national register could b
 sof,MOZ,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,MOZ,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,MOZ,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-sof,KEN,M3,,,not_found,med_register_ken,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+sof,KEN,M3,,,not_found,ppb_ken_register_2026_12_19,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
 sof,KEN,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,KEN,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,KEN,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-sof,ETH,M3,,,not_found,med_register_eth,,low,"Ethiopia EFDA lists 10365/REN/2026 MYHEP and 10037/REN/2026 NUCLEOBUVIR as renewals (REN, never written as M3) plus FDCs (EPCLUSA, MYHEP ALL, MYHEP DVIR); no qualifying initial NMR found."
+sof,ETH,M3,,,not_found,efda_eth_register_2026_12_19,,low,"Ethiopia EFDA lists 10365/REN/2026 MYHEP and 10037/REN/2026 NUCLEOBUVIR as renewals (REN, never written as M3) plus FDCs (EPCLUSA, MYHEP ALL, MYHEP DVIR); no qualifying initial NMR found."
 sof,ETH,M4,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,ETH,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR transaction recorded for this country.
 sof,ETH,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -2041,7 +2041,7 @@ sof,SLE,M5,,,not_found,med_gf_pqr_2026_12_29,,medium,No matching Global Fund PQR
 sof,SLE,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
 carbetocin,,M1,2020-05,month,found,pmc11194164_carbetocin_m1,"""Heat-stable carbetocin Purposely developed for postpartum haemorrhage Approved by EMA (April, 2015); approved by Swissmedic under the Marketing Authorisation for Global Health Products procedure (May, 2020)""",high,"Swissmedic MAGHP marketing authorisation for heat-stable carbetocin (all births, store <=30 C). Carries upper_bound noting April 2015 EU MRP approval of room-temperature-stable Pabal (caesarean section only)."
 carbetocin,,M2,2022-07-04,day,found,med_who_pq_2026_12_31,WHO PQ 2022-07-04: RH095 Carbetocin Solution for injection 100 mcg/ml (Ferring International Center SA; Prequalification - Full),high,WHO PQ reproductive health listing for heat-stable carbetocin 100 mcg/mL (RH095; store <=30 C).
-carbetocin,NGA,M3,,,not_found,med_register_nga,,low,Nigeria NAFDAC lists B4-9085 Pabal Injection (caesarean-only Pabal formulation and 4-digit renewal-cycle number); excluded from M3.
+carbetocin,NGA,M3,,,not_found,nafdac_greenbook_2026_12_10,,low,Nigeria NAFDAC lists B4-9085 Pabal Injection (caesarean-only Pabal formulation and 4-digit renewal-cycle number); excluded from M3.
 carbetocin,NGA,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,NGA,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,NGA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -2049,7 +2049,7 @@ carbetocin,GHA,M3,,,not_found,bio_who_wla_crp_2026_12_29,,low,"Listed in WHO WLA
 carbetocin,GHA,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,GHA,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,GHA,M6,2022,year,found,pmc11583826_rushwan_carbetocin,"""We conducted a mixed methods pilot implementation study in selected facilities across Burkina Faso, Ethiopia, Ghana, Sierra Leone, and Uganda between May and December 2022. We compared baseline data obtained from patient registers with data collected during implementation on the safe and appropriate use of HSC and TXA""",medium,"Ministry-supported 5-country pilot implementation study (May-Dec 2022, Rushwan et al. 2024; m6_scope=ministry_pilot). Year precision used because baseline occupied the first two months."
-carbetocin,RWA,M3,2022-12-21,day,found,med_register_rwa,"Rwanda FDA Rwanda FDA-HBP-MA-007 | CARBETOCIN FERRING | CARBETOCIN 100MICROGRAMS/ML | FERRING PHARMACEUTICALS (CHINA) Co., Ltd / FERRING INTERNATIONAL CENTER SA | registered 21/12/2022",high,Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site; upper_bound due to 2021 floor vs May 2020 global M1).
+carbetocin,RWA,M3,2022-12-21,day,found,med_register_rwa,"Rwanda FDA-HBP-MA-007 | CARBETOCIN FERRING | CARBETOCIN 100MICROGRAMS/ML | SOLUTION FOR INJECTION | FERRING PHARMACEUTICALS (CHINA) Co., Ltd | FERRING INTERNATIONAL CENTER SA | 21/12/2022",high,Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site; upper_bound due to 2021 floor vs May 2020 global M1).
 carbetocin,RWA,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,RWA,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,RWA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -2057,7 +2057,7 @@ carbetocin,ZWE,M3,2026-07-13,day,found,med_register_zwe,MCAZ 2026/21.1.2/7476 | 
 carbetocin,ZWE,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,ZWE,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,ZWE,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-carbetocin,TZA,M3,2020,year,found,med_register_tza,"TMDA TAN 20 HM 0601 | carbetocin Ferring | Solution for Intramuscular Injection | Ferring Pharmaceuticals (China) Co., Limited | year in certificate number; certificate_issue_date 2025-11-18",medium,Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site); first-registration year taken from TAN 20 HM 0601 (2025-11-18 is 5-year renewal). TZ 20 H 0094 PABAL RTS excluded.
+carbetocin,TZA,M3,2020,year,found,tmda_register_2026_12_10,"TMDA TAN 20 HM 0601 | carbetocin Ferring | Solution for Intramuscular Injection | Ferring Pharmaceuticals (China) Co., Limited | year in certificate number; certificate_issue_date 2025-11-18",medium,Heat-stable WHO PQ RH095 Carbetocin Ferring (Ferring China site); first-registration year taken from TAN 20 HM 0601 (2025-11-18 is 5-year renewal). TZ 20 H 0094 PABAL RTS excluded.
 carbetocin,TZA,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,TZA,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,TZA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -2081,11 +2081,11 @@ carbetocin,MOZ,M3,,,not_found,med_who_crp_2026_12_29,,low,"No national register 
 carbetocin,MOZ,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,MOZ,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,MOZ,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-carbetocin,KEN,M3,2022-11-09,day,found,med_register_ken,Kenya PPB H2022/CTD8553/18655 | Carbetocin Ferring | Solution For Injection | China | FERRING INTERNATIONAL CENTER SA | registered 2022 November 09,medium,Heat-stable WHO PQ RH095 Carbetocin Ferring (China site; upper_bound due to 2022 floor).
+carbetocin,KEN,M3,2022-11-09,day,found,ppb_ken_register_2026_12_19,H2022/CTD8553/18655 | Carbetocin Ferring | Carbetocin | Solution For Injection | China | FERRING INTERNATIONAL CENTER SA | 2022 November 09,medium,Heat-stable WHO PQ RH095 Carbetocin Ferring (China site; upper_bound due to 2022 floor).
 carbetocin,KEN,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,KEN,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,KEN,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-carbetocin,ETH,M3,,,not_found,med_register_eth,,low,"Ethiopia EFDA lists 09027/NMR/2021 PABAL (2022-05-31, caesarean-only Pabal formulation) and 10392/VAR/2026 Carbetocin Ferring (variation VAR, not an initial NMR); excluded from M3."
+carbetocin,ETH,M3,,,not_found,efda_eth_register_2026_12_19,,low,"Ethiopia EFDA lists 09027/NMR/2021 PABAL (2022-05-31, caesarean-only Pabal formulation) and 10392/VAR/2026 Carbetocin Ferring (variation VAR, not an initial NMR); excluded from M3."
 carbetocin,ETH,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,ETH,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not procured in Global Fund PQR.
 carbetocin,ETH,M6,2022,year,found,pmc11583826_rushwan_carbetocin,"""We conducted a mixed methods pilot implementation study in selected facilities across Burkina Faso, Ethiopia, Ghana, Sierra Leone, and Uganda between May and December 2022. We compared baseline data obtained from patient registers with data collected during implementation on the safe and appropriate use of HSC and TXA""",medium,"Ministry-supported 5-country pilot implementation study (May-Dec 2022, Rushwan et al. 2024; m6_scope=ministry_pilot). Year precision used because baseline occupied the first two months."
@@ -2211,7 +2211,7 @@ carbetocin,SLE,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,carbetocin is not
 carbetocin,SLE,M6,2022,year,found,pmc11583826_rushwan_carbetocin,"""We conducted a mixed methods pilot implementation study in selected facilities across Burkina Faso, Ethiopia, Ghana, Sierra Leone, and Uganda between May and December 2022. We compared baseline data obtained from patient registers with data collected during implementation on the safe and appropriate use of HSC and TXA""",medium,"Ministry-supported 5-country pilot implementation study (May-Dec 2022, Rushwan et al. 2024; m6_scope=ministry_pilot). Year precision used because baseline occupied the first two months."
 cefiderocol,,M1,2019-11-14,day,found,med_fda_2026_12_31,FDA ORIG AP 2019-11-14: ApplNo 209445 FETROJA (CEFIDEROCOL SULFATE TOSYLATE POWDER;INTRAVENOUS EQ 1GM BASE/VIAL),high,US FDA original approval of Fetroja 1 g IV vial (NDA 209445); EMA Fetcroja followed 2020-04-23.
 cefiderocol,,M2,2024-02-22,day,found,med_who_pq_2026_12_31,WHO PQ 2024-02-22: MR001 Cefiderocol Powder for concentrate for solution for infusion 1g/vial (Shionogi B.V.; Prequalification - Abridged),high,"WHO's first antimicrobial-resistance prequalification (MR001, abridged pathway)."
-cefiderocol,NGA,M3,,,not_found,med_register_nga,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+cefiderocol,NGA,M3,,,not_found,nafdac_greenbook_2026_12_10,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
 cefiderocol,NGA,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,NGA,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,NGA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -2227,7 +2227,7 @@ cefiderocol,ZWE,M3,,,not_found,med_register_zwe,,low,"No dated entry in the save
 cefiderocol,ZWE,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,ZWE,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,ZWE,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-cefiderocol,TZA,M3,,,not_found,med_register_tza,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+cefiderocol,TZA,M3,,,not_found,tmda_register_2026_12_10,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
 cefiderocol,TZA,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,TZA,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,TZA,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
@@ -2251,11 +2251,11 @@ cefiderocol,MOZ,M3,,,not_found,med_who_crp_2026_12_29,,low,"No national register
 cefiderocol,MOZ,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,MOZ,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,MOZ,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-cefiderocol,KEN,M3,,,not_found,med_register_ken,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+cefiderocol,KEN,M3,,,not_found,ppb_ken_register_2026_12_19,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
 cefiderocol,KEN,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,KEN,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,KEN,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
-cefiderocol,ETH,M3,,,not_found,med_register_eth,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
+cefiderocol,ETH,M3,,,not_found,efda_eth_register_2026_12_19,,low,"No dated entry in the saved national register. Not in WHO's collaborative-procedure list either. May be unregistered, registered outside that procedure, or used under a waiver; not determined."
 cefiderocol,ETH,M4,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,ETH,M5,,,not_applicable,med_gf_pqr_2026_12_29,,high,cefiderocol is not procured in Global Fund PQR.
 cefiderocol,ETH,M6,,,not_found,,,low,Country-level public programme rollout date not yet archived from primary national sources.
