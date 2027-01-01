@@ -397,6 +397,7 @@ medicine,order,review,bdq,ZWE,M2>M5,M5 2018-08-28 precedes M2 2023-11-16 by 62.6
 medicine,order,review,bdq,ZWE,M2>M6,M6 2018 precedes M2 2023-11-16 by 58.5 to 70.5 months
 medicine,order,review,bdq,ZWE,M3>M5,M5 2018-08-28 precedes M3 2021-07-27 by 35.0 to 35.0 months (M3 upper_bound; M5 upper_bound)
 medicine,order,review,bdq,ZWE,M3>M6,M6 2018 precedes M3 2021-07-27 by 30.9 to 42.8 months (M3 upper_bound)
+medicine,order,review,cab_la,BRA,M2>M3,M3 2023-06-05 precedes M2 2023-12-22 by 6.6 to 6.6 months
 medicine,order,review,cab_la,BWA,M2>M3,M3 2022-04-07 precedes M2 2023-12-22 by 20.5 to 20.5 months
 medicine,order,review,cab_la,NGA,M2>M3,M3 2023-09-28 precedes M2 2023-12-22 by 2.8 to 2.8 months (M3 upper_bound)
 medicine,order,review,cab_la,UGA,M2>M3,M3 2023-12-13 precedes M2 2023-12-22 by 0.3 to 0.3 months (M3 upper_bound)
@@ -709,11 +710,11 @@ schema,schema,note,,,,registry/countries.json passed schema validation
 schema,schema,note,,,,DECISIONS.jsonl (29 ADRs) passed schema validation
 unified,lag_parity,note,,,,8820 vaccine/medicine lags match slice baselines and 3024/3024 diagnostic/biologic lags match independent recalculation
 unified,prices,note,,,,1597 annual price rows and donation exclusions checked (0 errors)
-unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (PDF/unarchived), 0 failed"
-unified,quotes,note,,,,28 quote checks not run: the archived file is not in this repository
+unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (file type not readable here), 0 failed"
+unified,quotes,note,,,,288 quote checks not run: the archived file is not in this repository
 unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validation
 unified,schema,note,,,,data/unified/countries.csv (42 rows) passed schema validation
-unified,schema,note,,,,data/unified/sources.csv (305 rows) passed schema validation
+unified,schema,note,,,,data/unified/sources.csv (322 rows) passed schema validation
 unified,schema,note,,,,data/unified/milestones.csv (5100 rows) passed schema validation
 unified,schema,note,,,,data/unified/caveats.csv (1005 rows) passed schema validation
 unified,schema,note,,,,data/unified/lags.csv (11844 rows) passed schema validation
@@ -722,7 +723,7 @@ unified,schema,note,,,,data/unified/lag_prices.csv (1260 rows) passed schema val
 unified,schema,note,,,,data/unified/findings.csv (209 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (42 rows) passed schema validation
 unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,281 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,298 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

@@ -23,7 +23,7 @@ This repository is an **AI-native, human-constitutioned global health database**
 
 ## 2. Golden Rules (Non-Negotiable)
 
-1. **Never fabricate a date, precision, or quote.** If a source gives only a year or month, record `date_precision=year` or `month`. Copy verbatim text into `evidence`.
+1. **Never fabricate a date, precision, or quote.** If a source gives only a year or month, record `date_precision=year` or `month`. Copy verbatim text into `evidence`, between quotation marks. If a passage comes from another source than `source_id`, write the id of that source beside it: `atlas check` looks up every quoted passage and refuses one that it cannot find.
 2. **Never write a renewal date as M3.** Before extracting M3 from any national register, verify its date semantics in `registry/countries.json`. Renewals belong only in `notes`/`evidence` as context, never as M3 `date`.
 3. **Never edit generated CSVs directly.** Put a vaccine rollout (M6) in `data/reference/m6_events.csv`, other curated vaccine facts in `data/overrides/vaccines_milestones.csv` (or `data/reference/m3_public_findings.csv`), and facts about medicines, diagnostics and biologics in `reference/extra_milestones.csv` of their folder, then run `python3 -m atlas build`.
 4. **Always archive raw bytes first.** Every new `source_id` must have its raw HTML/PDF/XML/CSV/JSON saved under `sources/` and hashed in `sources/manifest.csv`. The saved files are ignored by git here, so new evidence is added where the archive is kept. Never bypass CAPTCHAs, bot challenges, or TLS verification errors; document the block and open a Tier-2 human request.

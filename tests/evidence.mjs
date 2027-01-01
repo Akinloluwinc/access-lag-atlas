@@ -43,7 +43,8 @@ const record = await request("provenance/len_inj/M6?iso3=NGA");
 const local = store.traceProvenance("len_inj", "M6", "NGA");
 assert.equal(record.milestone.date, local.milestone.date);
 assert.equal(record.milestone.evidence, local.milestone.evidence);
-assert.ok(record.caveats.some((c) => Object.values(c).includes("upper_bound")));
+const limit = await request("provenance/len_inj/M6?iso3=MWI");
+assert.ok(limit.caveats.some((c) => Object.values(c).includes("upper_bound")));
 console.log("Evidence checks passed", digest, store.getCorpusCounts());
 
 const { queryMetadata } = await import("../web/js/sql_lab.js");

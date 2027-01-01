@@ -50,12 +50,12 @@ class TestPublicPages(unittest.TestCase):
                 self.assertIn("<table>", body)
                 self.assertIn('type="application/ld+json"', body)
         claim = fetch("/evidence/len_inj/NGA/M6")
-        for token in ("2026-04-14", "upper_bound", "med_web_gf_len_2026_04",
-                      "/v1/provenance/len_inj/M6?iso3=NGA", "start date is not given"):
+        for token in ("2026-03-24", "med_web_vanguard_nga_len_2026_03", "initiated its first client on LEN",
+                      "/v1/provenance/len_inj/M6?iso3=NGA", "M1 → M6 · 9.2 months"):
             self.assertIn(token, claim)
-        self.assertIn("M1 → M6 · ≤ 9.9 months", claim)
-        self.assertIn("M1 → M6 · ≤ 60.1 months (reported endpoints 48.1..60.1)",
-                      fetch("/evidence/bdq/ETH/M6"))
+        limit = fetch("/evidence/bdq/ETH/M6")
+        for token in ("upper_bound", "M1 → M6 · ≤ 60.1 months (reported endpoints 48.1..60.1)"):
+            self.assertIn(token, limit)
         ghana = fetch("/evidence/prevenar13/GHA/M3")
         self.assertIn("M3 → M6 · ≥ 2.8 months", ghana)
         self.assertIn("M2 → M3 · ≤ 17.4 months", ghana)

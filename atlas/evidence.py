@@ -1,6 +1,7 @@
 """Checks a submitted passage against its archived source, and against the cell it is submitted for.
 
-`atlas intake` and `atlas verify` both use these checks. Each finding is one of two kinds:
+`atlas intake` and `atlas verify` both use these checks, and `atlas check` looks up with them every passage
+that the tables already quote. Each finding is one of two kinds:
 
   fail     the machine can tell that something is wrong, so the date is refused
   review   the machine cannot tell, so a person must look before the date is accepted
@@ -14,17 +15,21 @@ from __future__ import annotations
 import functools
 import gzip
 import html
+import io
 import json
 import pathlib
 import re
 import unicodedata
+import zipfile
+from xml.etree import ElementTree
 
 from atlas import REGISTRY
 from atlas.build import sha256_file
+from atlas.watcher import xlsx_rows
 
 PAGE_TYPES = {".html", ".htm", ".xhtml", ".xml"}
 TEXT_TYPES = {".txt", ".md"}
-DATA_TYPES = {".csv", ".tsv", ".json"}
+DATA_TYPES = {".csv", ".tsv", ".json", ".xlsx"}
 MAX_UNPACKED_BYTES = 200_000_000
 MAX_PDF_PAGES = 300
 MIN_PART_WORDS = 3      # a shorter piece of an elided passage proves too little
@@ -40,6 +45,7 @@ _WORD = re.compile(r"\d+|[^\W\d_]+|(?<=\d)[.,/:-](?=\d)")
 _CLEAN = str.maketrans({**dict.fromkeys("‐‑‒–—―−", "-"), **dict.fromkeys("\u00ad\u200b\u200c\u200d\u2060\ufeff")})
 _MARKS = re.compile(r"[\u0300-\u036f]")
 _ELLIPSIS = re.compile(r"[\[(]?(?:\.{3,}|…)[\])]?|\s\|\s")
+_QUOTED = re.compile(r'''"([^"]+)"|“([^”]+)”|(?<![^\s(\[:;,])'(.+?)'(?![^\s.,;:)\]])''')
 
 # English, French, Portuguese, Spanish and Indonesian, without accents.
 MONTHS = {
@@ -70,6 +76,11 @@ def words(text: str) -> str:
     """
     text = _MARKS.sub("", unicodedata.normalize("NFKD", text.translate(_CLEAN))).casefold()
     return " " + " ".join(_WORD.findall(text)) + " "
+
+
+def quoted_passages(evidence: str) -> list[str]:
+    """What stands between quotation marks in the evidence of a record. An apostrophe ends nothing."""
+    return [next(filter(None, m.groups())) for m in _QUOTED.finditer(evidence)]
 
 
 # ---------------------------------------------------------------- is the passage in the source?
@@ -113,36 +124,45 @@ def _locate(parts: list[str], text: str) -> tuple[int, int] | None:
     return start, gap
 
 
-def _look_in_pdf(parts: list[str], path: pathlib.Path) -> str:
-    """One sentence for the person who checks the PDF: where the passage is, or why the machine cannot say."""
-    try:
-        import pdfplumber
-    except ImportError:
-        return "It was not read by this check, because no PDF reader is installed here."
-    try:
-        with pdfplumber.open(path) as pdf:
-            total = len(pdf.pages)
-            readings: list[list[str]] = [[], []]
-            for page in pdf.pages[:MAX_PDF_PAGES]:
-                readings[0].append(page.extract_text() or "")
-                readings[1].append(" ".join(w["text"] for w in page.extract_words(use_text_flow=True)))
-                page.close()
-    except Exception as exc:  # a damaged file can fail in many ways inside the PDF library
-        return f"The file could not be read ({type(exc).__name__}): it may be damaged or locked."
-    read = min(total, MAX_PDF_PAGES)
-    span = f"{total} page{'s' if total != 1 else ''}" if read == total else f"the first {read} of {total} pages"
-    if not any(re.search(r"\w", text) for text in readings[0]):
-        return f"It has no readable text in {span}: it is a scan or a blank file."
-    for pages in readings:
-        page_words = [words(re.sub(r"(?<=\w)-\s*\n\s*(?=[a-z])", "", text)) for text in pages]
-        found = _locate(parts, "".join(page_words))
+@functools.lru_cache(maxsize=8)
+def _pdf_pages(path: pathlib.Path, fingerprint: str, in_file_order: bool) -> tuple[int, list[str]]:
+    """The number of pages, and the words of each page as they stand on it or in the order of the file.
+
+    Kept like `_readings`, for the same reason.
+    """
+    import pdfplumber
+
+    out = []
+    with pdfplumber.open(path) as pdf:
+        for page in pdf.pages[:MAX_PDF_PAGES]:
+            text = " ".join(w["text"] for w in page.extract_words(use_text_flow=True)) if in_file_order else page.extract_text() or ""
+            text = re.sub(r"\(cid:\d+\)", " ", text)  # a sign that the font does not explain
+            out.append(words(re.sub(r"(?<=\w)-\s*\n\s*(?=[a-z])", "", text)))
+            page.close()
+        return len(pdf.pages), out
+
+
+def _look_in_pdf(parts: list[str], path: pathlib.Path) -> tuple[bool | None, str]:
+    """Is the passage there (None: the machine cannot say), and one sentence for the person who checks the PDF."""
+    fingerprint = sha256_file(path)
+    for in_file_order in (False, True):
+        try:
+            total, pages = _pdf_pages(path, fingerprint, in_file_order)
+        except ImportError:
+            return None, "It was not read by this check, because no PDF reader is installed here."
+        except Exception as exc:  # a damaged file can fail in many ways inside the PDF library
+            return None, f"The file could not be read ({type(exc).__name__}): it may be damaged or locked."
+        span = f"{total} page{'s' if total != 1 else ''}" if total <= MAX_PDF_PAGES else f"the first {MAX_PDF_PAGES} of {total} pages"
+        if not any(page.strip() for page in pages):
+            return None, f"It has no readable text in {span}: it is a scan or a blank file."
+        found = _locate(parts, "".join(pages))
         if found:
             seen = 0
-            for number, text in enumerate(page_words, 1):
-                seen += len(text)
+            for number, page in enumerate(pages, 1):
+                seen += len(page)
                 if found[0] < seen:
-                    return f"The passage is on page {number} of {total}."
-    return f"The passage was NOT found in the text of {span}."
+                    return True, f"The passage is on page {number} of {total}."
+    return False, f"The passage was NOT found in the text of {span}."
 
 
 def _sources(path: pathlib.Path) -> list[pathlib.Path]:
@@ -155,11 +175,19 @@ def _open(source: pathlib.Path):
     return gzip.open(source) if source.suffix.lower() == ".gz" else source.open("rb")
 
 
+def _plain_xlsx(raw: bytes) -> str:
+    """The names of the sheets and every row, one to a line."""
+    with zipfile.ZipFile(io.BytesIO(raw)) as book:
+        sheets = re.findall(r'<sheet\b[^>]*?\sname="([^"]*)"', book.read("xl/workbook.xml").decode("utf-8"))
+    return "\n".join([*map(html.unescape, sheets), *sorted(xlsx_rows(raw))])
+
+
 def _texts(source: pathlib.Path) -> list[str]:
     out = []
     for path in _sources(source):
         with _open(path) as fh:
-            out.append(_decode(fh.read(MAX_UNPACKED_BYTES) if path.suffix.lower() == ".gz" else fh.read()))
+            raw = fh.read(MAX_UNPACKED_BYTES) if path.suffix.lower() == ".gz" else fh.read()
+        out.append(_plain_xlsx(raw) if path.suffix.lower() == ".xlsx" else _decode(raw))
     return out
 
 
@@ -178,6 +206,19 @@ def _readings(source: pathlib.Path, kind: str, fingerprints: tuple[str, ...]) ->
     return ["".join(map(words, texts))]
 
 
+def _is_pdf(source: pathlib.Path) -> bool:
+    with _open(source) as fh:
+        return fh.read(1024).lstrip().startswith(b"%PDF")
+
+
+def holds(source: pathlib.Path, passage: str) -> bool | None:
+    """Does the archived source hold the passage? None if this machine cannot read the source."""
+    if source.is_file() and _is_pdf(source):
+        return _look_in_pdf(_parts(passage), source)[0]
+    codes = {f["code"] for f in check_passage(passage, source)}
+    return None if "source_not_readable" in codes else not codes & {"evidence_too_short", "quote_not_in_archive", "passage_not_in_data_file"}
+
+
 def check_passage(passage: str, source: pathlib.Path) -> list[dict[str, str]]:
     """Is the passage in the archived source, word for word?"""
     parts = _parts(passage)
@@ -186,14 +227,17 @@ def check_passage(passage: str, source: pathlib.Path) -> list[dict[str, str]]:
     if source.is_dir():
         return [_finding("review", "source_not_readable", "The source is a folder of files, which this check does not read.")]
     kind = pathlib.Path(source.stem if source.suffix.lower() == ".gz" else source).suffix.lower()
+    if _is_pdf(source):
+        return [_finding("review", "pdf_needs_person", f"The source is a PDF. {_look_in_pdf(parts, source)[1]}")]
     with _open(source) as fh:
         head = fh.read(4096)
-    if head[:1024].lstrip().startswith(b"%PDF"):
-        return [_finding("review", "pdf_needs_person", f"The source is a PDF. {_look_in_pdf(parts, source)}")]
-    if kind not in PAGE_TYPES | TEXT_TYPES | DATA_TYPES or b"\0" in head and head[:2] not in (b"\xff\xfe", b"\xfe\xff"):
+    binary = kind != ".xlsx" and b"\0" in head and head[:2] not in (b"\xff\xfe", b"\xfe\xff")
+    if binary or kind not in PAGE_TYPES | TEXT_TYPES | DATA_TYPES:
         return [_finding("review", "source_not_readable", f"The source is a {kind or 'file without a type'}, which this check does not read.")]
-
-    readings = _readings(source, kind, tuple(sha256_file(path) for path in _sources(source)))
+    try:
+        readings = _readings(source, kind, tuple(sha256_file(path) for path in _sources(source)))
+    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError):
+        return [_finding("review", "source_not_readable", f"{source.name} is not an Excel file that this check can read.")]
     found = next(filter(None, (_locate(parts, text) for text in readings)), None)
 
     if not found:
@@ -211,6 +255,22 @@ def check_passage(passage: str, source: pathlib.Path) -> list[dict[str, str]]:
         out.append(_finding("review", "fragment_too_short", f"Part of the passage is too short to prove anything alone: {short[0]!r}."))
     if found[1] > MAX_GAP_CHARS:
         out.append(_finding("review", "fragments_far_apart", "The parts of the passage stand far apart in the source, so they may not belong together."))
+    return out
+
+
+def check_evidence(evidence: str, files: list[pathlib.Path]) -> list[dict[str, str]]:
+    """The evidence of a record: is every passage that it quotes in one of the archived files that it names?
+
+    The words outside the quotation marks are the Atlas's own, such as who said it and when. No source holds them,
+    so a person reads them.
+    """
+    out = []
+    for passage in quoted_passages(evidence):
+        looked = [check_passage(passage, path) for path in files]
+        out += next((found for found in looked if all(f["severity"] != "fail" for f in found)), looked[0])
+    own = " ".join(_QUOTED.sub(" ", evidence).split())
+    if words(own).strip():
+        out.append(_finding("review", "words_outside_quotes", f"These words are the Atlas's own, not the source's: {own[:200]!r}."))
     return out
 
 
