@@ -83,6 +83,8 @@ An open, AI-native, byte-provenance-verified global health database measuring **
 - **Data License:** CC-BY-4.0 (Code License: MIT)
 - **MLCommons Croissant 1.0:** `croissant.json` | **Frictionless:** `datapackage.json`
 
+**Project contact:** [hello@accesslagatlas.org](mailto:hello@accesslagatlas.org)
+
 ## Mandatory Epistemic Usage Rules
 
 1. **Never average or pool bounded/excluded lags into clean medians.** Filter to `status == 'computed' AND (bound IS NULL OR bound == '')` for clean medians, and always report `bound` counts separately (`upper_bound`, `lower_bound`, `unknown_bound`, `excluded`).

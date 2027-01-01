@@ -721,8 +721,8 @@ unified,schema,note,,,,data/unified/prices_annual.csv (1597 rows) passed schema 
 unified,schema,note,,,,data/unified/lag_prices.csv (1260 rows) passed schema validation
 unified,schema,note,,,,data/unified/findings.csv (209 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (42 rows) passed schema validation
-unified,sha256,note,,,,39 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,244 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
+unified,sha256,note,,,,281 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

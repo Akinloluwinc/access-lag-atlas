@@ -14,6 +14,7 @@ from typing import Any
 
 from atlas import (
     CANONICAL_URL,
+    CONTACT_EMAIL,
     DATA_LICENSE,
     DATASET_VERSION,
     DIST,
@@ -68,6 +69,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 > Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for {len(products)} essential products ({vax_n} vaccines, {med_n} medicines, {dx_n} diagnostics, {bio_n} biologics) across {len(countries)} countries in Africa, Asia, and Latin America ({len(products) * len(countries)} product-country pairs).
 
 - Canonical URL: {CANONICAL_URL}
+- Project contact: {CONTACT_EMAIL}
 - Repository: {REPO_URL}
 - DOI (all versions): https://doi.org/{DOI}
 - Data License: {DATA_LICENSE} (Code: MIT)
@@ -137,6 +139,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
         f"# Access Lag Atlas — Complete Machine Reference ({DATASET_VERSION})",
         "",
         f"Canonical URL: {CANONICAL_URL}",
+        f"Project contact: {CONTACT_EMAIL}",
         f"Repository: {REPO_URL}",
         f"DOI (all versions): https://doi.org/{DOI}",
         f"License: {DATA_LICENSE} (data) / MIT (code)",
@@ -324,7 +327,7 @@ def generate_openapi_spec() -> dict[str, Any]:
             "summary": "AI-native epistemic REST and Streamable HTTP MCP API for global health access lags and unit prices.",
             "description": EPISTEMIC_NOTICE,
             "license": {"name": DATA_LICENSE, "url": "https://creativecommons.org/licenses/by/4.0/"},
-            "contact": {"name": "Access Lag Atlas Contributors", "url": REPO_URL},
+            "contact": {"name": "Access Lag Atlas Contributors", "url": REPO_URL, "email": CONTACT_EMAIL},
         },
         "servers": [
             {"url": CANONICAL_URL, "description": "Production Edge API"},

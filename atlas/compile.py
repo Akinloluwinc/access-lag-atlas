@@ -22,6 +22,7 @@ from typing import Any
 
 from atlas import (
     CANONICAL_URL,
+    CONTACT_EMAIL,
     CITATION_AUTHORS,
     DATA_LICENSE,
     DATASET_VERSION,
@@ -490,6 +491,7 @@ def _write_datapackage(tables: dict[str, list[dict[str, Any]]], built_at: str) -
         "version": DATASET_VERSION,
         "created": built_at,
         "homepage": CANONICAL_URL,
+        "contributors": [{"title": "Access Lag Atlas Contributors", "role": "maintainer", "email": CONTACT_EMAIL}],
         "description": (
             "Provenance-verified global health database measuring regulatory, financing, "
             "procurement, and rollout access lags (M1-M6) and price trajectories across "
@@ -602,6 +604,7 @@ def _write_croissant(tables: dict[str, list[dict[str, Any]]], built_at: str, has
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "citeAs": f"Access Lag Atlas ({DATASET_VERSION}, {RELEASE_DATE}). https://doi.org/{DOI}",
         "isLiveDataset": True,
+        "maintainer": {"@type": "Organization", "name": "Access Lag Atlas Contributors", "email": CONTACT_EMAIL},
         "distribution": distribution,
         "recordSet": record_sets,
     }
