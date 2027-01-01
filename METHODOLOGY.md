@@ -150,7 +150,7 @@ No release or pull request may merge with any `error` severity finding from `atl
 2. **Grid completeness** (exact expected global M1–M2 and country M3–M6 rows; no duplicates or orphans).
 3. **Field validity** (controlled vocabularies, ISO date regex matching precision, valid non-future calendar dates, non-empty `evidence` on every `found` row, `m6_scope` on every `found` M6).
 4. **Source & SHA-256 archive integrity** (every `source_id` resolves; every named `archived_copy` exists on disk or is listed in `sources/manifest.csv`; SHA-256 verifies against the file where it is on disk; missing archives on `found` rows surface as `review`).
-5. **Programmatic quote verification** against archived bytes for curated reference quotes, where the archived file is on disk.
+5. **Programmatic quote verification** of every passage that the evidence of a record puts between quotation marks: it must stand word for word in an archived source that the record names, where the archived file is on disk.
 6. **Caveat & role integrity** (every caveat targets a `found` milestone; vaccine M6 roles match `m6_events.csv`).
 7. **Chronological order audit** (flags inverted milestone pairs as `review` for transparency).
 8. **Independent lag recomputation** across 100% of vaccine, medicine, diagnostic, biologic, and unified lag rows.

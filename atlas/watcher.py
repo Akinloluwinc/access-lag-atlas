@@ -90,7 +90,7 @@ def _visible_text(markup: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())
 
 
-def _xlsx_rows(raw: bytes) -> set[str]:
+def xlsx_rows(raw: bytes) -> set[str]:
     """Cell values only: styles, document properties and the order of the shared text table do not count."""
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
@@ -159,7 +159,7 @@ def _extract(raw: bytes, track: dict[str, Any]) -> set[str]:
             raise ValueError("not a zip file") from exc
     if method == "xlsx_rows":
         try:
-            return _xlsx_rows(raw)
+            return xlsx_rows(raw)
         except (zipfile.BadZipFile, ElementTree.ParseError, IndexError) as exc:
             raise ValueError("not a readable xlsx file") from exc
 

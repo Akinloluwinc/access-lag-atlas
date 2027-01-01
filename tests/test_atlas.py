@@ -1054,6 +1054,63 @@ class TestSubmittedEvidence(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual([f["code"] for f in check_passage(text, story)], expected)
 
+    def test_every_quoted_passage_must_be_in_a_source_that_its_record_names(self) -> None:
+        import io
+        import zipfile
+
+        from atlas.check import check_quotes
+        from atlas.evidence import quoted_passages
+
+        self.assertEqual(
+            quoted_passages("""WHO: "Yes (P)"; 'Ghana's programme began' (second), “in the north”, 5' tall"""),
+            ["Yes (P)", "Ghana's programme began", "in the north"],
+        )
+        book = io.BytesIO()
+        with zipfile.ZipFile(book, "w") as zf:
+            zf.writestr("xl/workbook.xml", '<workbook><sheets><sheet name="As at December 25" sheetId="1"/></sheets></workbook>')
+            zf.writestr(
+                "xl/worksheets/sheet1.xml",
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+                '<row><c t="inlineStr"><is><t>Ghana</t></is></c><c t="inlineStr"><is><t>TLD tablet</t></is></c></row></sheetData></worksheet>',
+            )
+        files = {
+            "first": self.source("<p>Ghana&#8217;s programme began in May 2021.</p>", "first.html"),
+            "second": self.source("<p>The first doses arrived in April.</p>", "second.html"),
+            "book": self.source(book.getvalue(), "book.xlsx"),
+            "blank": self.source(self.BLANK_PDF, "blank.pdf"),
+            "gone": self.tmp / "gone.html",
+        }
+        sources = {name: {"archived_copy": path.name} for name, path in files.items()}
+
+        def look_up(source: str, evidence: str, findings: list[dict] = []) -> tuple[dict, list]:
+            row = {"modality": "vaccine", "product_id": "r21", "iso3": "GHA", "milestone_code": "M3", "status": "found"}
+            errors: list = []
+            tally = check_quotes([{**row, "source_id": source, "evidence": evidence}], sources, findings, lambda *a: errors.append(a), self.tmp)
+            return dict(tally), errors
+
+        for source, evidence, expected in (
+            ("first", "'Ghana's programme began in May 2021'", {"found": 1}),
+            ("first", "'Ghana's programme began in June 2021'", {"missing": 1}),
+            ("first", "'The first doses arrived in April'", {"missing": 1}),  # the record does not say where that stands
+            ("first", "'The first doses arrived in April' (second)", {"found": 1}),
+            ("first", "'Ghana's programme began' and 'the last doses arrived' (second)", {"found": 1, "missing": 1}),
+            ("book", '"As at December 25": "Ghana | TLD tablet"', {"found": 2}),
+            ("book", '"Ghana | TLE tablet"', {"missing": 1}),
+            ("blank", "'The first doses arrived in April'", {"unread": 1}),
+            ("gone", "'The first doses arrived in April'", {"absent": 1}),
+            ("first", "Ghana began in June 2021", {}),
+        ):
+            with self.subTest(evidence, source=source):
+                tally, errors = look_up(source, evidence)
+                self.assertEqual(tally, expected)
+                self.assertEqual(len(errors), expected.get("missing", 0))
+
+        finding = {"product_id": "r21", "iso3": "GHA", "source_id": "second", "check": "quote", "text": "The first doses arrived in April"}
+        self.assertEqual(look_up("first", "'The first doses arrived in April'", [finding])[0], {"found": 2})
+        tally, errors = look_up("first", "", [{**finding, "text": "The first doses arrived in May"}])
+        self.assertEqual(tally, {"missing": 1})
+        self.assertEqual(errors[0][:3] + errors[0][4:], ("vaccine", "quotes", "error", "r21", "GHA", "M3"))
+
     def test_every_pdf_goes_to_a_person(self) -> None:
         from atlas.evidence import check_passage
 
