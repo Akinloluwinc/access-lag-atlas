@@ -9,6 +9,8 @@ from html import escape as e
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from atlas import CONTACT_EMAIL
+
 # Small editorial selection. A missing record never creates a placeholder URL.
 FEATURED = (("len_inj", "NGA", "M6"), ("bdq", "ETH", "M6"), ("prevenar13", "GHA", "M3"))
 MARKER = "<!-- atlas-generated -->"
@@ -37,7 +39,11 @@ def write_pages(out: Path) -> None:
     shell = (out / "index.html").read_text(encoding="utf8")
     if MARKER in shell:
         raise ValueError("Refresh the web template before generating static pages")
-    shell = (shell.replace("{{product_count}}", str(len(t["products"])))
+    contact = f'<a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>'
+    missing = out / "404.html"
+    missing.write_text(missing.read_text(encoding="utf8").replace("{{contact_link}}", contact), encoding="utf8")
+    shell = (shell.replace("{{contact_link}}", contact)
+             .replace("{{product_count}}", str(len(t["products"])))
              .replace("{{country_count}}", str(len(t["countries"])))
              .replace("{{dataset_version}}", e(b["dataset_version"])))
     products = {r["product_id"]: r["display_name"] for r in t["products"]}
@@ -79,6 +85,8 @@ def write_pages(out: Path) -> None:
         if dataset:
             schema = {"@context": "https://schema.org", "@type": "Dataset", "name": title,
                       "description": description, "url": url, "version": b["dataset_version"],
+                      "maintainer": {"@type": "Organization", "name": "Access Lag Atlas Contributors",
+                                     "email": CONTACT_EMAIL},
                       "isPartOf": {"@type": "Dataset", "name": "Access Lag Atlas",
                                    "identifier": "sha256:" + digest, "url": origin + "/"}}
             safe = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")

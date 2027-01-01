@@ -24,6 +24,7 @@ __version__ = "1.3.1"
 DATASET_VERSION = "1.3.1"
 DATA_LICENSE = "CC-BY-4.0"
 CODE_LICENSE = "MIT"
+CONTACT_EMAIL = "hello@accesslagatlas.org"
 CANONICAL_URL = "https://accesslagatlas.org"
 REPO_URL = "https://github.com/Akinloluwinc/access-lag-atlas"
 
