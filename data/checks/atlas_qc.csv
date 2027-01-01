@@ -711,10 +711,10 @@ schema,schema,note,,,,DECISIONS.jsonl (30 ADRs) passed schema validation
 unified,lag_parity,note,,,,8820 vaccine/medicine lags match slice baselines and 3024/3024 diagnostic/biologic lags match independent recalculation
 unified,prices,note,,,,1597 annual price rows and donation exclusions checked (0 errors)
 unified,quotes,note,,,,"programmatic quote checks: 0 verified, 0 skipped (file type not readable here), 0 failed"
-unified,quotes,note,,,,298 quote checks not run: the archived file is not in this repository
+unified,quotes,note,,,,301 quote checks not run: the archived file is not in this repository
 unified,schema,note,,,,data/unified/products.csv (30 rows) passed schema validation
 unified,schema,note,,,,data/unified/countries.csv (42 rows) passed schema validation
-unified,schema,note,,,,data/unified/sources.csv (333 rows) passed schema validation
+unified,schema,note,,,,data/unified/sources.csv (336 rows) passed schema validation
 unified,schema,note,,,,data/unified/milestones.csv (5100 rows) passed schema validation
 unified,schema,note,,,,data/unified/caveats.csv (1007 rows) passed schema validation
 unified,schema,note,,,,data/unified/lags.csv (11844 rows) passed schema validation
@@ -723,7 +723,7 @@ unified,schema,note,,,,data/unified/lag_prices.csv (1260 rows) passed schema val
 unified,schema,note,,,,data/unified/findings.csv (209 rows) passed schema validation
 unified,schema,note,,,,data/unified/context_country.csv (42 rows) passed schema validation
 unified,sha256,note,,,,2 archived source files verified against SHA-256 (0 mismatches)
-unified,sha256,note,,,,309 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
+unified,sha256,note,,,,312 archived source files are not in this repository; only their recorded SHA-256 was compared with sources/manifest.csv
 vaccine,extracts,note,gardasil4,GHA,M4,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025; dataset: found 2013-02-04); notes say why"
 vaccine,extracts,note,gardasil4,GHA,M5,"differs from m4_m5_from_shipments.csv in date, date_precision, source_id (script: found 2025-06-18; dataset: found 2013-11); notes say why"
 vaccine,extracts,note,gardasil4,NGA,M3,"differs from m3_from_registers.csv in date, date_precision, source_id (script: found 2023-07-10; dataset: found 2009); notes say why"

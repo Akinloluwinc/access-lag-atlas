@@ -10,7 +10,10 @@ no such file, or it no longer matches its recorded SHA-256, or nothing can be
 read from it, the watcher reports `baseline_mismatch` and does not compare.
 
 Content is compared, not raw bytes, because many pages carry request tokens or
-timestamps that differ on every visit. See `extract_items` for the methods.
+timestamps that differ on every visit. See `extract_items` for the methods. An
+entry that differs only in capitals, accents or punctuation is not a change, nor
+is one in which the site garbles its accented letters.
+The report puts the entries first that name a product of the Atlas.
 
 Epistemic & Security Rules:
   - Strict TLS verification ALWAYS enabled (`ssl.create_default_context()`).
@@ -54,6 +57,7 @@ BOT_GATE_MARKERS = (
 MAX_BYTES = 250_000_000  # a larger download is an error, never a partial comparison
 TIMEOUT_SECONDS = 180
 PAUSE_SECONDS = 1.0  # between requests
+MAX_NAMED = 25  # entries per source that the report lists because they name a product of the Atlas
 # Worst first: a watcher takes the first of these that any of its tracks has.
 STATUS_ORDER = ("baseline_mismatch", "changed", "blocked_human_required", "error", "unchanged", "baseline_ok")
 
@@ -142,7 +146,8 @@ def _extract(raw: bytes, track: dict[str, Any]) -> set[str]:
     zip_contents  every file inside a zip
     xlsx_rows     every row of every sheet, as text
     json_value    one value, such as a register's total (`key`)
-    json_rows     every entry of a JSON list (`key`: its name, or its position in a top-level list)
+    json_rows     every entry of a JSON list (`key`: its name, or its position in a top-level list), whole or only
+                  its `fields` ("ingredient.name" is a field inside a field)
     html_rows     the visible text of every table row
     html_links    every link address that matches `pattern`
     html_text     the parts of the visible text that `pattern` captures
@@ -178,6 +183,8 @@ def _extract(raw: bytes, track: dict[str, Any]) -> set[str]:
             return {str(value)}
         if not isinstance(value, list):
             raise ValueError(f"{track['key']!r} is not a list in the JSON answer")
+        if "fields" in track:
+            return {" | ".join(_field(row, name) for name in track["fields"]) for row in value}
         return {json.dumps(row, sort_keys=True, ensure_ascii=False) for row in value}
     if method == "html_rows":
         rows = (_visible_text(row) for row in re.findall(r"(?is)<tr\b.*?</tr>", text))
@@ -188,6 +195,17 @@ def _extract(raw: bytes, track: dict[str, Any]) -> set[str]:
     if method == "html_text":
         return set(re.findall(track["pattern"], _visible_text(text)))
     raise ValueError(f"unknown comparison method {method!r}")
+
+
+def _field(row: Any, name: str) -> str:
+    """One field of a JSON entry as text, "" if it is empty. A missing field is an error: the layout has changed."""
+    for part in name.split("."):
+        if not isinstance(row, dict) or part not in row:
+            if row is None:
+                return ""
+            raise ValueError(f"no field {name!r} in an entry of the JSON answer")
+        row = row[part]
+    return "" if row is None else " ".join(str(row).split())
 
 
 def _has_bot_gate(raw: bytes) -> set[str]:
@@ -280,6 +298,16 @@ def _describe(raw: bytes) -> str:
     return f"an answer of {len(raw):,} bytes starting {_visible_text(raw[:20_000].decode('utf-8', errors='replace'))[:120]!r}"
 
 
+def _spellings(item: str) -> set[str]:
+    """What stays the same of an entry when a site writes its capitals, accents or punctuation in another way."""
+    from atlas.evidence import words  # evidence.py imports this module
+
+    letters = [c for c in item.lower() if c.isalnum()]
+    plain = "".join(c for c in letters if c.isascii())
+    # "Contrôle" has come back as "ContrÙle". An entry in another script has too few plain letters to go by them.
+    return {words(item), plain} if len(plain) > 0.8 * len(letters) else {words(item)}
+
+
 def _compare(track: dict[str, Any], baseline: dict[str, Any], raws: list[bytes]) -> dict[str, Any]:
     items: set[str] = set()
     for raw in raws:
@@ -294,21 +322,25 @@ def _compare(track: dict[str, Any], baseline: dict[str, Any], raws: list[bytes])
             return {"status": "error", "reason": f"Cannot compare: {exc}, in {_describe(raw)}."}
     if not items:
         return {"status": "error", "reason": f"Cannot compare: nothing to read in {_describe(raws[0])}."}
-    added, removed = sorted(items - baseline["items"]), sorted(baseline["items"] - items)
+    from atlas.evidence import named_products  # evidence.py imports this module
+
+    added, removed = items - baseline["items"], baseline["items"] - items
+    known = [set().union(*map(_spellings, side)) for side in (removed, added)]
+    added, removed = (sorted(i for i in side if not _spellings(i) & other) for side, other in zip((added, removed), known))
     if not added and not removed:
         return {"status": "unchanged", "reason": "Same content as the archived copy."}
     if track["compare"] == "json_value":
         reason = f"Was {', '.join(removed)}, now {', '.join(added)}."
     else:
         reason = f"{len(added):,} new and {len(removed):,} gone, of {len(baseline['items']):,} archived."
-    return {
-        "status": "changed",
-        "reason": reason,
-        "added_count": len(added),
-        "removed_count": len(removed),
-        "added_sample": [item[:200] for item in added[:3]],
-        "removed_sample": [item[:200] for item in removed[:3]],
-    }
+    out: dict[str, Any] = {"status": "changed", "reason": reason}
+    for side, entries in (("added", added), ("removed", removed)):
+        named = [(sorted(named_products(item)[0] - {""}), item) for item in entries]
+        out[f"{side}_count"] = len(entries)
+        out[f"{side}_named_count"] = sum(bool(products) for products, _ in named)
+        out[f"{side}_named"] = [{"products": p, "entry": item[:300]} for p, item in named if p][:MAX_NAMED]
+        out[f"{side}_sample"] = [item[:200] for p, item in named if not p][:3]
+    return out
 
 
 def _check_track(track: dict[str, Any], baseline: dict[str, Any], live: bool, simulate_file: pathlib.Path | None) -> dict[str, Any]:
@@ -420,6 +452,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"Checked {report['watcher_count']} sources on {report['checked_at_utc'][:10]}. "
         "Nothing in the archive or the dataset was changed.",
     ]
+    naming = [
+        f"{t['added_named_count']} in {e['name']}"
+        for e in report["watchers"] for t in e["tracks"] if t.get("added_named_count")
+    ]
+    lines += ["", f"**New entries that name a product of the Atlas:** {', '.join(naming) or 'none'}."]
     for status, title in sections:
         found = [(e, t) for e in report["watchers"] for t in e["tracks"] if t["status"] == status]
         if not found:
@@ -431,8 +468,12 @@ def render_markdown(report: dict[str, Any]) -> str:
                 more = f" and {len(t['baseline_paths']) - 1} more" if len(t["baseline_paths"]) > 1 else ""
                 saved = f", saved {t['baseline_retrieved_at_utc'][:10]}" if t["baseline_retrieved_at_utc"] else ""
                 lines.append(f"  - Compared with `{t['baseline_paths'][0]}`{more}{saved}")
-            for word, key in (("New", "added_sample"), ("Gone", "removed_sample")):
-                lines += [f"  - {word}: {_code(item)}" for item in t.get(key, [])]
+            for word, side in (("New", "added"), ("Gone", "removed")):
+                named, count = t.get(f"{side}_named", []), t.get(f"{side}_named_count", 0)
+                lines += [f"  - **{word}, names {', '.join(n['products'])}:** {_code(n['entry'])}" for n in named]
+                if count > len(named):
+                    lines.append(f"  - {count - len(named)} more like these are in the run's report.")
+                lines += [f"  - {word}: {_code(item)}" for item in t.get(f"{side}_sample", [])]
     by_hand = [e for e in report["watchers"] if e["status"] == "check_by_hand"]
     if by_hand:
         lines += ["", "<details>", f"<summary>Not covered by this check, look by hand ({len(by_hand)})</summary>", ""]

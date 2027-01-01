@@ -1541,12 +1541,12 @@ len_inj,RWA,registration_to_delivery,M3,M5,2025-12-12,2026-11-03,10.7,10.7,compu
 len_inj,ZWE,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,ZWE,B,M2,M3,2025-10-06,2025-11-19,1.4,1.4,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,ZWE,C,M2,M4,2025-10-06,,,,missing_M4,,,,
-len_inj,ZWE,D,M4,M5,,2026-02-19,,,missing_M4,,,,
-len_inj,ZWE,E,M5,M6,2026-02-19,2026-02,-0.6,0.3,computed,lower_bound,order_uncertain;coarse_precision,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
+len_inj,ZWE,D,M4,M5,,2026-02,,,missing_M4,,,,
+len_inj,ZWE,E,M5,M6,2026-02,2026-02,-0.9,0.9,computed,,order_uncertain;coarse_precision,medium,
 len_inj,ZWE,Total,M1,M6,2025-06-18,2026-02,7.5,8.4,computed,,coarse_precision,medium,
 len_inj,ZWE,approval_to_registration,M1,M3,2025-06-18,2025-11-19,5.1,5.1,computed,upper_bound,,high,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
-len_inj,ZWE,approval_to_delivery,M1,M5,2025-06-18,2026-02-19,8.1,8.1,computed,upper_bound,,medium,M5: The medicine had arrived by the launch day; its arrival date is not public.
-len_inj,ZWE,registration_to_delivery,M3,M5,2025-11-19,2026-02-19,3.0,3.0,computed,unknown_bound,,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date. M5: The medicine had arrived by the launch day; its arrival date is not public."
+len_inj,ZWE,approval_to_delivery,M1,M5,2025-06-18,2026-02,7.5,8.4,computed,,coarse_precision,medium,
+len_inj,ZWE,registration_to_delivery,M3,M5,2025-11-19,2026-02,2.4,3.3,computed,lower_bound,coarse_precision,medium,"M3: Zimbabwe's online register lists only licences in force: 3,172 of its 3,174 entries on 10 December 2026 have an expiry date after that day, and the other two show none. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,TZA,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,TZA,B,M2,M3,2025-10-06,2025-12-24,2.6,2.6,computed,upper_bound,,high,"M3: Tanzania's register lists only licences in force: all 6,196 entries on 10 December 2026 have the status Registered/Compliant. A product registered earlier whose licence lapsed cannot be seen, so this is a latest-possible date."
 len_inj,TZA,C,M2,M4,2025-10-06,,,,missing_M4,,,,
@@ -1667,12 +1667,12 @@ len_inj,CMR,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 len_inj,BWA,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,BWA,B,M2,M3,2025-10-06,2025-12-04,1.9,1.9,computed,,,high,
 len_inj,BWA,C,M2,M4,2025-10-06,,,,missing_M4,,,,
-len_inj,BWA,D,M4,M5,,,,,missing_M4_M5,,,,
-len_inj,BWA,E,M5,M6,,,,,missing_M5_M6,,,,
-len_inj,BWA,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
+len_inj,BWA,D,M4,M5,,2026-12-01,,,missing_M4,,,,
+len_inj,BWA,E,M5,M6,2026-12-01,2026-12,0.0,1.0,computed,lower_bound,coarse_precision,medium,"M5: The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."
+len_inj,BWA,Total,M1,M6,2025-06-18,2026-12,17.4,18.4,computed,,coarse_precision,medium,
 len_inj,BWA,approval_to_registration,M1,M3,2025-06-18,2025-12-04,5.6,5.6,computed,,,high,
-len_inj,BWA,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
-len_inj,BWA,registration_to_delivery,M3,M5,2025-12-04,,,,missing_M5,,,,
+len_inj,BWA,approval_to_delivery,M1,M5,2025-06-18,2026-12-01,17.4,17.4,computed,upper_bound,,medium,"M5: The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."
+len_inj,BWA,registration_to_delivery,M3,M5,2025-12-04,2026-12-01,11.9,11.9,computed,upper_bound,,medium,"M5: The doses had arrived by 1 December 2026, the day of the article; the arrival date is not given."
 len_inj,NAM,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,NAM,B,M2,M3,2025-10-06,2026-01-29,3.8,3.8,computed,upper_bound,,medium,"M3: Registered by 29 January 2026, the day of the ministry's statement; the registration date is not given."
 len_inj,NAM,C,M2,M4,2025-10-06,,,,missing_M4,,,,
@@ -1802,12 +1802,12 @@ len_inj,EGY,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
 len_inj,MAR,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,MAR,B,M2,M3,2025-10-06,,,,missing_M3,,,,
 len_inj,MAR,C,M2,M4,2025-10-06,,,,missing_M4,,,,
-len_inj,MAR,D,M4,M5,,,,,missing_M4_M5,,,,
-len_inj,MAR,E,M5,M6,,,,,missing_M5_M6,,,,
+len_inj,MAR,D,M4,M5,,2026-11,,,missing_M4,,,,
+len_inj,MAR,E,M5,M6,2026-11,,,,missing_M6,,,,
 len_inj,MAR,Total,M1,M6,2025-06-18,,,,missing_M6,,,,
 len_inj,MAR,approval_to_registration,M1,M3,2025-06-18,,,,missing_M3,,,,
-len_inj,MAR,approval_to_delivery,M1,M5,2025-06-18,,,,missing_M5,,,,
-len_inj,MAR,registration_to_delivery,M3,M5,,,,,missing_M3_M5,,,,
+len_inj,MAR,approval_to_delivery,M1,M5,2025-06-18,2026-11,16.5,17.4,computed,,coarse_precision,medium,
+len_inj,MAR,registration_to_delivery,M3,M5,,2026-11,,,missing_M3,,,,
 len_inj,THA,A,M1,M2,2025-06-18,2025-10-06,3.6,3.6,computed,,,high,
 len_inj,THA,B,M2,M3,2025-10-06,,,,missing_M3,,,,
 len_inj,THA,C,M2,M4,2025-10-06,,,,missing_M4,,,,

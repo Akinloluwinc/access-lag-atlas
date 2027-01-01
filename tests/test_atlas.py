@@ -762,7 +762,7 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
 
         from atlas import watcher
 
-        csv_url, page_url, zip_url = (f"https://example.org/{n}" for n in ("list.csv", "page", "book.xlsx"))
+        csv_url, page_url, zip_url, json_url = (f"https://example.org/{n}" for n in ("list.csv", "page", "book.xlsx", "rows"))
 
         def book(cell: str, stamp: str) -> bytes:
             import zipfile
@@ -783,11 +783,13 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
             csv_url: b"id,name\n1,a\n2,b\n",
             page_url: page.format(token="t1", row="Product A").encode(),
             zip_url: book("1", "monday"),
+            json_url: b'{"data": [{"token": "t1", "name": "Comprim\\u00e9 \\u00e0 contr\\u00f4ler 10", "by": {"name": "X\\u00ae"}}]}',
         }
         tracks = [
             {"label": "list", "compare": "csv_lines", "urls": [csv_url]},
             {"label": "page", "compare": "html_rows", "urls": [page_url]},
             {"label": "book", "compare": "xlsx_rows", "urls": [zip_url], "ignore": "^Created: .*"},
+            {"label": "rows", "compare": "json_rows", "urls": [json_url], "key": "data", "fields": ["name", "by.name"]},
         ]
         watch = {
             "watcher_id": "w", "name": "W", "group": "weekly_global_feeds", "modality": "all",
@@ -811,10 +813,11 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
             archive("z_older_list.csv", csv_url, b"id,name\n1,a\n", "2026-01-01T00:00:00Z")
             archive("page.html", page_url, old[page_url], "2026-01-01T00:00:00Z")
             archive("book.xlsx", zip_url, old[zip_url], "2026-01-01T00:00:00Z")
+            archive("rows.json", json_url, old[json_url], "2026-01-01T00:00:00Z")
             archive("zz_unrelated.html", "https://example.org/other", b"<html></html>", "2026-02-01T00:00:00Z")
 
             def run(**live) -> dict:
-                bodies = {**old, **{k: v for k, v in zip((csv_url, page_url, zip_url), (live.get("csv"), live.get("page"), live.get("book"))) if v}}
+                bodies = {**old, **{k: live[n] for k, n in ((csv_url, "csv"), (page_url, "page"), (zip_url, "book"), (json_url, "rows")) if n in live}}
                 fetch = lambda url, send_as: bodies[url] if isinstance(bodies[url], dict) else {"fetch_status": "ok", "raw": bodies[url]}
                 with (
                     mock.patch.object(watcher, "load_watchers", return_value=[watch]),
@@ -826,26 +829,39 @@ class TestWeek5AutonomousAgentOS(unittest.TestCase):
                     rep = watcher.run_watch(mode="live", repo_root=root, markdown_path=root / "report.md")
                 return {"tracks": [t["status"] for t in rep["watchers"][0]["tracks"]], **rep}
 
-            # Same content: a new page token, a reordered list and a workbook with a new date stamp are not changes
-            same = run(csv=b"id,name\r\n2,b\r\n1,a\r\n", page=page.format(token="t2", row="Product A").encode(), book=book("1", "tuesday"))
-            self.assertEqual(same["tracks"], ["unchanged"] * 3)
+            # Same content: a new page token, a reordered list, a workbook with a new date stamp, and an entry with
+            # another token and a garbled accent are not changes
+            same = run(
+                csv=b"id,name\r\n2,b\r\n1,a\r\n", page=page.format(token="t2", row="Product A").encode(), book=book("1", "tuesday"),
+                rows=b'{"data": [{"token": "t2", "name": "Comprim\\u00c8 \\u2021 contr\\u00d9ler 10", "by": {"name": "X\\u00c6"}}]}',
+            )
+            self.assertEqual(same["tracks"], ["unchanged"] * 4)
 
             # New content is a change, with an example that cannot mention or link to anyone
             new = run(csv=old[csv_url] + b"3,`@someone\n", page=page.format(token="t2", row="Product B").encode(), book=book("2", "monday"))
-            self.assertEqual((new["tracks"], new["changed_count"], new["recommended_tier"]), (["changed"] * 3, 1, 1))
-            self.assertIn("  - New: `3,'@someone`", (root / "report.md").read_text(encoding="utf-8"))
+            self.assertEqual((new["tracks"], new["changed_count"], new["recommended_tier"]), (["changed"] * 3 + ["unchanged"], 1, 1))
+            text = (root / "report.md").read_text(encoding="utf-8")
+            self.assertIn("  - New: `3,'@someone`", text)
+            self.assertIn("**New entries that name a product of the Atlas:** none.", text)
+
+            # An entry that names a product of the Atlas comes first, with the product beside it
+            named = run(rows=b'{"data": [{"name": "Aspirin", "by": {"name": "Y"}}, {"name": "ROTARIX, oral", "by": {"name": null}}]}')
+            self.assertEqual(named["tracks"], ["unchanged"] * 3 + ["changed"])
+            text = (root / "report.md").read_text(encoding="utf-8")
+            self.assertIn("**New entries that name a product of the Atlas:** 1 in W.", text)
+            self.assertLess(text.index("  - **New, names rotarix:** `ROTARIX, oral |`"), text.index("  - New: `Aspirin | Y`"))
 
             # An error page, a new layout, a challenge or a refusal is never a change
             blocked = {"fetch_status": "blocked_human_required", "reason": "HTTP 403"}
-            bad = run(csv=b"<html>Sorry</html>", page=b"<html>New layout</html>", book=blocked)
-            self.assertEqual((bad["tracks"], bad["changed_count"]), (["error", "error", "blocked_human_required"], 0))
+            bad = run(csv=b"<html>Sorry</html>", page=b"<html>New layout</html>", book=blocked, rows=b'{"data": [{"title": "B"}]}')
+            self.assertEqual((bad["tracks"], bad["changed_count"]), (["error", "error", "blocked_human_required", "error"], 0))
             self.assertEqual(run(csv=b"<html>Verify you are human</html>")["tracks"][0], "blocked_human_required")
 
             # A baseline that cannot be trusted is flagged instead of compared
             (root / "sources/w/2026-01-01/page.html").write_bytes(b"edited")
             rows[:] = [r for r in rows if r["url"] != zip_url]
             wrong = run()
-            self.assertEqual((wrong["tracks"], wrong["mismatch_count"]), (["unchanged", "baseline_mismatch", "baseline_mismatch"], 1))
+            self.assertEqual((wrong["tracks"], wrong["mismatch_count"]), (["unchanged", "baseline_mismatch", "baseline_mismatch", "unchanged"], 1))
 
     def test_survival_median_counts_waiting_countries(self) -> None:
         from atlas.build import survival_median

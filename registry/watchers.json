@@ -236,6 +236,27 @@
             "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=0&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D"
           ],
           "key": "totalCount"
+        },
+        {
+          "label": "Every registered medicine",
+          "compare": "json_rows",
+          "urls": [
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=0&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D",
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=1000&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D",
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=2000&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D",
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=3000&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D",
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=4000&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D",
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=5000&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D",
+            "https://imis2.tmda.go.tz/publicaccess/onSearchPublicRegisteredproducts?skip=6000&take=1000&section_id=2&sub_modulesin=7%2C8%2C9%2C20&extra_paramsdata=%7B%22registration_no%22%3A+%22%22%2C+%22brand_name%22%3A+%22%22%2C+%22classification_id%22%3A+%22%22%2C+%22common_name_id%22%3A+%22%22%2C+%22product_form_id%22%3A+%22%22%2C+%22market_authorisation_holder%22%3A+%22%22%2C+%22country_id%22%3A+%22%22%2C+%22manufacturer_name%22%3A+%22%22%2C+%22man_country_id%22%3A+%22%22%2C+%22local_represenatative%22%3A+%22%22%2C+%22nationalID%22%3A+%22%22%7D"
+          ],
+          "key": "data",
+          "fields": [
+            "certificate_no",
+            "brand_name",
+            "generic_name",
+            "registrant",
+            "certificate_issue_date"
+          ]
         }
       ]
     },
@@ -343,6 +364,32 @@
             "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=0&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false"
           ],
           "key": "recordsTotal",
+          "send_as": "ajax"
+        },
+        {
+          "label": "Every registered product",
+          "compare": "json_rows",
+          "urls": [
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=0&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=1000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=2000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=3000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=4000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=5000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=6000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=7000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=8000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false",
+            "https://greenbook.nafdac.gov.ng/?draw=1&columns%5B0%5D%5Bdata%5D=product_id&columns%5B0%5D%5Bname%5D=product_id&columns%5B0%5D%5Bsearchable%5D=false&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=asc&start=9000&length=1000&search%5Bvalue%5D=&search%5Bregex%5D=false"
+          ],
+          "key": "data",
+          "fields": [
+            "NAFDAC",
+            "product_name",
+            "ingredient.ingredient_name",
+            "strength",
+            "applicant.name",
+            "approval_date"
+          ],
           "send_as": "ajax"
         }
       ]
@@ -538,6 +585,26 @@
             "https://medapps.sahpra.org.za:6006/Home/getData?start=0&length=5000"
           ],
           "key": "recordsTotal",
+          "send_as": "form"
+        },
+        {
+          "label": "Every registered product",
+          "compare": "json_rows",
+          "urls": [
+            "https://medapps.sahpra.org.za:6006/Home/getData?start=0&length=5000",
+            "https://medapps.sahpra.org.za:6006/Home/getData?start=5000&length=5000",
+            "https://medapps.sahpra.org.za:6006/Home/getData?start=10000&length=5000",
+            "https://medapps.sahpra.org.za:6006/Home/getData?start=15000&length=5000",
+            "https://medapps.sahpra.org.za:6006/Home/getData?start=20000&length=5000"
+          ],
+          "key": "data",
+          "fields": [
+            "licence_no",
+            "productName",
+            "ingredient",
+            "applicantName",
+            "reg_date"
+          ],
           "send_as": "form"
         }
       ]
