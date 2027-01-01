@@ -18,6 +18,26 @@ except ImportError:
 
 
 class TestPublishTree(unittest.TestCase):
+    def test_project_contact(self):
+        from atlas import CONTACT_EMAIL
+        for page in DIST.rglob("*.html"):
+            html = page.read_text(encoding="utf8")
+            self.assertIn(f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>', html, page)
+            if page.name != "404.html":
+                self.assertIn("submit_primary_evidence.yml", html, page)
+        for path in ("README.md", "distribution/huggingface/README.md"):
+            self.assertIn(f"[{CONTACT_EMAIL}](mailto:{CONTACT_EMAIL})", (REPO / path).read_text(encoding="utf8"))
+        for path in ("llms.txt", "llms-full.txt"):
+            self.assertIn(f"Project contact: {CONTACT_EMAIL}", (DIST / path).read_text(encoding="utf8"))
+        def metadata(path):
+            return json.loads((DIST / path).read_text(encoding="utf8"))
+        self.assertEqual(metadata("openapi.json")["info"]["contact"]["email"], CONTACT_EMAIL)
+        self.assertEqual(metadata("croissant.json")["maintainer"]["email"], CONTACT_EMAIL)
+        self.assertIn(CONTACT_EMAIL, [c.get("email") for c in metadata("datapackage.json")["contributors"]])
+        if tomllib:
+            project = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf8"))["project"]
+            self.assertIn({"email": CONTACT_EMAIL}, project["maintainers"])
+
     @unittest.skipUnless(tomllib, "TOML routing test requires Python 3.11+")
     def test_exact_shell_routes(self):
         config = tomllib.loads((REPO / "netlify.toml").read_text())

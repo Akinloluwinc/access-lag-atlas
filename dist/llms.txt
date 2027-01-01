@@ -3,6 +3,7 @@
 > Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for 30 essential products (12 vaccines, 10 medicines, 4 diagnostics, 4 biologics) across 37 countries in Africa, Asia, and Latin America (1110 product-country pairs).
 
 - Canonical URL: https://accesslagatlas.org
+- Project contact: hello@accesslagatlas.org
 - Repository: https://github.com/Akinloluwinc/access-lag-atlas
 - DOI (all versions): https://doi.org/10.5281/zenodo.25713537
 - Data License: CC-BY-4.0 (Code: MIT)

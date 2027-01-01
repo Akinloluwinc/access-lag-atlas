@@ -11,7 +11,8 @@
     },
     "contact": {
       "name": "Access Lag Atlas Contributors",
-      "url": "https://github.com/Akinloluwinc/access-lag-atlas"
+      "url": "https://github.com/Akinloluwinc/access-lag-atlas",
+      "email": "hello@accesslagatlas.org"
     }
   },
   "servers": [
