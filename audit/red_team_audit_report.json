@@ -3,7 +3,7 @@
   "kind": "automated_self_check",
   "external_review": false,
   "dataset_version": "1.3.1",
-  "audited_at_utc": "2027-01-01T11:45:14Z",
+  "audited_at_utc": "2027-01-01T16:41:42Z",
   "passed": 8,
   "total": 8,
   "all_passed": true,
@@ -36,19 +36,19 @@
       "id": "RT-03",
       "persona": "Vaccine Financing & Gavi Allocation Analyst",
       "passed": true,
-      "summary": "All 42 countries carry valid Gavi 2026 transition phases & 0-14 cohorts; 68 vaccine M4 allocation-year caveats enforced.",
+      "summary": "All 42 countries carry valid Gavi 2026 transition phases & 0-14 cohorts; 65 vaccine M4 allocation-year caveats enforced.",
       "metrics": {
         "context_countries": 42,
-        "vaccine_m4_upper_bound_caveats": 68
+        "vaccine_m4_upper_bound_caveats": 65
       }
     },
     {
       "id": "RT-04",
       "persona": "Cross-Disease M6 Scope Epidemiologist",
       "passed": true,
-      "summary": "394 found M6 milestones audited: 100% tagged with valid m6_scope, 0 unbounded clinic_network_sample rows, 0 future-year or uncorroborated pledge quotes.",
+      "summary": "397 found M6 milestones audited: 100% tagged with valid m6_scope, 0 unbounded clinic_network_sample rows, 0 future-year or uncorroborated pledge quotes.",
       "metrics": {
-        "m6_found": 394,
+        "m6_found": 397,
         "bad_scope": 0,
         "unbounded_clinic_sample": 0,
         "future_year_m6": 0,
@@ -90,10 +90,10 @@
       "id": "RT-07",
       "persona": "Cryptographic Byte-Provenance & Archival Auditor",
       "passed": true,
-      "summary": "Checked 261 active primary sources (260 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 134 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
+      "summary": "Checked 264 active primary sources (263 only against their entry in sources/manifest.csv, because the files are not in this repository) and all 134 compiled dist/ artifacts: 0 missing files, 0 SHA-256 mismatches.",
       "metrics": {
         "active_sources_verified": 1,
-        "sources_listed_only": 260,
+        "sources_listed_only": 263,
         "missing_disk": 0,
         "source_sha_mismatch": 0,
         "dist_artifacts_verified": 134,

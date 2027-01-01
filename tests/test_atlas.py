@@ -1659,6 +1659,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         roles = {(r["product_id"], r["iso3"]): r for r in read_csv(DATA / "extracted" / "m6_roles.csv")}
         type_of = {pid: r["vaccine_type"] for (pid, _), r in roles.items()}
         with_event = {(e["iso3"], type_of[e["product_id"]]) for e in read_csv(DATA / "reference" / "m6_events.csv")}
+        with_event |= {(r["iso3"], r["who_vaccine"]) for r in read_csv(DATA / "reference" / "vaccine_brand_by_country.csv")}
         m6 = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "milestones.csv")
               if r["modality"] == "vaccine" and r["milestone_code"] == "M6"}
         total = {(r["product_id"], r["iso3"]): r for r in read_csv(UNIFIED / "lags.csv") if r["segment"] == "Total"}
@@ -1674,6 +1675,38 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual([roles[k]["role"] for k in (("prevenar13", "NAM"), ("gardasil4", "ZAF"))], ["brand_unknown"] * 2)
         # WHO's "Yes (R)", for risk groups, is a yes: these countries give a meningococcal vaccine of unknown brand.
         self.assertEqual([roles[("menafrivac", iso3)]["role"] for iso3 in ("ARG", "BRA", "THA")], ["brand_unknown"] * 3)
+
+    def test_a_named_brand_decides_where_a_shipment_label_fits_two(self) -> None:
+        """DEC-2027-01-01-01: UNICEF's "TCV-5" fits Typbar-TCV and TYPHIBEV. A source that names the country's brand decides."""
+        table = {(r["iso3"], r["who_vaccine"]): r for r in read_csv(DATA / "reference" / "vaccine_brand_by_country.csv")}
+        self.assertIn(("NPL", "Typhoid conjugate vaccine"), table)
+        roles = {(r["product_id"], r["iso3"]): r for r in read_csv(DATA / "extracted" / "m6_roles.csv")}
+        rows = {(r["product_id"], r["iso3"], r["milestone_code"]): r for r in read_csv(UNIFIED / "milestones.csv")}
+        typhoid = {iso3: r for (iso3, vaccine), r in table.items() if vaccine == "Typhoid conjugate vaccine"}
+        for iso3, r in typhoid.items():
+            found = [code for code in ("M4", "M5", "M6") if rows[("typbar_tcv", iso3, code)]["status"] == "found"]
+            if r["product_id"] == "typbar_tcv":
+                self.assertEqual((r["brand"], found), ("Typbar-TCV", ["M4", "M5", "M6"]), iso3)
+                self.assertNotIn("probable", rows[("typbar_tcv", iso3, "M5")]["notes"])
+            else:  # the deliveries belong to the other brand
+                self.assertEqual((r["product_id"], found, roles[("typbar_tcv", iso3)]["role"]), ("", [], "other_brand"), iso3)
+                for code in ("M5", "M6"):
+                    self.assertIn(r["brand"], rows[("typbar_tcv", iso3, code)]["notes"], (iso3, code))
+
+    def test_first_deliveries_after_the_gap_in_the_reports_are_latest_possible(self) -> None:
+        """No UNICEF report covers 11 September to 31 December 2025. If one does some day, drop REPORT_GAP and these bounds."""
+        in_gap = [r for r in read_csv(DATA / "extracted" / "unicef_gavi_shipments.csv")
+                  if "2025-09-11" <= r["actual_delivery_date"] <= "2025-12-31"]
+        # one misprint: the report of 2024 cannot hold a delivery of December 2025
+        self.assertEqual([(r["report_file"], r["country"]) for r in in_gap], [("Gavi-shipments-2024.pdf", "Tanzania")])
+        bounded = {(c["product_id"], c["iso3"]) for c in read_csv(UNIFIED / "caveats.csv")
+                   if c["milestone_code"] == "M5" and c["caveat"] == "upper_bound"}
+        late = [r for r in read_csv(UNIFIED / "milestones.csv")
+                if r["milestone_code"] == "M5" and r["source_id"].startswith("unicef_gavi") and r["date"] > "2025-12-31"]
+        self.assertGreaterEqual(len(late), 3)
+        for r in late:
+            self.assertIn((r["product_id"], r["iso3"]), bounded)
+            self.assertEqual(r["confidence"], "medium", r["iso3"])
 
     def test_countries_without_malaria_do_not_wait_for_a_malaria_vaccine(self) -> None:
         listed = read_csv(DATA / "reference" / "vaccine_not_needed.csv")

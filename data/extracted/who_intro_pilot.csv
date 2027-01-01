@@ -1,10 +1,22 @@
 iso3,who_vaccine,first_year_partial,first_year_national,data_through
+AGO,HPV (Human papillomavirus) vaccine,,2025,2025
+AGO,Malaria vaccine,,,2025
+AGO,Meningococcal meningitis vaccines (any strain),,,2025
+AGO,PCV (Pneumococcal conjugate vaccine),,2013,2025
+AGO,Rotavirus vaccine,,2014,2025
+AGO,Typhoid conjugate vaccine,,,2025
 ARG,HPV (Human papillomavirus) vaccine,,2011,2025
 ARG,Malaria vaccine,,,2025
 ARG,Meningococcal meningitis vaccines (any strain),2007,2017,2025
 ARG,PCV (Pneumococcal conjugate vaccine),2007,2012,2025
 ARG,Rotavirus vaccine,,2015,2025
 ARG,Typhoid conjugate vaccine,,,2025
+BEN,HPV (Human papillomavirus) vaccine,,2025,2025
+BEN,Malaria vaccine,2024,,2025
+BEN,Meningococcal meningitis vaccines (any strain),,2022,2025
+BEN,PCV (Pneumococcal conjugate vaccine),,2011,2025
+BEN,Rotavirus vaccine,,2019,2025
+BEN,Typhoid conjugate vaccine,,,2025
 BFA,HPV (Human papillomavirus) vaccine,,2022,2025
 BFA,Malaria vaccine,2024,2025,2025
 BFA,Meningococcal meningitis vaccines (any strain),,2017,2025
@@ -89,6 +101,18 @@ KEN,Meningococcal meningitis vaccines (any strain),,,2025
 KEN,PCV (Pneumococcal conjugate vaccine),,2011,2025
 KEN,Rotavirus vaccine,,2014,2025
 KEN,Typhoid conjugate vaccine,,2025,2025
+KHM,HPV (Human papillomavirus) vaccine,,2023,2025
+KHM,Malaria vaccine,,,2025
+KHM,Meningococcal meningitis vaccines (any strain),,,2025
+KHM,PCV (Pneumococcal conjugate vaccine),,2015,2025
+KHM,Rotavirus vaccine,,,2025
+KHM,Typhoid conjugate vaccine,,,2025
+LKA,HPV (Human papillomavirus) vaccine,,2017,2025
+LKA,Malaria vaccine,,,2025
+LKA,Meningococcal meningitis vaccines (any strain),,,2025
+LKA,PCV (Pneumococcal conjugate vaccine),,,2025
+LKA,Rotavirus vaccine,,,2025
+LKA,Typhoid conjugate vaccine,,,2025
 MAR,HPV (Human papillomavirus) vaccine,,2022,2025
 MAR,Malaria vaccine,,,2025
 MAR,Meningococcal meningitis vaccines (any strain),,,2025
@@ -101,6 +125,12 @@ MEX,Meningococcal meningitis vaccines (any strain),,,2025
 MEX,PCV (Pneumococcal conjugate vaccine),2006,2009,2025
 MEX,Rotavirus vaccine,2006,2007,2025
 MEX,Typhoid conjugate vaccine,,,2025
+MLI,HPV (Human papillomavirus) vaccine,,2024,2025
+MLI,Malaria vaccine,2025,,2025
+MLI,Meningococcal meningitis vaccines (any strain),,2017,2025
+MLI,PCV (Pneumococcal conjugate vaccine),,2011,2025
+MLI,Rotavirus vaccine,2014,2015,2025
+MLI,Typhoid conjugate vaccine,,,2025
 MOZ,HPV (Human papillomavirus) vaccine,,2021,2025
 MOZ,Malaria vaccine,2024,,2025
 MOZ,Meningococcal meningitis vaccines (any strain),,,2025
@@ -119,12 +149,24 @@ NAM,Meningococcal meningitis vaccines (any strain),,,2025
 NAM,PCV (Pneumococcal conjugate vaccine),,2014,2025
 NAM,Rotavirus vaccine,,2014,2025
 NAM,Typhoid conjugate vaccine,,,2025
+NER,HPV (Human papillomavirus) vaccine,,,2025
+NER,Malaria vaccine,2024,,2025
+NER,Meningococcal meningitis vaccines (any strain),,2017,2025
+NER,PCV (Pneumococcal conjugate vaccine),,2014,2025
+NER,Rotavirus vaccine,,2014,2025
+NER,Typhoid conjugate vaccine,,,2025
 NGA,HPV (Human papillomavirus) vaccine,2023,2024,2025
 NGA,Malaria vaccine,2024,,2025
 NGA,Meningococcal meningitis vaccines (any strain),,2019,2025
 NGA,PCV (Pneumococcal conjugate vaccine),2015,2017,2025
 NGA,Rotavirus vaccine,,2022,2025
 NGA,Typhoid conjugate vaccine,,,2025
+NPL,HPV (Human papillomavirus) vaccine,,2025,2025
+NPL,Malaria vaccine,,,2025
+NPL,Meningococcal meningitis vaccines (any strain),,,2025
+NPL,PCV (Pneumococcal conjugate vaccine),,2015,2025
+NPL,Rotavirus vaccine,,2020,2025
+NPL,Typhoid conjugate vaccine,,2022,2025
 PAK,HPV (Human papillomavirus) vaccine,2025,,2025
 PAK,Malaria vaccine,,,2025
 PAK,Meningococcal meningitis vaccines (any strain),,,2025
@@ -155,12 +197,24 @@ SEN,Meningococcal meningitis vaccines (any strain),,,2025
 SEN,PCV (Pneumococcal conjugate vaccine),,2013,2025
 SEN,Rotavirus vaccine,,2014,2025
 SEN,Typhoid conjugate vaccine,,,2025
+SLE,HPV (Human papillomavirus) vaccine,,2022,2025
+SLE,Malaria vaccine,2024,,2025
+SLE,Meningococcal meningitis vaccines (any strain),,,2025
+SLE,PCV (Pneumococcal conjugate vaccine),,2011,2025
+SLE,Rotavirus vaccine,,2014,2025
+SLE,Typhoid conjugate vaccine,,,2025
 SWZ,HPV (Human papillomavirus) vaccine,,2023,2025
 SWZ,Malaria vaccine,,,2025
 SWZ,Meningococcal meningitis vaccines (any strain),,,2025
 SWZ,PCV (Pneumococcal conjugate vaccine),,2014,2025
 SWZ,Rotavirus vaccine,,2015,2025
 SWZ,Typhoid conjugate vaccine,,,2025
+THA,HPV (Human papillomavirus) vaccine,,2017,2025
+THA,Malaria vaccine,,,2025
+THA,Meningococcal meningitis vaccines (any strain),2005,,2025
+THA,PCV (Pneumococcal conjugate vaccine),,,2025
+THA,Rotavirus vaccine,2017,2020,2025
+THA,Typhoid conjugate vaccine,,,2025
 TZA,HPV (Human papillomavirus) vaccine,,2018,2025
 TZA,Malaria vaccine,,,2025
 TZA,Meningococcal meningitis vaccines (any strain),,,2025
@@ -197,57 +251,3 @@ ZWE,Meningococcal meningitis vaccines (any strain),,,2025
 ZWE,PCV (Pneumococcal conjugate vaccine),,2012,2025
 ZWE,Rotavirus vaccine,,2014,2025
 ZWE,Typhoid conjugate vaccine,,2021,2025
-KHM,HPV (Human papillomavirus) vaccine,,2023,2025
-KHM,Malaria vaccine,,,2025
-KHM,Meningococcal meningitis vaccines (any strain),,,2025
-KHM,PCV (Pneumococcal conjugate vaccine),,2015,2025
-KHM,Rotavirus vaccine,,,2025
-KHM,Typhoid conjugate vaccine,,,2025
-LKA,HPV (Human papillomavirus) vaccine,,2017,2025
-LKA,Malaria vaccine,,,2025
-LKA,Meningococcal meningitis vaccines (any strain),,,2025
-LKA,PCV (Pneumococcal conjugate vaccine),,,2025
-LKA,Rotavirus vaccine,,,2025
-LKA,Typhoid conjugate vaccine,,,2025
-NPL,HPV (Human papillomavirus) vaccine,,2025,2025
-NPL,Malaria vaccine,,,2025
-NPL,Meningococcal meningitis vaccines (any strain),,,2025
-NPL,PCV (Pneumococcal conjugate vaccine),,2015,2025
-NPL,Rotavirus vaccine,,2020,2025
-NPL,Typhoid conjugate vaccine,,2022,2025
-THA,HPV (Human papillomavirus) vaccine,,2017,2025
-THA,Malaria vaccine,,,2025
-THA,Meningococcal meningitis vaccines (any strain),2005,,2025
-THA,PCV (Pneumococcal conjugate vaccine),,,2025
-THA,Rotavirus vaccine,2017,2020,2025
-THA,Typhoid conjugate vaccine,,,2025
-AGO,HPV (Human papillomavirus) vaccine,,2025,2025
-AGO,Malaria vaccine,,,2025
-AGO,Meningococcal meningitis vaccines (any strain),,,2025
-AGO,PCV (Pneumococcal conjugate vaccine),,2013,2025
-AGO,Rotavirus vaccine,,2014,2025
-AGO,Typhoid conjugate vaccine,,,2025
-BEN,HPV (Human papillomavirus) vaccine,,2025,2025
-BEN,Malaria vaccine,2024,,2025
-BEN,Meningococcal meningitis vaccines (any strain),,2022,2025
-BEN,PCV (Pneumococcal conjugate vaccine),,2011,2025
-BEN,Rotavirus vaccine,,2019,2025
-BEN,Typhoid conjugate vaccine,,,2025
-MLI,HPV (Human papillomavirus) vaccine,,2024,2025
-MLI,Malaria vaccine,2025,,2025
-MLI,Meningococcal meningitis vaccines (any strain),,2017,2025
-MLI,PCV (Pneumococcal conjugate vaccine),,2011,2025
-MLI,Rotavirus vaccine,2014,2015,2025
-MLI,Typhoid conjugate vaccine,,,2025
-NER,HPV (Human papillomavirus) vaccine,,,2025
-NER,Malaria vaccine,2024,,2025
-NER,Meningococcal meningitis vaccines (any strain),,2017,2025
-NER,PCV (Pneumococcal conjugate vaccine),,2014,2025
-NER,Rotavirus vaccine,,2014,2025
-NER,Typhoid conjugate vaccine,,,2025
-SLE,HPV (Human papillomavirus) vaccine,,2022,2025
-SLE,Malaria vaccine,2024,,2025
-SLE,Meningococcal meningitis vaccines (any strain),,,2025
-SLE,PCV (Pneumococcal conjugate vaccine),,2011,2025
-SLE,Rotavirus vaccine,,2014,2025
-SLE,Typhoid conjugate vaccine,,,2025
