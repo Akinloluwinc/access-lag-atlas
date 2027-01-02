@@ -82,9 +82,25 @@ class TestOneProductInOneCountry(unittest.TestCase):
 
     def test_names_resolve_and_a_wrong_name_is_an_error_not_an_empty_answer(self) -> None:
         self.assertEqual(self.client.resolve_product("Bedaquiline"), "bdq")
-        self.assertEqual(self.client.resolve_product("beda"), "bdq")
+        self.assertEqual(self.client.resolve_product("lenacapavir"), "len_inj")
         self.assertEqual(self.client.resolve_country("kenya"), "KEN")
         self.assertEqual(self.client.resolve_country("ken"), "KEN")
+        # A two-letter code is read from the ISO table, never matched to the start of a name.
+        for code, iso3 in (("ZA", "ZAF"), ("NE", "NER"), ("ng", "NGA"), ("CD", "COD"), ("MA", "MAR")):
+            self.assertEqual(self.client.resolve_country(code), iso3)
+        for name, iso3 in (("Tanzania", "TZA"), ("DR Congo", "COD"), ("Cote d'Ivoire", "CIV"), ("South Africa", "ZAF")):
+            self.assertEqual(self.client.resolve_country(name), iso3)
+        # The start of a name, a word that many names share, or another country's code is an error, not an answer.
+        for wrong in ("SE", "GB", "Congo", "Africa", "Nig", "United", "Guinea"):
+            with self.assertRaises(UnknownName, msg=wrong):
+                self.client.resolve_country(wrong)
+        for wrong in ("beda", "injection", "children", "HIV", "50", "long acting"):
+            with self.assertRaises(UnknownName, msg=wrong):
+                self.client.resolve_product(wrong)
+        with self.assertRaisesRegex(UnknownName, r"Did you mean bdq \(Bedaquiline"):
+            self.client.resolve_product("beda")
+        with self.assertRaisesRegex(UnknownName, "fits more than one product"):
+            self.client.resolve_product("artesunate")
         with self.assertRaisesRegex(UnknownName, "fits more than one product: dtg50 .*Pass one of these ids"):
             self.client.resolve_product("dolutegravir")
         with self.assertRaisesRegex(UnknownName, "no product 'aspirin'.*full list is at /v1/products"):
@@ -118,6 +134,75 @@ class TestOneProductInOneCountry(unittest.TestCase):
         self.assertEqual(pooled["summary"]["pairs_in_median"], first["summary"]["clean_pairs"])
         self.assertGreater(pooled["summary"]["clean_pairs"], pooled["summary"]["pairs_in_median"])
         self.assertTrue(any("first introductions only" in w for w in pooled["warnings"]))
+
+    def test_a_country_median_needs_one_product_group_and_ten_lags(self) -> None:
+        # Across product groups a country has up to 12 lags without a caveat, but they are not comparable.
+        for iso3 in ("ZMB", "KEN", "GHA", "BRA"):
+            pooled = self.client.query_lags(iso3=iso3, segment="Total", include_rows=False)
+            self.assertIsNone(pooled["summary"]["median_low_months"], iso3)
+            self.assertIsNone(pooled["summary"]["median_high_months"], iso3)
+            self.assertTrue(pooled["summary"]["median_withheld"], iso3)
+            self.assertEqual(pooled["summary"]["median_basis"], "none: no modality was given for a country")
+            self.assertTrue(any("only when a modality is given" in w for w in pooled["warnings"]), iso3)
+
+    def test_what_a_rollout_type_means_fits_the_record(self) -> None:
+        # For the TB medicines a "ministry pilot" is set by patient numbers, not by a pilot in part of the country.
+        tb = [r for r in self.bundle["tables"]["milestones"]
+              if r["milestone_code"] == "M6" and r["status"] == "found" and r["m6_scope"] == "ministry_pilot"
+              and r["product_id"] in ("bdq", "dlm", "pa")]
+        self.assertTrue(tb)
+        pair = self.client.get_pair(tb[0]["product_id"], tb[0]["iso3"])
+        self.assertIn("fewer than 10 patients", pair["headline"]["rollout_type_explained"])
+        self.assertNotIn("in part of the country.", pair["headline"]["rollout_type_explained"].replace("pilot in part of the country.", ""))
+        page = (DIST / "products" / tb[0]["product_id"] / tb[0]["iso3"].lower() / "index.html").read_text()
+        self.assertIn("fewer than 10 patients", page)
+        other = next(r for r in self.bundle["tables"]["milestones"]
+                     if r["milestone_code"] == "M6" and r["status"] == "found" and r["m6_scope"] == "ministry_pilot"
+                     and r["product_id"] not in ("bdq", "dlm", "pa"))
+        self.assertIn("run with the ministry of health", self.client.get_pair(other["product_id"], other["iso3"])["headline"]["rollout_type_explained"])
+        national = self.client.get_pair("bdq", "KEN")["headline"]["rollout_type_explained"]
+        self.assertIn("first use in the country's national programme", national)
+        self.assertNotIn("across the country", national)
+
+    def test_a_label_is_not_repeated_as_a_figure(self) -> None:
+        from atlas.words import lag_sentence, lag_words
+        for bound, label in (("excluded", "not counted"), ("unknown_bound", "direction unknown")):
+            row = {"status": "computed", "bound": bound, "lag_low_months": 1.0, "lag_high_months": 2.0, "caveats": "", "flags": ""}
+            words = lag_words(row)
+            self.assertEqual((words["figure"], words["label"]), ("—", label))
+            self.assertTrue(lag_sentence(row).startswith(label.capitalize() + "."), lag_sentence(row))
+        pages = list((DIST / "products").glob("*/*/index.html"))
+        for page in pages:
+            text = page.read_text()
+            self.assertNotIn('<span class="lag-figure">direction unknown</span>', text, page)
+            self.assertNotIn('<span class="lag-figure">not counted</span>', text, page)
+
+    def test_the_site_says_only_what_the_tables_show(self) -> None:
+        guide = (DIST / "guide" / "index.html").read_text()
+        about = (DIST / "about" / "index.html").read_text()
+        countries = (DIST / "countries" / "index.html").read_text()
+        app = (REPO / "web" / "js" / "app.js").read_text()
+        for text in (guide, about, countries, app, (DIST / "llms.txt").read_text()):
+            self.assertNotIn("never pooled", text)
+            self.assertNotIn("handful", text)
+        self.assertNotIn("A person merges every change", about)
+        self.assertIn("Nothing goes public before that person has approved it", about)
+        # The count on the countries page is the one in the table.
+        per = {}
+        for r in self.bundle["tables"]["lags"]:
+            if r["segment"] == "Total" and r["status"] == "computed" and not r["bound"]:
+                per[(r["iso3"], r["modality"])] = per.get((r["iso3"], r["modality"]), 0) + 1
+        self.assertIn(f"no country has more than {max(per.values())} lags without a caveat in one product group", countries)
+        pilots = sum(r["segment"] == "Total" and r["modality"] == "vaccine" and r["role"] == "first_introduction"
+                     and r["status"] == "computed" and not r["bound"] and r["m6_scope"] == "ministry_pilot"
+                     for r in self.bundle["tables"]["lags"])
+        self.assertIn(f"{pilots} of which", guide)
+        # The start page gives the figure that counts waiting countries beside the vaccine median, without JavaScript.
+        home = (DIST / "index.html").read_text()
+        self.assertIn("counting countries that still wait", home)
+        # A product card counts the same lags as the overview, and no median under five.
+        self.assertIn("headlineLags(p)", app)
+        self.assertIn("too few for a median", (REPO / "web" / "js" / "charts.js").read_text())
 
     def test_country_medians_are_withheld_below_the_floor(self) -> None:
         for iso3 in ("KEN", "NGA", "BRA"):
@@ -185,7 +270,11 @@ class TestOneProductInOneCountry(unittest.TestCase):
                 "/v1/lags?product_id=bedaquiline&iso3=kenya&include_rows=false",
                 "/v1/lags?modality=vaccine&segment=Total&include_rows=false",
                 "/v1/lags?iso3=KEN&segment=Total&modality=vaccine&include_rows=false",
-                "/v1/pairs/aspirin/KEN", "/v1/pairs/dolutegravir/KEN", "/v1/pairs/bdq/Kenia", "/v1/lags?iso3=Kenia"]
+                "/v1/pairs/aspirin/KEN", "/v1/pairs/dolutegravir/KEN", "/v1/pairs/bdq/Kenia", "/v1/lags?iso3=Kenia",
+                "/v1/pairs/bdq/ZA", "/v1/pairs/bdq/ne", "/v1/pairs/bdq/SE", "/v1/pairs/bdq/Congo", "/v1/pairs/beda/KEN",
+                "/v1/pairs/injection/KEN", "/v1/pairs/artesunate/KEN", "/v1/pairs/dlm/RWA",
+                "/v1/pairs/rotarix/BRA", "/v1/pairs/as_inj/GHA",
+                "/v1/lags?iso3=ZMB&segment=Total&include_rows=false", "/v1/lags?iso3=ZA&segment=Total&modality=medicine&include_rows=false"]
         rpc = {
             "discover": (modern("server/discover"), None),
             "list": (modern("tools/list"), None),

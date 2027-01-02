@@ -24,6 +24,15 @@ from atlas import (
 )
 from atlas.contracts import OUTPUTS, citation
 from atlas.query import EPISTEMIC_NOTICE, AtlasClient
+from atlas.words import BOUND_WORDS
+
+
+def left_out(summary: dict[str, Any]) -> str:
+    """How many lags carry a caveat and are left out of a median, by kind: '56 with a caveat, left out (39 at most, ...)'."""
+    kinds = summary.get("bound_breakdown") or {}
+    order = [b for b in ("upper_bound", "lower_bound", "unknown_bound", "excluded") if kinds.get(b)]
+    detail = ", ".join(f"{kinds[b]} {BOUND_WORDS[b]}" for b in order)
+    return f"{summary['bounded_or_excluded_count']} with a caveat, left out" + (f" ({detail})" if detail else "")
 
 
 def generate_llms_txt(client: AtlasClient) -> str:
@@ -44,13 +53,13 @@ def generate_llms_txt(client: AtlasClient) -> str:
     bio_total = client.query_lags(modality="biologic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
     if dx_total["clean_pairs"]:
         dx_text = (
-            f"national programmes only, n={dx_total['clean_pairs']} clean; {dx_total['bounded_or_excluded_count']} bounded excluded: "
+            f"national programmes only, n={dx_total['clean_pairs']} clean; {left_out(dx_total)}: "
             f"{dx_total['median_low_months']}..{dx_total['median_high_months']} months (pilots and policy adoption reported separately per DEC-2026-12-28-05)"
         )
     else:
         dx_text = f"no clean median; all {dx_total['bounded_or_excluded_count']} Xpert MTB/RIF lags are bounded. Do not quote a diagnostics median or compare it with other modalities"
     bio_tot_text = (
-        f" Biologics Total M1->M6 (national programmes only, n={bio_total['clean_pairs']} clean; {bio_total['bounded_or_excluded_count']} upper-bounded excluded): "
+        f" Biologics Total M1->M6 (national programmes only, n={bio_total['clean_pairs']} clean; {left_out(bio_total)}): "
         f"{bio_total['median_low_months']}..{bio_total['median_high_months']} months (policy adoption reported separately per DEC-2026-12-28-04)."
         if bio_total["clean_pairs"]
         else ""
@@ -89,11 +98,11 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - Data License: {DATA_LICENSE} (Code: MIT)
 - Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found; each quotes its source passage; {hashed} name one saved file with its SHA-256, and the other {ms_count['f'] - hashed} name a register saved as a folder of files whose checksums are in sources/manifest.csv; the saved files are not published), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
-  - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} bounded or excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
+  - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {left_out(vax_total)}): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.
-  - Medicines Total M1->M6 (national programmes only, {len(countries)} countries, n={med_total['clean_pairs']} clean; {med_total['bounded_or_excluded_count']} upper-bounded excluded): {med_total['median_low_months']}..{med_total['median_high_months']} months (range {med_total['shortest_low_months']}..{med_total['longest_high_months']} mo).
+  - Medicines Total M1->M6 (national programmes only, {len(countries)} countries, n={med_total['clean_pairs']} clean; {left_out(med_total)}): {med_total['median_low_months']}..{med_total['median_high_months']} months (range {med_total['shortest_low_months']}..{med_total['longest_high_months']} mo).
   - Diagnostics Total M1->M6 (national programmes only): {dx_text}.
-  - Biologics Approval->Registration M1->M3 (n={bio_reg['clean_pairs']} clean, in {bio_countries} countries only; {bio_reg['bounded_or_excluded_count']} upper-bounded excluded): {bio_reg['median_low_months']}..{bio_reg['median_high_months']} months (range {bio_reg['shortest_low_months']}..{bio_reg['longest_high_months']} mo).{bio_tot_text}
+  - Biologics Approval->Registration M1->M3 (n={bio_reg['clean_pairs']} clean, in {bio_countries} countries only; {left_out(bio_reg)}): {bio_reg['median_low_months']}..{bio_reg['median_high_months']} months (range {bio_reg['shortest_low_months']}..{bio_reg['longest_high_months']} mo).{bio_tot_text}
 
 ## Rules for quoting a figure
 

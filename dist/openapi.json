@@ -1970,8 +1970,8 @@
   "x-atlas-build": {
     "engine_version": "1.3.1",
     "dataset_version": "1.3.1",
-    "built_at_utc": "2027-01-02T11:26:53Z",
-    "bundle_sha256": "9f51bb3275a4a951accb9c0b48be4e452a549f64a54a51866dd94a5ad745a551",
+    "built_at_utc": "2027-01-02T12:37:44Z",
+    "bundle_sha256": "0cea1935a9177f288e1d68375f23861a77c65d69f6d1a8cb4d86e2bde6cff24e",
     "release_match": "preview",
     "doi_scope": "concept"
   },

@@ -129,7 +129,8 @@ export function lagWords(r) {
   if (flags.includes("negative")) extra.push("the later step is dated before the earlier one");
   else if (flags.includes("order_uncertain")) extra.push("the order of the two steps is not certain");
   return {
-    figure: fmtLag(bound, r.lag_low_months, r.lag_high_months),
+    // "Not counted" and "direction unknown" are labels, not figures: they are said once.
+    figure: bound === "excluded" || bound === "unknown_bound" ? "—" : fmtLag(bound, r.lag_low_months, r.lag_high_months),
     label: BOUND_WORDS[bound] ?? bound,
     kind: bound ? (bound === "excluded" ? "excluded" : "bounded") : extra.length && r.min_confidence === "low" ? "weak" : "clean",
     reason: [reason || (bound ? BOUND_EXPLAINED[bound] : ""), ...extra.map((x) => x[0].toUpperCase() + x.slice(1) + ".")].filter(Boolean).join(" "),

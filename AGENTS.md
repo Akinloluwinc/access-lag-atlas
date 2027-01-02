@@ -91,7 +91,7 @@ python3 -m atlas intake --issue-body-file issue.md --fetch-live --apply
 
 Any path that is not listed as data in `atlas/verifier.py` is Tier 2, including the website, API, tests, benchmarks and build configuration.
 
-In this repository every pull request is merged by a person. Tier 0 applies only where the archived files are kept.
+In this repository no pull request is merged before the owner has approved it. Tier 0 applies only where the archived files are kept.
 
 ---
 

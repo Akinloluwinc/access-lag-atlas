@@ -250,7 +250,7 @@ class TestWeek3CompilationAndDiscovery(unittest.TestCase):
         self.assertIn(f"{mt['median_low_months']}..{mt['median_high_months']}", llms_txt)
         omitted = vt["bounded_or_excluded_count"]
         self.assertIn(f"Vaccines Total M1->M6 (first introductions, n={vt['clean_pairs']} clean; "
-                      f"{omitted} bounded or excluded)", llms_txt)
+                      f"{omitted} with a caveat, left out", llms_txt)
         full = (DIST / "llms-full.txt").read_text(encoding="utf-8")
         self.assertGreater(len(full), 5000)
         vaccines = full.split("### Vaccines (First Introductions)", 1)[1].split("\n\n", 1)[0]

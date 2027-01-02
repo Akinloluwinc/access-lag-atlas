@@ -17,10 +17,10 @@ for (const [bound, lo, hi, expected] of [
   ["upper_bound", 48.1, 60.1, "≤ 60.1 mo"],
   ["lower_bound", 2.8, 3.8, "≥ 2.8 mo"],
   ["upper_bound", -8.5, -3.4, "≤ -3.4 mo"],
-  ["unknown_bound", 1, 2, "unknown bound"],
-  ["excluded", 1, 2, "excluded"],
+  ["unknown_bound", 1, 2, "direction unknown"],
+  ["excluded", 1, 2, "not counted"],
   ["upper_bound", 1, null, "—"],
-  ["", 1, 2, "1.0..2.0 mo"],
+  ["", 1, 2, "1.0 to 2.0 mo"],
 ]) assert.equal(fmtLag(bound, lo, hi), expected);
 
 const filters = { modality: "vaccine", segment: "Total", role: "first_introduction" };

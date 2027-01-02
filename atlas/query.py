@@ -37,14 +37,16 @@ from atlas.cache import resolve_db_path
 from atlas.words import (
     BOUND_WORDS,
     CAVEAT_WORDS,
+    GENERIC_NAME_WORDS,
+    ISO2,
     PRECISION_WORDS,
-    SCOPE_EXPLAINED,
     SCOPE_WORDS,
     SEGMENT_WORDS,
     STEP_WORDS,
     lag_sentence,
     lag_words,
     plain,
+    scope_explained,
 )
 
 EPISTEMIC_NOTICE = (
@@ -107,26 +109,35 @@ def _norm(text: Any) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).split())
 
 
-def _resolve(query: Any, rows: list[dict[str, Any]], id_field: str, name_fields: tuple[str, ...], what: str, listing: str) -> str:
-    """The id that a code or a name stands for. The same rule is in netlify/functions/api.mts."""
+def _resolve(query: Any, rows: list[dict[str, Any]], id_field: str, name_fields: tuple[str, ...], what: str, listing: str,
+             codes: dict[str, str] | None = None, whole_words: bool = False) -> str:
+    """The id that a code or a name stands for. The same rule is in netlify/functions/api.mts.
+
+    An answer is given only for an exact id, a code in `codes`, an exact name or, with `whole_words`, whole words of
+    one name of which at least one names the product. The beginning of a word is never enough: it only feeds
+    "Did you mean", because a near match would answer for another country or product without a word.
+    """
     q = _norm(query)
     if not q:
         raise UnknownName(f"Missing {what}.")
     for r in rows:
         if _norm(r[id_field]) == q:
             return str(r[id_field])
+    if codes and q.upper() in codes:
+        return codes[q.upper()]
     named = [r for r in rows if any(_norm(r.get(f)) == q for f in name_fields)]
-    if not named:
-        words = q.split()
-        named = [r for r in rows
-                 if all(any(t.startswith(w) for t in _norm(r.get(name_fields[0])).split()) for w in words)]
+    words = q.split()
+    if not named and whole_words and any(w not in GENERIC_NAME_WORDS and not w.isdigit() for w in words):
+        named = [r for r in rows if all(w in _norm(r.get(name_fields[0])).split() for w in words)]
     if len(named) == 1:
         return str(named[0][id_field])
     if named:
         options = ", ".join(f"{r[id_field]} ({r.get(name_fields[0])})" for r in named)
         raise UnknownName(f"{str(query)!r} fits more than one {what}: {options}. Pass one of these ids.")
-    stem = q[:3]
-    near = [r for r in rows if any(t.startswith(stem) for t in (_norm(r[id_field]) + " " + _norm(r.get(name_fields[0]))).split())]
+    # A code of two letters that is not in the table is another country's: no guess.
+    stems = [] if len(q) <= 2 else [w[:3] for w in words if len(w) >= 3]
+    near = [r for r in rows
+            if any(t.startswith(s) for s in stems for t in (_norm(r[id_field]) + " " + _norm(r.get(name_fields[0]))).split())]
     hint = ("Did you mean " + ", ".join(f"{r[id_field]} ({r.get(name_fields[0])})" for r in near[:5]) + "? ") if near else ""
     raise UnknownName(f"The Atlas has no {what} {str(query)!r}. {hint}The full list is at {listing}.")
 
@@ -162,7 +173,7 @@ def _sql_warnings(sql: str) -> list[str]:
         )
     if averages and re.search(r"group by[^;]*\b(?:iso3|country_name|name)\b", low):
         out.append(
-            f"This query aggregates lags by country. No country has more than a handful of clean lags and the "
+            f"This query aggregates lags by country. A country's lags are for different products, few of them carry no caveat, and the "
             f"products differ between countries, so these figures cannot rank countries. The API withholds a "
             f"country median below {MIN_COUNTRY_PAIRS} clean lags."
         )
@@ -256,9 +267,12 @@ def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[st
     return summary, warnings
 
 
-def _withhold_country_median(summary: dict[str, Any], warnings: list[str]) -> bool:
-    """A median for one country rests on too few comparable lags to be a finding. Withhold it below the floor."""
-    if summary["clean_pairs"] >= MIN_COUNTRY_PAIRS:
+def _withhold_country_median(summary: dict[str, Any], warnings: list[str], force: bool = False) -> bool:
+    """A median for one country rests on too few comparable lags to be a finding. Withhold it below the floor.
+
+    `force` withholds it whatever the count: lags of different modalities in one country are not comparable.
+    """
+    if not force and summary.get("pairs_in_median", summary["clean_pairs"]) >= MIN_COUNTRY_PAIRS:
         return False
     summary["median_low_months"] = summary["median_high_months"] = None
     summary["median_withheld"] = True
@@ -268,7 +282,7 @@ def _withhold_country_median(summary: dict[str, Any], warnings: list[str]) -> bo
 
 COUNTRY_MEDIAN_NOTE = (
     f"A median for one country is given only where it rests on at least {MIN_COUNTRY_PAIRS} clean lags of one "
-    "modality. Read each product's lag with its label instead, and do not rank countries."
+    "modality, and only when a modality is given. Read each product's lag with its label instead, and do not rank countries."
 )
 
 
@@ -417,12 +431,13 @@ class AtlasClient:
     def resolve_product(self, product: Any) -> str:
         """A product id from an id or a name ('bdq', 'Bedaquiline', 'lenacapavir')."""
         rows = self._fetchall("SELECT product_id, display_name FROM products ORDER BY product_id")
-        return _resolve(product, rows, "product_id", ("display_name",), "product", "/v1/products")
+        return _resolve(product, rows, "product_id", ("display_name",), "product", "/v1/products", whole_words=True)
 
     def resolve_country(self, country: Any) -> str:
-        """An ISO3 code from a code or a name ('KEN', 'ken', 'Kenya')."""
+        """An ISO3 code from a three-letter or two-letter code or a name ('KEN', 'ke', 'Kenya')."""
         rows = self._fetchall("SELECT iso3, name, who_name, global_fund_name, unicef_name FROM countries ORDER BY iso3")
-        return _resolve(country, rows, "iso3", ("name", "who_name", "global_fund_name", "unicef_name"), "country", "/v1/countries")
+        return _resolve(country, rows, "iso3", ("name", "who_name", "global_fund_name", "unicef_name"), "country",
+                        "/v1/countries", codes=ISO2)
 
     def list_findings(
         self,
@@ -655,8 +670,9 @@ class AtlasClient:
         all_rows = self._fetchall(sql, tuple(params))
         summary, warnings = _summarize_lags(all_rows)
         first = _one_like_for_like_median(all_rows, summary, warnings, segment, role)
-        if iso3 and not product_id and segment and _withhold_country_median(summary, warnings):
-            summary["median_basis"] = f"none: fewer than {MIN_COUNTRY_PAIRS} clean lags in this country"
+        if iso3 and not product_id and segment and _withhold_country_median(summary, warnings, force=not modality):
+            summary["median_basis"] = (f"none: fewer than {MIN_COUNTRY_PAIRS} clean lags in this country" if modality
+                                       else "none: no modality was given for a country")
             first.append(COUNTRY_MEDIAN_NOTE)
         warnings = first + warnings
         if role == "first_introduction":
@@ -1253,7 +1269,7 @@ class AtlasClient:
             "bound": (head_row or {}).get("bound") or "",
             "interval_months": [head_row["lag_low_months"], head_row["lag_high_months"]] if head_row else [None, None],
             "rollout_type": SCOPE_WORDS.get(scope, ""),
-            "rollout_type_explained": SCOPE_EXPLAINED.get(scope, ""),
+            "rollout_type_explained": scope_explained(scope, pid),
         }
         warnings = []
         if headline["kind"] in ("bounded", "excluded", "weak", "open"):

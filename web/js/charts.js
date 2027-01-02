@@ -83,7 +83,14 @@ export function renderWaterfallSvg(segmentSummaries, { modality = "vaccine", sel
 
       let barPart = "";
       let annotText = "";
-      if (s.clean_pairs > 0 && s.median_low_months !== null) {
+      if (s.clean_pairs > 0 && s.clean_pairs < 5) {
+        // Too few lags for a median: the count stands alone.
+        barPart = `
+          <rect x="${x(0)}" y="${barY + 2}" width="170" height="${barH - 4}" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-dasharray="3,2" />
+          <text x="${x(0) + 8}" y="${barY + 15}" font-family="JetBrains Mono, monospace" font-size="10" fill="#374151">too few for a median</text>
+        `;
+        annotText = `n=${s.clean_pairs}${s.bounded_or_excluded_count ? ` (+${s.bounded_or_excluded_count})` : ""}`;
+      } else if (s.clean_pairs > 0 && s.median_low_months !== null) {
         const lo = Math.max(0, s.median_low_months);
         const hi = Math.max(lo, s.median_high_months ?? lo);
         const x0 = x(0);
@@ -98,13 +105,13 @@ export function renderWaterfallSvg(segmentSummaries, { modality = "vaccine", sel
           ${capW > 1 ? `<rect x="${xLo}" y="${barY}" width="${capW}" height="${barH}" rx="3" fill="${capFill}" opacity="0.42" stroke="${fill}" stroke-width="1" stroke-dasharray="2,2" />` : ""}
           ${s.median_low_months < 0 ? `<text x="${x0 + 6}" y="${barY + 15}" font-family="JetBrains Mono, monospace" font-size="10" fill="#B91C1C">${s.median_low_months.toFixed(1)} mo (pre-milestone)</text>` : ""}
         `;
-        annotText = `${fmtInterval(s.median_low_months, s.median_high_months)} · n=${s.clean_pairs}${s.bounded_or_excluded_count ? ` (+${s.bounded_or_excluded_count} with a caveat)` : ""}`;
+        annotText = `${fmtInterval(s.median_low_months, s.median_high_months)} · n=${s.clean_pairs}${s.bounded_or_excluded_count ? ` (+${s.bounded_or_excluded_count})` : ""}`;
       } else {
         barPart = `
           <rect x="${x(0)}" y="${barY + 2}" width="170" height="${barH - 4}" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-dasharray="3,2" />
-          <text x="${x(0) + 8}" y="${barY + 15}" font-family="JetBrains Mono, monospace" font-size="10" fill="#92400E">0 clean · ${s.bounded_or_excluded_count} bounded/excl</text>
+          <text x="${x(0) + 8}" y="${barY + 15}" font-family="JetBrains Mono, monospace" font-size="10" fill="#92400E">none without a caveat</text>
         `;
-        annotText = s.open_count ? `0 clean · ${s.open_count} open` : `All bounded (${s.bounded_or_excluded_count})`;
+        annotText = `n=0${s.bounded_or_excluded_count ? ` (+${s.bounded_or_excluded_count})` : ""}`;
       }
 
       return `
@@ -119,7 +126,7 @@ export function renderWaterfallSvg(segmentSummaries, { modality = "vaccine", sel
     .join("");
 
   return `
-    <svg class="chart-svg" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M1 to M6 Bottleneck Waterfall">
+    <svg class="chart-svg" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Median lag for each step from first approval to rollout">
       ${gridLines}
       ${rowsHtml}
     </svg>

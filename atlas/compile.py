@@ -630,6 +630,8 @@ def _write_bundle(tables: dict[str, list[dict[str, Any]]], built_at: str) -> Non
         # The plain words for every code, so the hosted API words a lag exactly as the pages do.
         "words": {
             "steps": words.STEP_WORDS, "scopes": words.SCOPE_WORDS, "scopes_explained": words.SCOPE_EXPLAINED,
+            "iso2": words.ISO2, "generic_name_words": {w: "" for w in words.GENERIC_NAME_WORDS},
+            "tb_threshold_products": {p: "" for p in words.TB_THRESHOLD_PRODUCTS},
             "status": words.STATUS_WORDS, "bounds": words.BOUND_WORDS, "bounds_explained": words.BOUND_EXPLAINED,
             "caveats": words.CAVEAT_WORDS, "precision": words.PRECISION_WORDS, "segments": words.SEGMENT_WORDS,
         },

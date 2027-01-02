@@ -131,7 +131,7 @@ const HOW_TO_QUOTE =
   "A rollout is a programme event: it does not show that any one person could get the product.";
 const COUNTRY_MEDIAN_NOTE =
   `A median for one country is given only where it rests on at least ${MIN_COUNTRY_PAIRS} clean lags of one ` +
-  "modality. Read each product's lag with its label instead, and do not rank countries.";
+  "modality, and only when a modality is given. Read each product's lag with its label instead, and do not rank countries.";
 
 const plain = (code: unknown): string => String(code ?? "").replaceAll("_", " ");
 const word = (bundle: AtlasBundle, table: string, code: unknown, fallback?: string): string =>
@@ -186,7 +186,9 @@ function lagWords(bundle: AtlasBundle, row: Row | null | undefined): { figure: s
   else if (flags.includes("order_uncertain")) extra.push("The order of the two steps is not certain.");
   const reason = shortReason(bundle, row.caveats) || (bound ? word(bundle, "bounds_explained", bound, "") : "");
   const kind = bound ? (bound === "excluded" ? "excluded" : "bounded") : low ? "weak" : "clean";
-  return { figure: fmtLagWords(bound, row.lag_low_months, row.lag_high_months), label: word(bundle, "bounds", bound), kind,
+  // "Not counted" and "direction unknown" are labels, not figures: they are said once.
+  const figure = bound === "excluded" || bound === "unknown_bound" ? "—" : fmtLagWords(bound, row.lag_low_months, row.lag_high_months);
+  return { figure, label: word(bundle, "bounds", bound), kind,
            reason: [reason, ...extra].filter(Boolean).join(" ") };
 }
 
@@ -196,7 +198,7 @@ function lagSentence(bundle: AtlasBundle, row: Row | null | undefined): string {
   let head: string;
   if ((w.kind === "bounded" || w.kind === "excluded") && (row?.bound === "upper_bound" || row?.bound === "lower_bound")) {
     head = fmtLagWords(String(row.bound), row.lag_low_months, row.lag_high_months, false);
-  } else if (w.kind === "bounded" || w.kind === "excluded") head = w.figure;
+  } else if (w.kind === "bounded" || w.kind === "excluded") head = w.label;
   else head = `${w.figure} (${w.label})`;
   return `${capFirst(head)}.` + (w.reason ? ` ${w.reason}` : "");
 }
@@ -214,19 +216,28 @@ function labelled(bundle: AtlasBundle, row: Row): Record<string, unknown> {
 const norm = (text: unknown): string =>
   String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).join(" ");
 
-/** The id that a code or a name stands for. The same rule as `_resolve` in atlas/query.py. */
-function resolveName(query: unknown, rows: Row[], idField: string, nameFields: string[], what: string, listing: string): string {
+/**
+ * The id that a code or a name stands for. The same rule as `_resolve` in atlas/query.py.
+ *
+ * An answer is given only for an exact id, a code in `codes`, an exact name or, with `wholeWords`, whole words of one
+ * name of which at least one names the product. The beginning of a word is never enough: it only feeds "Did you mean".
+ */
+function resolveName(
+  query: unknown, rows: Row[], idField: string, nameFields: string[], what: string, listing: string,
+  codes: Record<string, string> = {}, generic: Record<string, string> | null = null,
+): string {
   const q = norm(query);
   if (!q) throw notFound(`Missing ${what}.`);
   const sorted = [...rows].sort((a, b) => (String(a[idField]) < String(b[idField]) ? -1 : String(a[idField]) > String(b[idField]) ? 1 : 0));
   const byId = sorted.find((r) => norm(r[idField]) === q);
   if (byId) return String(byId[idField]);
+  if (Object.hasOwn(codes, q.toUpperCase())) return codes[q.toUpperCase()];
   let named = sorted.filter((r) => nameFields.some((f) => norm(r[f]) === q));
-  if (named.length === 0) {
-    const words = q.split(" ");
+  const words = q.split(" ");
+  if (named.length === 0 && generic && words.some((w) => !Object.hasOwn(generic, w) && !/^[0-9]+$/.test(w))) {
     named = sorted.filter((r) => {
       const tokens = norm(r[nameFields[0]]).split(" ");
-      return words.every((w) => tokens.some((t) => t.startsWith(w)));
+      return words.every((w) => tokens.includes(w));
     });
   }
   if (named.length === 1) return String(named[0][idField]);
@@ -234,15 +245,19 @@ function resolveName(query: unknown, rows: Row[], idField: string, nameFields: s
   if (named.length > 1) {
     throw notFound(`'${String(query)}' fits more than one ${what}: ${named.map(show).join(", ")}. Pass one of these ids.`);
   }
-  const stem = q.slice(0, 3);
-  const near = sorted.filter((r) => `${norm(r[idField])} ${norm(r[nameFields[0]])}`.split(" ").some((t) => t.startsWith(stem)));
+  // A code of two letters that is not in the table is another country's: no guess.
+  const stems = q.length <= 2 ? [] : words.filter((w) => w.length >= 3).map((w) => w.slice(0, 3));
+  const near = sorted.filter((r) =>
+    `${norm(r[idField])} ${norm(r[nameFields[0]])}`.split(" ").some((t) => stems.some((st) => t.startsWith(st))));
   const hint = near.length ? `Did you mean ${near.slice(0, 5).map(show).join(", ")}? ` : "";
   throw notFound(`The Atlas has no ${what} '${String(query)}'. ${hint}The full list is at ${listing}.`);
 }
 const resolveProduct = (bundle: AtlasBundle, product: unknown): string =>
-  resolveName(product, bundle.tables.products, "product_id", ["display_name"], "product", "/v1/products");
+  resolveName(product, bundle.tables.products, "product_id", ["display_name"], "product", "/v1/products",
+    {}, bundle.words?.generic_name_words ?? {});
 const resolveCountry = (bundle: AtlasBundle, country: unknown): string =>
-  resolveName(country, bundle.tables.countries, "iso3", ["name", "who_name", "global_fund_name", "unicef_name"], "country", "/v1/countries");
+  resolveName(country, bundle.tables.countries, "iso3", ["name", "who_name", "global_fund_name", "unicef_name"], "country", "/v1/countries",
+    bundle.words?.iso2 ?? {});
 
 function sqlWarnings(sql: string): string[] {
   const low = sql.toLowerCase().split(/\s+/).filter(Boolean).join(" ");
@@ -264,7 +279,7 @@ function sqlWarnings(sql: string): string[] {
   }
   if (averages && /group by[^;]*\b(?:iso3|country_name|name)\b/.test(low)) {
     out.push(
-      "This query aggregates lags by country. No country has more than a handful of clean lags and the " +
+      "This query aggregates lags by country. A country's lags are for different products, few of them carry no caveat, and the " +
       "products differ between countries, so these figures cannot rank countries. The API withholds a " +
       `country median below ${MIN_COUNTRY_PAIRS} clean lags.`
     );
@@ -272,8 +287,9 @@ function sqlWarnings(sql: string): string[] {
   return out;
 }
 
-function withholdCountryMedian(summary: Record<string, unknown>, warnings: string[]): boolean {
-  if (Number(summary.clean_pairs) >= MIN_COUNTRY_PAIRS) return false;
+/** `force` withholds the median whatever the count: lags of different modalities in one country are not comparable. */
+function withholdCountryMedian(summary: Record<string, unknown>, warnings: string[], force = false): boolean {
+  if (!force && Number(summary.pairs_in_median ?? summary.clean_pairs) >= MIN_COUNTRY_PAIRS) return false;
   summary.median_low_months = null;
   summary.median_high_months = null;
   summary.median_withheld = true;
@@ -584,8 +600,10 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
 
   const { summary, warnings: tail } = summarizeLags(matched);
   const first = oneLikeForLikeMedian(bundle, matched, summary, tail, segment, role);
-  if (iso3 && !productId && segment && withholdCountryMedian(summary, tail)) {
-    summary.median_basis = `none: fewer than ${MIN_COUNTRY_PAIRS} clean lags in this country`;
+  if (iso3 && !productId && segment && withholdCountryMedian(summary, tail, !modality)) {
+    summary.median_basis = modality
+      ? `none: fewer than ${MIN_COUNTRY_PAIRS} clean lags in this country`
+      : "none: no modality was given for a country";
     first.push(COUNTRY_MEDIAN_NOTE);
   }
   const warnings = [...first, ...tail];
@@ -1081,7 +1099,10 @@ function getPair(bundle: AtlasBundle, product: unknown, country: unknown): Recor
     bound: headRow?.bound || "",
     interval_months: headRow ? [headRow.lag_low_months ?? null, headRow.lag_high_months ?? null] : [null, null],
     rollout_type: scope ? word(bundle, "scopes", scope, "") : "",
-    rollout_type_explained: scope ? word(bundle, "scopes_explained", scope, "") : "",
+    rollout_type_explained: scope
+      ? word(bundle, "scopes_explained",
+          scope === "ministry_pilot" && Object.hasOwn(bundle.words?.tb_threshold_products ?? {}, pid) ? "ministry_pilot_tb" : scope, "")
+      : "",
   };
   const warnings: string[] = [];
   if (["bounded", "excluded", "weak", "open"].includes(headline.kind)) {
