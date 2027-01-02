@@ -2087,8 +2087,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 ("cefiderocol", "M2", "2024-02-22", False),
                 ("semaglutide", "M1", "2017-12-05", False),
                 ("semaglutide", "M2", "2026-12-14", False),
-                ("bioline_hiv_syphilis_duo", "M1", "2015-11", True),
-                ("bioline_hiv_syphilis_duo", "M2", "2015", False),
+                ("bioline_hiv_syphilis_duo", "M1", "2015-10-28", True),
+                ("bioline_hiv_syphilis_duo", "M2", "2015-10-28", False),
             ]
             for pid, code, expected_d, expect_ub in checks:
                 tr = client.trace_provenance(pid, code)
@@ -2102,6 +2102,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 ("lzd", "BWA", "2012-09-17"),
                 ("sof", "BRA", "2015-03-30"),
                 ("sof", "BWA", "2018-05-30"),
+                ("sof", "BEN", "2016"),
                 ("sof", "MEX", "2015-12-16"),
                 ("carbetocin", "BWA", "2026-08-06"),
                 ("semaglutide", "BRA", "2018-08-06"),
@@ -2140,10 +2141,27 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 lzd_p = client.trace_provenance("lzd", "M6", iso)
                 self.assertEqual((lzd_p["milestone"]["date"], lzd_p["milestone"]["m6_scope"]), (yr, "ministry_pilot"), iso)
                 self.assertTrue(any(c["caveat"] == "upper_bound" for c in lzd_p["caveats"]), iso)
-            # 6. Rollouts from the sources of older products: Zambia's BPaLM programme and CONITEC's decision for sofosbuvir
-            for pid, iso, expected in (("lzd", "ZMB", ("2024", "national_programme")), ("sof", "BRA", ("2015-06-23", "policy_adoption"))):
+            # 6. Linezolid in Zambia's BPaLM programme, and sofosbuvir's first use in public programmes (DEC-2027-01-02-01)
+            for pid, iso, expected in (
+                ("lzd", "ZMB", ("2024", "national_programme")),
+                ("sof", "EGY", ("2014-10", "national_programme")),
+                ("sof", "BRA", ("2015-10", "national_programme")),
+                ("sof", "PAK", ("2016", "national_programme")),
+                ("sof", "GHA", ("2023", "national_programme")),
+                ("sof", "KHM", ("2016", "ministry_pilot")),
+                ("sof", "IDN", ("2017-07", "ministry_pilot")),
+                ("sof", "RWA", ("2015-08", "policy_adoption")),
+                ("sof", "THA", ("2018", "policy_adoption")),
+            ):
                 tr = client.trace_provenance(pid, "M6", iso)["milestone"]
                 self.assertEqual((tr["date"], tr["m6_scope"]), expected, f"{pid}/{iso}")
+            # A registration that only an article gives stays out of the figures, and no register is still waiting to be searched
+            pak = client.trace_provenance("sof", "M3", "PAK")
+            self.assertEqual((pak["milestone"]["date"], pak["milestone"]["regulatory_pathway"]), ("2014-11", "secondary_unverified"))
+            self.assertEqual([c["caveat"] for c in pak["caveats"]], ["exclude"])
+            for iso in ("BEN", "CMR", "MAR", "SEN"):
+                for pid in ("lzd", "sof", "carbetocin", "cefiderocol", "semaglutide"):
+                    self.assertIn("searched by name on 2 January 2027", client.trace_provenance(pid, "M3", iso)["milestone"]["notes"], f"{pid}/{iso}")
             # 7. Linezolid was bought for TB before its clock starts: the true first orders stand, with negative lags
             #    that stay out of the clean medians (DEC-2026-12-31-01)
             for iso, ordered, delivered in (("BGD", "2013-07-22", "2014-07-26"), ("IND", "2014-02-20", "2014-06-06"), ("ZWE", "2015-05-07", "2016-01-18")):

@@ -74,6 +74,7 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - `DEC-2026-12-31-01` (2026-12-31, Tier 2, ratified, scope=release:wave-4-products-audit): **Wave 4 expansion: add 6 priority products across TB, Hepatitis C, Maternal Health, AMR, Diabetes/NCD, and HIV/Syphilis diagnostics (30 -> 36 products x 42 countries = 1,512 pairs)** — Adds 6 high-impact products across all 42 tracked countries (36 x 42 = 1,512 pairs): lzd (Linezolid 600 mg tablet, medicine/TB, M1=M2 2016-07-11 WHO PQ TB299 per ratified DEC-2027-01-01-02; Zyvox FDA 2000-04-18 in notes; M1 carries upper_bound, as for injectable artesunate, because registrations for other infections and purchases for TB treatment came earlier. Those keep their true dates with negative lags per METHODOLOGY Axiom 6, and the lags counted from M1 stay out of the clean medians. Price rows count from the first approval for any use, 2000-04-18, instead of min(M1, M2)), sof (Sofosbuvir 400 mg single-agent tablet, medicine/Hepatitis C, FDA Sovaldi 2013-12-06, WHO PQ HP001 2017-07-20; FDCs excluded), carbetocin (Heat-stable carbetocin 100 mcg/mL injection, medicine/Maternal Health, Swissmedic MAGHP 2020-05 with upper_bound caveat noting April 2015 EU MRP Pabal C-section approval, WHO PQ RH095 2022-07-04; national register M3 counts confirmed heat-stable Carbetocin Ferring / RH095 entries only, excluding Pabal and refrigerated Duratocin), cefiderocol (Cefiderocol 1 g IV vial, medicine/AMR, FDA Fetroja 2019-11-14, WHO PQ MR001 2024-02-22), semaglutide (Semaglutide SC injection for type 2 diabetes, biologic/Diabetes, FDA Ozempic 2017-12-05, WHO PQ BT-DM008 2026-12-14; strictly excludes weight-loss Wegovy and oral Rybelsus), and bioline_hiv_syphilis_duo (Bioline HIV/Syphilis Duo, diagnostic/HIV & Syphilis, WHO PQ IVD 0179-012-00 2015-11 with upper_bound caveat on M1 because pre-PQ approvals including Brazil ANVISA 2015-05-25 preceded WHO PQ). Classifies semaglutide under modality=biologic matching WHO BT-DM008..014 and Brazil ANVISA Biológico (noting WHO CSV Product Type prints Finished Pharmaceutical Product). Integrates forensically verified M3 dates across saved national registers (BRA, BWA, ETH, KEN, MEX, MLI, RWA, SLE, TZA, UGA, ZAF, ZWE) alongside WHO CRP, with upper_bound caveats on all lapsed-dropped/truncated/CRP registers (DEC-2026-12-28-07) and NGA 4-digit renewals excluded. Uses WHO TB mdrxdr_bpalm_used/mdrxdr_bpalm_tx aligned with DEC-2026-12-28-08 and PR #16 (no-count 'yes' -> ministry_pilot; all lzd M6 rows carry upper_bound because linezolid predates BPaLM) and Rushwan et al. 2024 (PMC11583826) as ministry_pilot M6 (2022) for heat-stable carbetocin in all 5 pilot countries (BFA, ETH, GHA, SLE, UGA). Takes linezolid's 2024 rollout in Zambia from the article that dates pretomanid's, and sofosbuvir's policy adoption in Brazil (2015-06-23) from CONITEC's list. Computes medicine lag_prices via scripts/build_med_prices.py price_line.
 - `DEC-2027-01-01-01` (2027-01-01, Tier 2, ratified, scope=vaccine_brands_and_report_gap): **A source that names the country's brand decides where a shipment label fits two brands, and a first delivery after the gap in UNICEF's reports is a latest-possible date** — (1) Where the label of a UNICEF Gavi shipment report fits more than one prequalified brand on the day of the delivery (column certain_before of data/reference/unicef_product_names.csv; for example TCV-5 from 4 December 2020, which is Typbar-TCV or TYPHIBEV), a source that names the country's brand decides. The brand goes into data/reference/vaccine_brand_by_country.csv with a verbatim quote and an archived source, and the country's deliveries under that label count for this brand only. If the brand is outside the Atlas, the pair has the role other_brand: M4 and M5 are not_found, M6 is not_applicable. This adds a third place to DEC-2026-12-28-02 (1), which took the brand only from data/reference/m6_events.csv or from a shipment report. Without such a source the brand stays probable, at medium confidence. (2) UNICEF's shipment reports list no deliveries between 11 September and 31 December 2025. A first delivery that they show after that carries an upper_bound caveat on M5, and so does a rollout year read from it.
 - `DEC-2027-01-01-02` (2027-01-01, Tier 2, ratified, scope=medicines:M1:lzd): **Linezolid 600 mg M1 clock starts at WHO prequalification for TB (11 July 2016)** — Following the reasoning of DEC-2026-12-12-02 (injectable artesunate) and DEC-2026-12-12-03 (indication-specific M1), the access clock (M1) for linezolid 600 mg tablets (lzd) starts on 2016-07-11, when WHO prequalified the first linezolid 600 mg tablet for tuberculosis (TB299, Hetero Labs). Neither US FDA Drugs@FDA nor the EMA medicines export records a standalone TB marketing authorisation for linezolid (EMA Dovprela EMEA/H/C/005167 is pretomanid, indicated in combination with bedaquiline and linezolid). The US FDA approval of Zyvox 600 mg tablets on 2000-04-18 (NDA 021130) for other bacterial infections is kept in the notes.
+- `DEC-2027-01-02-01` (2027-01-02, proposed, not yet ratified, scope=medicines:M3,M6:sof;diagnostics:M1,M2:bioline_hiv_syphilis_duo): **Sofosbuvir's first use in public programmes, and the day of the HIV/Syphilis Duo's prequalification** — Amends two dates in DEC-2026-12-31-01. (1) Sofosbuvir, M6: first use in the public hepatitis C programme, from open articles and a page of WHO. national_programme: Egypt 2014-10, Brazil 2015-10 (instead of CONITEC's adoption decision of 2015-06-23, which stays in the notes), Pakistan 2016, Ghana 2023. ministry_pilot: Cambodia 2016, Indonesia 2017-07. policy_adoption: Rwanda 2015-08 and Thailand 2018, because their sources give the ministry's decision and the national list of medicines, not a first treatment. A study or trial is not a rollout (Cameroon). (2) Bioline HIV/Syphilis Duo: M1 and M2 are 2015-10-28, the day on WHO's product page (0179-012-00), instead of November 2015; M1 keeps upper_bound. (3) A registration that only an article gives stays out of the figures: sofosbuvir in Pakistan, 2014-11, is secondary_unverified and carries exclude, as Gardasil does in Nigeria.
 
 ## 3. Compiled Database Schema (12 Tables & 6 Epistemic Views)
 
@@ -210,21 +211,21 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 - Segment `to_first_doses`: clean n=33, median=134.9..135.6 mo, bounded/excluded=18 ({'lower_bound': 8, 'upper_bound': 10}), open=0
 
 ### Medicines (42 Countries)
-- Share of Total lag occurring AFTER WHO PQ (n=83): 6%..28%
+- Share of Total lag occurring AFTER WHO PQ (n=90): 2%..12%
 - Segment `A`: clean n=420, median=19.7..19.7 mo, bounded/excluded=126 ({'lower_bound': 126})
-- Segment `B`: clean n=48, median=4.3..5.0 mo, bounded/excluded=115 ({'upper_bound': 115})
+- Segment `B`: clean n=49, median=3.6..3.6 mo, bounded/excluded=116 ({'excluded': 1, 'upper_bound': 115})
 - Segment `C`: clean n=0, median=None..None mo, bounded/excluded=237 ({'upper_bound': 237})
 - Segment `D`: clean n=0, median=None..None mo, bounded/excluded=244 ({'unknown_bound': 244})
 - Segment `E`: clean n=9, median=0.5..1.0 mo, bounded/excluded=77 ({'lower_bound': 37, 'unknown_bound': 38, 'upper_bound': 2})
-- Segment `Total`: clean n=62, median=40.6..52.6 mo, bounded/excluded=56 ({'unknown_bound': 17, 'upper_bound': 39})
+- Segment `Total`: clean n=66, median=40.6..52.6 mo, bounded/excluded=56 ({'unknown_bound': 17, 'upper_bound': 39})
 - Segment `approval_to_delivery`: clean n=12, median=9.1..9.1 mo, bounded/excluded=251 ({'unknown_bound': 53, 'upper_bound': 198})
-- Segment `approval_to_registration`: clean n=42, median=18.3..18.3 mo, bounded/excluded=127 ({'lower_bound': 8, 'unknown_bound': 34, 'upper_bound': 85})
+- Segment `approval_to_registration`: clean n=43, median=19.1..19.1 mo, bounded/excluded=128 ({'excluded': 1, 'lower_bound': 8, 'unknown_bound': 34, 'upper_bound': 85})
 - Segment `registration_to_delivery`: clean n=4, median=8.1..8.1 mo, bounded/excluded=99 ({'lower_bound': 5, 'unknown_bound': 78, 'upper_bound': 16})
 - `E` and `Total` count national programmes only (DEC-2026-12-25-01); the other scopes are listed by `m6_scope` below.
 
 ### Diagnostics (42 Countries)
 - Segment `A`: clean n=126, median=48.0..72.0 mo, bounded/excluded=42 ({'lower_bound': 42})
-- Segment `B`: clean n=4, median=-26.4..-14.5 mo, bounded/excluded=3 ({'upper_bound': 3})
+- Segment `B`: clean n=4, median=-25.4..-19.4 mo, bounded/excluded=3 ({'upper_bound': 3})
 - Segment `C`: clean n=0, median=none (no clean pairs), bounded/excluded=94 ({'upper_bound': 94})
 - Segment `D`: clean n=0, median=none (no clean pairs), bounded/excluded=122 ({'unknown_bound': 122})
 - Segment `E`: clean n=0, median=none (no clean pairs), bounded/excluded=30 ({'lower_bound': 15, 'unknown_bound': 15})
@@ -248,12 +249,13 @@ Epistemic Notice: Clean medians use ONLY computed lags with no bound (bound == '
 
 ### Medicines Total Lag by `m6_scope`
 - `clinic_network_sample`: clean n=0, median=none (no clean pairs), bounded/excluded=7 ({'upper_bound': 7})
-- `ministry_pilot`: clean n=18, median=44.2..52.6 mo, bounded/excluded=15 ({'lower_bound': 5, 'unknown_bound': 4, 'upper_bound': 6})
-- `national_programme`: clean n=62, median=40.6..52.6 mo, bounded/excluded=56 ({'unknown_bound': 17, 'upper_bound': 39})
-- `policy_adoption`: clean n=9, median=82.1..94.9 mo, bounded/excluded=39 ({'lower_bound': 20, 'unknown_bound': 18, 'upper_bound': 1})
+- `ministry_pilot`: clean n=20, median=44.2..52.6 mo, bounded/excluded=15 ({'lower_bound': 5, 'unknown_bound': 4, 'upper_bound': 6})
+- `national_programme`: clean n=66, median=40.6..52.6 mo, bounded/excluded=56 ({'unknown_bound': 17, 'upper_bound': 39})
+- `policy_adoption`: clean n=10, median=79.0..85.5 mo, bounded/excluded=39 ({'lower_bound': 20, 'unknown_bound': 18, 'upper_bound': 1})
 
 ### Medicines Registration Lag by `regulatory_pathway`
-- `national_standard`: found=116, PQ->reg clean n=48 (med 4.3..5.0 mo), PQ->reg upper_bound n=62 (med <= 8.6 mo)
+- `national_standard`: found=117, PQ->reg clean n=49 (med 3.6..3.6 mo), PQ->reg upper_bound n=62 (med <= 8.6 mo)
+- `secondary_unverified`: found=1, PQ->reg clean n=0 (med None..None mo), PQ->reg upper_bound n=0 (med <= None mo)
 - `who_crp`: found=53, PQ->reg clean n=0 (med None..None mo), PQ->reg upper_bound n=53 (med <= 42.2 mo)
 
 ## 7. Canonical Query Examples
@@ -278,4 +280,4 @@ WHERE product_id = 'len_inj' AND iso3 = 'KEN' AND milestone_code = 'M6';
 ```
 
 
-Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-02T03:04:19Z", "bundle_sha256": "9cdd709d1d24aae0f2ec25898f717b6bace279c73f5906e9188df97e51404f1d", "release_match": "unverified", "doi_scope": "concept"}`
+Build identity `{"engine_version": "1.3.1", "dataset_version": "1.3.1", "built_at_utc": "2027-01-02T03:39:08Z", "bundle_sha256": "24637ec9c49a34bc20604373afdcdbd5a687002f0f7a59463856f9a7bfeb7ac2", "release_match": "unverified", "doi_scope": "concept"}`

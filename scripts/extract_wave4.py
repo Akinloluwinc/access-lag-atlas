@@ -71,22 +71,22 @@ CAV_FIELDS = ["product_id", "iso3", "milestone_code", "caveat", "segments", "rea
 MED_SRC_FIELDS = ["source_id", "publisher", "title", "url", "retrieved_on", "access_method", "archived_copy"]
 MOD_SRC_FIELDS = MED_SRC_FIELDS + ["notes"]
 
-# Files archived on 2026-12-31 for Wave 4 (logged idempotently into sources/manifest.csv)
+# Files archived on 2026-12-31 for Wave 4, with the time each one was saved (logged idempotently into sources/manifest.csv)
 NEW_MANIFEST_FILES = [
-    ("sources/medicines/2026-12-31/who_pq_medicines.csv", "https://extranet.who.int/prequal/medicines/prequalified/finished-pharmaceutical-products/export?page&_format=csv", "text/csv; charset=UTF-8"),
-    ("sources/medicines/2026-12-31/drugsfda.zip", "https://www.fda.gov/media/89850/download", "application/zip"),
-    ("sources/medicines/2026-12-31/ema_medicines.xlsx", "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
-    ("sources/diagnostics/2026-12-31/who_pq_ivd.csv", "https://extranet.who.int/prequal/vitro-diagnostics/prequalified/in-vitro-diagnostics/export?page&_format=csv", "text/csv; charset=UTF-8"),
-    ("sources/registers/BRA/2026-12-31/anvisa_medicamentos.csv.gz", "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv", "application/gzip"),
-    ("sources/registers/BRA/2026-12-31/anvisa_produtos_saude.csv.gz", "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv", "application/gzip"),
-    ("sources/web/2026-12-31/pmc11194164.xml", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11194164&retmode=xml", "application/xml"),
-    ("sources/web/2026-12-31/pmc11583826.xml", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11583826&retmode=xml", "application/xml"),
-    ("sources/web/2026-12-31/pmc12964639.xml", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12964639&retmode=xml", "application/xml"),
-    ("sources/web/2026-12-31/who_pq_rh095_carbetocin.html", "https://extranet.who.int/prequal/medicines/rh095", "text/html"),
-    ("sources/web/2026-12-31/who_pq_mr001_cefiderocol.html", "https://extranet.who.int/prequal/medicines/mr001", "text/html"),
-    ("sources/web/2026-12-31/who_pq_tb299_linezolid.html", "https://extranet.who.int/prequal/medicines/tb299", "text/html"),
-    ("sources/web/2026-12-31/who_pq_hp001_sofosbuvir.html", "https://extranet.who.int/prequal/medicines/hp001", "text/html"),
-    ("sources/web/2026-12-31/who_semaglutide_2026.html", "https://extranet.who.int/prequal/medicines/bt-dm008", "text/html"),
+    ("sources/medicines/2026-12-31/who_pq_medicines.csv", "https://extranet.who.int/prequal/medicines/prequalified/finished-pharmaceutical-products/export?page&_format=csv", "text/csv; charset=UTF-8", "2026-12-31T03:19:54Z"),
+    ("sources/medicines/2026-12-31/drugsfda.zip", "https://www.fda.gov/media/89850/download", "application/zip", "2026-12-31T03:19:55Z"),
+    ("sources/medicines/2026-12-31/ema_medicines.xlsx", "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "2026-12-31T03:19:58Z"),
+    ("sources/diagnostics/2026-12-31/who_pq_ivd.csv", "https://extranet.who.int/prequal/vitro-diagnostics/prequalified/in-vitro-diagnostics/export?page&_format=csv", "text/csv; charset=UTF-8", "2026-12-31T03:19:59Z"),
+    ("sources/registers/BRA/2026-12-31/anvisa_medicamentos.csv.gz", "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv", "application/gzip", "2026-12-31T03:26:03Z"),
+    ("sources/registers/BRA/2026-12-31/anvisa_produtos_saude.csv.gz", "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv", "application/gzip", "2026-12-31T03:26:47Z"),
+    ("sources/web/2026-12-31/pmc11194164.xml", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11194164&retmode=xml", "application/xml", "2026-12-31T03:27:57Z"),
+    ("sources/web/2026-12-31/pmc11583826.xml", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11583826&retmode=xml", "application/xml", "2026-12-31T03:28:14Z"),
+    ("sources/web/2026-12-31/pmc12964639.xml", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12964639&retmode=xml", "application/xml", "2026-12-31T03:27:01Z"),
+    ("sources/web/2026-12-31/who_pq_rh095_carbetocin.html", "https://extranet.who.int/prequal/medicines/rh095", "text/html", "2026-12-31T03:26:04Z"),
+    ("sources/web/2026-12-31/who_pq_mr001_cefiderocol.html", "https://extranet.who.int/prequal/medicines/mr001", "text/html", "2026-12-31T03:26:07Z"),
+    ("sources/web/2026-12-31/who_pq_tb299_linezolid.html", "https://extranet.who.int/prequal/medicines/tb299", "text/html", "2026-12-31T03:26:08Z"),
+    ("sources/web/2026-12-31/who_pq_hp001_sofosbuvir.html", "https://extranet.who.int/prequal/medicines/hp001", "text/html", "2026-12-31T03:26:10Z"),
+    ("sources/web/2026-12-31/who_semaglutide_2026.html", "https://extranet.who.int/prequal/medicines/bt-dm008", "text/html", "2026-12-31T03:25:50Z"),
 ]
 
 # Source records (shared IDs keep identical archived_copy across slices)
@@ -179,7 +179,7 @@ WAVE4_SOURCES = [
         "retrieved_on": "2026-12-31",
         "access_method": "NCBI E-utilities full-text PMC XML (strict TLS)",
         "archived_copy": "sources/web/2026-12-31/pmc12964639.xml",
-        "notes": "Documents November 2015 WHO prequalification of Bioline HIV/Syphilis Duo (0179-012-00).",
+        "notes": "Gives November 2015 for the prequalification of Bioline HIV/Syphilis Duo (0179-012-00); WHO's own page gives 28 October 2015.",
     },
     {
         "source_id": "bio_who_wla_crp_2026_12_29",
@@ -190,6 +190,217 @@ WAVE4_SOURCES = [
         "access_method": "Direct XLSX download (strict TLS)",
         "archived_copy": "sources/biologics/2026-12-29/who_wla_crp_registered.xlsx",
         "notes": "Lists tracked African countries with CARBETOCIN FERRING 100 mcg/mL (Swissmedic reference authority; Dec 2025 sheet omits registration dates).",
+    },
+    # Saved on 2 January 2027
+    {
+        "source_id": "dx_who_pq_ivd_duo_2027_01_02",
+        "publisher": "WHO Prequalification of In Vitro Diagnostics",
+        "title": "Product page 0179-012-00, Bioline HIV/Syphilis Duo (saved 2027-01-02)",
+        "url": "https://extranet.who.int/prequal/vitro-diagnostics/0179-012-00",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML page (strict TLS)",
+        "archived_copy": "sources/diagnostics/2027-01-02/who_pq_ivd_0179-012-00.html",
+        "notes": "Gives the day of the prequalification; WHO's list of tests gives only the year.",
+    },
+    {
+        "source_id": "ben_abmed_sofosbuvir_2027_01_02",
+        "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+        "title": "ABMed Répertoire des produits homologués — sofosbuvir (saved 2027-01-02)",
+        "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue?keyword=sofosbuvir",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML directory query (strict TLS)",
+        "archived_copy": "sources/registers/BEN/2027-01-02/abmed_search_sofosbuvir.html",
+        "notes": "Benin's register keeps expired entries, and the number holds the year of the first registration.",
+    },
+    {
+        "source_id": "ben_abmed_search_2027_01_02",
+        "publisher": "ABMed (Agence Béninoise du Médicament et des autres produits de Santé)",
+        "title": "ABMed Répertoire des produits homologués — 13 searches for the products of Wave 4 (saved 2027-01-02)",
+        "url": "https://abmed.bj/homologation-produit/repertoire-actualise-des-produits-homologue",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML searches by name (strict TLS)",
+        "archived_copy": "sources/registers/BEN/2027-01-02/",
+        "notes": "Searched by generic name, in English and French, and by brand.",
+    },
+    {
+        "source_id": "cmr_dpml_search_2027_01_02",
+        "publisher": "DPML (Direction de la Pharmacie, du Médicament et des Laboratoires, Cameroon)",
+        "title": "Répertoire des AMM — 13 searches for the products of Wave 4 (saved 2027-01-02)",
+        "url": "https://www.dpml.cm/repertoireDesAmm/index.php",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML searches by name (strict TLS)",
+        "archived_copy": "sources/registers/CMR/2027-01-02/",
+        "notes": "Searched by generic name, in English and French, and by brand. No hit.",
+    },
+    {
+        "source_id": "sen_arp_search_2027_01_02",
+        "publisher": "ARP (Agence sénégalaise de Réglementation pharmaceutique)",
+        "title": "Médicaments autorisés — 13 searches for the products of Wave 4 (saved 2027-01-02)",
+        "url": "https://arp.sn/bases-de-donnees/medicaments-autorises",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML searches by name (strict TLS)",
+        "archived_copy": "sources/registers/SEN/2027-01-02/",
+        "notes": "Gives the authorisation number, and no date of first authorisation.",
+    },
+    {
+        "source_id": "mar_ammps_search_2027_01_02",
+        "publisher": "AMMPS (Agence Marocaine du Médicament et des Produits de Santé)",
+        "title": "Liste marocaine des médicaments — 13 searches for the products of Wave 4 (saved 2027-01-02)",
+        "url": "https://www.ammps.gov.ma/basesdedonnes/liste_marocaine_des_medicaments",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML searches by name (strict TLS)",
+        "archived_copy": "sources/registers/MAR/2027-01-02/",
+        "notes": "Gives neither the authorisation number nor a date.",
+    },
+    {
+        "source_id": "med_web_pmc6189850_egypt_hcv",
+        "publisher": "World Journal of Gastroenterology / PubMed Central (PMC6189850)",
+        "title": "Towards hepatitis C virus elimination: Egyptian experience, achievements and limitations (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6189850/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc6189850_egypt_hcv.xml",
+        "notes": "Sofosbuvir in the national treatment programme from October 2014.",
+    },
+    {
+        "source_id": "med_web_pmc8087425_egypt_hcv",
+        "publisher": "Global Health: Science and Practice / PubMed Central (PMC8087425)",
+        "title": "Egypt's Ambitious Strategy to Eliminate Hepatitis C Virus: A Case Study (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087425/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc8087425_egypt_hcv.xml",
+        "notes": "Supports the month for Egypt.",
+    },
+    {
+        "source_id": "med_web_pmc5094040_brazil_hcv",
+        "publisher": "BMC Public Health / PubMed Central (PMC5094040)",
+        "title": "The Brazilian comprehensive response to hepatitis C: from strategic thinking to access to interferon-free therapy (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5094040/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc5094040_brazil_hcv.xml",
+        "notes": "Sofosbuvir in the public health system from October 2015.",
+    },
+    {
+        "source_id": "med_web_pmc7912833_cambodia_hcv",
+        "publisher": "BMC Infectious Diseases / PubMed Central (PMC7912833)",
+        "title": "Hepatitis C viraemic and seroprevalence and risk factors for positivity in Northwest Cambodia: a household cross-sectional serosurvey (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7912833/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc7912833_cambodia_hcv.xml",
+        "notes": "Project of the health ministry and MSF in Phnom Penh from 2016.",
+    },
+    {
+        "source_id": "med_web_pmc8525773_pakistan_hcv",
+        "publisher": "PLOS Medicine / PubMed Central (PMC8525773)",
+        "title": "Health and economic benefits of achieving hepatitis C virus elimination in Pakistan: A modelling study and economic analysis (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8525773/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc8525773_pakistan_hcv.xml",
+        "notes": "The new medicines in the public sector from 2016.",
+    },
+    {
+        "source_id": "med_web_pmc5407611_pakistan_sof",
+        "publisher": "PLOS ONE / PubMed Central (PMC5407611)",
+        "title": "Management of chronic Hepatitis C at a primary health clinic in the high-burden context of Karachi, Pakistan (2017)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5407611/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc5407611_pakistan_sof.xml",
+        "notes": "Gives the month of registration without the regulator's record.",
+    },
+    {
+        "source_id": "med_web_pmc8360535_indonesia_hcv",
+        "publisher": "PLOS ONE / PubMed Central (PMC8360535)",
+        "title": "Hepatitis C continuum of care: Experience of integrative hepatitis C treatment within a human immunodeficiency virus clinic in Indonesia (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8360535/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc8360535_indonesia_hcv.xml",
+        "notes": "Free government programme in seven provinces from July 2017.",
+    },
+    {
+        "source_id": "med_web_who_ghana_hcv_2023",
+        "publisher": "WHO",
+        "title": "Renewed hope for all people living with viral hepatitis in Ghana (feature story, 2023)",
+        "url": "https://www.who.int/news-room/feature-stories/detail/renewed-hope-for-all-people-living-with-viral-hepatitis-in-ghana",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML page (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/who_ghana_hcv_2023.html",
+        "notes": "Free treatment in all regions from March 2023; 220 people treated when the story was written.",
+    },
+    {
+        "source_id": "med_web_pmc10289322_ghana_hcv",
+        "publisher": "PLOS ONE / PubMed Central (PMC10289322)",
+        "title": "Hepatitis C virus seroprevalence, testing, and treatment capacity in public health facilities in Ghana, 2016–2021; A multi-centre cross-sectional study (2023)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10289322/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc10289322_ghana_hcv.xml",
+        "notes": "Names the medicines of Ghana's free treatment project.",
+    },
+    {
+        "source_id": "med_web_pmc5791867_rwanda_hcv",
+        "publisher": "Bulletin of the World Health Organization / PubMed Central (PMC5791867)",
+        "title": "Controlling hepatitis C in Rwanda: a framework for a national response (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5791867/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc5791867_rwanda_hcv.xml",
+        "notes": "The health ministry authorised sofosbuvir for hepatitis C in August 2015.",
+    },
+    {
+        "source_id": "med_web_pmc5821370_thailand_hcv",
+        "publisher": "PLOS ONE / PubMed Central (PMC5821370)",
+        "title": "Revisiting policy on chronic HCV treatment under the Thai Universal Health Coverage: An economic evaluation and budget impact analysis (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821370/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc5821370_thailand_hcv.xml",
+        "notes": "Sofosbuvir on the national list of essential medicines, for patients from 2018.",
+    },
+    {
+        "source_id": "med_web_pmc8898569_india_hcv",
+        "publisher": "Cureus / PubMed Central (PMC8898569)",
+        "title": "Viral Hepatitis as a Public Health Concern: A Narrative Review About the Current Scenario and the Way Forward (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898569/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc8898569_india_hcv.xml",
+        "notes": "Launch of India's national viral hepatitis programme on 28 July 2018.",
+    },
+    {
+        "source_id": "med_web_pmc12425630_india_hcv",
+        "publisher": "International Journal of Hepatology / PubMed Central (PMC12425630)",
+        "title": "Efficacy of Sofosbuvir–Velpatasvir–Ribavirin Regimen for Retreatment of Chronic Hepatitis C in Patients With Prior DAA Failure: A Retrospective Study From a National Treatment Center (2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12425630/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc12425630_india_hcv.xml",
+        "notes": "Names the medicines of India's national programme.",
+    },
+    {
+        "source_id": "med_web_pmc6902741_colombia_hcv",
+        "publisher": "Pharmacology Research & Perspectives / PubMed Central (PMC6902741)",
+        "title": "Evaluating the centralized purchasing policy for the treatment of hepatitis C: The Colombian CASE (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902741/",
+        "retrieved_on": "2027-01-02",
+        "access_method": "full text XML from NCBI's open-access store (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/pmc6902741_colombia_hcv.xml",
+        "notes": "Central purchase of sofosbuvir in June 2017.",
+    },
+    {
+        "source_id": "med_web_who_vietnam_hcv_2018",
+        "publisher": "WHO Viet Nam",
+        "title": "WHO lauds Viet Nam’s health insurance coverage of new hepatitis C treatment (news release, 4 December 2018)",
+        "url": "https://www.who.int/vietnam/news/detail/04-12-2018-who-lauds-viet-nam%E2%80%99s-health-insurance-coverage-of-new-hepatitis-c-treatment",
+        "retrieved_on": "2027-01-02",
+        "access_method": "Direct HTML page (strict TLS)",
+        "archived_copy": "sources/medicines/2027-01-02/web/who_vietnam_hcv_2018.html",
+        "notes": "Health insurance pays half of the new medicines from 1 January 2019; none is named.",
     },
     # Existing national register sources mirrored into biologics/reference/extra_sources.csv for semaglutide
     {
@@ -348,6 +559,18 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
         "Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded.",
         "Earliest single-agent sofosbuvir 400 mg tablet in Rwanda FDA register (EPCLUSA, MYHEP ALL, and LISOF FDCs excluded).",
     ),
+    ("sof", "BEN"): (
+        "2016", "year", "ben_abmed_sofosbuvir_2027_01_02",
+        "SOFOS 400mg Comprimé B/7 | SOFOSBUVIR | GENIX PHARMA PVT. LTD. LTD | Pakistan | 52351.93 | AMM_2016_922 | 2022-05-08",
+        "medium", "",
+        "Earliest single-agent sofosbuvir 400 mg in Benin's ABMed register, searched by name on 2 January 2027 (then B/28 AMM_2016_958, CUVEROL AMM_2018_3551 and SOFGEN AMM_2018_3990; combinations with ledipasvir or velpatasvir excluded). Year read from the number; the register keeps expired entries (lapsed_dropped=false).",
+    ),
+    ("sof", "PAK"): (
+        "2014-11", "month", "med_web_pmc5407611_pakistan_sof",
+        '"Sofosbuvir was only registered in Pakistan since November 2014"',
+        "low", "",
+        "Month from a 2017 article on a clinic in Karachi, without the regulator's own record (regulatory_pathway=secondary_unverified). Pakistan's register could not be read.",
+    ),
 
     # --- Heat-stable carbetocin 100 mcg/mL (carbetocin; WHO PQ RH095 / Carbetocin Ferring ONLY) ---
     ("carbetocin", "TZA"): (
@@ -407,6 +630,15 @@ NATIONAL_REGISTER_MED_M3: dict[tuple[str, str], tuple[str, str, str, str, str, s
     ),
 }
 
+# A registration that only an article gives stays out of the figures until the regulator's records confirm it.
+UNCONFIRMED_MED_M3 = {
+    ("sof", "PAK"): "Month taken from a journal article that shows no record of the regulator; kept out of the figures until DRAP's records confirm it.",
+}
+# What other sources say beside a registration from WHO's collaborative-procedure list
+CRP_M3_NOTES = {
+    ("sof", "THA"): "An article of 2018 says that the Thai regulator approved sofosbuvir in 2015 (med_web_pmc5821370_thailand_hcv), without showing its record.",
+}
+
 # Forensically verified national-register M3 findings for semaglutide (diabetes SC injection ONLY; Wegovy & Rybelsus excluded)
 NATIONAL_REGISTER_BIO_M3: dict[str, tuple[str, str, str, str, str, str, str]] = {
     "ZAF": (
@@ -458,10 +690,53 @@ CURATED_MED_M6: dict[tuple[str, str], dict[str, str]] = {
         "notes": "Year the national TB programme began rolling out the regimen that contains linezolid 600 mg, from a 2026 article by the national reference laboratory, as for pretomanid (m6_scope=national_programme). Marked upper_bound because linezolid was used in MDR-TB regimens prior to BPaLM.",
         "reason": "Derived from the rollout of the BPaL/BPaLM regimen; linezolid was used in individualized MDR-TB regimens prior to BPaLM.",
     },
+    # Sofosbuvir: first use in the public hepatitis C programme, from open articles and a page of WHO
+    ("sof", "EGY"): {
+        "date": "2014-10", "date_precision": "month", "source_id": "med_web_pmc6189850_egypt_hcv", "confidence": "medium",
+        "evidence": '"The mass HCV treatment program started administering pegylated interferon and ribavirin between 2007 and 2014"; "In October 2014, the introduction of sofosbuvir markedly changed therapeutic outcomes"',
+        "notes": "Start of sofosbuvir in Egypt's national treatment programme, from a 2018 article on the programme. A second article counts the patients treated from the same month on: 'all HCV patients in Egypt treated between October 2014 and March 2016' (med_web_pmc8087425_egypt_hcv; m6_scope=national_programme).",
+        "reason": "",
+    },
     ("sof", "BRA"): {
-        "date": "2015-06-23", "date_precision": "day", "source_id": "bra_conitec_2026_12_27", "confidence": "high",
-        "evidence": "Brazil (CONITEC SUS) Row 1049: 2015 | Sofosbuvir | Nº 164 | Incorporar | Nº 29/2015 | 2015-06-23 | Hepatite viral C crônica",
-        "notes": "Official Brazilian Ministry of Health / CONITEC SUS incorporation ordinance (Nº 29/2015, published 2015-06-23, for chronic hepatitis C; m6_scope=policy_adoption).",
+        "date": "2015-10", "date_precision": "month", "source_id": "med_web_pmc5094040_brazil_hcv", "confidence": "medium",
+        "evidence": '"In October 2015, Brazil began providing interferon-free treatment for hepatitis C using combinations of sofosbuvir + daclatasvir or sofosbuvir + simeprevir."',
+        "notes": "Start in Brazil's public health system, from a 2016 article on the national response to hepatitis C. The health ministry had decided to adopt sofosbuvir on 23 June 2015 (CONITEC Nº 164, ordinance Nº 29/2015; bra_conitec_2026_12_27; m6_scope=national_programme).",
+        "reason": "",
+    },
+    ("sof", "KHM"): {
+        "date": "2016", "date_precision": "year", "source_id": "med_web_pmc7912833_cambodia_hcv", "confidence": "medium",
+        "evidence": '"In 2016, the Cambodian Ministry of Health (MoH) and MSF established an HCV screening and treatment project in Phnom Penh"; "Two common DAAs, Sofosbuvir (Sof) and Daclatasvir (Dac), have reduced dramatically in cost"',
+        "notes": "Start of the treatment project of the health ministry and Médecins Sans Frontières in Phnom Penh, the earliest use with the ministry that was found. The article counts 9,731 patients started on the new medicines (DAAs) by the third quarter of 2018 (m6_scope=ministry_pilot).",
+        "reason": "",
+    },
+    ("sof", "PAK"): {
+        "date": "2016", "date_precision": "year", "source_id": "med_web_pmc8525773_pakistan_hcv", "confidence": "medium",
+        "evidence": '"In Pakistan, national and provincial hepatitis control programmes have provided treatment to HCV-infected patients since 2005, with treatment numbers increasing to 150,000 to 160,000 per year in 2015 and DAAs becoming available in the public sector from 2016 onwards"',
+        "notes": "Year in which the new hepatitis C medicines (DAAs) reached Pakistan's public sector, from a 2021 article. This sentence does not name sofosbuvir; the treatment that the article prices for Pakistan is sofosbuvir with daclatasvir (m6_scope=national_programme).",
+        "reason": "",
+    },
+    ("sof", "IDN"): {
+        "date": "2017-07", "date_precision": "month", "source_id": "med_web_pmc8360535_indonesia_hcv", "confidence": "medium",
+        "evidence": '"The Indonesian government launched a free DAA program in seven demonstration provinces in 2017, using mainly a combination of sofosbuvir (SOF) and daclatasvir (DCV)"; "since the initiation of the free DAA program in July 2017"',
+        "notes": "Start of the government's free treatment in seven provinces, from a 2021 article by one of its first hospitals (m6_scope=ministry_pilot).",
+        "reason": "",
+    },
+    ("sof", "GHA"): {
+        "date": "2023", "date_precision": "year", "source_id": "med_web_who_ghana_hcv_2023", "confidence": "medium",
+        "evidence": '"In March 2023, the government of Ghana, with support from the government of Egypt, WHO, and other partners, launched the ‘STOP Hep C Ghana Project’"; "The STOP Hep C Ghana project has provided life-changing hepatitis C drugs and regular counselling from treatment locations to 220 people"',
+        "notes": "Free treatment for the whole country, launched in March 2023. Only the year is recorded, because the story does not say when the first patient was treated. The medicines are sofosbuvir with daclatasvir, which patients had to buy in private pharmacies before (med_web_pmc10289322_ghana_hcv; m6_scope=national_programme).",
+        "reason": "",
+    },
+    ("sof", "RWA"): {
+        "date": "2015-08", "date_precision": "month", "source_id": "med_web_pmc5791867_rwanda_hcv", "confidence": "medium",
+        "evidence": '"In August 2015, the health ministry officially authorized the use of sofosbuvir or sofosbuvir with ledipasvir for treatment of hepatitis C in Rwanda."',
+        "notes": "Month of the health ministry's decision, not of the first treatment. The article counts over 2,500 patients treated with the new medicines by June 2017 (m6_scope=policy_adoption).",
+        "reason": "",
+    },
+    ("sof", "THA"): {
+        "date": "2018", "date_precision": "year", "source_id": "med_web_pmc5821370_thailand_hcv", "confidence": "medium",
+        "evidence": '"the recent inclusion of SOF+PEG-RBV for genotype 3 and SOF+LDV for non-3 genotype in the Thai NLEM. Onwards 2018, Thai patients infected by HCV can have access to these two DAA regimens"',
+        "notes": "Year from which patients can get sofosbuvir (SOF) as a medicine of Thailand's national list of essential medicines (NLEM), from an article of 2018. No report of the first treatment was found (m6_scope=policy_adoption).",
         "reason": "",
     },
 }
@@ -473,6 +748,18 @@ M6_NOT_FOUND_NOTES: dict[tuple[str, str], tuple[str, str]] = {
     ("semaglutide", "BRA"): (
         "bra_conitec_2026_12_27",
         "CONITEC's only decision on semaglutide is about obesity without diabetes (Nº 1033, Não incorporar, SECTICS/MS nº 65/2025, 2025-09-16); none on diabetes was found.",
+    ),
+    ("sof", "IND"): (
+        "med_web_pmc8898569_india_hcv",
+        "India launched its National Viral Hepatitis Control Programme on 28 July 2018. It provides sofosbuvir with daclatasvir or velpatasvir (med_web_pmc12425630_india_hcv). No saved source says when the first patients were treated.",
+    ),
+    ("sof", "VNM"): (
+        "med_web_who_vietnam_hcv_2018",
+        "Health insurance pays half of the new hepatitis C medicines from 1 January 2019, by WHO's news release of 4 December 2018, which does not name sofosbuvir. No saved source says when the first patients were treated.",
+    ),
+    ("sof", "COL"): (
+        "med_web_pmc6902741_colombia_hcv",
+        "Colombia bought sofosbuvir centrally in June 2017. No saved source says when the first patients were treated.",
     ),
 }
 
@@ -524,8 +811,24 @@ SEARCHED_REGISTERS = {
     "MEX": "med_register_mex", "NGA": "nafdac_greenbook_2026_12_10", "RWA": "med_register_rwa", "TZA": "tmda_register_2026_12_10",
     "UGA": "nda_uga_register_2024_04", "ZAF": "med_register_zaf", "ZWE": "med_register_zwe",
 }
-# These answer only to a search by name, and the saved answers are for the Atlas's older products.
-NOT_SEARCHED_YET = {"BEN", "CMR", "MAR", "SEN"}
+# These answer only to a search by name. They were searched for the products of this wave on 2 January 2027, by generic
+# name in English and French and by brand.
+SEARCHED_BY_NAME = {
+    "BEN": ("ben_abmed_search_2027_01_02", "No entry in Benin's register, searched by name on 2 January 2027."),
+    "CMR": ("cmr_dpml_search_2027_01_02", "No entry in Cameroon's register, searched by name on 2 January 2027."),
+    "MAR": ("mar_ammps_search_2027_01_02", "Not in Morocco's list of medicines, searched by name on 2 January 2027."),
+    "SEN": ("sen_arp_search_2027_01_02", "Not in Senegal's list of authorised medicines, searched by name on 2 January 2027."),
+}
+_MAR = "Morocco's list of medicines, searched by name on 2 January 2027, gives no dates. It has"
+_SEN = "Senegal's own list, searched by name on 2 January 2027, gives no first-authorisation date. It has"
+_SINCE = "which shows that it is authorised but not since when."
+AUTHORISED_WITHOUT_DATE = {
+    ("lzd", "MAR"): f"{_MAR} linezolid 600 mg tablets of two brands (HIRZOLID and ZYVOXID), {_SINCE}",
+    ("sof", "MAR"): f"{_MAR} sofosbuvir 400 mg tablets of five brands (ISOF, PLUSO, SOFOSBUVIR SOTHEMA, SOPHOS and SSB), {_SINCE}",
+    ("semaglutide", "MAR"): f"{_MAR} OZEMPIC in pens of 0.25, 0.5 and 1 mg, {_SINCE}",
+    ("sof", "SEN"): f"{_SEN} 2 entries for sofosbuvir 400 mg (MYHEP 400 MG, authorisation number 9787, and SSB 400, number 9356), {_SINCE}",
+    ("carbetocin", "SEN"): f"{_SEN} CARBETOCIN FERRING 100 mcg/ml (authorisation number 27346), {_SINCE}",
+}
 NO_WHO_CRP = "Not in WHO's collaborative-procedure list either."
 UNDETERMINED = "May be unregistered, registered outside that procedure, or used under a waiver; not determined."
 REGISTER_LIMITS = {
@@ -543,6 +846,8 @@ IN_LISTS_WITHOUT_FIRST_DATE = {
     ("lzd", "LKA"): "It lists 600 mg tablets of six makers.",
     ("semaglutide", "LKA"): "It lists semaglutide as tablets only.",
     ("carbetocin", "BFA"): "Burkina Faso's own list has 2 entries for Carbetocin Ferring (licence year 2023), which shows current licences only.",
+    ("carbetocin", "MAR"): "The list has only PABAL, which is not the heat-stable product.",
+    ("lzd", "BEN"): "The only entry that names linezolid is a laboratory test card.",
     ("carbetocin", "MEX"): "COFEPRIS's yearly lists name carbetocin of other makers only (GETTING 078M2015, FACTOINA 273M2015, KALONICE 350M2016, BELTROXIL 371M2023), without a heat-stable label.",
 }
 
@@ -557,8 +862,10 @@ def missing_m3(pid: str, iso: str, who_list: str) -> tuple[str, str]:
         where = ("Not in the April 2024 edition of Uganda's register; later registrations cannot be seen."
                  if iso == "UGA" else "No dated entry in the saved national register.")
         source = SEARCHED_REGISTERS[iso]
-    elif iso in NOT_SEARCHED_YET:
-        where, source = "The national register answers only to searches by name, and it has not been searched for this product yet.", who_list
+    elif (pid, iso) in AUTHORISED_WITHOUT_DATE:
+        return SEARCHED_BY_NAME[iso][0], f"{AUTHORISED_WITHOUT_DATE[(pid, iso)]} Not in WHO's collaborative-procedure list."
+    elif iso in SEARCHED_BY_NAME:
+        source, where = SEARCHED_BY_NAME[iso]
     else:
         where, source = "No national register could be read for this country.", who_list
     if iso == "BFA" and not extra:
@@ -594,7 +901,7 @@ def update_manifest() -> int:
     fields = ["path", "url", "retrieved_at_utc", "http_status", "bytes", "sha256", "content_type"]
     by_path = {r["path"]: r for r in rows}
     added = 0
-    for rel, url, ctype in NEW_MANIFEST_FILES:
+    for rel, url, ctype, saved_at in NEW_MANIFEST_FILES:
         full = REPO / rel
         if not full.is_file():
             raise FileNotFoundError(f"Missing required Wave 4 archived file: {full}")
@@ -604,7 +911,7 @@ def update_manifest() -> int:
             rows.append({
                 "path": rel,
                 "url": url,
-                "retrieved_at_utc": "2026-12-31T00:00:00Z",
+                "retrieved_at_utc": saved_at,
                 "http_status": "200",
                 "bytes": size,
                 "sha256": digest,
@@ -1205,8 +1512,13 @@ def main() -> int:
     )
     assert m_rush, "Rushwan 2024 pilot quote mismatch"
     q_carb_pilot = m_rush.group(0)
-    q_duo_m1 = "Bioline™ HIV/Syphilis Duo rapid test, developed by Standard Diagnostics (now Abbott), received WHO prequalification in November 2015, becoming the first dual HIV–syphilis point-of-care assay approved for global use"
-    assert q_duo_m1 in xml_plain(SOURCES / "web" / "2026-12-31" / "pmc12964639.xml"), "Bioline Duo M1 quote mismatch"
+    m_duo = re.search(
+        r"WHO Product ID 0179-012-00 Status Prequalified Date of prequalification (\d{1,2} \w{3}, \d{4}) Basis of listing Prequalification - Standard Product name Bioline HIV/Syphilis Duo",
+        xml_plain(SOURCES / "diagnostics" / "2027-01-02" / "who_pq_ivd_0179-012-00.html"),
+    )
+    assert m_duo, "WHO's product page of the Bioline Duo does not read as expected"
+    q_duo = m_duo.group(0)
+    duo_day = dt.datetime.strptime(m_duo.group(1), "%d %b, %Y").strftime("%Y-%m-%d")
 
     # Floors for the Global Fund PQR before_first_approval filter: the first approval, min(M1, M2).
     # Linezolid was approved for other infections in 2000 and bought for TB treatment from 2013 on, before its clock
@@ -1216,7 +1528,7 @@ def main() -> int:
         "sof": min(sof_m1, sof_m2),
         "carbetocin": "2020-05-01",
         "cefiderocol": min(cef_m1, cef_m2),
-        "bioline_hiv_syphilis_duo": "2015-01-01",
+        "bioline_hiv_syphilis_duo": duo_day,
     }
 
     # Extract WHO CRP, WLA-CRP, ANVISA, GF PQR, WHO TB BPaLM
@@ -1311,12 +1623,21 @@ def main() -> int:
                         "product_id": pid, "iso3": iso, "milestone_code": "M3",
                         "caveat": "upper_bound", "segments": "", "reason": ub_reason,
                     })
+                if (pid, iso) in UNCONFIRMED_MED_M3:
+                    med_cav.append({
+                        "product_id": pid, "iso3": iso, "milestone_code": "M3",
+                        "caveat": "exclude", "segments": "", "reason": UNCONFIRMED_MED_M3[(pid, iso)],
+                    })
             elif crp:
                 med_ms.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M3",
                     "date": crp["date"], "date_precision": "day", "status": "found",
                     "source_id": "med_who_crp_2026_12_29", "evidence": crp["evidence"],
-                    "confidence": "medium", "notes": "Registered via WHO Collaborative Registration Procedure (upper_bound: earlier non-CRP registration cannot be excluded).",
+                    "confidence": "medium",
+                    "notes": " ".join(filter(None, (
+                        "Registered via WHO Collaborative Registration Procedure (upper_bound: earlier non-CRP registration cannot be excluded).",
+                        CRP_M3_NOTES.get((pid, iso)),
+                    ))),
                 })
                 med_cav.append({
                     "product_id": pid, "iso3": iso, "milestone_code": "M3", "caveat": "upper_bound", "segments": "",
@@ -1328,8 +1649,9 @@ def main() -> int:
                 elif pid == "carbetocin" and iso in wla_carb:
                     sid = "bio_who_wla_crp_2026_12_29"
                     note = "Listed in WHO WLA-CRP Dec 2025 sheet (Swissmedic reference authority) as CARBETOCIN FERRING 100 mcg/mL, but that sheet omits registration dates; kept not_found rather than inventing a date."
-                    if (pid, iso) in IN_LISTS_WITHOUT_FIRST_DATE:
-                        note += " " + IN_LISTS_WITHOUT_FIRST_DATE[(pid, iso)]
+                    more = IN_LISTS_WITHOUT_FIRST_DATE.get((pid, iso)) or AUTHORISED_WITHOUT_DATE.get((pid, iso)) or SEARCHED_BY_NAME.get(iso, ("", ""))[1]
+                    if more:
+                        note += " " + more
                 else:
                     sid, note = missing_m3(pid, iso, "med_who_crp_2026_12_29")
                 med_ms.append({
@@ -1488,11 +1810,12 @@ def main() -> int:
                     "caveat": "upper_bound", "segments": "", "reason": ub_reason,
                 })
         else:
+            sid, note = missing_m3("semaglutide", iso, "bio_who_wla_crp_2026_12_29")
             bio_ms.append({
                 "product_id": "semaglutide", "iso3": iso, "milestone_code": "M3",
                 "date": "", "date_precision": "", "status": "not_found",
-                "source_id": "bio_who_wla_crp_2026_12_29", "evidence": "", "confidence": "low",
-                "notes": missing_m3("semaglutide", iso, "bio_who_wla_crp_2026_12_29")[1],
+                "source_id": sid if iso in SEARCHED_BY_NAME else "bio_who_wla_crp_2026_12_29",
+                "evidence": "", "confidence": "low", "notes": note,
             })
         for code in ("M4", "M5"):
             bio_ms.append({
@@ -1514,22 +1837,22 @@ def main() -> int:
     dx_ms, dx_cav = [], []
     with (SOURCES / "diagnostics" / "2026-12-31" / "who_pq_ivd.csv").open(encoding="utf-8-sig") as f:
         duo_pq_row = next(r for r in csv.DictReader(f) if r.get("WHO Product ID") == "0179-012-00")
+    assert duo_pq_row["Year prequalification"].strip() == duo_day[:4], "WHO's list and its product page disagree on the Bioline Duo"
     dx_ms.append({
         "product_id": "bioline_hiv_syphilis_duo", "iso3": "", "milestone_code": "M1",
-        "date": "2015-11", "date_precision": "month", "status": "found",
-        "source_id": "pmc12964639_bioline_duo_pq", "evidence": f'"{q_duo_m1}"',
-        "confidence": "medium", "notes": "Anchored to WHO PQ (Nov 2015) with upper_bound because pre-PQ approvals (including Brazil ANVISA 2015-05-25) preceded WHO PQ.",
+        "date": duo_day, "date_precision": "day", "status": "found",
+        "source_id": "dx_who_pq_ivd_duo_2027_01_02", "evidence": f'"{q_duo}"',
+        "confidence": "high", "notes": "The clock starts at WHO prequalification. Brazil registered the test before it, on 25 May 2015, so this is a latest-possible date (upper_bound). An article of 2026 gives November 2015 (pmc12964639_bioline_duo_pq).",
     })
     dx_cav.append({
         "product_id": "bioline_hiv_syphilis_duo", "iso3": "", "milestone_code": "M1", "caveat": "upper_bound", "segments": "",
-        "reason": "WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.",
+        "reason": "WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015.",
     })
     dx_ms.append({
         "product_id": "bioline_hiv_syphilis_duo", "iso3": "", "milestone_code": "M2",
-        "date": duo_pq_row["Year prequalification"].strip(), "date_precision": "year", "status": "found",
-        "source_id": "dx_who_pq_ivd_2026_12_31",
-        "evidence": f"{duo_pq_row['WHO Product ID']} | {duo_pq_row['Product name']} | {duo_pq_row['Manufacturer name']} | Year prequalification {duo_pq_row['Year prequalification']}",
-        "confidence": "high", "notes": "WHO PQ IVD export (product codes 06FK30, 06FK35, 06FK37; year precision published).",
+        "date": duo_day, "date_precision": "day", "status": "found",
+        "source_id": "dx_who_pq_ivd_duo_2027_01_02", "evidence": f'"{q_duo}"',
+        "confidence": "high", "notes": "WHO's product page gives the day. Its list of tests (dx_who_pq_ivd_2026_12_31) gives only the year. Product codes 06FK30, 06FK35 and 06FK37.",
     })
     for iso in isos:
         if iso == "BRA":
@@ -1537,7 +1860,7 @@ def main() -> int:
                 "product_id": "bioline_hiv_syphilis_duo", "iso3": iso, "milestone_code": "M3",
                 "date": duo_bra_d, "date_precision": "day", "status": "found",
                 "source_id": "bra_anvisa_ivd_2026_12_31", "evidence": duo_bra_ev,
-                "confidence": "high", "notes": "Brazil ANVISA IVD registration (10071770852; preceded WHO PQ Nov 2015).",
+                "confidence": "high", "notes": "Brazil ANVISA IVD registration (10071770852), five months before WHO prequalification on 28 October 2015.",
             })
         else:
             sid, note = EXCLUDED_REGISTER_NOTES.get(
@@ -1594,9 +1917,11 @@ def main() -> int:
         })
 
     # Write declarative extras + prices
-    med_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "med_ema_2026_12_31", "bra_anvisa_meds_2026_12_31", "pmc11194164_carbetocin_m1", "pmc11583826_rushwan_carbetocin", "bio_who_wla_crp_2026_12_29", *WHOLE_REGISTERS}
-    bio_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "bra_anvisa_meds_2026_12_31", "med_register_zaf", "med_register_bwa", "med_register_zwe"}
-    dx_src_ids = {"dx_who_pq_ivd_2026_12_31", "bra_anvisa_ivd_2026_12_31", "pmc12964639_bioline_duo_pq"}
+    med_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "med_ema_2026_12_31", "bra_anvisa_meds_2026_12_31", "pmc11194164_carbetocin_m1", "pmc11583826_rushwan_carbetocin", "bio_who_wla_crp_2026_12_29", *WHOLE_REGISTERS,
+                   "ben_abmed_sofosbuvir_2027_01_02", *(sid for sid, _ in SEARCHED_BY_NAME.values()),
+                   *(src["source_id"] for src in WAVE4_SOURCES if src["source_id"].startswith("med_web_"))}
+    bio_src_ids = {"med_who_pq_2026_12_31", "med_fda_2026_12_31", "bra_anvisa_meds_2026_12_31", "med_register_zaf", "med_register_bwa", "med_register_zwe", *(sid for sid, _ in SEARCHED_BY_NAME.values())}
+    dx_src_ids = {"dx_who_pq_ivd_2026_12_31", "dx_who_pq_ivd_duo_2027_01_02", "bra_anvisa_ivd_2026_12_31", "pmc12964639_bioline_duo_pq"}
 
     merge_slice_extras(MED_REF, WAVE4_MED, med_ms, med_cav, MED_SRC_FIELDS, med_src_ids)
     merge_slice_extras(BIO_REF, WAVE4_BIO, bio_ms, bio_cav, MOD_SRC_FIELDS, bio_src_ids)

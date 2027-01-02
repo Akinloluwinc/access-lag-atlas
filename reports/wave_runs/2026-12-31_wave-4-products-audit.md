@@ -123,8 +123,8 @@ Every found date, every country price year and every quote of the six products w
    Linezolid's prices count from 18 April 2000 for the same reason (`METHODOLOGY.md` §5.1).
 2. **Linezolid's clock carries `upper_bound`,** as injectable artesunate's does, because registrations and purchases came before it. Lags counted from it are shown, negative ones included, and stay out of the clean medians.
 3. **Four registrations added.** Mexico's yearly lists had not been searched: linezolid (`2014-12-15`, `upper_bound`, because the lists already name a suspension of 2001), sofosbuvir (`2015-12-16`) and semaglutide (`2019-07-03`). Sierra Leone's register names heat-stable carbetocin (`2021-05-20`, `upper_bound`).
-4. **Two rollouts added from sources of older products.** Linezolid in Zambia (`2024`, `national_programme`, `upper_bound`), from the article that dates pretomanid's rollout there. Sofosbuvir in Brazil (`2015-06-23`, `policy_adoption`), from CONITEC's list of decisions.
-5. **Notes for missing registrations** now name, country by country, which register was searched and what it can show. The registers of Benin, Cameroon, Morocco and Senegal have not been searched for the six products yet, and their notes say so.
+4. **Two rollouts added from sources of older products.** Linezolid in Zambia (`2024`, `national_programme`, `upper_bound`), from the article that dates pretomanid's rollout there. Sofosbuvir in Brazil (`2015-06-23`, `policy_adoption`), from CONITEC's list of decisions; section 7 replaces it.
+5. **Notes for missing registrations** now name, country by country, which register was searched and what it can show. The registers of Benin, Cameroon, Morocco and Senegal had not been searched for the six products yet; section 7 has the result.
 6. **Number of transactions behind a price:** rows that carry a flag count again, as they do for the older products. 18 price rows change.
 7. **Linezolid's rollouts:** section 1 counts `15` national programmes and `5` early starts, with Sierra Leone among the early ones. The data had `16` and `4`. With Zambia there are `17` and `4` (Burkina Faso, Colombia, Sri Lanka, Zimbabwe).
 8. **Decision records.** `DEC-2027-01-01-02` holds only what the owner decided: the day on which linezolid's clock starts. The caveat, the purchases before that day and the prices moved to `DEC-2026-12-31-01`. The owner ratified it on 2 January 2027, together with the records of waves 3B and 3C (`DEC-2026-12-29-01` and `DEC-2026-12-30-01`).
@@ -136,4 +136,30 @@ After the corrections: `1,698` dated milestones (`1,689` before), `4,066` comput
 
 On 2 January 2027 the agent that built the wave compared points 1 to 4 with the saved sources: the first orders and deliveries in the 12 countries, the four registrations, the two rollouts and the caveat on linezolid's clock. All of them match.
 
-**Still open:** the exact day of the HIV/Syphilis Duo's prequalification. WHO's product page shows 28 October 2015; the page is not saved yet, so the record keeps November 2015 from the article. The starts of national programmes for sofosbuvir, semaglutide and the Duo have not been searched for.
+## 7. What came in on 2 January 2027 (`DEC-2027-01-02-01`, proposed)
+
+1. **The HIV/Syphilis Duo's day.** WHO's product page for `0179-012-00`, saved now, gives 28 October 2015. `M1` (`upper_bound`) and `M2` carry that day instead of November 2015 and the year 2015.
+2. **Four registers that answer only to a search by name** were searched for the five medicines on 2 January 2027 (all but the test, which is no medicine), by generic name in English and French and by brand. The 52 answers are saved.
+   - Benin: sofosbuvir 400 mg since 2016 (`SOFOS`, `AMM_2016_922`; the year is read from the number). Nothing for the other four.
+   - Morocco: linezolid 600 mg, sofosbuvir 400 mg and Ozempic are on its list of medicines, which gives no dates. The records stay open, and their notes name the brands.
+   - Senegal: sofosbuvir 400 mg and heat-stable carbetocin are on its list, without the date of the first authorisation. The records stay open.
+   - Cameroon: nothing for any of the five.
+3. **Sofosbuvir's rollouts,** from twelve open articles and two pages of WHO:
+
+   | Country | Date | `m6_scope` | Source |
+   | :--- | :--- | :--- | :--- |
+   | Egypt | `2014-10` | `national_programme` | `PMC6189850`, with `PMC8087425` |
+   | Brazil | `2015-10` (was `2015-06-23`, `policy_adoption`) | `national_programme` | `PMC5094040` |
+   | Pakistan | `2016` | `national_programme` | `PMC8525773` |
+   | Ghana | `2023` | `national_programme` | WHO, 28 July 2023, with `PMC10289322` |
+   | Cambodia | `2016` | `ministry_pilot` | `PMC7912833` |
+   | Indonesia | `2017-07` | `ministry_pilot` | `PMC8360535` |
+   | Rwanda | `2015-08` | `policy_adoption` | `PMC5791867` |
+   | Thailand | `2018` | `policy_adoption` | `PMC5821370` |
+
+   For India, Viet Nam and Colombia the sources show a programme, an insurance rule and a central purchase, but not when the first patients were treated. Those records stay open, and their notes say so. Cameroon's treatment project was a study, which is not a rollout.
+4. **Pakistan's registration of sofosbuvir** (`2014-11`) stands in an article only (`PMC5407611`). It is marked `secondary_unverified` and `exclude`, so no figure counts it.
+
+After these additions: `1,707` dated milestones, `4,079` computed lags, `771` pairs with a dated country milestone, `369` sources. Registrations of the six: `47`.
+
+**Still open:** the starts of national programmes for semaglutide and the HIV/Syphilis Duo have not been searched for.

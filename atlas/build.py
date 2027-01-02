@@ -147,7 +147,7 @@ def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
         started = [int(n) for n in re.findall(r"\((\d+) started\)", row.get("evidence", ""))]
         if max(started, default=0) < TB_ROLLOUT_PATIENTS:
             return "ministry_pilot"
-    if sid.startswith(("med_who_wmr", "bra_conitec_")) or (pid, iso) in {("as_inj", "COD"), ("pyras", "GHA")}:
+    if sid.startswith(("med_who_wmr", "bra_conitec_")) or (pid, iso) in {("as_inj", "COD"), ("pyras", "GHA"), ("sof", "RWA"), ("sof", "THA")}:
         return "policy_adoption"
     if (pid, iso) in {
         ("dtg50", "NGA"),
@@ -157,6 +157,8 @@ def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
         ("cab_la", "RWA"),
         ("cab_la", "MOZ"),
         ("pyras", "BFA"),
+        ("sof", "IDN"),
+        ("sof", "KHM"),
     } or sid == "pmc11583826_rushwan_carbetocin":
         return "ministry_pilot"
     return "national_programme"
@@ -170,7 +172,7 @@ def classify_regulatory_pathway(modality: str, row: dict[str, str]) -> str:
         return "who_crp"
     if (pid, iso) in {("mosquirix", "GHA"), ("r21", "GHA"), ("mosquirix", "MWI")}:
         return "special_or_emergency_auth"
-    if (pid, iso) == ("gardasil4", "NGA") and sid == "nmj_2015_nga_hpv":
+    if (pid, iso, sid) in {("gardasil4", "NGA", "nmj_2015_nga_hpv"), ("sof", "PAK", "med_web_pmc5407611_pakistan_sof")}:
         return "secondary_unverified"
     return "national_standard"
 

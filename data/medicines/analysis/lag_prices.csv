@@ -462,8 +462,8 @@ lzd,MLI,,,,8.3,8.3,unknown_bound,,,,,,,2017-03-22,2017-03-22,600mg | tablet,tabl
 lzd,NER,,,,79.8,79.8,unknown_bound,,,,,,,2023-03-06,2023-03-06,600mg | tablet,tablet,Blister-100 (10*10),Macleods Pharmaceuticals Ltd,1,0.349,0.1703,2.05,2014,6.9,-94.9,2025,0.1703,-51.2,,,,
 lzd,SLE,,,,,,,,,,65.7,77.7,unknown_bound,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,NGA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,GHA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,RWA,113.1,113.1,upper_bound,66.2,66.2,upper_bound,-46.9,-46.9,unknown_bound,,,,2019-06-14,2019-06-14,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.57143,0.67268,0.85,2019,0.67268,,2020,0.48571,-15.0,,,,
+sof,GHA,,,,,,,,,,108.8,120.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,RWA,113.1,113.1,upper_bound,66.2,66.2,upper_bound,-46.9,-46.9,unknown_bound,19.8,20.8,,2019-06-14,2019-06-14,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.57143,0.67268,0.85,2019,0.67268,,2020,0.48571,-15.0,,,,
 sof,ZWE,39.5,39.5,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,TZA,84.9,96.8,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,UGA,36.9,48.8,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -482,24 +482,24 @@ sof,BWA,53.7,53.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this 
 sof,NAM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,SWZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,IND,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,IDN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,IDN,,,,,,,,,,42.8,43.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,PHL,75.6,75.6,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,BGD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,PAK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,PAK,10.8,11.8,excluded,,,,,,,24.8,36.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,VNM,,,,84.9,84.9,upper_bound,,,,,,,2021-01-02,2021-01-02,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.65,0.65,1.0,2019,0.67268,-3.4,2021,0.65,,,,,
-sof,BRA,15.7,15.7,,,,,,,,18.5,18.5,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,BRA,15.7,15.7,,,,,,,,21.8,22.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,PER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,COL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,MEX,24.3,24.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,ARG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,EGY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,EGY,,,,,,,,,,9.8,10.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,MAR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,THA,52.3,52.3,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,THA,52.3,52.3,upper_bound,,,,,,,48.9,60.8,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,NPL,,,,85.7,85.7,upper_bound,,,,,,,2021-01-27,2021-01-27,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.65,0.65,1.0,2019,0.67268,-3.4,2021,0.65,,,,,
-sof,KHM,,,,128.9,128.9,upper_bound,,,,,,,2024-09-02,2024-09-02,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.92857,0.92857,1.0,2019,0.67268,38.0,2024,0.92857,,,,,
+sof,KHM,,,,128.9,128.9,upper_bound,,,,24.8,36.8,,2024-09-02,2024-09-02,400mg | tablet,tablet,Bottle-28,Mylan Laboratories,1,0.92857,0.92857,1.0,2019,0.67268,38.0,2024,0.92857,,,,,
 sof,LKA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,AGO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,BEN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,BEN,24.8,36.8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,MLI,36.9,48.8,upper_bound,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,NER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,SLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
