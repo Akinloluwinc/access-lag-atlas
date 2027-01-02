@@ -244,7 +244,7 @@
       "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
       "contentUrl": "csv/decisions.csv",
       "encodingFormat": "text/csv",
-      "sha256": "3f9e887fbcbe273122cbf4f65a2f2ac088964a8901afea58795ec9d923ca0803"
+      "sha256": "83330ccdab295f2423064832d2c908d1f94e4b0ae16e223f57f9c584ce91a0f9"
     },
     {
       "@type": "cr:FileObject",
@@ -253,7 +253,7 @@
       "description": "Parquet columnar export of decisions.",
       "contentUrl": "parquet/decisions.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "1153d4eea5c3a670bd9c66133f9eb9c31a0b809a763ab1d36f05846a322bc9a0"
+      "sha256": "f87b47da872c9505da1fed4c7ff6f8fb3965fe45bc22c7ee82c546d24aa5187b"
     }
   ],
   "recordSet": [

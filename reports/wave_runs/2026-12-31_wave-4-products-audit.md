@@ -136,7 +136,7 @@ After the corrections: `1,698` dated milestones (`1,689` before), `4,066` comput
 
 On 2 January 2027 the agent that built the wave compared points 1 to 4 with the saved sources: the first orders and deliveries in the 12 countries, the four registrations, the two rollouts and the caveat on linezolid's clock. All of them match.
 
-## 7. What came in on 2 January 2027 (`DEC-2027-01-02-01`, proposed)
+## 7. What came in on 2 January 2027 (`DEC-2027-01-02-01`)
 
 1. **The HIV/Syphilis Duo's day.** WHO's product page for `0179-012-00`, saved now, gives 28 October 2015. `M1` (`upper_bound`) and `M2` carry that day instead of November 2015 and the year 2015.
 2. **Four registers that answer only to a search by name** were searched for the five medicines on 2 January 2027 (all but the test, which is no medicine), by generic name in English and French and by brand. The 52 answers are saved.
@@ -160,6 +160,6 @@ On 2 January 2027 the agent that built the wave compared points 1 to 4 with the 
    For India, Viet Nam and Colombia the sources show a programme, an insurance rule and a central purchase, but not when the first patients were treated. Those records stay open, and their notes say so. Cameroon's treatment project was a study, which is not a rollout.
 4. **Pakistan's registration of sofosbuvir** (`2014-11`) stands in an article only (`PMC5407611`). It is marked `secondary_unverified` and `exclude`, so no figure counts it.
 
-After these additions: `1,707` dated milestones, `4,079` computed lags, `771` pairs with a dated country milestone, `369` sources. Registrations of the six: `47`.
+The owner approved these additions on 2 January 2027. After them: `1,707` dated milestones, `4,079` computed lags, `771` pairs with a dated country milestone, `369` sources. Registrations of the six: `47`.
 
 **Still open:** the starts of national programmes for semaglutide and the HIV/Syphilis Duo have not been searched for.

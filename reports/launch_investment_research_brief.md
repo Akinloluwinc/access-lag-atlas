@@ -30,7 +30,7 @@ Five core findings stand out for global health investors, multilateral procurers
 | Country-level dates from Global Fund orders and deliveries | **728 / 1637** (`44%`) | Latest-possible dates (`upper_bound`): other buyers may have supplied earlier |
 | Computed Lag Rows / Total | **4079 / 14112** | Formal bound algebra separates clean vs. bounded/excluded/open |
 | Annual Price Series | **1837** annual rows | Original nominal currency (USD/EUR, zero FX conversion; `DEC-2026-12-22-02`) |
-| Ratified Decisions (ADRs) | **32** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
+| Ratified Decisions (ADRs) | **33** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
 
 ---
 
