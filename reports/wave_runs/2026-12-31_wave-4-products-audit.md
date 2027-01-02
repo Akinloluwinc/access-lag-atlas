@@ -3,7 +3,7 @@
 - **Repository:** `https://github.com/Akinloluwinc/access-lag-atlas`
 - **Branch:** `wave/wave-4-products-audit` (merged with `origin/main` at `afe2db7`; **not merged into `main`**)
 - **Autonomy Tier:** **Tier 2** (`ESCALATE_TIER2` — explicit human PR approval required)
-- **Decisions:** `DEC-2027-01-01-02` (`status: "ratified"` — Linezolid 600 mg M1 clock starts on `2016-07-11` at WHO PQ `TB299` for TB) and `DEC-2026-12-31-01` (`status: "proposed"` — Wave 4 six-product expansion across all `42` countries)
+- **Decisions:** `DEC-2027-01-01-02` (`status: "ratified"` — Linezolid 600 mg M1 clock starts on `2016-07-11` at WHO PQ `TB299` for TB) and `DEC-2026-12-31-01` (`status: "ratified"` — Wave 4 six-product expansion across all `42` countries)
 - **Scope:** Execute Day 5 of `docs/EXPANSION_QUEUE.json`: add **6 priority products** across TB, Hepatitis C, Maternal Health, AMR, Diabetes/NCD, and HIV/Syphilis diagnostics across all **42 countries** (**30 → 36 products × 42 countries = 1,512 pairs**, **6,120 milestones**, **1,689 `found`**) and complete the end-to-end verification and cross-wave readiness audit.
 
 > Sections 1 to 5 describe the wave as it was uploaded (commit `7ef2ece`). Section 6 lists what an independent check changed before the merge. Where they differ, section 6 is right.
@@ -127,11 +127,13 @@ Every found date, every country price year and every quote of the six products w
 5. **Notes for missing registrations** now name, country by country, which register was searched and what it can show. The registers of Benin, Cameroon, Morocco and Senegal have not been searched for the six products yet, and their notes say so.
 6. **Number of transactions behind a price:** rows that carry a flag count again, as they do for the older products. 18 price rows change.
 7. **Linezolid's rollouts:** section 1 counts `15` national programmes and `5` early starts, with Sierra Leone among the early ones. The data had `16` and `4`. With Zambia there are `17` and `4` (Burkina Faso, Colombia, Sri Lanka, Zimbabwe).
-8. **Decision records.** `DEC-2027-01-01-02` holds only what the owner decided: the day on which linezolid's clock starts. The caveat, the purchases before that day and the prices moved to `DEC-2026-12-31-01`, which is still proposed.
+8. **Decision records.** `DEC-2027-01-01-02` holds only what the owner decided: the day on which linezolid's clock starts. The caveat, the purchases before that day and the prices moved to `DEC-2026-12-31-01`. The owner ratified it on 2 January 2027, together with the records of waves 3B and 3C (`DEC-2026-12-29-01` and `DEC-2026-12-30-01`).
 9. **GitHub's check of the pull request** had refused seven records, for their wording or their source, not for their dates. Tanzania's three medicines mentioned a renewal in the evidence, Botswana's sofosbuvir named WHO's list there, and Uganda's three medicines cited the table made from the register instead of the saved register itself. The evidence now holds only what the register says, and Uganda's records cite the saved PDF. With the source files at hand, the same check refused five more: the evidence of three records of Kenya and two of Rwanda did not match the words of the saved page.
-11. **The saved file behind a registration.** The registers of Tanzania, Kenya and Ethiopia were saved in several parts, and eight records cited only the first part, which does not hold their entry. They now cite the whole saved register. Some records of older products have the same fault.
-10. **Definitions.** `METHODOLOGY.md` now says what starts the clock for linezolid, heat-stable carbetocin and the HIV/Syphilis Duo. Linezolid is a Reserve antibiotic in WHO's AWaRe classification, not Watch.
+10. **The saved file behind a registration.** The registers of Tanzania, Kenya and Ethiopia were saved in several parts, and eight records cited only the first part, which does not hold their entry. They now cite the whole saved register. Some records of older products have the same fault.
+11. **Definitions.** `METHODOLOGY.md` now says what starts the clock for linezolid, heat-stable carbetocin and the HIV/Syphilis Duo. Linezolid is a Reserve antibiotic in WHO's AWaRe classification, not Watch.
 
 After the corrections: `1,698` dated milestones (`1,689` before), `4,066` computed lags (`4,051`), `766` pairs with a dated country milestone. Registrations (`M3`) of the six: `45` (`41` before). `atlas check` with all source files: `0` errors.
+
+On 2 January 2027 the agent that built the wave compared points 1 to 4 with the saved sources: the first orders and deliveries in the 12 countries, the four registrations, the two rollouts and the caveat on linezolid's clock. All of them match.
 
 **Still open:** the exact day of the HIV/Syphilis Duo's prequalification. WHO's product page shows 28 October 2015; the page is not saved yet, so the record keeps November 2015 from the article. The starts of national programmes for sofosbuvir, semaglutide and the Duo have not been searched for.

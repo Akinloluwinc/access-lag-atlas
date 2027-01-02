@@ -172,7 +172,7 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 
 - [`ROADMAP.md`](ROADMAP.md) — 6-week sprint to v1.0 (DuckDB/Parquet, MCP server, interactive web Atlas, autonomous agent loop, Zenodo DOI) and 12-month scaling plan.
 - [`METHODOLOGY.md`](METHODOLOGY.md) — Epistemic Constitution: M1–M6 rules, `m6_scope`, `regulatory_pathway`, interval/bound algebra, price rules, and QC invariants.
-- [`DECISIONS.jsonl`](DECISIONS.jsonl) — Append-only machine-readable ledger of methodological and governance decisions (29 ratified, 3 proposed).
+- [`DECISIONS.jsonl`](DECISIONS.jsonl) — Append-only machine-readable ledger of methodological and governance decisions (32 ratified).
 - [`AGENTS.md`](AGENTS.md) — Operating contract and tiered autonomy matrix for AI agents maintaining and expanding the Atlas.
 
 ## Repository Layout

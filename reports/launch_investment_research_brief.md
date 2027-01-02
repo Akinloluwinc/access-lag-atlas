@@ -2,7 +2,7 @@
 
 ## Measuring Where Time Disappears Between Global Approval and Patient Access Across Africa, Asia & Latin America
 
-**Release:** `v1.3.1` · **Generated:** `2027-01-01` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
+**Release:** `v1.3.1` · **Generated:** `2027-01-02` · **Data License:** `CC-BY-4.0` · **Code License:** `MIT`  
 **Canonical Portal:** https://accesslagatlas.org · **Repository:** https://github.com/Akinloluwinc/access-lag-atlas  
 **Reproducibility:** *The tables and headline lag figures in this brief are computed from `dist/atlas.sqlite` by `python3 -m atlas brief`. Interpretation and recommendations are written by hand.*
 
@@ -30,7 +30,7 @@ Five core findings stand out for global health investors, multilateral procurers
 | Country-level dates from Global Fund orders and deliveries | **728 / 1628** (`45%`) | Latest-possible dates (`upper_bound`): other buyers may have supplied earlier |
 | Computed Lag Rows / Total | **4066 / 14112** | Formal bound algebra separates clean vs. bounded/excluded/open |
 | Annual Price Series | **1837** annual rows | Original nominal currency (USD/EUR, zero FX conversion; `DEC-2026-12-22-02`) |
-| Ratified Decisions (ADRs) | **29** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
+| Ratified Decisions (ADRs) | **32** ratified records | Append-only governance constitution in `DECISIONS.jsonl` |
 
 ---
 
@@ -305,9 +305,9 @@ Access Lag Atlas `v1.3.1` is built to be **maintained autonomously by AI agents 
 
 ### 8.2 How to Cite Access Lag Atlas `v1.3.1`
 
-- **Lancet / Nature:** Access Lag Atlas, version 1.3.1, built 2027-01-01 (2026; https://doi.org/10.5281/zenodo.25713537; accessed 2027-01-01). [Query: Launch Investment & Research Brief]
-- **APA:** Akinloluwa, O., & Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.3.1, built 2027-01-01) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25713537 (Website: https://accesslagatlas.org; Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0). [Query: Launch Investment & Research Brief]
-- **Investment Memo Footnote:** Source: Access Lag Atlas 1.3.1, built 2027-01-01 (CC-BY-4.0, https://doi.org/10.5281/zenodo.25713537) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
+- **Lancet / Nature:** Access Lag Atlas, version 1.3.1, built 2027-01-02 (2026; https://doi.org/10.5281/zenodo.25713537; accessed 2027-01-02). [Query: Launch Investment & Research Brief]
+- **APA:** Akinloluwa, O., & Access Lag Atlas Contributors. (2026). Access Lag Atlas (Version 1.3.1, built 2027-01-02) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25713537 (Website: https://accesslagatlas.org; Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0). [Query: Launch Investment & Research Brief]
+- **Investment Memo Footnote:** Source: Access Lag Atlas 1.3.1, built 2027-01-02 (CC-BY-4.0, https://doi.org/10.5281/zenodo.25713537) [Query: Launch Investment & Research Brief]. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.
 
 ```bibtex
 @dataset{access_lag_atlas_1_3_1,
@@ -318,6 +318,6 @@ Access Lag Atlas `v1.3.1` is built to be **maintained autonomously by AI agents 
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25713537},
   url       = {https://accesslagatlas.org},
-  note      = {Built 2027-01-01; Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0 [Query: Launch Investment & Research Brief]}
+  note      = {Built 2027-01-02; Repository: https://github.com/Akinloluwinc/access-lag-atlas; License: CC-BY-4.0 [Query: Launch Investment & Research Brief]}
 }
 ```
