@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%230F766E'/%3E%3Cpath d='M6 16.5H10.5M6 12H14.5M6 7.5H18' stroke='%23FAF9F6' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='7.5' r='1.75' fill='%23F59E0B'/%3E%3Ccircle cx='14.5' cy='12' r='1.75' fill='%235EEAD4'/%3E%3Ccircle cx='10.5' cy='16.5' r='1.75' fill='%23FAF9F6'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Access Lag Atlas" />
+  <meta property="og:image" content="https://accesslagatlas.org/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Access Lag Atlas: from approval to programme rollout" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://accesslagatlas.org/share.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+<title>How to read the Atlas | Access Lag Atlas</title>
+<link rel="canonical" href="https://accesslagatlas.org/guide/" />
+<meta name="description" content="What the six steps are, what the label beside each lag means, what a rollout does and does not show, and how to cite a figure." />
+<meta property="og:title" content="How to read the Atlas | Access Lag Atlas" />
+<meta property="og:url" content="https://accesslagatlas.org/guide/" />
+<meta property="og:description" content="What the six steps are, what the label beside each lag means, what a rollout does and does not show, and how to cite a figure." />
+<meta name="twitter:title" content="How to read the Atlas | Access Lag Atlas" />
+<meta name="twitter:description" content="What the six steps are, what the label beside each lag means, what a rollout does and does not show, and how to cite a figure." />
+<noscript><style>.topbar-actions { display: none; }</style></noscript>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" data-route="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#0F766E" />
+            <path d="M6 16.5H10.5M6 12H14.5M6 7.5H18" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="7.5" r="1.75" fill="#F59E0B" />
+            <circle cx="14.5" cy="12" r="1.75" fill="#5EEAD4" />
+            <circle cx="10.5" cy="16.5" r="1.75" fill="#FAF9F6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Access Lag Atlas</span>
+          <span class="brand-meta" id="header-version-meta">Preview build, not archived · built 2027-01-02T11:13:56Z · engine 1.3.1</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/" data-route="/" class="nav-link">Overview</a>
+        <a href="/products/" data-route="/products/" class="nav-link">Products</a>
+        <a href="/countries/" data-route="/countries/" class="nav-link">Countries</a>
+        <a href="/cohorts" data-route="/cohorts" class="nav-link">Trends</a>
+        <a href="/prices" data-route="/prices" class="nav-link">Prices</a>
+        <a href="/guide/" data-route="/guide/" class="nav-link">How to read it</a>
+        <a href="/methodology/" data-route="/methodology/" class="nav-link">Method</a>
+        <a href="/data/" data-route="/data/" class="nav-link">Data</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-agent" id="open-agent-modal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Connect an AI agent
+        </button>
+      </div>
+    </div>
+    <p class="build-note" role="note"><strong>Preview build of 2 January 2027.</strong> Not yet archived, so it can change. <span class="build-note-more">The latest release you can cite from the archive is 1.3.1, which covers 30 of the products and 33 of the countries shown here. </span><a href="/guide/#cite">How to cite</a></p>
+  </header>
+
+  <main id="app-root" class="container" aria-live="polite"><!-- atlas-generated --><section class="panel snapshot" data-sha256="650af8de8b6693d316baa4d6bc6bff6fd31a7ae4bfbfc619baf0d313d93cfbc4" data-path="/guide/"><h1>How to read the Atlas</h1><p class="snapshot-lead">What the six steps are, what the label beside each lag means, what a rollout does and does not show, and how to cite a figure.</p><h2>What the Atlas measures</h2><p>For each product in each country, the Atlas records up to six dated steps between the product's first approval anywhere and its use in that country's public programme. A lag is the time between two steps, in months.</p><div class="matrix-wrap" tabindex="0"><table><thead><tr><th>Step</th><th>What it is</th></tr></thead><tbody><tr><th scope="row">First approval (M1)</th><td>The first approval by a stringent regulator such as the FDA or the EMA. The clock starts here.</td></tr><tr><th scope="row">WHO prequalification (M2)</th><td>WHO prequalification, or for medicines the earlier of that and a tentative approval by the FDA.</td></tr><tr><th scope="row">National registration (M3)</th><td>The first registration by the country&#x27;s own regulator. A renewal never counts.</td></tr><tr><th scope="row">Financing or first order (M4)</th><td>The funding decision (Gavi, for vaccines) or the first order (the Global Fund, for medicines and tests).</td></tr><tr><th scope="row">First delivery (M5)</th><td>The first delivery to the country. Trial supplies do not count.</td></tr><tr><th scope="row">Rollout (M6)</th><td>The first use in a public programme. The rollout type says whether that was a national programme, a ministry pilot, an adopted policy or a sample of clinics.</td></tr></tbody></table></div><h2>How to read a lag</h2><p>A lag comes with a label, and the label is part of the figure. Quote them together: “at most 60 months” is a different claim from “60 months”.</p><div class="matrix-wrap" tabindex="0"><table><thead><tr><th>Label</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">No caveat</th><td>Neither date carries a caveat. The figure can still be a range, because some sources give only a month or a year.</td></tr><tr><th scope="row">At most (≤)</th><td>The later date is a latest possible date, so the true lag may be shorter.</td></tr><tr><th scope="row">At least (≥)</th><td>The earlier date is a latest possible date, so the true lag may be longer.</td></tr><tr><th scope="row">Direction unknown</th><td>Both dates are latest possible dates, so the true lag may be shorter or longer.</td></tr><tr><th scope="row">Not counted</th><td>A date is too uncertain to count, so this lag is kept out of every median.</td></tr><tr><th scope="row">Not yet introduced (+)</th><td>The country had not introduced the product when the latest data ended, so the wait is still running.</td></tr><tr><th scope="row">No date found</th><td>The Atlas found no public source. It does not mean the step did not happen.</td></tr></tbody></table></div><p>Many lags are ranges, such as 84.8 to 96.7 months. The range comes from the precision of the dates, and both ends are possible.</p><h2>What a rollout is, and is not</h2><p>The last step is the first use in a public programme. That can be four different things, and the Atlas names which:</p><div class="matrix-wrap" tabindex="0"><table><thead><tr><th>Rollout type</th><th>What it is</th></tr></thead><tbody><tr><th scope="row">National programme</th><td>The product is in routine use in the country&#x27;s national programme.</td></tr><tr><th scope="row">Ministry pilot</th><td>A pilot or a first group of sites run with the ministry of health, in part of the country.</td></tr><tr><th scope="row">Policy adopted, use not shown</th><td>The year a national guideline or policy adopted the product. Use itself is not shown.</td></tr><tr><th scope="row">A sample of clinics</th><td>The earliest use seen in a network of clinics that share their records. Use elsewhere may be earlier.</td></tr></tbody></table></div><p>A rollout date is a programme event. It does not show that any one person could get the product, how many people did, or that supply lasted. Different rollout types are never pooled in one median.</p><h2>Medians</h2><p>A median uses only lags with no caveat, and says how many product–country pairs it rests on. Under 5 pairs the site shows the count and no median. The vaccine headline counts first introductions of a brand. The medicine headline counts national programmes. Countries that still wait for a product are not in a median of completed lags, which makes such a median look shorter than the wait really is; the overview gives a second figure that counts them.</p><h2>Why there is no country ranking</h2><p>No country has more than a handful of comparable dates, and each country's dates are for different products. A country median would mostly reflect which products happen to be documented there. The country pages therefore say what is documented, and list every product with its own label.</p><h2>What the Atlas does not show</h2><ul><li>The products and countries were chosen by the project. They are not a sample, so a median describes this selection only.</li><li>It uses public sources only. A date that exists only in a record that is not public is missing here.</li><li>It records when steps happened, not why. A pattern between price, funding or route and lag is not a cause.</li><li>Nobody outside the project has reviewed the figures yet.</li></ul><h2 id="cite">How to cite</h2><p>This site shows a preview build. Its data are newer than the latest archived release and can change, so say which build you used: the build date is in the citation. To cite a fixed release, use version 1.3.1 from the archive at <a href="https://doi.org/10.5281/zenodo.25713537">https://doi.org/10.5281/zenodo.25713537</a>, which holds fewer products and countries than this site.</p><p>Akinloluwa, O., &amp; Access Lag Atlas Contributors. (2027). Access Lag Atlas (Preview after version 1.3.1, built 2027-01-02, not archived) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25713537</p><p>With a figure, give the two steps it runs between, its label, the rollout type and the number of pairs.</p><h2>For AI agents</h2><p>Three rules keep a figure true when it is passed on: name the two steps, keep the label, name the rollout type. For one product in one country, ask <a href="/v1/pairs/bdq/KEN">/v1/pairs/{product}/{country}</a> or the MCP tool <code>get_pair</code>: the answer carries the lag, its label, the reason, the rollout type, the passage and a citation. <a href="/data/">All ways to get the data</a></p><p class="snapshot-identity">Preview build, not archived · built 2027-01-02T11:13:56Z · engine 1.3.1 · bundle SHA-256 <code>650af8de8b6693d316baa4d6bc6bff6fd31a7ae4bfbfc619baf0d313d93cfbc4</code></p></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Access Lag Atlas</strong> · <span id="footer-version">Preview after version 1.3.1</span> ·
+        By Olaoluwa Akinloluwa (ORCID iD <a href="https://orcid.org/0000-0002-8825-2629" target="_blank" rel="author noopener">0000-0002-8825-2629</a>) and contributors ·
+        Concept DOI <a href="https://doi.org/10.5281/zenodo.25713537" target="_blank" rel="noopener">10.5281/zenodo.25713537</a> ·
+        Data <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> ·
+        Code MIT · Nobody outside the project has reviewed the figures yet.
+        Project contact: <a href="mailto:hello@accesslagatlas.org">hello@accesslagatlas.org</a>
+      </div>
+      <div class="footer-links">
+        <a href="/about/">About</a>
+        <a href="/guide/">How to read the Atlas</a>
+        <a href="/data/">Download the data</a>
+        <a href="/sql" data-route="/sql">Query with SQL</a>
+        <a href="https://github.com/Akinloluwinc/access-lag-atlas/issues/new?template=submit_primary_evidence.yml" target="_blank" rel="noopener">Send a better source</a>
+        <a href="/llms.txt" target="_blank">llms.txt</a>
+        <a href="/openapi.json" target="_blank">OpenAPI</a>
+        <a href="/release_manifest.json" target="_blank">File checksums</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Source drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="provenance-drawer" id="provenance-drawer" aria-hidden="true" aria-label="Source and evidence">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-eyebrow">Source and evidence</div>
+        <h2 class="drawer-title" id="drawer-title">Date</h2>
+      </div>
+      <button type="button" class="icon-btn" id="close-drawer" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Connect Your AI Agent Modal -->
+  <div class="modal-backdrop" id="agent-modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="drawer-eyebrow">For AI agents and notebooks</div>
+          <h2 id="agent-modal-title">Connect an AI agent or a notebook</h2>
+        </div>
+        <button type="button" class="icon-btn" id="close-agent-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="agent-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

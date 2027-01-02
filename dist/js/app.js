@@ -1,16 +1,17 @@
 /**
  * Access Lag Atlas — Single-Page Application Controller (`app.js`)
  *
- * Canonical routes:
- *   /                     Overview, KPI strip, M1–M6 Investor Waterfall, Product × Country Heatmap
- *   /cohorts              Cohort Acceleration Curves, Regulatory Pathways, m6_scope splits
- *   /prices               Annual Unit Price Trajectories & Price-vs-Lag Scatter
- *   /products             Product Directory (4 Modalities)
- *   /products/:productId  Canonical Product Dossier (country swimlane + pricing + citations)
- *   /countries            Country Directory (Africa, Asia & Latin America)
- *   /countries/:iso3      Canonical Country Dossier (Register forensics + WB/Gavi context)
- *   /sql                  Browser DuckDB-WASM SQL Explorer (with read-only fallback)
- *   /methodology          Epistemic Constitution & Ratified ADRs (DECISIONS.jsonl)
+ * Routes drawn in the browser:
+ *   /                     Overview: headline medians, the steps from M1 to M6, every product in every country
+ *   /cohorts              Lag by year of first approval, registration routes, rollout types
+ *   /prices               Published prices by year, and price against lag
+ *   /products             Product list
+ *   /products/:productId  One product in every country
+ *   /countries            Country list
+ *   /countries/:iso3      Every product in one country
+ *   /sql                  SQL in the browser (DuckDB-WASM)
+ * Compiled pages the browser leaves as they are (atlas/pages.py):
+ *   /guide/ /about/ /data/ /methodology/ and /products/:productId/:iso3/
  */
 
 import {
@@ -23,10 +24,16 @@ import {
 } from "./charts.js";
 import {
   AtlasStore,
-  EPISTEMIC_NOTICE,
   fmtLag,
   fmtInterval,
+  fmtYears,
+  lagWords,
   summarizeLags,
+  BOUND_WORDS,
+  CAVEAT_WORDS,
+  SCOPE_WORDS,
+  STATUS_WORDS,
+  STEP_WORDS,
 } from "./epistemic.js";
 import { BrowserSqlEngine, exportRowsToCsv, queryMetadata, PRESET_QUERIES } from "./sql_lab.js";
 
@@ -94,6 +101,47 @@ function fmtNum(n) {
   return Number(n).toLocaleString("en-US");
 }
 
+// "M4: reason. M5: the same reason." becomes one sentence that names both steps.
+function shortReason(text) {
+  const parts = String(text || "").split(/(?=\bM[1-6]: )/).map((x) => x.trim()).filter(Boolean);
+  const byReason = new Map();
+  for (const part of parts) {
+    const m = part.match(/^(M[1-6]): (.*)$/s);
+    const [step, reason] = m ? [m[1], m[2]] : ["", part];
+    if (!byReason.has(reason)) byReason.set(reason, []);
+    if (step) byReason.get(reason).push(STEP_WORDS[step] || step);
+  }
+  return [...byReason].map(([reason, steps]) => {
+    const who = steps.join(" and ");
+    return who ? `${who[0].toUpperCase()}${who.slice(1)}: ${reason}` : reason;
+  }).join(" ");
+}
+
+const LAG_BADGE = { clean: "badge-clean", weak: "badge-weak", bounded: "badge-bound", excluded: "badge-excl", open: "badge-neutral" };
+
+// The figure, its plain label and the reason always travel together.
+function lagCell(row, note = "") {
+  const w = lagWords(row);
+  if (w.kind === "none") return `<span class="lag-none">${esc(w.label)}</span>`;
+  const reason = shortReason(w.reason);
+  return `<div class="lag-cell"><span class="mono lag-figure">${esc(w.figure)}</span>${note} <span class="badge ${LAG_BADGE[w.kind]}">${esc(w.label)}</span>${reason ? `<div class="lag-reason">${esc(reason)}</div>` : ""}</div>`;
+}
+
+function noDate(m) {
+  const status = m?.status || "";
+  return `<span class="lag-none">${esc(STATUS_WORDS[status] || status.replace(/_/g, " ") || "—")}</span>`;
+}
+
+function scopeWords(scope) {
+  return SCOPE_WORDS[scope] || String(scope || "").replace(/_/g, " ");
+}
+
+const CAVEAT_LEGEND = `<p class="table-legend"><span class="click-date has-caveat legend-sample">date</span> An orange outline marks a date with a caveat. The lag column says what that caveat does to the figure. Select any date to read its source and the passage it was read from.</p>`;
+
+function downloadTableButton(id, label = "Download this table (CSV)") {
+  return `<button type="button" class="btn btn-sm" data-download-table="${esc(id)}">${esc(label)}</button>`;
+}
+
 // Persistent view filter state
 const state = {
   wfModality: "vaccine",
@@ -118,7 +166,7 @@ let store = null;
 const sqlEngine = new BrowserSqlEngine();
 
 /* =========================================================================
- * Click-to-Verify Provenance Drawer & 1-Click Citation Engine
+ * Source drawer and citations
  * ========================================================================= */
 function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
   const info = store.traceProvenance(productId, milestoneCode, iso3);
@@ -132,8 +180,8 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
     bodyEl.innerHTML = `<div class="notice-bar warn">No milestone record found for (${esc(productId)}, ${esc(iso3 || "global")}, ${esc(milestoneCode)}).</div>`;
   } else {
     const { milestone: m, source: src, product: p, country: c, caveats, relatedLags } = info;
-    const locLabel = m.iso3 ? `${c.name || m.iso3} (${m.iso3})` : "Global Milestone";
-    titleEl.textContent = `${p.display_name || m.product_id} · ${m.milestone_code} · ${locLabel}`;
+    const locLabel = m.iso3 ? `${c.name || m.iso3} (${m.iso3})` : "worldwide";
+    titleEl.textContent = `${p.display_name || m.product_id} · ${STEP_WORDS[m.milestone_code] || m.milestone_code} (${m.milestone_code}) · ${locLabel}`;
 
     const sha = src.sha256 || m.source_sha256 || "";
     const origin = store.bundle.canonical_url.replace(/\/$/, "");
@@ -149,15 +197,15 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
             (cv) => `
           <div class="notice-bar ${cv.caveat === "exclude" ? "danger" : "warn"}">
             <div>
-              <strong>Formal Caveat: <code>${esc(cv.caveat)}</code></strong>
-              ${cv.segments ? ` (segments: <code>${esc(cv.segments)}</code>)` : " (all affected segments)"}
+              <strong>Caveat: ${esc(CAVEAT_WORDS[cv.caveat] || cv.caveat)}</strong>
+              ${cv.segments ? ` (applies to: ${esc(cv.segments)})` : ""}
               <div style="margin-top:4px">${esc(cv.reason)}</div>
             </div>
           </div>`
           )
           .join("")
       : m.status === "found"
-        ? `<div class="notice-bar ok"><strong>No bound or exclusion caveats.</strong> Eligible for clean unbounded median calculations.</div>`
+        ? `<div class="notice-bar ok"><strong>No caveat on this date.</strong></div>`
         : "";
     const noDateHtml = m.status === "found" ? "" : `<div class="notice-bar warn"><div><strong>No date.</strong> ${esc(m.notes)}</div></div>`;
 
@@ -167,9 +215,8 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
       .map(
         (l) => `
         <tr>
-          <td><code>${esc(l.segment)}</code></td>
-          <td class="mono">${l.status === "open" ? "open" : `${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)}`}</td>
-          <td>${l.bound ? `<span class="badge badge-bound">${esc(l.bound)}</span>` : l.status === "open" ? `<span class="badge badge-neutral">open</span>` : `<span class="badge badge-clean">clean</span>`}</td>
+          <td>${esc(STEP_WORDS[l.from_code] || l.from_code)} to ${esc(STEP_WORDS[l.to_code] || l.to_code)}</td>
+          <td>${lagCell(l)}</td>
         </tr>`
       )
       .join("");
@@ -177,47 +224,47 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
     bodyEl.innerHTML = `
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
         <span class="badge ${modBadge(m.modality)}">${esc(m.modality)}</span>
-        <span class="badge badge-neutral">status: ${esc(m.status)}</span>
+        ${m.status === "found" ? "" : `<span class="badge badge-neutral">${esc(STATUS_WORDS[m.status] || m.status)}</span>`}
         ${m.date ? `<span class="badge badge-clean">${esc(m.date)} (${esc(m.date_precision)})</span>` : ""}
         ${m.confidence ? `<span class="badge badge-neutral">confidence: ${esc(m.confidence)}</span>` : ""}
-        ${m.m6_scope ? `<span class="badge badge-ai">m6_scope: ${esc(m.m6_scope)}</span>` : ""}
-        ${m.regulatory_pathway ? `<span class="badge badge-ai">pathway: ${esc(m.regulatory_pathway)}</span>` : ""}
+        ${m.m6_scope ? `<span class="badge badge-ai">rollout type: ${esc(scopeWords(m.m6_scope))}</span>` : ""}
+        ${m.regulatory_pathway ? `<span class="badge badge-ai">how it was registered: ${esc(fmtPhase(m.regulatory_pathway))}</span>` : ""}
       </div>
 
       ${noDateHtml}${caveatsHtml}
 
       <div>
-        <div class="kpi-label" style="margin-bottom:6px">Verbatim Evidence Quote</div>
+        <div class="kpi-label" style="margin-bottom:6px">The passage the date was read from</div>
         <div class="quote-box">${m.evidence ? `“${esc(m.evidence)}”` : `<span style="color:var(--ink-subtle);font-style:normal">No quote recorded (${esc(m.notes || m.status)}).</span>`}</div>
       </div>
 
       <div>
-        <div class="kpi-label" style="margin-bottom:6px">Primary Source &amp; Archived Byte Digest</div>
+        <div class="kpi-label" style="margin-bottom:6px">Source</div>
         <dl class="meta-kv">
           <dt>Source ID</dt><dd class="mono">${esc(m.source_id || "—")}</dd>
           <dt>Publisher</dt><dd>${esc(src.publisher || "—")}</dd>
           <dt>Title</dt><dd>${esc(src.title || "—")}</dd>
           <dt>Source URL</dt><dd>${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.url)}</a>` : "—"}</dd>
           <dt>Retrieved On</dt><dd class="mono">${esc(src.retrieved_on || "—")}</dd>
-          <dt>Archived Copy</dt><dd class="mono">${esc(src.archived_copy || "—")} <span class="badge badge-neutral">${esc(src.archive_status || "—")}</span></dd>
         </dl>
         ${
           sha
             ? `<div class="sha-box" style="margin-top:8px">
-                 <span>SHA-256: ${esc(sha)}</span>
+                 <span>SHA-256 of the project's saved copy: ${esc(sha)}</span>
                  <button type="button" class="btn btn-sm" data-copy-text="${esc(sha)}" data-copy-label="SHA-256 copied">Copy</button>
-               </div>`
-            : ""
+               </div>
+               <p class="lag-reason">The checksum identifies the file the project saved. The saved files belong to their publishers and are not public, so check the date against the source link above.</p>`
+            : m.status === "found" ? `<p class="lag-reason">No checksum is recorded for this source. Check the date against the source link above.</p>` : ""
         }
       </div>
 
       ${
         relatedHtml
           ? `<div>
-               <div class="kpi-label" style="margin-bottom:6px">Affected Lag Segments</div>
+               <div class="kpi-label" style="margin-bottom:6px">Lags that use this date</div>
                <div class="table-wrap">
                  <table class="data-table">
-                   <thead><tr><th>Segment</th><th>Interval</th><th>Bound</th></tr></thead>
+                   <thead><tr><th>Step</th><th>Lag</th></tr></thead>
                    <tbody>${relatedHtml}</tbody>
                  </table>
                </div>
@@ -231,24 +278,24 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
         <button class="btn btn-sm" data-copy-text="${esc(human)}">Copy evidence link</button>
         <a class="btn btn-sm" href="${esc(api)}">Current API record</a>
         <div class="cite-tabs" id="drawer-cite-tabs">
-          <button type="button" class="cite-tab active" data-cite-style="investment_memo_footnote">Investment Memo</button>
+          <button type="button" class="cite-tab active" data-cite-style="apa">APA</button>
           <button type="button" class="cite-tab" data-cite-style="lancet_nature">Lancet / Nature</button>
-          <button type="button" class="cite-tab" data-cite-style="apa">APA</button>
+          <button type="button" class="cite-tab" data-cite-style="investment_memo_footnote">Footnote</button>
           <button type="button" class="cite-tab" data-cite-style="bibtex">BibTeX</button>
           <button type="button" class="cite-tab" data-cite-style="inline">Inline</button>
         </div>
-        <div class="code-block" id="drawer-cite-text">${esc(cites.investment_memo_footnote)}</div>
+        <div class="code-block" id="drawer-cite-text">${esc(cites.apa)}</div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn btn-primary btn-sm" id="drawer-copy-cite">Copy Citation</button>
-          <a class="btn btn-sm" href="/products/${esc(m.product_id)}/" data-route="/products/${esc(m.product_id)}/" data-close-drawer="1">Open Product Dossier</a>
-          ${m.iso3 ? `<a class="btn btn-sm" href="/countries/${esc(m.iso3.toLowerCase())}/" data-route="/countries/${esc(m.iso3.toLowerCase())}/" data-close-drawer="1">Open ${esc(m.iso3)} Dossier</a>` : ""}
-          <a class="btn btn-sm" href="${esc(store.bundle.repo_url)}/issues/new?template=submit_primary_evidence.yml&title=${encodeURIComponent(`[Evidence]: ${m.product_id} ${m.iso3 || "GLOBAL"} ${m.milestone_code}`)}" target="_blank" rel="noopener">Submit Primary Evidence ↗</a>
+          <a class="btn btn-sm" href="/products/${esc(m.product_id)}/" data-route="/products/${esc(m.product_id)}/" data-close-drawer="1">Open the product page</a>
+          ${m.iso3 ? `<a class="btn btn-sm" href="/countries/${esc(m.iso3.toLowerCase())}/" data-route="/countries/${esc(m.iso3.toLowerCase())}/" data-close-drawer="1">Open the page for ${esc(c.name || m.iso3)}</a>` : ""}
+          <a class="btn btn-sm" href="${esc(store.bundle.repo_url)}/issues/new?template=submit_primary_evidence.yml&title=${encodeURIComponent(`[Evidence]: ${m.product_id} ${m.iso3 || "GLOBAL"} ${m.milestone_code}`)}" target="_blank" rel="noopener">Send a better source ↗</a>
         </div>
       </div>
     `;
 
     // Wire citation tab switcher
-    let activeStyle = "investment_memo_footnote";
+    let activeStyle = "apa";
     const tabsEl = bodyEl.querySelector("#drawer-cite-tabs");
     const textEl = bodyEl.querySelector("#drawer-cite-text");
     const copyBtn = bodyEl.querySelector("#drawer-copy-cite");
@@ -259,7 +306,7 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
       tabsEl.querySelectorAll(".cite-tab").forEach((b) => b.classList.toggle("active", b === btn));
       textEl.textContent = cites[activeStyle];
     });
-    copyBtn?.addEventListener("click", () => copyText(cites[activeStyle], `${activeStyle} citation copied`));
+    copyBtn?.addEventListener("click", () => copyText(cites[activeStyle], "Citation copied"));
   }
 
   backdrop.hidden = false;
@@ -310,12 +357,12 @@ function openAgentModal() {
 
   body.innerHTML = `
     <div class="notice-bar ok">
-      <div><strong>Anti-Hallucination MCP Server (${esc(store.bundle.dataset_version)}):</strong> All 9 tools enforce clean-vs-bounded separation, preserve <code>[low, high]</code> precision intervals, and return SHA-256 byte provenance + build-aware citations.</div>
+      <div><strong>What the tools return:</strong> every lag comes with its label (no caveat, at most, at least, not counted), the reason, the rollout type and the source. Quote a figure with its label and its number of pairs. The figures have not been reviewed by anyone outside the project.</div>
     </div>
 
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong>1. Streamable HTTP MCP (Claude / Cursor / Antigravity / Remote Agents)</strong>
+        <strong>1. MCP server over HTTP (Claude, Cursor and other agents)</strong>
         <button type="button" class="btn btn-sm" data-copy-text="${esc(mcpHttpJson)}" data-copy-label="HTTP MCP config copied">Copy JSON</button>
       </div>
       <div class="code-block">${esc(mcpHttpJson)}</div>
@@ -323,7 +370,7 @@ function openAgentModal() {
 
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong>2. Local Stdio MCP (Zero-Network Local Repo)</strong>
+        <strong>2. MCP server on your own computer (from a copy of the repository)</strong>
         <button type="button" class="btn btn-sm" data-copy-text="${esc(mcpStdioJson)}" data-copy-label="Stdio MCP config copied">Copy JSON</button>
       </div>
       <div class="code-block">${esc(mcpStdioJson)}</div>
@@ -331,7 +378,7 @@ function openAgentModal() {
 
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong>3. DuckDB Zero-Download Parquet SQL</strong>
+        <strong>3. SQL over the Parquet files with DuckDB</strong>
         <button type="button" class="btn btn-sm" data-copy-text="${esc(duckdbSql)}" data-copy-label="DuckDB command copied">Copy CLI</button>
       </div>
       <div class="code-block">${esc(duckdbSql)}</div>
@@ -339,7 +386,7 @@ function openAgentModal() {
 
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong>4. Read-Only REST API &amp; Python SDK</strong>
+        <strong>4. REST API and Python package</strong>
         <div style="display:flex;gap:6px">
           <button type="button" class="btn btn-sm" data-copy-text="${esc(curlCmd)}" data-copy-label="curl command copied">Copy curl</button>
           <button type="button" class="btn btn-sm" data-copy-text="${esc(pyCode)}" data-copy-label="Python snippet copied">Copy Python</button>
@@ -365,7 +412,7 @@ function closeAgentModal() {
 }
 
 /* =========================================================================
- * View 1: Overview, KPI Strip, Investor Waterfall & 22×13 Heatmap
+ * View 1: Overview, key figures, step-by-step lag chart and the product by country grid
  * ========================================================================= */
 // Medicine (DEC-2026-12-25-01), biologic (DEC-2026-12-28-04), and diagnostic (DEC-2026-12-28-05) headlines count national programmes only.
 function defaultWfScope() {
@@ -390,11 +437,29 @@ function bindSearch(root) {
     const matches = term ? entries.filter(([group, id, label]) =>
       [label, id, ...(aliases[group]?.[id] || [])].some((name) => normalize(name).includes(term))
     ) : [];
-    count.textContent = term ? (matches.length ? `${matches.length} possible matches` : "No match in this atlas.") : "";
+    // "bedaquiline kenya": a product and a country in either order lead to the page for that pair.
+    const names = (group, id, label) => [label, id, ...(aliases[group]?.[id] || [])].map(normalize);
+    const words = input.value.trim().split(/\s+/);
+    const pairs = [];
+    for (let i = 1; i < words.length && !matches.length; i += 1) {
+      const halves = [normalize(words.slice(0, i).join(" ")), normalize(words.slice(i).join(" "))];
+      for (const [a, b] of [halves, [halves[1], halves[0]]]) {
+        if (!a || !b) continue;
+        const ps = entries.filter(([group, id, label]) => group === "products" && names(group, id, label).some((x) => x.includes(a)));
+        const cs = entries.filter(([group, id, label]) => group === "countries" && names(group, id, label).some((x) => x.includes(b)));
+        for (const [, pid, pname] of ps) for (const [, iso, cname] of cs) {
+          if (!pairs.some(([x, y]) => x === pid && y === iso)) pairs.push([pid, iso, pname, cname]);
+        }
+      }
+    }
+    const total = matches.length + pairs.length;
+    count.textContent = term ? (total ? `${total} possible ${total === 1 ? "match" : "matches"}` : "No match. Try a product name, a country name, or both together.") : "";
     results.innerHTML = matches.map(([group, id, label]) => {
       const path = `/${group}/${encodeURIComponent(id.toLowerCase())}/`;
       return `<a href="${path}" data-route="${path}">${esc(label)} (${esc(id)})</a>`;
-    }).join("");
+    }).join("") + pairs.slice(0, 12).map(([pid, iso, pname, cname]) => pairHasPage(pid, iso)
+      ? `<a href="/products/${esc(pid)}/${esc(iso.toLowerCase())}/">${esc(pname)} in ${esc(cname)}</a>`
+      : `<a href="/products/${esc(pid)}/" data-route="/products/${esc(pid)}/">${esc(pname)} in ${esc(cname)}: no dated step yet, open the product page</a>`).join("");
   }
   input.addEventListener("input", update);
   input.addEventListener("keydown", (event) => {
@@ -421,14 +486,11 @@ function renderOverview(root) {
   const vaxPostPq = store.getPostPqShare("vaccine", "first_introduction");
   const medPostPq = store.getPostPqShare("medicine");
 
-  // Dynamically identify fastest recent clean M1->M6 launch (M1 >= 2024)
-  const recentClean = store
-    .filterLags({ segment: "Total" })
-    .filter((r) => r.status === "computed" && !r.bound && r.m1_year >= 2024)
-    .sort((a, b) => Number(a.lag_low_months) - Number(b.lag_low_months));
-  const fastestRecent = recentClean[0];
+  // How many total lags stand without a caveat. No single pair is picked out as the shortest or the longest.
+  const allTotals = store.filterLags({ segment: "Total" }).filter((r) => r.status === "computed");
+  const firmTotals = allTotals.filter((r) => !r.bound);
 
-  // Filter rows for Investor Waterfall. Segments that do not end at rollout have no m6_scope, so a scope choice keeps them.
+  // Filter rows for the step-by-step chart. Segments that do not end at rollout have no m6_scope, so a scope choice keeps them.
   const wfRole = state.wfModality === "vaccine" ? "first_introduction" : "";
   const wfBase = store
     .filterLags({
@@ -462,10 +524,7 @@ function renderOverview(root) {
 
   const selectedSegRows = wfBase
     .filter((r) => r.segment === state.wfSelectedSeg && (r.status === "computed" || r.status === "open"))
-    .sort((a, b) => {
-      if (Boolean(a.bound) !== Boolean(b.bound)) return a.bound ? 1 : -1;
-      return Number(a.lag_low_months ?? 9999) - Number(b.lag_low_months ?? 9999);
-    });
+    .sort((a, b) => a.display_name.localeCompare(b.display_name) || a.country_name.localeCompare(b.country_name));
   const selectedSegStats = summarizeLags(wfBase.filter((r) => r.segment === state.wfSelectedSeg));
 
   const areas = [...new Set(store.t.products.filter((p) => p.modality === state.wfModality).map((p) => p.therapeutic_area))].sort();
@@ -488,19 +547,19 @@ function renderOverview(root) {
         .map((c) => {
           const l = totalLagMap.get(`${p.product_id}|${c.iso3}`);
           if (!l || l.status.startsWith("missing_")) {
-            const [mark, why] = NO_M6[l?.role] ?? ["—", "M6 not found"];
+            const [mark, why] = NO_M6[l?.role] ?? ["—", "no rollout date found"];
             return `<td class="matrix-cell muted-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${why}">${mark}</td>`;
           }
           if (l.status === "excluded_other_brand") {
-            return `<td class="matrix-cell muted-cell" title="${esc(p.display_name)} in ${esc(c.name)}: other brand used">other</td>`;
+            return `<td class="matrix-cell muted-cell" title="${esc(p.display_name)} in ${esc(c.name)}: the country uses another brand">other</td>`;
           }
           if (l.status === "open") {
-            return `<td class="matrix-cell open-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: open lag (${l.lag_low_months}+ mo)">${Number(l.lag_low_months).toFixed(1)}+</td>`;
+            return `<td class="matrix-cell open-cell" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: not yet introduced, waiting ${l.lag_low_months}+ months">${Number(l.lag_low_months).toFixed(1)}+</td>`;
           }
           if (l.bound) {
-            return `<td class="matrix-cell bound-cell" aria-label="${esc(p.display_name)} in ${esc(c.name)}: ${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)} [${l.bound}]">${fmtLag(l.bound, l.lag_low_months, l.lag_high_months, "")}</td>`;
+            return `<td class="matrix-cell bound-cell" aria-label="${esc(p.display_name)} in ${esc(c.name)}: ${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtLag(l.bound, l.lag_low_months, l.lag_high_months)} (${BOUND_WORDS[l.bound] || l.bound})">${fmtLag(l.bound, l.lag_low_months, l.lag_high_months, "")}</td>`;
           }
-          return `<td class="matrix-cell" style="${heatBg(l.lag_low_months, p.modality)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtInterval(l.lag_low_months, l.lag_high_months)} [clean]">${fmtLag("", l.lag_low_months, l.lag_high_months, "")}</td>`;
+          return `<td class="matrix-cell" style="${heatBg(l.lag_low_months, p.modality)}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="M6" title="${esc(p.display_name)} in ${esc(c.name)}: ${fmtInterval(l.lag_low_months, l.lag_high_months)} (no caveat)">${fmtLag("", l.lag_low_months, l.lag_high_months, "")}</td>`;
         })
         .join("");
 
@@ -524,14 +583,14 @@ function renderOverview(root) {
       </p>
       <div class="atlas-search">
         <label for="atlas-search">Find a product or country</label>
-        <input id="atlas-search" type="search" placeholder="Try lenacapavir, Nigeria or NGA" autocomplete="off" />
+        <input id="atlas-search" type="search" placeholder="Try lenacapavir, Nigeria, or bedaquiline Kenya" autocomplete="off" />
         <div id="search-count" role="status"></div>
         <div id="search-results"></div>
       </div>
       <nav class="entry-links" aria-label="Explore the evidence">
         <a class="btn btn-sm" href="/countries/" data-route="/countries/">What happened in a country?</a>
         <a class="btn btn-sm" href="/products/" data-route="/products/">How does a product compare?</a>
-        <a class="btn btn-sm" href="/cohorts" data-route="/cohorts">Where are waits longest?</a>
+        <a class="btn btn-sm" href="/guide/">How to read the Atlas</a>
       </nav>
     </section>
 
@@ -543,30 +602,30 @@ function renderOverview(root) {
       </div>
 
       <div class="kpi-card accent-vax">
-        <div class="kpi-label">Vaccines, Completed Introductions (M1 → M6)</div>
-        <div class="kpi-value">${fmtInterval(vaxTotal.summary.median_low_months, vaxTotal.summary.median_high_months)}</div>
-        <div class="kpi-sub">First introductions (n=${vaxTotal.summary.clean_pairs} clean · ${vaxTotal.summary.bounded_or_excluded_count} bounded or excluded)${vaxPostPq ? ` · <strong>${vaxPostPq.low_pct}%–${vaxPostPq.high_pct}% after WHO PQ</strong>` : ""}</div>
-        ${waitAll && waitNoMenA ? `<div class="kpi-sub">${store.filterLags({ modality: "vaccine", segment: "Total", role: "not_introduced" }).length} product–country pairs marked not introduced. Counting ${waitAll.waiting} open country–vaccine-type waits: <strong>${fmtInterval(waitAll.median_low_months, waitAll.median_high_months)}</strong> (${fmtInterval(waitNoMenA.median_low_months, waitNoMenA.median_high_months)} without meningococcal A), estimated</div>` : ""}
+        <div class="kpi-label">Vaccines: first approval to rollout, typical case</div>
+        <div class="kpi-value">${fmtYears(vaxTotal.summary.median_low_months, vaxTotal.summary.median_high_months)}</div>
+        <div class="kpi-sub">Median ${fmtInterval(vaxTotal.summary.median_low_months, vaxTotal.summary.median_high_months, "months")} over ${vaxTotal.summary.clean_pairs} first introductions with no caveat (${vaxTotal.summary.bounded_or_excluded_count} more carry a caveat and are left out)${vaxPostPq ? ` · <strong>${vaxPostPq.low_pct}%–${vaxPostPq.high_pct}% after WHO PQ</strong>` : ""}</div>
+        ${waitAll && waitNoMenA ? `<div class="kpi-sub">${store.filterLags({ modality: "vaccine", segment: "Total", role: "not_introduced" }).length} product–country pairs marked not introduced. Counting the ${waitAll.waiting} cases where a country still waits for a vaccine type: <strong>${fmtInterval(waitAll.median_low_months, waitAll.median_high_months)}</strong> (${fmtInterval(waitNoMenA.median_low_months, waitNoMenA.median_high_months)} without meningococcal A), estimated</div>` : ""}
       </div>
 
       <div class="kpi-card accent-med">
-        <div class="kpi-label">Medicines, National Programmes (M1 → M6)</div>
-        <div class="kpi-value">${fmtInterval(medTotal.summary.median_low_months, medTotal.summary.median_high_months)}</div>
-        <div class="kpi-sub">${counts.countries} countries across 3 continents (n=${medTotal.summary.clean_pairs} clean · ${medTotal.summary.bounded_or_excluded_count} bounded excl.)${medPostPq ? ` · <strong>${medPostPq.low_pct}%–${medPostPq.high_pct}% after WHO PQ</strong> across all rollout types` : ""}</div>
+        <div class="kpi-label">Medicines: first approval to national programme, typical case</div>
+        <div class="kpi-value">${fmtYears(medTotal.summary.median_low_months, medTotal.summary.median_high_months)}</div>
+        <div class="kpi-sub">Median ${fmtInterval(medTotal.summary.median_low_months, medTotal.summary.median_high_months, "months")} over ${medTotal.summary.clean_pairs} national programmes with no caveat (${medTotal.summary.bounded_or_excluded_count} more carry a caveat and are left out)${medPostPq ? ` · <strong>${medPostPq.low_pct}%–${medPostPq.high_pct}% after WHO PQ</strong> across all rollout types` : ""}</div>
       </div>
 
       <div class="kpi-card accent-ai">
-        <div class="kpi-label">Fastest Recent Launch (M1 ≥ 2024)</div>
-        <div class="kpi-value">${fastestRecent ? fmtInterval(fastestRecent.lag_low_months, fastestRecent.lag_high_months) : "—"}</div>
-        <div class="kpi-sub">${fastestRecent ? `<a href="/products/${esc(fastestRecent.product_id)}/" data-route="/products/${esc(fastestRecent.product_id)}/">${esc(fastestRecent.display_name)}</a> in ${esc(fastestRecent.country_name)} (${esc(fastestRecent.m6_scope)})` : "No recent launches"}</div>
+        <div class="kpi-label">How firm are the figures?</div>
+        <div class="kpi-value">${firmTotals.length} of ${allTotals.length}</div>
+        <div class="kpi-sub">lags from first approval to rollout carry no caveat. The others are marked "at most", "at least" or "not counted", each with its reason. Nobody outside the project has reviewed the figures yet. <a href="/guide/">How to read the Atlas</a></div>
       </div>
     </section>
 
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Investor Bottleneck Waterfall (M1 → M6)</h2>
-          <p class="panel-subtitle">Clean unbounded medians with dashed interval precision caps. Click any segment bar to inspect contributing country pairs and verify quotes.</p>
+          <h2 class="panel-title">Where the time goes, step by step (M1 → M6)</h2>
+          <p class="panel-subtitle">Each bar is the median of the lags that carry no caveat. The dashed cap shows how far the precision of the dates can move it. Select a bar to list the products and countries behind it.</p>
         </div>
         <div class="segmented" id="wf-modality-toggle">
           <button type="button" data-wf-mod="vaccine" class="${state.wfModality === "vaccine" ? "active" : ""}">Vaccines</button>
@@ -578,27 +637,21 @@ function renderOverview(root) {
 
       <div class="filter-bar">
         <div class="filter-group">
-          <label for="wf-scope">M6 Rollout Scope</label>
+          <label for="wf-scope">Rollout type</label>
           <select id="wf-scope">
-            <option value="">All scopes (with warning)</option>
-            <option value="national_programme" ${state.wfScope === "national_programme" ? "selected" : ""}>national_programme</option>
-            <option value="ministry_pilot" ${state.wfScope === "ministry_pilot" ? "selected" : ""}>ministry_pilot</option>
-            <option value="policy_adoption" ${state.wfScope === "policy_adoption" ? "selected" : ""}>policy_adoption</option>
-            <option value="clinic_network_sample" ${state.wfScope === "clinic_network_sample" ? "selected" : ""}>clinic_network_sample</option>
+            <option value="">All types together (not comparable)</option>
+            ${Object.keys(SCOPE_WORDS).map((k) => `<option value="${k}" ${state.wfScope === k ? "selected" : ""}>${esc(scopeWords(k))}</option>`).join("")}
           </select>
         </div>
         <div class="filter-group">
-          <label for="wf-gavi">Gavi Transition Phase</label>
+          <label for="wf-gavi">Gavi support phase</label>
           <select id="wf-gavi">
             <option value="">All ${counts.countries} countries</option>
-            <option value="initial_self_financing" ${state.wfGavi === "initial_self_financing" ? "selected" : ""}>initial_self_financing</option>
-            <option value="preparatory_transition" ${state.wfGavi === "preparatory_transition" ? "selected" : ""}>preparatory_transition</option>
-            <option value="accelerated_transition" ${state.wfGavi === "accelerated_transition" ? "selected" : ""}>accelerated_transition</option>
-            <option value="not_eligible" ${state.wfGavi === "not_eligible" ? "selected" : ""}>not_eligible</option>
+            ${["initial_self_financing", "preparatory_transition", "accelerated_transition", "not_eligible"].map((k) => `<option value="${k}" ${state.wfGavi === k ? "selected" : ""}>${esc(fmtPhase(k))}</option>`).join("")}
           </select>
         </div>
         <div class="filter-group">
-          <label for="wf-area">Therapeutic Area</label>
+          <label for="wf-area">Disease area</label>
           <select id="wf-area">
             <option value="">All areas</option>
             ${areas.map((a) => `<option value="${esc(a)}" ${state.wfArea === a ? "selected" : ""}>${esc(a)}</option>`).join("")}
@@ -612,60 +665,58 @@ function renderOverview(root) {
       </div>
 
       <div class="chart-legend">
-        <span class="legend-item"><span class="legend-swatch" style="background:${wfSwatchMain}"></span>Clean median (low)</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:${wfSwatchCap};border:1px dashed var(--ink-muted)"></span>Date-precision interval cap (high)</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#FEF3C7;border:1px dashed #F59E0B"></span>0 clean pairs (bounded/excluded only)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:${wfSwatchMain}"></span>Median of lags with no caveat (low end)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:${wfSwatchCap};border:1px dashed var(--ink-muted)"></span>High end, from the precision of the dates</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#FEF3C7;border:1px dashed #F59E0B"></span>No lag without a caveat, so no median</span>
       </div>
 
       <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
           <div>
-            <strong>Selected Segment: ${esc(SEGMENT_LABELS[state.wfSelectedSeg] || state.wfSelectedSeg)}</strong>
-            <span class="badge badge-clean" style="margin-left:8px">${selectedSegStats.summary.clean_pairs} clean</span>
-            ${selectedSegStats.summary.bounded_or_excluded_count ? `<span class="badge badge-bound">${selectedSegStats.summary.bounded_or_excluded_count} bounded/excl</span>` : ""}
-            ${selectedSegStats.summary.open_count ? `<span class="badge badge-neutral">${selectedSegStats.summary.open_count} open</span>` : ""}
+            <strong>Selected step: ${esc(SEGMENT_LABELS[state.wfSelectedSeg] || state.wfSelectedSeg)}</strong>
+            <span class="badge badge-clean" style="margin-left:8px">${selectedSegStats.summary.clean_pairs} with no caveat</span>
+            ${selectedSegStats.summary.bounded_or_excluded_count ? `<span class="badge badge-bound">${selectedSegStats.summary.bounded_or_excluded_count} with a caveat</span>` : ""}
+            ${selectedSegStats.summary.open_count ? `<span class="badge badge-neutral">${selectedSegStats.summary.open_count} not yet introduced</span>` : ""}
           </div>
-          <span style="font-size:12px;color:var(--ink-subtle)">Click any date pill to verify SHA-256 provenance</span>
+          ${downloadTableButton("segment-table")}
         </div>
 
         ${selectedSegStats.warnings.map((w) => `<div class="notice-bar warn">${esc(w)}</div>`).join("")}
 
-        <div class="table-wrap" style="max-height:320px;overflow-y:auto">
-          <table class="data-table">
+        ${CAVEAT_LEGEND}
+        <div class="table-wrap" style="max-height:420px;overflow-y:auto">
+          <table class="data-table lag-first" id="segment-table">
             <thead>
               <tr>
                 <th>Product</th>
                 <th>Country</th>
-                <th>From (${esc(selectedSegRows[0]?.from_code || "A")})</th>
-                <th>To (${esc(selectedSegRows[0]?.to_code || "B")})</th>
-                <th>Lag Interval</th>
-                <th>Bound / Status</th>
-                <th>M6 Scope</th>
+                <th>Lag, its label and the reason</th>
+                <th>From: ${esc(STEP_WORDS[selectedSegRows[0]?.from_code] || "earlier step")}</th>
+                <th>To: ${esc(STEP_WORDS[selectedSegRows[0]?.to_code] || "later step")}</th>
+                <th>Rollout type</th>
               </tr>
             </thead>
             <tbody>
               ${
                 selectedSegRows.length
                   ? selectedSegRows
-                      .slice(0, 80)
                       .map(
                         (r) => `
                       <tr>
                         <td><a href="/products/${esc(r.product_id)}/" data-route="/products/${esc(r.product_id)}/"><strong>${esc(r.display_name)}</strong></a></td>
                         <td><a href="/countries/${esc(r.iso3.toLowerCase())}/" data-route="/countries/${esc(r.iso3.toLowerCase())}/">${esc(r.country_name)} (${esc(r.iso3)})</a></td>
+                        <td>${lagCell(r)}</td>
                         <td>
                           <button type="button" class="click-date" data-prov-product="${esc(r.product_id)}" data-prov-iso="${r.from_code === "M1" || r.from_code === "M2" ? "" : esc(r.iso3)}" data-prov-code="${esc(r.from_code)}">${esc(r.from_date || "—")}</button>
                         </td>
                         <td>
                           <button type="button" class="click-date ${r.bound ? "has-caveat" : ""}" data-prov-product="${esc(r.product_id)}" data-prov-iso="${r.to_code === "M1" || r.to_code === "M2" ? "" : esc(r.iso3)}" data-prov-code="${esc(r.to_code)}">${esc(r.to_date || (r.status === "open" ? "not yet" : "—"))}</button>
                         </td>
-                        <td class="mono">${r.status === "open" ? `${Number(r.lag_low_months).toFixed(1)}+ mo` : `${fmtLag(r.bound, r.lag_low_months, r.lag_high_months)}`}</td>
-                        <td>${r.bound ? `<span class="badge ${r.bound === "excluded" ? "badge-excl" : "badge-bound"}">${esc(r.bound)}</span>` : r.status === "open" ? `<span class="badge badge-neutral">open</span>` : `<span class="badge badge-clean">clean</span>`}</td>
-                        <td>${r.m6_scope ? `<span class="badge badge-neutral">${esc(r.m6_scope)}</span>` : "—"}</td>
+                        <td>${r.m6_scope ? esc(scopeWords(r.m6_scope)) : "—"}</td>
                       </tr>`
                       )
                       .join("")
-                  : `<tr><td colspan="7" style="text-align:center;color:var(--ink-subtle);padding:18px">No computed or open pairs in this segment under current filters.</td></tr>`
+                  : `<tr><td colspan="6" style="text-align:center;color:var(--ink-subtle);padding:18px">No pair has a lag for this step under these filters.</td></tr>`
               }
             </tbody>
           </table>
@@ -676,8 +727,8 @@ function renderOverview(root) {
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Complete ${counts.products} × ${counts.countries} Access Lag Heatmap (Total M1 → M6, Months)</h2>
-          <p class="panel-subtitle">Click any cell to open its M6 Click-to-Verify Provenance Drawer. Striped cells indicate bounded lags (<code>≤</code> upper bound, <code>≥</code> lower bound); <code>+</code> indicates an open lag. <code>—</code> no date found, <code>other</code> another brand is used, <code>brand ?</code> brand not known, <code>n/a</code> vaccine not needed.</p>
+          <h2 class="panel-title">Every product in every country: months from first approval to rollout</h2>
+          <p class="panel-subtitle">Select a cell to read the source of its rollout date. Striped cells carry a caveat: <code>≤</code> at most, <code>≥</code> at least. <code>+</code> the country has not introduced it yet. <code>—</code> no date found, <code>other</code> another brand is used, <code>brand ?</code> brand not known, <code>n/a</code> vaccine not needed. A blank or a dash never means a product is absent from a country.</p>
         </div>
       </div>
       <div class="matrix-wrap">
@@ -750,16 +801,16 @@ function renderCohorts(root) {
 
   root.innerHTML = `
     <section class="hero">
-      <div class="hero-eyebrow">Temporal Compression &amp; Institutional Channels</div>
-      <h1>Cohort Acceleration Curves &amp; Regulatory Pathways</h1>
-      <p class="hero-lead">Are newer global health products reaching African patients faster than 2006–2012 launches? And how do WHO Collaborative Registration (<code>who_crp</code>) and harmonized <code>m6_scope</code> levels change the picture?</p>
+      <div class="hero-eyebrow">By approval year and by route</div>
+      <h1>Do newer products reach rollout sooner?</h1>
+      <p class="hero-lead">Each point is one product in one country, placed by the year of its first approval. A rollout is a programme event. It does not show that a person could get the product. The tables below split registrations by route and medicine rollouts by type, because a pilot and a national programme are not the same event.</p>
     </section>
 
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Cohort Acceleration Curve (M1 Approval Year vs. Total M1 → M6 Lag)</h2>
-          <p class="panel-subtitle">Trend lines connect clean unbounded cohort medians only. Diamonds plot bounded pairs (e.g., R21 <code>≥ lower_bound</code>) without polluting clean medians. Click any point to verify provenance.</p>
+          <h2 class="panel-title">Year of first approval against months to rollout</h2>
+          <p class="panel-subtitle">The lines join the medians of lags with no caveat. Diamonds are lags with a caveat ("at most" or "at least") and stay out of the lines. Newer products have had less time to show a long lag, so a falling line does not by itself show that access got faster. Select a point to read its source.</p>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <div class="segmented">
@@ -779,27 +830,27 @@ function renderCohorts(root) {
       <div class="chart-wrap">${renderCohortAccelerationSvg(totalRows, { showBounded: state.cohortShowBounded })}</div>
 
       <div class="chart-legend">
-        <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;border-radius:99px"></span>Vaccine clean pair (whisker = precision interval)</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#B45309;border-radius:99px"></span>Medicine clean pair (national programmes)</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#4F46E5;border-radius:99px"></span>Diagnostic clean pair</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#BE123C;border-radius:99px"></span>Biologic clean pair</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#FFFFFF;border:2px solid var(--ink-muted);transform:rotate(45deg)"></span>Bounded pair (excluded from clean trend line)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;border-radius:99px"></span>Vaccine, no caveat (the whisker is the precision of the dates)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#B45309;border-radius:99px"></span>Medicine in a national programme, no caveat</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#4F46E5;border-radius:99px"></span>Diagnostic, no caveat</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#BE123C;border-radius:99px"></span>Biologic, no caveat</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#FFFFFF;border:2px solid var(--ink-muted);transform:rotate(45deg)"></span>Lag with a caveat (kept out of the lines)</span>
       </div>
     </section>
 
     <div class="two-col">
       <section class="panel">
-        <h2 class="panel-title">National Regulatory Pathways (M3)</h2>
-        <p class="panel-subtitle" style="margin-bottom:12px">WHO CRP registrations carry <code>upper_bound</code> caveats because an earlier non-CRP registration cannot be ruled out.</p>
+        <h2 class="panel-title">How products were registered nationally (M3)</h2>
+        <p class="panel-subtitle" style="margin-bottom:12px">A registration through WHO's collaborative procedure is a latest possible date, because an earlier national registration cannot be ruled out.</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Modality</th>
-                <th>Pathway</th>
-                <th>Found</th>
-                <th>PQ→M3 Clean</th>
-                <th>PQ→M3 Upper-Bound</th>
+                <th>Group</th>
+                <th>Route</th>
+                <th>Dates found</th>
+                <th>Prequalification to registration, no caveat</th>
+                <th>The same, at most</th>
               </tr>
             </thead>
             <tbody>
@@ -808,9 +859,9 @@ function renderCohorts(root) {
                   (r) => `
                   <tr>
                     <td><span class="badge ${modBadge(r.modality)}">${esc(r.modality)}</span></td>
-                    <td><code>${esc(r.regulatory_pathway)}</code></td>
+                    <td>${esc(fmtPhase(r.regulatory_pathway))}</td>
                     <td class="mono">${r.found}</td>
-                    <td class="mono">${r.clean_n ? `${fmtInterval(r.clean_med_lo, r.clean_med_hi)} (n=${r.clean_n})` : "0 clean"}</td>
+                    <td class="mono">${r.clean_n ? `${fmtInterval(r.clean_med_lo, r.clean_med_hi)} (n=${r.clean_n})` : "none"}</td>
                     <td class="mono">${r.ub_n ? `≤ ${Number(r.ub_med_hi).toFixed(1)} mo (n=${r.ub_n})` : "—"}</td>
                   </tr>`
                 )
@@ -821,16 +872,16 @@ function renderCohorts(root) {
       </section>
 
       <section class="panel">
-        <h2 class="panel-title">Medicine Rollout by <code>m6_scope</code></h2>
-        <p class="panel-subtitle" style="margin-bottom:12px">Per <code>DEC-2026-12-22-03</code>, national programmes, pilots, policy adoption, and clinic research networks are always tagged separately.</p>
+        <h2 class="panel-title">Medicine rollouts by type</h2>
+        <p class="panel-subtitle" style="margin-bottom:12px">National programmes, ministry pilots, policy adoptions and clinic samples are different events and are never pooled (decision DEC-2026-12-22-03).</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>M6 Scope</th>
-                <th>Clean n</th>
-                <th>Clean Median</th>
-                <th>Bounded / Excl</th>
+                <th>Rollout type</th>
+                <th>Pairs with no caveat</th>
+                <th>Their median</th>
+                <th>Pairs with a caveat</th>
               </tr>
             </thead>
             <tbody>
@@ -838,9 +889,9 @@ function renderCohorts(root) {
                 .map(
                   (s) => `
                   <tr>
-                    <td><code>${esc(s.scope)}</code></td>
+                    <td>${esc(scopeWords(s.scope))}</td>
                     <td class="mono">${s.clean_pairs}</td>
-                    <td class="mono">${s.clean_pairs ? fmtInterval(s.median_low_months, s.median_high_months) : "None (all bounded)"}</td>
+                    <td class="mono">${s.clean_pairs ? fmtInterval(s.median_low_months, s.median_high_months) : "none: every pair carries a caveat"}</td>
                     <td class="mono">${s.bounded_or_excluded_count}</td>
                   </tr>`
                 )
@@ -909,8 +960,8 @@ function renderPrices(root) {
 
   root.innerHTML = `
     <section class="hero">
-      <div class="hero-eyebrow">Affordability &amp; Market Shaping</div>
-      <h1>Unit Price Trajectories vs. Access Lags</h1>
+      <div class="hero-eyebrow">Prices</div>
+      <h1>Published prices beside the lags</h1>
       <p class="hero-lead">Nominal Global Fund PQR delivery prices (USD) for essential medicines and UNICEF Supply Division Gavi FCA awards (original USD/EUR, never FX-converted) joined with access lags and Gavi transition tiers.</p>
     </section>
 
@@ -922,8 +973,8 @@ function renderPrices(root) {
       <section class="panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Annual Unit Price Trajectory</h2>
-            <p class="panel-subtitle">Select any tracked product to inspect its published price curve.</p>
+            <h2 class="panel-title">Published price by year</h2>
+            <p class="panel-subtitle">Choose a product to see its published prices over time.</p>
           </div>
           <select id="price-prod-select">
             ${products
@@ -951,12 +1002,12 @@ function renderPrices(root) {
       <section class="panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Price vs. Headline Access Lag</h2>
-            <p class="panel-subtitle">Click any dot or diamond to open the pair's M6 Provenance Drawer.</p>
+            <h2 class="panel-title">Price against the lag to rollout</h2>
+            <p class="panel-subtitle">Select a dot or a diamond to read the source of its rollout date. A pattern here is not a cause: price and lag both depend on the product and the year.</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <select id="price-scatter-mod">
-              <option value="all" ${state.priceScatterModality === "all" ? "selected" : ""}>All modalities</option>
+              <option value="all" ${state.priceScatterModality === "all" ? "selected" : ""}>All product groups</option>
               <option value="medicine" ${state.priceScatterModality === "medicine" ? "selected" : ""}>Medicines (USD)</option>
               <option value="diagnostic" ${state.priceScatterModality === "diagnostic" ? "selected" : ""}>Diagnostics (USD)</option>
               <option value="vaccine" ${state.priceScatterModality === "vaccine" ? "selected" : ""}>Vaccines (USD/EUR)</option>
@@ -982,8 +1033,8 @@ function renderPrices(root) {
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">${esc(selProd.display_name)} — Country Lags &amp; Pricing Table</h2>
-          <p class="panel-subtitle">Click any country to open its Country Dossier or click a lag to verify M6 provenance.</p>
+          <h2 class="panel-title">${esc(selProd.display_name)}: lag and price by country</h2>
+          <p class="panel-subtitle">Select a country to open its page, or a lag to read the source of its rollout date.</p>
         </div>
         <a class="btn btn-sm" href="/products/${esc(selProd.product_id)}/" data-route="/products/${esc(selProd.product_id)}/">Open Full Product Dossier →</a>
       </div>
@@ -992,11 +1043,11 @@ function renderPrices(root) {
           <thead>
             <tr>
               <th>Country</th>
-              <th>Gavi Phase</th>
-              <th>Headline Lag</th>
-              <th>First Delivery Price</th>
-              <th>Latest Price</th>
-              <th>Cost / Person (First → Latest USD)</th>
+              <th>Gavi support phase</th>
+              <th>Lag to rollout and its label</th>
+              <th>Price at first delivery</th>
+              <th>Latest price</th>
+              <th>Cost per person (first to latest, USD)</th>
               <th>Note</th>
             </tr>
           </thead>
@@ -1009,8 +1060,9 @@ function renderPrices(root) {
                   <td><span class="badge badge-neutral">${esc(fmtPhase(r.gavi_transition_phase))}</span></td>
                   <td>
                     <button type="button" class="click-date ${r.headline_lag_bound ? "has-caveat" : ""}" data-prov-product="${esc(r.product_id)}" data-prov-iso="${esc(r.iso3)}" data-prov-code="M6">
-                      ${r.headline_lag_status === "computed" ? `${fmtLag(r.headline_lag_bound, r.headline_lag_low_months, r.headline_lag_high_months)}` : esc(r.headline_lag_status)}
+                      ${r.headline_lag_status === "computed" ? `${fmtLag(r.headline_lag_bound, r.headline_lag_low_months, r.headline_lag_high_months)}` : esc(lagWords({ status: r.headline_lag_status }).label)}
                     </button>
+                    ${r.headline_lag_status === "computed" ? `<span class="badge ${r.headline_lag_bound ? "badge-bound" : "badge-clean"}">${esc(BOUND_WORDS[r.headline_lag_bound || ""] || r.headline_lag_bound)}</span>` : ""}
                   </td>
                   <td class="mono">${r.first_delivery_price_low !== null ? `${esc(r.first_delivery_currency)} ${Number(r.first_delivery_price_low).toFixed(r.first_delivery_price_low < 1 ? 4 : 2)}` : "—"}</td>
                   <td class="mono">${r.latest_price_low !== null ? `${esc(r.latest_currency)} ${Number(r.latest_price_low).toFixed(r.latest_price_low < 1 ? 4 : 2)} (${esc(r.latest_year)})` : "—"}</td>
@@ -1053,7 +1105,7 @@ function renderProductsDirectory(root) {
   const cards = prods
     .map((p) => {
       const headlineSeg = p.modality === "biologic" ? "approval_to_registration" : "Total";
-      const headlineLabel = p.modality === "biologic" ? "M1→M3" : "Median";
+      const headlineLabel = p.modality === "biologic" ? "Approval to registration, median" : "Approval to rollout, median";
       const totals = store.filterLags({ product_id: p.product_id, segment: headlineSeg });
       const { summary } = summarizeLags(totals);
       const m1 = store.m1ByProduct.get(p.product_id);
@@ -1066,10 +1118,10 @@ function renderProductsDirectory(root) {
           <h3>${esc(p.display_name)}</h3>
           <div style="font-size:12px;color:var(--ink-muted)">${esc(p.specification || p.definition || "")}</div>
           <div class="entity-card-metrics">
-            <span><strong>${headlineLabel}:</strong> <span class="mono">${summary.clean_pairs ? fmtInterval(summary.median_low_months, summary.median_high_months) : "0 clean"}</span></span>
-            <span><strong>Clean:</strong> ${summary.clean_pairs}</span>
-            ${summary.bounded_or_excluded_count ? `<span style="color:var(--warn)"><strong>Bounded:</strong> ${summary.bounded_or_excluded_count}</span>` : ""}
-            ${summary.open_count ? `<span><strong>Open:</strong> ${summary.open_count}</span>` : ""}
+            <span><strong>${headlineLabel}:</strong> <span class="mono">${summary.clean_pairs >= 5 ? fmtInterval(summary.median_low_months, summary.median_high_months) : "too few countries"}</span></span>
+            <span>${summary.clean_pairs} ${summary.clean_pairs === 1 ? "country" : "countries"} with no caveat</span>
+            ${summary.bounded_or_excluded_count ? `<span style="color:var(--warn)">${summary.bounded_or_excluded_count} with a caveat</span>` : ""}
+            ${summary.open_count ? `<span>${summary.open_count} not yet introduced</span>` : ""}
           </div>
         </a>`;
     })
@@ -1077,13 +1129,13 @@ function renderProductsDirectory(root) {
 
   root.innerHTML = `
     <section class="hero">
-      <div class="hero-eyebrow">Canonical Product Dossiers</div>
-      <h1>All ${store.t.products.length} Tracked Essential Health Products</h1>
-      <p class="hero-lead">Select any vaccine, medicine, diagnostic, or biologic to inspect its ${store.t.countries.length}-country M1–M6 swimlane timeline, SHA-256 provenance, caveats, price trajectory, and build-aware citation.</p>
+      <div class="hero-eyebrow">Products</div>
+      <h1>The ${store.t.products.length} products the Atlas follows</h1>
+      <p class="hero-lead">Choose a vaccine, medicine, diagnostic or biologic to see its dates in each of the ${store.t.countries.length} countries, with the source, the caveats and the published prices. These products were chosen by the project. They are not a sample of all health products.</p>
     </section>
 
     <div class="filter-bar">
-      <input type="search" id="prod-search" placeholder="Filter by product, disease, or manufacturer…" value="${esc(state.prodSearch)}" style="min-width:260px;flex:1" />
+      <input type="search" id="prod-search" placeholder="Filter by product, disease or maker" value="${esc(state.prodSearch)}" style="min-width:260px;flex:1" />
       <div class="segmented">
         <button type="button" data-p-mod="all" class="${state.prodModality === "all" ? "active" : ""}">All (${store.t.products.length})</button>
         <button type="button" data-p-mod="vaccine" class="${state.prodModality === "vaccine" ? "active" : ""}">Vaccines (${store.t.products.filter((p) => p.modality === "vaccine").length})</button>
@@ -1120,9 +1172,9 @@ function renderProductDossier(root, productId) {
   const isBio = p.modality === "biologic";
   const headlineSeg = isBio ? "approval_to_registration" : "Total";
   const headlineKpiLabel = isBio
-    ? "Clean Approval → Registration Lag (M1 → M3)"
-    : "Clean Unbounded Total Lag (M1 → M6)";
-  const headlineColLabel = isBio ? "M1 → M3 Reg Lag" : "Total Lag";
+    ? "First approval to national registration, typical country"
+    : "First approval to rollout, typical country";
+  const headlineColLabel = isBio ? "Approval to registration: lag, label and reason" : "Approval to rollout: lag, label and reason";
   const totalLags = store.filterLags({ product_id: productId, segment: headlineSeg });
   const { summary, warnings } = summarizeLags(totalLags);
   const priceByIso = new Map(store.t.lag_prices.filter((lp) => lp.product_id === productId).map((lp) => [lp.iso3, lp]));
@@ -1130,14 +1182,14 @@ function renderProductDossier(root, productId) {
   const annualSeries = store.t.prices_annual.filter(
     (r) => r.product_id === productId && (p.modality === "vaccine" || r.scope === "global_fund_worldwide")
   );
-  const cites = store.formatCitations(`Product Dossier: ${p.product_id}`);
+  const cites = store.formatCitations(`${store.bundle.canonical_url.replace(/\/$/, "")}/products/${p.product_id}/`);
 
   const countriesSorted = [...store.t.countries].sort((a, b) => a.name.localeCompare(b.name));
   const tableRows = countriesSorted
     .map((c) => {
       const cellBtn = (code) => {
         const m = store.milestoneByKey.get(`${productId}|${c.iso3}|${code}`);
-        if (!m || m.status !== "found") return `<span style="color:var(--ink-subtle)">${esc(m?.status || "—")}</span>`;
+        if (!m || m.status !== "found") return noDate(m);
         const hasCav = (store.caveatsByKey.get(`${productId}|${c.iso3}|${code}`) || []).length > 0;
         return `<button type="button" class="click-date ${hasCav ? "has-caveat" : ""}" data-prov-product="${esc(productId)}" data-prov-iso="${esc(c.iso3)}" data-prov-code="${code}">${esc(m.date)}</button>`;
       };
@@ -1145,13 +1197,12 @@ function renderProductDossier(root, productId) {
       const pr = priceByIso.get(c.iso3);
       return `
         <tr>
-          <td><a href="/countries/${esc(c.iso3.toLowerCase())}/" data-route="/countries/${esc(c.iso3.toLowerCase())}/"><strong>${esc(c.name)}</strong> (${esc(c.iso3)})</a></td>
+          <td><a href="/countries/${esc(c.iso3.toLowerCase())}/" data-route="/countries/${esc(c.iso3.toLowerCase())}/"><strong>${esc(c.name)}</strong> (${esc(c.iso3)})</a>${pairLink(productId, c.iso3)}</td>
+          <td>${lagCell(lg)}</td>
           <td>${cellBtn("M3")}</td>
           <td>${cellBtn("M4")}</td>
           <td>${cellBtn("M5")}</td>
-          <td>${cellBtn("M6")}</td>
-          <td class="mono">${lg?.status === "computed" ? `${fmtLag(lg.bound, lg.lag_low_months, lg.lag_high_months)}` : esc(lg?.status || "—")}</td>
-          <td>${lg?.bound ? `<span class="badge ${lg.bound === "excluded" ? "badge-excl" : "badge-bound"}">${esc(lg.bound)}</span>` : lg?.status === "computed" ? `<span class="badge badge-clean">clean</span>` : `<span class="badge badge-neutral">${esc(lg?.status || "—")}</span>`}</td>
+          <td>${cellBtn("M6")}${store.milestoneByKey.get(`${productId}|${c.iso3}|M6`)?.m6_scope ? `<div class="lag-reason">${esc(scopeWords(store.milestoneByKey.get(`${productId}|${c.iso3}|M6`).m6_scope))}</div>` : ""}</td>
           <td class="mono">${pr?.latest_price_low !== null && pr?.latest_price_low !== undefined ? `${esc(pr.latest_currency)} ${Number(pr.latest_price_low).toFixed(pr.latest_price_low < 1 ? 4 : 2)}` : "—"}</td>
         </tr>`;
     })
@@ -1166,24 +1217,23 @@ function renderProductDossier(root, productId) {
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
         <span class="badge ${modBadge(p.modality)}">${esc(p.modality)}</span>
         <span class="badge badge-neutral">${esc(p.therapeutic_area)}</span>
-        <span class="badge badge-neutral">${esc(p.entity_granularity)}</span>
         <span class="mono" style="font-size:12px;color:var(--ink-subtle)">id: ${esc(p.product_id)}</span>
       </div>
       <h1>${esc(p.display_name)}</h1>
-      <p class="hero-lead">${esc(p.specification || p.definition || "")} · Manufacturer/Holder: ${esc(p.manufacturer || "Generic / multiple")} · NRA of record: ${esc(p.nra_of_record || "—")}</p>
+      <p class="hero-lead">${esc(p.specification || p.definition || "")} · Maker: ${esc(p.manufacturer || "several generic makers")} · Regulator of record: ${esc(p.nra_of_record || "—")}</p>
     </section>
 
     <section class="kpi-grid">
       <div class="kpi-card accent-ink">
-        <div class="kpi-label">M1 · First Approval</div>
+        <div class="kpi-label">First approval (M1)</div>
         <div class="kpi-value" style="font-size:20px">
           <button type="button" class="click-date ${(store.caveatsByKey.get(`${productId}||M1`) || []).length ? "has-caveat" : ""}" data-prov-product="${esc(productId)}" data-prov-iso="" data-prov-code="M1">${esc(m1?.date || "—")} (${esc(m1?.date_precision || "—")})</button>
         </div>
-        <div class="kpi-sub">${esc(p.approval_route || "Click date to verify SHA-256 provenance")}</div>
+        <div class="kpi-sub">${esc(p.approval_route || "Select the date to read its source")}</div>
       </div>
 
       <div class="kpi-card accent-ai">
-        <div class="kpi-label">M2 · WHO PQ / Tentative Approval</div>
+        <div class="kpi-label">WHO prequalification or FDA tentative approval (M2)</div>
         <div class="kpi-value" style="font-size:20px">
           <button type="button" class="click-date" data-prov-product="${esc(productId)}" data-prov-iso="" data-prov-code="M2">${esc(m2?.date || "—")} (${esc(m2?.date_precision || "—")})</button>
         </div>
@@ -1192,8 +1242,8 @@ function renderProductDossier(root, productId) {
 
       <div class="kpi-card ${p.modality === "vaccine" ? "accent-vax" : "accent-med"}">
         <div class="kpi-label">${headlineKpiLabel}</div>
-        <div class="kpi-value">${summary.clean_pairs ? fmtInterval(summary.median_low_months, summary.median_high_months) : "No clean median"}</div>
-        <div class="kpi-sub">Clean n=${summary.clean_pairs} · Bounded/excl: ${summary.bounded_or_excluded_count} · Open: ${summary.open_count}</div>
+        <div class="kpi-value">${summary.clean_pairs >= 5 ? fmtYears(summary.median_low_months, summary.median_high_months) : "Too few countries for a median"}</div>
+        <div class="kpi-sub">${summary.clean_pairs >= 5 ? `Median ${fmtInterval(summary.median_low_months, summary.median_high_months, "months")} over ` : ""}${summary.clean_pairs} ${summary.clean_pairs === 1 ? "country" : "countries"} with no caveat · ${summary.bounded_or_excluded_count} with a caveat, left out · ${summary.open_count} not yet introduced</div>
       </div>
     </section>
 
@@ -1202,26 +1252,30 @@ function renderProductDossier(root, productId) {
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">${store.t.countries.length}-Country M1 → M6 Swimlane Timeline</h2>
-          <p class="panel-subtitle">Click any milestone circle or dashed M1/M2 reference line to verify its verbatim evidence quote and SHA-256 digest.</p>
+          <h2 class="panel-title">Timeline in each of the ${store.t.countries.length} countries</h2>
+          <p class="panel-subtitle">Select a circle, or a dashed line for the worldwide dates, to read the source and the passage the date was read from.</p>
         </div>
       </div>
       <div class="chart-wrap">${renderProductSwimlaneSvg(productId, store)}</div>
       <div class="chart-legend">
-        <span class="legend-item"><span class="legend-swatch" style="background:#4338CA;border-radius:99px"></span>M3 Registration</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#D97706;border-radius:99px"></span>M4 Funding / PO</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#0284C7;border-radius:99px"></span>M5 First Delivery</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;border-radius:99px"></span>M6 Country Rollout</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:#FFFFFF;border:2px solid #F59E0B;border-radius:99px"></span>Gold ring = formal caveat attached</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#4338CA;border-radius:99px"></span>National registration (M3)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#D97706;border-radius:99px"></span>Financing or first order (M4)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0284C7;border-radius:99px"></span>First delivery (M5)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;border-radius:99px"></span>Rollout (M6)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#FFFFFF;border:2px solid #F59E0B;border-radius:99px"></span>Gold ring: the date carries a caveat</span>
       </div>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title" style="margin-bottom:12px">Per-Country Milestones, Total Lags &amp; Latest Pricing</h2>
+      <div class="panel-header">
+        <h2 class="panel-title">Dates and lag by country</h2>
+        ${downloadTableButton("product-table")}
+      </div>
+      ${CAVEAT_LEGEND}
       <div class="table-wrap">
-        <table class="data-table">
+        <table class="data-table lag-first" id="product-table">
           <thead>
-            <tr><th>Country</th><th>M3 Reg</th><th>M4 Fund</th><th>M5 Deliv</th><th>M6 Rollout</th><th>${headlineColLabel}</th><th>Bound</th><th>Latest Price</th></tr>
+            <tr><th>Country</th><th>${headlineColLabel}</th><th>Registration (M3)</th><th>Financing (M4)</th><th>Delivery (M5)</th><th>Rollout (M6)</th><th>Latest price</th></tr>
           </thead>
           <tbody>${tableRows}</tbody>
         </table>
@@ -1230,16 +1284,16 @@ function renderProductDossier(root, productId) {
 
     <div class="two-col">
       <section class="panel">
-        <h2 class="panel-title" style="margin-bottom:10px">Unit Price Trajectory</h2>
+        <h2 class="panel-title" style="margin-bottom:10px">Published price by year</h2>
         <div class="chart-wrap">${renderPriceTrajectorySvg(annualSeries, { productName: p.display_name, modality: p.modality })}</div>
       </section>
 
       <section class="panel">
-        <h2 class="panel-title" style="margin-bottom:10px">Cite This Product Dossier</h2>
-        <div class="code-block" style="margin-bottom:10px">${esc(cites.investment_memo_footnote)}</div>
+        <h2 class="panel-title" style="margin-bottom:10px">Cite this page</h2>
+        <div class="code-block" style="margin-bottom:10px">${esc(cites.apa)}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary btn-sm" data-copy-text="${esc(cites.investment_memo_footnote)}" data-copy-label="Investment footnote copied">Copy Investment Footnote</button>
-          <button type="button" class="btn btn-sm" data-copy-text="${esc(cites.lancet_nature)}" data-copy-label="Lancet/Nature citation copied">Copy Lancet/Nature</button>
+          <button type="button" class="btn btn-primary btn-sm" data-copy-text="${esc(cites.apa)}" data-copy-label="Citation copied">Copy citation</button>
+          <button type="button" class="btn btn-sm" data-copy-text="${esc(cites.investment_memo_footnote)}" data-copy-label="Footnote copied">Copy as a footnote</button>
           <button type="button" class="btn btn-sm" data-copy-text="${esc(cites.bibtex)}" data-copy-label="BibTeX copied">Copy BibTeX</button>
         </div>
       </section>
@@ -1250,24 +1304,52 @@ function renderProductDossier(root, productId) {
 /* =========================================================================
  * View 5: Country Directory (/countries) & Canonical Country Dossier (/countries/:iso3)
  * ========================================================================= */
+// What is documented for a country. Counts of dates, never a speed.
+function documented(iso3) {
+  const counts = { M3: 0, M4: 0, M5: 0, M6: 0, any: 0 };
+  for (const p of store.t.products) {
+    let any = false;
+    for (const code of ["M3", "M4", "M5", "M6"]) {
+      const m = store.milestoneByKey.get(`${p.product_id}|${iso3}|${code}`);
+      if (m && m.status === "found" && m.date) {
+        counts[code] += 1;
+        any = true;
+      }
+    }
+    if (any) counts.any += 1;
+  }
+  return counts;
+}
+
+function pairHasPage(productId, iso3) {
+  return ["M3", "M4", "M5", "M6"].some((code) => {
+    const m = store.milestoneByKey.get(`${productId}|${iso3}|${code}`);
+    return m && m.status === "found" && m.date;
+  });
+}
+
+function pairLink(productId, iso3) {
+  if (!pairHasPage(productId, iso3)) return "";
+  return ` <a class="pair-link" href="/products/${esc(productId)}/${esc(iso3.toLowerCase())}/">all dates and sources</a>`;
+}
+
 function renderCountriesDirectory(root) {
   const countries = [...store.t.countries].sort((a, b) => a.name.localeCompare(b.name));
   const cards = countries
     .map((c) => {
       const ctx = store.contextByIso.get(c.iso3) || {};
-      const vax = summarizeLags(store.filterLags({ iso3: c.iso3, modality: "vaccine", segment: "Total", role: "first_introduction" })).summary;
-      const med = summarizeLags(store.filterLags({ iso3: c.iso3, modality: "medicine", segment: "Total", m6_scope: "national_programme" })).summary;
+      const doc = documented(c.iso3);
       return `
         <a class="entity-card" href="/countries/${esc(c.iso3.toLowerCase())}/" data-route="/countries/${esc(c.iso3.toLowerCase())}/">
           <div class="entity-card-top">
             <span class="badge badge-neutral">${esc(c.iso3)} · ${esc(fmtPhase(ctx.gavi_transition_phase))}</span>
-            <span class="mono" style="font-size:11px;color:var(--ink-subtle)">GNI $${fmtNum(ctx.gni_per_capita_usd)}</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-subtle)">income per person $${fmtNum(ctx.gni_per_capita_usd)}</span>
           </div>
           <h3>${esc(c.name)}</h3>
-          <div style="font-size:12px;color:var(--ink-muted)">NRA: ${esc(c.regulator)} · Pop 0–14: ${ctx.population_0_14 ? `${(ctx.population_0_14 / 1e6).toFixed(1)}M` : "—"}</div>
+          <div style="font-size:12px;color:var(--ink-muted)">Regulator: ${esc(c.regulator)} · Children aged 0 to 14: ${ctx.population_0_14 ? `${(ctx.population_0_14 / 1e6).toFixed(1)} million` : "—"}</div>
           <div class="entity-card-metrics">
-            <span><strong>Vax:</strong> <span class="mono">${vax.clean_pairs ? fmtInterval(vax.median_low_months, vax.median_high_months) : "—"}</span> (n=${vax.clean_pairs})</span>
-            <span><strong>Med:</strong> <span class="mono">${med.clean_pairs ? fmtInterval(med.median_low_months, med.median_high_months) : "—"}</span> (n=${med.clean_pairs})</span>
+            <span>Rollout dated for <strong>${doc.M6}</strong> of ${store.t.products.length} products</span>
+            <span>Registration dated for <strong>${doc.M3}</strong></span>
           </div>
         </a>`;
     })
@@ -1275,9 +1357,9 @@ function renderCountriesDirectory(root) {
 
   root.innerHTML = `
     <section class="hero">
-      <div class="hero-eyebrow">Canonical Country Dossiers</div>
-      <h1>All ${countries.length} Tracked Countries (Africa, Asia &amp; Latin America)</h1>
-      <p class="hero-lead">National regulatory register forensics paired with strictly separated World Bank income/population cohorts, Gavi 2026 transition phases, and complete ${store.t.products.length}-product timelines across 4 modalities.</p>
+      <div class="hero-eyebrow">Countries</div>
+      <h1>The ${countries.length} countries the Atlas follows</h1>
+      <p class="hero-lead">Each card says how much is documented for a country, in alphabetical order. The Atlas gives no median and no rank for a country: no country has more than a handful of comparable product dates, and a missing date means the Atlas found no public source, not that the product is absent.</p>
     </section>
     <div class="card-grid">${cards}</div>
   `;
@@ -1291,10 +1373,8 @@ function renderCountryDossier(root, iso3Raw) {
     return;
   }
   const ctx = store.contextByIso.get(iso3) || {};
-  const vax = summarizeLags(store.filterLags({ iso3, modality: "vaccine", segment: "Total", role: "first_introduction" }));
-  const med = summarizeLags(store.filterLags({ iso3, modality: "medicine", segment: "Total", m6_scope: "national_programme" }));
-  const dx = summarizeLags(store.filterLags({ iso3, modality: "diagnostic", segment: "Total" }));
-  const bio = summarizeLags(store.filterLags({ iso3, modality: "biologic", segment: "approval_to_registration" }));
+  const doc = documented(iso3);
+  const nProducts = store.t.products.length;
   const totalByPid = new Map(store.filterLags({ iso3, segment: "Total" }).map((l) => [l.product_id, l]));
   const regByPid = new Map(store.filterLags({ iso3, segment: "approval_to_registration" }).map((l) => [l.product_id, l]));
   const priceByPid = new Map(store.t.lag_prices.filter((lp) => lp.iso3 === iso3).map((lp) => [lp.product_id, lp]));
@@ -1308,7 +1388,7 @@ function renderCountryDossier(root, iso3Raw) {
     .map((p) => {
       const mkBtn = (code) => {
         const m = store.milestoneByKey.get(`${p.product_id}|${iso3}|${code}`);
-        if (!m || m.status !== "found") return `<span style="color:var(--ink-subtle)">${esc(m?.status || "—")}</span>`;
+        if (!m || m.status !== "found") return noDate(m);
         const hasCav = (store.caveatsByKey.get(`${p.product_id}|${iso3}|${code}`) || []).length > 0;
         return `<button type="button" class="click-date ${hasCav ? "has-caveat" : ""}" data-prov-product="${esc(p.product_id)}" data-prov-iso="${esc(iso3)}" data-prov-code="${code}">${esc(m.date)}</button>`;
       };
@@ -1320,13 +1400,12 @@ function renderCountryDossier(root, iso3Raw) {
         <tr>
           <td>
             <a href="/products/${esc(p.product_id)}/" data-route="/products/${esc(p.product_id)}/"><strong>${esc(p.display_name)}</strong></a>
-            <span class="badge ${modBadge(p.modality)}" style="margin-left:5px">${modShort(p.modality)}</span>
+            <span class="badge ${modBadge(p.modality)}" style="margin-left:5px">${modShort(p.modality)}</span>${pairLink(p.product_id, iso3)}
           </td>
-          <td>${mkBtn("M3")} ${m3?.regulatory_pathway ? `<span class="badge badge-neutral">${esc(m3.regulatory_pathway)}</span>` : ""}</td>
+          <td>${lagCell(lg, isBio ? ' <span class="lag-reason">approval to registration</span>' : "")}</td>
+          <td>${mkBtn("M3")}${m3?.status === "found" && m3?.regulatory_pathway ? `<div class="lag-reason">${esc(fmtPhase(m3.regulatory_pathway))}</div>` : ""}</td>
           <td>${mkBtn("M5")}</td>
-          <td>${mkBtn("M6")}</td>
-          <td class="mono">${lg?.status === "computed" ? `${fmtLag(lg.bound, lg.lag_low_months, lg.lag_high_months)}${isBio ? " <span style=\"font-size:10px;color:var(--ink-subtle)\">(M1→M3)</span>" : ""}` : esc(lg?.status || "—")}</td>
-          <td>${lg?.bound ? `<span class="badge ${lg.bound === "excluded" ? "badge-excl" : "badge-bound"}">${esc(lg.bound)}</span>` : lg?.status === "computed" ? `<span class="badge badge-clean">clean</span>` : `<span class="badge badge-neutral">${esc(lg?.status || "—")}</span>`}</td>
+          <td>${mkBtn("M6")}${store.milestoneByKey.get(`${p.product_id}|${iso3}|M6`)?.m6_scope ? `<div class="lag-reason">${esc(scopeWords(store.milestoneByKey.get(`${p.product_id}|${iso3}|M6`).m6_scope))}</div>` : ""}</td>
           <td class="mono">${pr?.latest_price_low !== null && pr?.latest_price_low !== undefined && pr?.latest_price_low !== "" ? `${esc(pr.latest_currency)} ${Number(pr.latest_price_low).toFixed(pr.latest_price_low < 1 ? 4 : 2)}` : "—"}</td>
         </tr>`;
     })
@@ -1338,46 +1417,50 @@ function renderCountryDossier(root, iso3Raw) {
     </div>
 
     <section class="hero">
-      <div class="hero-eyebrow">${esc(ctx.who_region || "AFRO")} · ${esc(ctx.world_bank_income_group || "")} · Gavi: ${esc(fmtPhase(ctx.gavi_transition_phase))}</div>
+      <div class="hero-eyebrow">${esc([ctx.who_region, ctx.world_bank_income_group].filter(Boolean).join(" · "))} · Gavi: ${esc(fmtPhase(ctx.gavi_transition_phase))}</div>
       <h1>${esc(c.name)} (${esc(iso3)})</h1>
-      <p class="hero-lead">National Regulator: <strong>${esc(c.regulator)}</strong> · Register date semantics: <code>${esc(c.register_date_meaning)}</code> · Lapsed entries dropped: <code>${esc(c.register_lapsed_dropped)}</code>.</p>
+      <p class="hero-lead">National regulator: <strong>${esc(c.regulator)}</strong>. What a date in its public register means: ${esc(fmtPhase(c.register_date_meaning))}. ${String(c.register_lapsed_dropped).toLowerCase() === "true" ? "The register drops entries that have lapsed, so a registration date from it is a latest possible date." : ""}</p>
     </section>
 
     <section class="kpi-grid">
       <div class="kpi-card accent-ink">
-        <div class="kpi-label">World Bank &amp; Gavi Context</div>
-        <div class="kpi-value" style="font-size:20px">$${fmtNum(ctx.gni_per_capita_usd)} <span style="font-size:12px;color:var(--ink-subtle)">GNI/cap (${esc(ctx.gni_year)})</span></div>
-        <div class="kpi-sub">Pop: ${ctx.population_total ? `${(ctx.population_total / 1e6).toFixed(1)}M` : "—"} · Ages 0–14: ${ctx.population_0_14 ? `${(ctx.population_0_14 / 1e6).toFixed(1)}M` : "—"} · GF deliveries: ${fmtNum(ctx.global_fund_tracked_deliveries)}</div>
+        <div class="kpi-label">Income and population</div>
+        <div class="kpi-value" style="font-size:20px">$${fmtNum(ctx.gni_per_capita_usd)} <span style="font-size:12px;color:var(--ink-subtle)">income per person (${esc(ctx.gni_year)})</span></div>
+        <div class="kpi-sub">Population ${ctx.population_total ? `${(ctx.population_total / 1e6).toFixed(1)} million` : "—"} · aged 0 to 14: ${ctx.population_0_14 ? `${(ctx.population_0_14 / 1e6).toFixed(1)} million` : "—"} · Global Fund deliveries on record: ${fmtNum(ctx.global_fund_tracked_deliveries)}</div>
       </div>
 
       <div class="kpi-card accent-vax">
-        <div class="kpi-label">Vaccines Clean Total Lag</div>
-        <div class="kpi-value">${vax.summary.clean_pairs ? fmtInterval(vax.summary.median_low_months, vax.summary.median_high_months) : "—"}</div>
-        <div class="kpi-sub">First introductions: n=${vax.summary.clean_pairs} clean · ${vax.summary.bounded_or_excluded_count} bounded</div>
+        <div class="kpi-label">Products with a rollout date</div>
+        <div class="kpi-value">${doc.M6} of ${nProducts}</div>
+        <div class="kpi-sub">A rollout is a programme event: a national programme, a pilot or an adopted policy. The table names which.</div>
       </div>
 
       <div class="kpi-card accent-med">
-        <div class="kpi-label">Medicines Clean Total Lag (national programmes)</div>
-        <div class="kpi-value">${med.summary.clean_pairs ? fmtInterval(med.summary.median_low_months, med.summary.median_high_months) : "—"}</div>
-        <div class="kpi-sub">n=${med.summary.clean_pairs} clean · ${med.summary.bounded_or_excluded_count} bounded</div>
+        <div class="kpi-label">Products with a registration date</div>
+        <div class="kpi-value">${doc.M3} of ${nProducts}</div>
+        <div class="kpi-sub">${doc.any} of ${nProducts} products have at least one dated step here. A product with no date is one the Atlas found no public source for. It may still be registered or in use.</div>
       </div>
 
       <div class="kpi-card accent-ai">
-        <div class="kpi-label">Diagnostics &amp; Biologics</div>
-        <div class="kpi-value" style="font-size:18px">IVD: ${dx.summary.clean_pairs ? fmtInterval(dx.summary.median_low_months, dx.summary.median_high_months) : "—"}</div>
-        <div class="kpi-sub">Bio M1→M3: ${bio.summary.clean_pairs ? fmtInterval(bio.summary.median_low_months, bio.summary.median_high_months) : "—"} (n=${bio.summary.clean_pairs} clean · ${bio.summary.bounded_or_excluded_count} bnd)</div>
+        <div class="kpi-label">Why there is no country median</div>
+        <div class="kpi-value" style="font-size:18px">Too few comparable dates</div>
+        <div class="kpi-sub">No country in the Atlas has more than a handful of product lags without a caveat, and the products differ. Read each row with its label.</div>
       </div>
     </section>
 
     <div class="notice-bar">
-      <div><strong>Register Forensics (${esc(c.regulator)}):</strong> ${esc(c.register_notes || "Verified against national register.")} ${c.register_url ? `· <a href="${esc(c.register_url)}" target="_blank" rel="noopener">Open Register Portal</a>` : ""}</div>
+      <div><strong>About the register of ${esc(c.regulator)}:</strong> ${esc(c.register_notes || "No note recorded.")} ${c.register_url ? `· <a href="${esc(c.register_url)}" target="_blank" rel="noopener">Open the register</a>` : ""}</div>
     </div>
 
     <section class="panel">
-      <h2 class="panel-title" style="margin-bottom:12px">All ${store.t.products.length} Tracked Products in ${esc(c.name)}</h2>
+      <div class="panel-header">
+        <h2 class="panel-title">The ${store.t.products.length} products in ${esc(c.name)}</h2>
+        ${downloadTableButton("country-table")}
+      </div>
+      ${CAVEAT_LEGEND}
       <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Product</th><th>M3 Registration &amp; Pathway</th><th>M5 Delivery</th><th>M6 Rollout</th><th>Headline Lag</th><th>Bound</th><th>Latest Price</th></tr></thead>
+        <table class="data-table lag-first" id="country-table">
+          <thead><tr><th>Product</th><th>Approval to rollout: lag, label and reason</th><th>Registration (M3)</th><th>Delivery (M5)</th><th>Rollout (M6)</th><th>Latest price</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -1394,9 +1477,10 @@ function renderSqlLab(root) {
 
   root.innerHTML = `
     <section class="hero">
-      <div class="hero-eyebrow">In-Browser Columnar Analytics</div>
-      <h1>DuckDB-WASM SQL Lab</h1>
-      <p class="hero-lead">Run read-only <code>SELECT</code> / <code>WITH</code> queries directly against all 12 compiled Parquet tables and 6 pre-built epistemic views (<code>v_clean_lags</code>, <code>v_bounded_or_excluded_lags</code>, <code>v_open_lags</code>, <code>v_milestone_provenance</code>, <code>v_price_vs_lag</code>, <code>v_regulatory_pathways</code>).</p>
+      <div class="hero-eyebrow">Query the data in your browser</div>
+      <h1>SQL Lab</h1>
+      <p class="hero-lead">Run read-only <code>SELECT</code> / <code>WITH</code> queries against all 12 tables and 6 ready-made views (<code>v_clean_lags</code>, <code>v_bounded_or_excluded_lags</code>, <code>v_open_lags</code>, <code>v_milestone_provenance</code>, <code>v_price_vs_lag</code>, <code>v_regulatory_pathways</code>).</p>
+      <p class="hero-lead"><strong>Before you average anything:</strong> the <code>lags</code> table holds every lag, including those marked at most, at least or not counted. For a median, read <code>v_clean_lags</code>, or filter <code>status = 'computed' AND bound = ''</code>, and keep one <code>segment</code> and one rollout type. A median per country rests on too few comparable dates to rank countries. <a href="/guide/">How to read the Atlas</a></p>
     </section>
 
     <section class="panel">
@@ -1511,89 +1595,6 @@ function downloadBlob(text, filename, mime) {
 /* =========================================================================
  * View 7: Methodology & Ratified ADRs (/methodology)
  * ========================================================================= */
-function renderMethodology(root) {
-  const q = state.adrSearch.trim().toLowerCase();
-  const adrs = store.t.decisions.filter(
-    (d) => !q || `${d.decision_id} ${d.scope} ${d.title} ${d.rule} ${d.rationale}`.toLowerCase().includes(q)
-  );
-
-  root.innerHTML = `
-    <section class="hero">
-      <div class="hero-eyebrow">Epistemic Constitution &amp; Governance</div>
-      <h1>Methodology &amp; Ratified Decisions Ledger</h1>
-      <p class="hero-lead">${esc(EPISTEMIC_NOTICE)}</p>
-    </section>
-
-    <div class="two-col">
-      <section class="panel">
-        <h2 class="panel-title" style="margin-bottom:10px">Six Canonical Access Milestones (M1–M6)</h2>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Code</th><th>Milestone</th><th>Epistemic Rule</th></tr></thead>
-            <tbody>
-              <tr><td class="mono"><strong>M1</strong></td><td>First Approval</td><td>First stringent NRA (FDA/EMA/FAMHP) or WHO NRA of record / WHO PQ where no stringent approval existed at introduction.</td></tr>
-              <tr><td class="mono"><strong>M2</strong></td><td>WHO PQ / FDA TA</td><td>Earliest WHO prequalification effective date (vaccines) or earlier of WHO PQ and FDA tentative approval (medicines).</td></tr>
-              <tr><td class="mono"><strong>M3</strong></td><td>National Registration</td><td>First national marketing authorisation or special/emergency auth. <strong>Renewals are never written as M3.</strong></td></tr>
-              <tr><td class="mono"><strong>M4</strong></td><td>Financing / PO</td><td>Gavi funding decision (vaccines) or first Global Fund purchase order (medicines, always <code>upper_bound</code>).</td></tr>
-              <tr><td class="mono"><strong>M5</strong></td><td>First Delivery</td><td>First doses delivered in country (trials excluded). Global Fund PQR deliveries carry <code>upper_bound</code>.</td></tr>
-              <tr><td class="mono"><strong>M6</strong></td><td>Country Rollout</td><td>First operational rollout/use, explicitly tagged by <code>m6_scope</code>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="panel-title" style="margin-bottom:10px">Formal Bound Propagation Algebra</h2>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Start Endpoint (A)</th><th>End Endpoint (B)</th><th>Propagated Bound</th><th>Clean Median?</th></tr></thead>
-            <tbody>
-              <tr><td>Clean</td><td>Clean</td><td><span class="badge badge-clean">clean ('')</span></td><td>Included</td></tr>
-              <tr><td>Clean</td><td><code>upper_bound</code></td><td><span class="badge badge-bound">upper_bound (≤)</span></td><td>Excluded</td></tr>
-              <tr><td><code>upper_bound</code></td><td>Clean</td><td><span class="badge badge-bound">lower_bound (≥)</span></td><td>Excluded</td></tr>
-              <tr><td><code>upper_bound</code></td><td><code>upper_bound</code></td><td><span class="badge badge-bound">unknown_bound</span></td><td>Excluded</td></tr>
-              <tr><td>Any <code>exclude</code></td><td>Any</td><td><span class="badge badge-excl">excluded</span></td><td>Excluded</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <section class="panel">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Ratified Architecture &amp; Methodological Decisions (<code>DECISIONS.jsonl</code>)</h2>
-          <p class="panel-subtitle">${store.t.decisions.length} append-only decisions governing data semantics, price conventions, and AI agent autonomy tiers.</p>
-        </div>
-        <input type="search" id="adr-search" placeholder="Search ADRs…" value="${esc(state.adrSearch)}" style="min-width:220px" />
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>ID &amp; Date</th><th>Tier</th><th>Scope</th><th>Title &amp; Ratified Rule</th></tr></thead>
-          <tbody>
-            ${adrs
-              .map(
-                (d) => `
-                <tr>
-                  <td class="mono" style="white-space:nowrap"><strong>${esc(d.decision_id)}</strong><br/><span style="color:var(--ink-subtle)">${esc(d.date)}</span></td>
-                  <td><span class="badge badge-ai">Tier ${esc(d.tier)}</span></td>
-                  <td><code>${esc(d.scope)}</code></td>
-                  <td><strong>${esc(d.title)}</strong><div style="margin-top:3px;color:var(--ink-muted)">${esc(d.rule)}</div></td>
-                </tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  `;
-
-  root.querySelector("#adr-search")?.addEventListener("input", (e) => {
-    state.adrSearch = e.target.value;
-    renderCurrentRoute();
-  });
-}
-
 /* =========================================================================
  * SPA Router & Bootstrapping
  * ========================================================================= */
@@ -1608,13 +1609,32 @@ function updateNavActive(pathname) {
   });
 }
 
+// Written once at compile time and never redrawn in the browser: the guide, the method, and one page per product in a country.
+const COMPILED_ONLY = /^\/(?:about|guide|data|methodology)$|^\/products\/[^/]+\/[^/]+$/;
+
+// On a phone a table row is laid out as a card, so each cell carries its column heading.
+function labelCells(root) {
+  root.querySelectorAll("table.lag-first").forEach((table) => {
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      [...tr.children].forEach((td, i) => { if (i && heads[i] && td.tagName === "TD") td.dataset.label = heads[i]; });
+    });
+  });
+}
+
 function renderCurrentRoute() {
   if (!store) return;
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const root = document.getElementById("app-root");
   closeProvenanceDrawer();
   updateNavActive(pathname);
-  const interactive = ["/waterfall", "/cohorts", "/prices", "/sql", "/methodology"].includes(pathname);
+  if (COMPILED_ONLY.test(pathname)) {
+    // After a back or forward step the compiled page may not be the one in the document.
+    const shown = document.querySelector(".snapshot[data-path]")?.dataset.path;
+    if (shown !== pathname.toLowerCase() + "/") window.location.reload();
+    return;
+  }
+  const interactive = ["/waterfall", "/cohorts", "/prices", "/sql"].includes(pathname);
   const robots = document.querySelector('meta[name="robots"]');
   if (!interactive) robots?.remove();
   else if (!robots) document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
@@ -1627,7 +1647,8 @@ function renderCurrentRoute() {
     const [, group, id] = pathname.split("/");
     const label = group === "products" ? store.productById.get(id)?.display_name
       : group === "countries" ? store.countryByIso.get(id?.toUpperCase())?.name : null;
-    const title = label || (group ? group[0].toUpperCase() + group.slice(1) : "Overview");
+    const views = { cohorts: "By approval year and by route", prices: "Prices", sql: "SQL" };
+    const title = label || views[group] || (group ? group[0].toUpperCase() + group.slice(1) : "Overview");
     document.title = `${title} | Access Lag Atlas`;
     link.href = canonical;
     document.querySelector('meta[property="og:url"]').content = canonical;
@@ -1668,8 +1689,6 @@ function renderCurrentRoute() {
     renderCountryDossier(root, decodeURIComponent(pathname.slice("/countries/".length)));
   } else if (pathname === "/sql") {
     renderSqlLab(root);
-  } else if (pathname === "/methodology") {
-    renderMethodology(root);
   } else {
     document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
     root.innerHTML = '<h1>Page not found</h1><a href="/">Return to the overview</a>';
@@ -1677,6 +1696,10 @@ function renderCurrentRoute() {
 }
 
 function navigate(path) {
+  if (COMPILED_ONLY.test(path.split("?")[0].replace(/\/+$/, ""))) {
+    window.location.assign(path);
+    return;
+  }
   if (window.location.pathname + window.location.search !== path) {
     window.history.pushState({}, "", path);
   }
@@ -1685,10 +1708,26 @@ function navigate(path) {
 }
 
 function bindGlobalEvents() {
+  // Views redraw themselves after a filter change, so label the cells whenever the page content changes.
+  const appRoot = document.getElementById("app-root");
+  new MutationObserver(() => labelCells(appRoot)).observe(appRoot, { childList: true, subtree: true });
+  labelCells(appRoot);
   document.addEventListener("click", (e) => {
     const copyBtn = e.target.closest("[data-copy-text]");
     if (copyBtn) {
       copyText(copyBtn.dataset.copyText, copyBtn.dataset.copyLabel || "Copied");
+      return;
+    }
+
+    const dl = e.target.closest("[data-download-table]");
+    if (dl) {
+      const table = document.getElementById(dl.dataset.downloadTable);
+      if (table) {
+        const text = (cell) => `"${cell.innerText.replace(/\s+/g, " ").trim().replace(/"/g, '""')}"`;
+        const lines = [...table.querySelectorAll("tr")].map((tr) => [...tr.children].map(text).join(","));
+        const name = `access-lag-atlas-${location.pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "overview"}-${store.bundle.built_at_utc.slice(0, 10)}.csv`;
+        downloadBlob(`${lines.join("\n")}\n`, name, "text/csv");
+      }
       return;
     }
 
@@ -1746,8 +1785,10 @@ async function boot() {
     }
     const counts = store.getCorpusCounts();
     const loadMs = Math.round(performance.now() - t0);
-    document.getElementById("header-version-meta").textContent = `Engine ${bundle.engine_version} · built ${bundle.built_at_utc.slice(0, 10)} · ${counts.products} products × ${counts.countries} countries · ${bundle.license}`;
-    document.getElementById("footer-version").textContent = `Dataset label ${bundle.dataset_version} · built ${bundle.built_at_utc} · bundle SHA-256 ${store.bundleSha256 || "unavailable"} · archive match unverified (loaded in ${loadMs} ms)`;
+    const preview = bundle.release_match === "preview";
+    const kind = preview ? "Preview build" : `Version ${bundle.dataset_version}, built`;
+    document.getElementById("header-version-meta").textContent = `${kind} ${bundle.built_at_utc.slice(0, 10)} · ${counts.products} products × ${counts.countries} countries`;
+    document.getElementById("footer-version").textContent = `${kind} ${bundle.built_at_utc} · bundle SHA-256 ${store.bundleSha256 || "unavailable"} (loaded in ${loadMs} ms)`;
 
     renderCurrentRoute();
   } catch (err) {

@@ -32,13 +32,13 @@ export function fmtInterval(lo, hi, unit = "mo") {
   if (lo === null || lo === undefined || hi === null || hi === undefined) return "—";
   const a = Number(lo).toFixed(1);
   const b = Number(hi).toFixed(1);
-  return a === b ? `${a} ${unit}` : `${a}..${b} ${unit}`;
+  return a === b ? `${a} ${unit}` : `${a} to ${b} ${unit}`;
 }
 
 // METHODOLOGY section 4.3. A directional claim must hold across the precision interval.
 export function fmtLag(bound, lo, hi, unit = "mo") {
-  if (bound === "excluded") return "excluded";
-  if (bound === "unknown_bound") return "unknown bound";
+  if (bound === "excluded") return "not counted";
+  if (bound === "unknown_bound") return "direction unknown";
   if ([lo, hi].some((v) => v == null || v === "" || !Number.isFinite(Number(v)))) return "—";
   const start = bound === "upper_bound" ? hi : lo;
   const end = bound === "lower_bound" ? lo : hi;
@@ -51,6 +51,89 @@ function fmtBoundPrefix(bound) {
   if (bound === "excluded") return "[excl] ";
   if (bound === "unknown_bound") return "? ";
   return "";
+}
+
+// Plain words for every code a reader meets. atlas/words.py holds the same table for the static pages.
+export const STEP_WORDS = {
+  M1: "first approval",
+  M2: "WHO prequalification",
+  M3: "national registration",
+  M4: "financing or first order",
+  M5: "first delivery",
+  M6: "rollout",
+};
+
+export const SCOPE_WORDS = {
+  national_programme: "national programme",
+  ministry_pilot: "ministry pilot",
+  policy_adoption: "policy adopted, use not shown",
+  clinic_network_sample: "a sample of clinics",
+};
+
+export const STATUS_WORDS = {
+  not_found: "no date found",
+  not_applicable: "does not apply",
+  excluded_other_brand: "the country uses another brand",
+  open: "not yet introduced",
+};
+
+export const BOUND_WORDS = {
+  "": "no caveat",
+  upper_bound: "at most",
+  lower_bound: "at least",
+  unknown_bound: "direction unknown",
+  excluded: "not counted",
+};
+
+export const BOUND_EXPLAINED = {
+  "": "Neither date carries a caveat.",
+  upper_bound: "The later date is a latest possible date, so the true lag may be shorter.",
+  lower_bound: "The earlier date is a latest possible date, so the true lag may be longer.",
+  unknown_bound: "Both dates are latest possible dates, so the true lag may be shorter or longer.",
+  excluded: "A date is too uncertain to count, so this lag is kept out of every median.",
+};
+
+export const CAVEAT_WORDS = { upper_bound: "latest possible date", exclude: "not counted" };
+
+export function fmtYears(lo, hi) {
+  if ([lo, hi].some((v) => v == null || v === "" || !Number.isFinite(Number(v)))) return "—";
+  const a = (Number(lo) / 12).toFixed(1);
+  const b = (Number(hi) / 12).toFixed(1);
+  return a === b ? `${a} years` : `${a} to ${b} years`;
+}
+
+// One lag row in words: the figure, a plain label, and the reason the label is there.
+export function lagWords(r) {
+  if (!r) return { figure: "—", label: "no record", kind: "none", reason: "" };
+  const status = String(r.status || "");
+  if (status === "excluded_other_brand") return { figure: "—", label: STATUS_WORDS[status], kind: "none", reason: "" };
+  if (status.startsWith("missing_")) {
+    const special = { brand_unknown: "the brand used is not known", not_needed: "the vaccine is not needed here" }[r.role];
+    const steps = status.slice(8).split("_").map((c) => STEP_WORDS[c] || c).join(" and ");
+    return { figure: "—", label: special || `no date found for ${steps}`, kind: "none", reason: "" };
+  }
+  if (status === "open") {
+    return {
+      figure: `${Number(r.lag_low_months).toFixed(1)}+ mo`,
+      label: STATUS_WORDS.open,
+      kind: "open",
+      reason: "Still waiting when the latest WHO data ended.",
+    };
+  }
+  if (status !== "computed") return { figure: "—", label: status.replace(/_/g, " ") || "no record", kind: "none", reason: "" };
+  const bound = r.bound || "";
+  const reason = String(r.caveats || "").trim();
+  const flags = String(r.flags || "");
+  const extra = [];
+  if (!bound && r.min_confidence === "low") extra.push("rests on a date of low confidence");
+  if (flags.includes("negative")) extra.push("the later step is dated before the earlier one");
+  else if (flags.includes("order_uncertain")) extra.push("the order of the two steps is not certain");
+  return {
+    figure: fmtLag(bound, r.lag_low_months, r.lag_high_months),
+    label: BOUND_WORDS[bound] ?? bound,
+    kind: bound ? (bound === "excluded" ? "excluded" : "bounded") : extra.length && r.min_confidence === "low" ? "weak" : "clean",
+    reason: [reason || (bound ? BOUND_EXPLAINED[bound] : ""), ...extra.map((x) => x[0].toUpperCase() + x.slice(1) + ".")].filter(Boolean).join(" "),
+  };
 }
 
 export function summarizeLags(rows) {
@@ -306,19 +389,23 @@ export class AtlasStore {
     const url = this.bundle.canonical_url;
     const repo = this.bundle.repo_url;
     const today = new Date().toISOString().slice(0, 10);
-    const year = this.bundle.release_date.slice(0, 4);
     const doi = this.bundle.doi;
     const doiUrl = `https://doi.org/${doi}`;
     const authors = this.bundle.citation_authors;
     // Two builds can carry the same version, so the build date stands beside it.
     const built = this.bundle.built_at_utc.slice(0, 10);
+    // A preview build has data that no archive holds, so it may not pass as the version whose label it carries.
+    const preview = this.bundle.release_match === "preview";
+    const label = `preview after version ${v}, built ${built}, not archived`;
+    const Label = label[0].toUpperCase() + label.slice(1);
+    const year = preview ? built.slice(0, 4) : this.bundle.release_date.slice(0, 4);
     const ctx = context ? ` [Query: ${context}]` : "";
     return {
-      investment_memo_footnote: `Source: Access Lag Atlas ${v}, built ${built} (${lic}, ${doiUrl})${ctx}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
-      lancet_nature: `Access Lag Atlas, version ${v}, built ${built} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
-      apa: `${authors.apa}. (${year}). Access Lag Atlas (Version ${v}, built ${built}) [Data set]. Zenodo. ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).${ctx}`,
-      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}},\n  year      = {${year}},\n  publisher = {Zenodo},\n  doi       = {${doi}},\n  url       = {${url}},\n  note      = {Built ${built}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
-      inline: `Access Lag Atlas (${v}, built ${built})${ctx}`,
+      investment_memo_footnote: `Source: Access Lag Atlas${preview ? `, ${label}` : ` ${v}, built ${built}`} (${lic}, ${doiUrl})${ctx}. Medians use only lags with no caveat; each figure is a range set by the precision of its dates.`,
+      lancet_nature: `Access Lag Atlas, ${preview ? label : `version ${v}, built ${built}`} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
+      apa: `${authors.apa}. (${year}). Access Lag Atlas (${preview ? Label : `Version ${v}, built ${built}`}) [Data set]. Zenodo. ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).${ctx}`,
+      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}${preview ? ` (preview built ${built}, not archived)` : ""}},\n  year      = {${year}},\n  publisher = {Zenodo},\n  doi       = {${doi}},\n  url       = {${url}},\n  note      = {${preview ? Label : `Built ${built}`}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
+      inline: `Access Lag Atlas (${preview ? label : `${v}, built ${built}`})${ctx}`,
     };
   }
 }

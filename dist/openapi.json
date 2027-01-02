@@ -3,7 +3,7 @@
   "info": {
     "title": "Access Lag Atlas API",
     "version": "1.3.1",
-    "summary": "AI-native epistemic REST and Streamable HTTP MCP API for global health access lags and unit prices.",
+    "summary": "Read-only REST and Streamable HTTP MCP API for global health access lags and unit prices. Every lag comes with its label, reason and source.",
     "description": "Clean medians use ONLY computed lags with no bound (bound == ''). Dates preserve source precision (day/month/year) as [low, high] month intervals; bounded, excluded, and open lags are counted separately and never silently pooled.",
     "license": {
       "name": "CC-BY-4.0",
@@ -102,7 +102,7 @@
       "post": {
         "operationId": "postMcp",
         "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
-        "description": "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read. On the production API, SQL in one request may run for 5 seconds in all and a batch may hold 20 messages.",
+        "description": "Supports server/discover, initialize, ping, tools/list, tools/call, resources/list, and resources/read, for protocol 2026-07-28 (version in each request) and for 2025-03-26 (initialize handshake). On the production API, SQL in one request may run for 5 seconds in all and a batch may hold 20 messages.",
         "requestBody": {
           "required": true,
           "content": {
@@ -194,13 +194,14 @@
     "/v1/lags": {
       "get": {
         "operationId": "queryLags",
-        "summary": "Query access lag intervals with clean vs. bounded separation",
+        "summary": "Lags across products and countries, each row with its label, and a median for one step",
+        "description": "The median uses only lags with no caveat and is returned only for one segment (Total is first approval to rollout); with no segment the answer gives a median per segment. Vaccine medians count first introductions unless role is given. A median for one country is withheld below 10 clean lags. For one product in one country use /v1/pairs/{product}/{country}.",
         "parameters": [
           {
             "name": "product_id",
             "in": "query",
             "required": false,
-            "description": "Product ID (e.g., r21, bdq, len_inj, prevenar13, xpert_mtb_rif, trastuzumab)",
+            "description": "Product id or name (e.g., r21, bdq, Bedaquiline, len_inj, xpert_mtb_rif, trastuzumab)",
             "schema": {
               "type": "string"
             }
@@ -209,7 +210,7 @@
             "name": "iso3",
             "in": "query",
             "required": false,
-            "description": "ISO3 country code (e.g., KEN, NGA, ZAF, IND, BRA)",
+            "description": "ISO3 code or country name (e.g., KEN, Kenya, NGA, ZAF, IND, BRA)",
             "schema": {
               "type": "string"
             }
@@ -302,10 +303,10 @@
             "name": "include_bounded",
             "in": "query",
             "required": false,
-            "description": "Include bounded/excluded rows in results list (clean summary still excludes them)",
+            "description": "Return rows marked at most, at least, direction unknown or not counted, each with its label (they never enter the median)",
             "schema": {
               "type": "boolean",
-              "default": false
+              "default": true
             }
           },
           {
@@ -381,7 +382,8 @@
     "/v1/bottlenecks": {
       "get": {
         "operationId": "getBottleneckBreakdown",
-        "summary": "Bottleneck attribution across segments, products, countries, cohorts, m6_scope, or regulatory pathways",
+        "summary": "Medians of lags with no caveat by step, product, cohort, rollout type or registration route",
+        "description": "group_by=country returns counts but withholds the median of any country with fewer than 10 clean lags. Do not rank countries.",
         "parameters": [
           {
             "name": "modality",
@@ -767,6 +769,68 @@
         }
       }
     },
+    "/v1/pairs/{product}/{country}": {
+      "get": {
+        "operationId": "getPair",
+        "summary": "One product in one country: the headline lag with its label, reason and rollout type, every dated step with its source, and a citation",
+        "description": "Start here for a question about one product in one country. Ids or names are accepted (bdq or Bedaquiline, KEN or Kenya).",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "description": "Product id or name (e.g., bdq, Bedaquiline, lenacapavir)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "path",
+            "required": true,
+            "description": "ISO3 code or country name (e.g., KEN, Kenya)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Epistemic JSON envelope with warnings, provenance, and build-aware citation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpistemicEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested product, country, or milestone not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 100 requests in a minute from one address (production API only)."
+          }
+        }
+      }
+    },
     "/v1/provenance/{product_id}/{milestone_code}": {
       "get": {
         "operationId": "traceProvenance",
@@ -977,7 +1041,12 @@
                 "description": "Refers to all releases. Does not resolve this build."
               },
               "release_match": {
-                "const": "unverified"
+                "enum": [
+                  "archived",
+                  "preview",
+                  "unverified"
+                ],
+                "description": "archived: the data of the archived release. preview: newer data under the same version label, which no archive holds. unverified: the build is unknown."
               },
               "built_at_utc": {
                 "type": "string",
@@ -1167,7 +1236,12 @@
                 "description": "Refers to all releases. Does not resolve this build."
               },
               "release_match": {
-                "const": "unverified"
+                "enum": [
+                  "archived",
+                  "preview",
+                  "unverified"
+                ],
+                "description": "archived: the data of the archived release. preview: newer data under the same version label, which no archive holds. unverified: the build is unknown."
               },
               "built_at_utc": {
                 "type": "string",
@@ -1477,7 +1551,12 @@
                 "description": "Refers to all releases. Does not resolve this build."
               },
               "release_match": {
-                "const": "unverified"
+                "enum": [
+                  "archived",
+                  "preview",
+                  "unverified"
+                ],
+                "description": "archived: the data of the archived release. preview: newer data under the same version label, which no archive holds. unverified: the build is unknown."
               },
               "built_at_utc": {
                 "type": "string",
@@ -1706,7 +1785,12 @@
                 "description": "Refers to all releases. Does not resolve this build."
               },
               "release_match": {
-                "const": "unverified"
+                "enum": [
+                  "archived",
+                  "preview",
+                  "unverified"
+                ],
+                "description": "archived: the data of the archived release. preview: newer data under the same version label, which no archive holds. unverified: the build is unknown."
               },
               "built_at_utc": {
                 "type": "string",
@@ -1816,7 +1900,12 @@
                 "description": "Refers to all releases. Does not resolve this build."
               },
               "release_match": {
-                "const": "unverified"
+                "enum": [
+                  "archived",
+                  "preview",
+                  "unverified"
+                ],
+                "description": "archived: the data of the archived release. preview: newer data under the same version label, which no archive holds. unverified: the build is unknown."
               },
               "built_at_utc": {
                 "type": "string",
@@ -1881,9 +1970,399 @@
   "x-atlas-build": {
     "engine_version": "1.3.1",
     "dataset_version": "1.3.1",
-    "built_at_utc": "2027-01-02T06:12:05Z",
-    "bundle_sha256": "e1f820a8d374817807854b4f5df00abb1fd5e625c209a6b1c51856f805d5fb3f",
-    "release_match": "unverified",
+    "built_at_utc": "2027-01-02T11:13:56Z",
+    "bundle_sha256": "650af8de8b6693d316baa4d6bc6bff6fd31a7ae4bfbfc619baf0d313d93cfbc4",
+    "release_match": "preview",
     "doi_scope": "concept"
+  },
+  "x-mcp": {
+    "instructions": "Access Lag Atlas: dated steps from first approval to programme rollout for selected vaccines, medicines, diagnostics and biologics in selected low- and middle-income countries, each date with its source. For one product in one country, call get_pair first. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen. Medians use only lags with no caveat, of one step and one kind; do not average other lags yourself, and do not rank countries: no country has enough comparable lags. Nobody outside the project has reviewed the figures yet. Cite with format_citation.",
+    "tools": [
+      {
+        "name": "get_methodology",
+        "title": "Definitions and decisions",
+        "description": "The definitions the figures rest on: the six steps M1 to M6, rollout types (m6_scope), registration routes, how a caveat on a date becomes a label on a lag, price rules, and every recorded method decision. Call it when a label or a code in another answer is unclear.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "description": "Optional keyword filter across DECISIONS.jsonl (e.g. 'price', 'm6_scope', 'crp', 'r21')."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_pair",
+        "title": "One product in one country",
+        "description": "Start here for a question about one product in one country (for example bedaquiline in Kenya). Returns the headline lag from first approval to rollout with its label, the reason for the label and the rollout type; every dated step M1 to M6 with its date, precision, caveats, the passage the date was read from and its source; the lags between steps; and a citation. Accepts ids or names. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "product",
+            "country"
+          ],
+          "properties": {
+            "product": {
+              "type": "string",
+              "description": "Product id or name, e.g. 'bdq', 'Bedaquiline', 'lenacapavir'."
+            },
+            "country": {
+              "type": "string",
+              "description": "ISO3 code or country name, e.g. 'KEN' or 'Kenya'."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "query_lags",
+        "title": "Lags across products and countries",
+        "description": "List lags in months across products and countries, each row with its label and a one-line reading, and a summary median. The median uses only lags with no caveat, and is returned only for one step: pass segment (Total is first approval to rollout). With no segment the answer gives a median per segment and no pooled figure. Vaccine medians count first introductions unless role is given; medicine medians should pass m6_scope=national_programme. A median for one country is withheld below 10 clean lags. Rows marked at most, at least or not counted are returned by default and never enter the median. Product and country may be ids or names. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "type": "string",
+              "description": "Product id or name (e.g. 'r21', 'bdq', 'Bedaquiline', 'len_inj', 'xpert_mtb_rif', 'trastuzumab')."
+            },
+            "iso3": {
+              "type": "string",
+              "description": "ISO3 code or name of one of the tracked countries (e.g. 'KEN', 'Kenya', 'NGA', 'ZAF', 'IND', 'BRA')."
+            },
+            "modality": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            },
+            "segment": {
+              "type": "string",
+              "description": "Lag segment: Total, A, B, C, D, E, PQ_to_rollout, PQ_to_first_doses, reg_to_rollout, to_first_doses, approval_to_registration, approval_to_delivery, registration_to_delivery."
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "first_introduction",
+                "switch",
+                "addition",
+                "not_introduced",
+                "not_needed",
+                "other_brand",
+                "brand_unknown",
+                "medicine_country",
+                "diagnostic_country",
+                "biologic_country"
+              ]
+            },
+            "m6_scope": {
+              "type": "string",
+              "enum": [
+                "national_programme",
+                "ministry_pilot",
+                "policy_adoption",
+                "clinic_network_sample"
+              ]
+            },
+            "therapeutic_area": {
+              "type": "string",
+              "description": "e.g. Malaria, HIV, TB, HPV, Pneumococcal, Rotavirus, Typhoid, Oncology, Diabetes."
+            },
+            "gavi_transition_phase": {
+              "type": "string",
+              "enum": [
+                "initial_self_financing",
+                "preparatory_transition",
+                "accelerated_transition",
+                "not_eligible"
+              ]
+            },
+            "include_bounded": {
+              "type": "boolean",
+              "default": true,
+              "description": "Return rows marked at most, at least, direction unknown or not counted, each with its label. They never enter the median."
+            },
+            "include_open": {
+              "type": "boolean",
+              "default": false,
+              "description": "Include right-censored open lags in results list."
+            },
+            "include_rows": {
+              "type": "boolean",
+              "default": true,
+              "description": "Set false to return only summary statistics and warnings."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_bottleneck_breakdown",
+        "title": "Where the time goes",
+        "description": "Medians of lags with no caveat, grouped by step (segment), product, approval-year cohort, rollout type (m6_scope) or registration route (regulatory_pathway), with the share of the total that falls after WHO prequalification. Medicine medians by segment or cohort count national programmes only unless m6_scope or product_id is given. group_by=country returns counts, but withholds the median of any country with fewer than 10 clean lags: do not rank countries. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "modality": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            },
+            "group_by": {
+              "type": "string",
+              "enum": [
+                "segment",
+                "product",
+                "country",
+                "cohort",
+                "m6_scope",
+                "regulatory_pathway"
+              ],
+              "default": "segment"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "iso3": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "m6_scope": {
+              "type": "string",
+              "enum": [
+                "national_programme",
+                "ministry_pilot",
+                "policy_adoption",
+                "clinic_network_sample"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_product_dossier",
+        "title": "One product in every country",
+        "description": "One product across all tracked countries: its first approval and WHO prequalification with sources, the median lag over countries with no caveat, each country's steps M3 to M6 and its lag with label and reading, and prices. Accepts an id or a name. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "product_id"
+          ],
+          "properties": {
+            "product_id": {
+              "type": "string",
+              "description": "Product id or name (e.g. 'r21', 'bdq', 'Bedaquiline', 'len_inj', 'trastuzumab')."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_country_dossier",
+        "title": "Every product in one country",
+        "description": "One country across all tracked products: what a date in its medicines register means, income and Gavi context, and each product's lag with label and reading. Country medians are withheld below 10 clean lags, which is every country today: read the products one by one and do not rank countries. Accepts an ISO3 code or a name. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "iso3"
+          ],
+          "properties": {
+            "iso3": {
+              "type": "string",
+              "description": "ISO3 code or name of a tracked country (e.g. KEN, Kenya, NGA, ZAF, IND, BRA)."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_price_vs_lag",
+        "title": "Prices beside lags",
+        "description": "Nominal unit prices by year (Global Fund reported prices in USD for medicines and diagnostics; UNICEF prices per dose for Gavi in USD or EUR for vaccines) beside each product-country lag. Prices are not adjusted for inflation or converted between currencies. A lag in this answer keeps its bound: check `bound` before comparing price with lag.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "iso3": {
+              "type": "string"
+            },
+            "modality": {
+              "type": "string",
+              "enum": [
+                "vaccine",
+                "medicine",
+                "diagnostic",
+                "biologic"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "trace_provenance",
+        "title": "The source of one date",
+        "description": "One dated step (product, step M1 to M6, country) with the passage the date was read from, the source and its address, the date's caveats, and, where one is recorded, the SHA-256 of the project's saved copy of the source. The saved copies are not public; the checksum identifies the copy, it does not show that the date was read correctly.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "product_id",
+            "milestone_code"
+          ],
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "milestone_code": {
+              "type": "string",
+              "enum": [
+                "M1",
+                "M2",
+                "M3",
+                "M4",
+                "M5",
+                "M6"
+              ]
+            },
+            "iso3": {
+              "type": "string",
+              "default": "",
+              "description": "Country ISO3 code (required for M3-M6; omit or empty for global M1/M2)."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "format_citation",
+        "title": "How to cite",
+        "description": "A citation for the build that answered: APA, Lancet or Nature, a footnote, BibTeX and inline. It says whether the build is the archived release or a newer preview that no archive holds.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "all",
+                "inline",
+                "apa",
+                "lancet_nature",
+                "investment_memo_footnote",
+                "bibtex"
+              ],
+              "default": "all"
+            },
+            "context": {
+              "type": "string",
+              "description": "Optional query/figure context to include in the citation."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "run_sql",
+        "title": "Read-only SQL",
+        "description": "Run one read-only SELECT or WITH query on the compiled SQLite database (12 tables and 6 views: v_clean_lags, v_bounded_or_excluded_lags, v_open_lags, v_milestone_provenance, v_price_vs_lag, v_regulatory_pathways). A query may run for 5 seconds and return 500 rows. MEDIAN(x) and ROUND_EVEN(x, digits) are available. The `lags` table holds every lag, including those marked at most, at least or not counted: for a median read v_clean_lags or add status = 'computed' AND bound = '', keep one segment, and for medicines one m6_scope. Do not rank countries by a median. The answer warns when a query skips these filters. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "sql"
+          ],
+          "properties": {
+            "sql": {
+              "type": "string",
+              "description": "Read-only SELECT or WITH SQL statement."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 200
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    ]
   }
 }

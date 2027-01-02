@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%230F766E'/%3E%3Cpath d='M6 16.5H10.5M6 12H14.5M6 7.5H18' stroke='%23FAF9F6' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='7.5' r='1.75' fill='%23F59E0B'/%3E%3Ccircle cx='14.5' cy='12' r='1.75' fill='%235EEAD4'/%3E%3Ccircle cx='10.5' cy='16.5' r='1.75' fill='%23FAF9F6'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Access Lag Atlas" />
+  <meta property="og:image" content="https://accesslagatlas.org/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Access Lag Atlas: from approval to programme rollout" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://accesslagatlas.org/share.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+<title>Download the data | Access Lag Atlas</title>
+<link rel="canonical" href="https://accesslagatlas.org/data/" />
+<meta name="description" content="Every table of the Access Lag Atlas as CSV, Parquet or one database file, with what each table holds and how to read a lag." />
+<meta property="og:title" content="Download the data | Access Lag Atlas" />
+<meta property="og:url" content="https://accesslagatlas.org/data/" />
+<meta property="og:description" content="Every table of the Access Lag Atlas as CSV, Parquet or one database file, with what each table holds and how to read a lag." />
+<meta name="twitter:title" content="Download the data | Access Lag Atlas" />
+<meta name="twitter:description" content="Every table of the Access Lag Atlas as CSV, Parquet or one database file, with what each table holds and how to read a lag." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Access Lag Atlas", "alternateName": "From approval to programme rollout", "description": "Dated steps from a health product's first approval to its registration, financing, delivery and programme rollout, for 36 vaccines, medicines, diagnostics and biologics in 42 countries. Each date names its source and the passage it was read from. Figures have not been reviewed outside the project.", "url": "https://accesslagatlas.org/", "version": "preview after version 1.3.1, built 2027-01-02, not archived", "dateModified": "2027-01-02T11:13:56Z", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "identifier": ["https://doi.org/10.5281/zenodo.25713537", "sha256:650af8de8b6693d316baa4d6bc6bff6fd31a7ae4bfbfc619baf0d313d93cfbc4"], "sameAs": "https://doi.org/10.5281/zenodo.25713537", "creator": [{"@type": "Person", "name": "Olaoluwa Akinloluwa", "sameAs": "https://orcid.org/0000-0002-8825-2629"}], "maintainer": {"@type": "Organization", "name": "Access Lag Atlas Contributors", "email": "hello@accesslagatlas.org"}, "keywords": ["access to medicines", "vaccine introduction", "regulatory approval", "WHO prequalification", "national registration", "global health"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://accesslagatlas.org/csv/milestones.csv", "name": "milestones.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://accesslagatlas.org/csv/lags.csv", "name": "lags.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://accesslagatlas.org/csv/caveats.csv", "name": "caveats.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://accesslagatlas.org/csv/sources.csv", "name": "sources.csv"}, {"@type": "DataDownload", "encodingFormat": "application/vnd.sqlite3", "contentUrl": "https://accesslagatlas.org/atlas.sqlite", "name": "atlas.sqlite"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://accesslagatlas.org/atlas_bundle.json", "name": "atlas_bundle.json"}]}</script>
+<noscript><style>.topbar-actions { display: none; }</style></noscript>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" data-route="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#0F766E" />
+            <path d="M6 16.5H10.5M6 12H14.5M6 7.5H18" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="7.5" r="1.75" fill="#F59E0B" />
+            <circle cx="14.5" cy="12" r="1.75" fill="#5EEAD4" />
+            <circle cx="10.5" cy="16.5" r="1.75" fill="#FAF9F6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Access Lag Atlas</span>
+          <span class="brand-meta" id="header-version-meta">Preview build, not archived · built 2027-01-02T11:13:56Z · engine 1.3.1</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/" data-route="/" class="nav-link">Overview</a>
+        <a href="/products/" data-route="/products/" class="nav-link">Products</a>
+        <a href="/countries/" data-route="/countries/" class="nav-link">Countries</a>
+        <a href="/cohorts" data-route="/cohorts" class="nav-link">Trends</a>
+        <a href="/prices" data-route="/prices" class="nav-link">Prices</a>
+        <a href="/guide/" data-route="/guide/" class="nav-link">How to read it</a>
+        <a href="/methodology/" data-route="/methodology/" class="nav-link">Method</a>
+        <a href="/data/" data-route="/data/" class="nav-link">Data</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-agent" id="open-agent-modal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Connect an AI agent
+        </button>
+      </div>
+    </div>
+    <p class="build-note" role="note"><strong>Preview build of 2 January 2027.</strong> Not yet archived, so it can change. <span class="build-note-more">The latest release you can cite from the archive is 1.3.1, which covers 30 of the products and 33 of the countries shown here. </span><a href="/guide/#cite">How to cite</a></p>
+  </header>
+
+  <main id="app-root" class="container" aria-live="polite"><!-- atlas-generated --><section class="panel snapshot" data-sha256="650af8de8b6693d316baa4d6bc6bff6fd31a7ae4bfbfc619baf0d313d93cfbc4" data-path="/data/"><h1>Download the data</h1><p class="snapshot-lead">Every table of the Access Lag Atlas as CSV, Parquet or one database file, with what each table holds and how to read a lag.</p><h2>Before you use a figure</h2><p>Name the two steps a lag runs between, keep its label (no caveat, at most, at least, not counted), and name the rollout type. In the <code>lags</code> table the label is the column <code>bound</code>, and an empty value means no caveat. <a href="/guide/">How to read the Atlas</a></p><p><strong>These files are a preview build of 2 January 2027.</strong> They can change. The archived release 1.3.1 is at <a href="https://doi.org/10.5281/zenodo.25713537">https://doi.org/10.5281/zenodo.25713537</a> and holds fewer products and countries.</p><h2>Tables</h2><div class="matrix-wrap" tabindex="0"><table><thead><tr><th>Table</th><th>What it holds</th><th>Rows</th><th>Download</th></tr></thead><tbody><tr><th scope="row">milestones</th><td data-label="What it holds">One row per product, country and step: the date, how precise it is, the source and the passage it was read from.</td><td data-label="Rows">6,120</td><td data-label="Download"><a href="/csv/milestones.csv">CSV</a> · <a href="/parquet/milestones.parquet">Parquet</a> · <a href="/jsonl/milestones.jsonl">JSON lines</a></td></tr><tr><th scope="row">lags</th><td data-label="What it holds">One row per product, country and pair of steps: the lag in months as a low and a high end, with its label and the reason.</td><td data-label="Rows">14,112</td><td data-label="Download"><a href="/csv/lags.csv">CSV</a> · <a href="/parquet/lags.parquet">Parquet</a> · <a href="/jsonl/lags.jsonl">JSON lines</a></td></tr><tr><th scope="row">caveats</th><td data-label="What it holds">Why a date is a latest possible date, or is not counted.</td><td data-label="Rows">1,151</td><td data-label="Download"><a href="/csv/caveats.csv">CSV</a> · <a href="/parquet/caveats.parquet">Parquet</a> · <a href="/jsonl/caveats.jsonl">JSON lines</a></td></tr><tr><th scope="row">sources</th><td data-label="What it holds">Every source: publisher, title, address, the day it was read, and the checksum of the saved copy.</td><td data-label="Rows">369</td><td data-label="Download"><a href="/csv/sources.csv">CSV</a> · <a href="/parquet/sources.parquet">Parquet</a> · <a href="/jsonl/sources.jsonl">JSON lines</a></td></tr><tr><th scope="row">products</th><td data-label="What it holds">The products the Atlas follows.</td><td data-label="Rows">36</td><td data-label="Download"><a href="/csv/products.csv">CSV</a> · <a href="/parquet/products.parquet">Parquet</a> · <a href="/jsonl/products.jsonl">JSON lines</a></td></tr><tr><th scope="row">countries</th><td data-label="What it holds">The countries, with what a date in each national register means.</td><td data-label="Rows">42</td><td data-label="Download"><a href="/csv/countries.csv">CSV</a> · <a href="/parquet/countries.parquet">Parquet</a> · <a href="/jsonl/countries.jsonl">JSON lines</a></td></tr><tr><th scope="row">lag_summary</th><td data-label="What it holds">Medians for each product group and pair of steps, with the number of pairs behind each.</td><td data-label="Rows">61</td><td data-label="Download"><a href="/csv/lag_summary.csv">CSV</a> · <a href="/parquet/lag_summary.parquet">Parquet</a> · <a href="/jsonl/lag_summary.jsonl">JSON lines</a></td></tr><tr><th scope="row">findings</th><td data-label="What it holds">The headline figures, each with the number of pairs it rests on.</td><td data-label="Rows">218</td><td data-label="Download"><a href="/csv/findings.csv">CSV</a> · <a href="/parquet/findings.parquet">Parquet</a> · <a href="/jsonl/findings.jsonl">JSON lines</a></td></tr><tr><th scope="row">prices_annual</th><td data-label="What it holds">Published prices by product and year.</td><td data-label="Rows">1,837</td><td data-label="Download"><a href="/csv/prices_annual.csv">CSV</a> · <a href="/parquet/prices_annual.parquet">Parquet</a> · <a href="/jsonl/prices_annual.jsonl">JSON lines</a></td></tr><tr><th scope="row">lag_prices</th><td data-label="What it holds">For each product and country, the lag to rollout beside the published price.</td><td data-label="Rows">1,512</td><td data-label="Download"><a href="/csv/lag_prices.csv">CSV</a> · <a href="/parquet/lag_prices.parquet">Parquet</a> · <a href="/jsonl/lag_prices.jsonl">JSON lines</a></td></tr><tr><th scope="row">context_country</th><td data-label="What it holds">Income, population and Gavi support phase of each country.</td><td data-label="Rows">42</td><td data-label="Download"><a href="/csv/context_country.csv">CSV</a> · <a href="/parquet/context_country.parquet">Parquet</a> · <a href="/jsonl/context_country.jsonl">JSON lines</a></td></tr><tr><th scope="row">decisions</th><td data-label="What it holds">The project&#x27;s method decisions, in the order they were taken.</td><td data-label="Rows">33</td><td data-label="Download"><a href="/csv/decisions.csv">CSV</a> · <a href="/parquet/decisions.parquet">Parquet</a> · <a href="/jsonl/decisions.jsonl">JSON lines</a></td></tr></tbody></table></div><h2>Everything in one file</h2><ul><li><a href="/atlas.sqlite">atlas.sqlite</a>: all tables in one SQLite database.</li><li><a href="/atlas.duckdb">atlas.duckdb</a>: the same for DuckDB.</li><li><a href="/atlas_bundle.json">atlas_bundle.json</a>: all tables as one JSON file, the one this site reads.</li><li><a href="/release_manifest.json">release_manifest.json</a>: the checksum of every file.</li></ul><h2>Ask instead of downloading</h2><ul><li><a href="/v1/pairs/bdq/KEN">/v1/pairs/{product}/{country}</a>: one product in one country, with the lag, its label, the reason and the sources.</li><li><a href="/openapi.json">REST API</a> (OpenAPI description) under <code>/v1/</code>.</li><li>MCP server for AI agents at <code>/mcp</code>.</li><li><a href="/sql">SQL in the browser</a>.</li><li>Python: <code>pip install lag-atlas</code>.</li></ul><h2>Descriptions for machines</h2><ul><li><a href="/datapackage.json">Frictionless data package</a> · <a href="/croissant.json">Croissant</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></li></ul><p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The sources remain the property of their publishers.</p><p class="snapshot-identity">Preview build, not archived · built 2027-01-02T11:13:56Z · engine 1.3.1 · bundle SHA-256 <code>650af8de8b6693d316baa4d6bc6bff6fd31a7ae4bfbfc619baf0d313d93cfbc4</code></p></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Access Lag Atlas</strong> · <span id="footer-version">Preview after version 1.3.1</span> ·
+        By Olaoluwa Akinloluwa (ORCID iD <a href="https://orcid.org/0000-0002-8825-2629" target="_blank" rel="author noopener">0000-0002-8825-2629</a>) and contributors ·
+        Concept DOI <a href="https://doi.org/10.5281/zenodo.25713537" target="_blank" rel="noopener">10.5281/zenodo.25713537</a> ·
+        Data <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> ·
+        Code MIT · Nobody outside the project has reviewed the figures yet.
+        Project contact: <a href="mailto:hello@accesslagatlas.org">hello@accesslagatlas.org</a>
+      </div>
+      <div class="footer-links">
+        <a href="/about/">About</a>
+        <a href="/guide/">How to read the Atlas</a>
+        <a href="/data/">Download the data</a>
+        <a href="/sql" data-route="/sql">Query with SQL</a>
+        <a href="https://github.com/Akinloluwinc/access-lag-atlas/issues/new?template=submit_primary_evidence.yml" target="_blank" rel="noopener">Send a better source</a>
+        <a href="/llms.txt" target="_blank">llms.txt</a>
+        <a href="/openapi.json" target="_blank">OpenAPI</a>
+        <a href="/release_manifest.json" target="_blank">File checksums</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Source drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="provenance-drawer" id="provenance-drawer" aria-hidden="true" aria-label="Source and evidence">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-eyebrow">Source and evidence</div>
+        <h2 class="drawer-title" id="drawer-title">Date</h2>
+      </div>
+      <button type="button" class="icon-btn" id="close-drawer" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Connect Your AI Agent Modal -->
+  <div class="modal-backdrop" id="agent-modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="drawer-eyebrow">For AI agents and notebooks</div>
+          <h2 id="agent-modal-title">Connect an AI agent or a notebook</h2>
+        </div>
+        <button type="button" class="icon-btn" id="close-agent-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="agent-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
