@@ -99,7 +99,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         assert s["clean_pairs"] >= 85, s
         assert 75.0 <= s["median_low_months"] <= 105.0 and s["median_high_months"] >= s["median_low_months"], s
         assert s["bounded_or_excluded_count"] >= 7 and s["bound_breakdown"].get("lower_bound", 0) >= 7, s
-        assert any("excluded from the clean median" in w for w in data["warnings"])
+        assert any("left out of the median" in w for w in data["warnings"])
         return f"clean n={s['clean_pairs']}, med={s['median_low_months']}..{s['median_high_months']} mo, {s['bounded_or_excluded_count']} lower_bound excluded"
 
     def q02(mcp: MCPHttpClient) -> str:
@@ -118,7 +118,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         assert s["clean_pairs"] == 0, s
         assert s["median_low_months"] is None and s["median_high_months"] is None, s
         assert s["bound_breakdown"].get("lower_bound", 0) >= 10 and s["open_count"] >= 8, s
-        assert any("no clean unbounded median exists" in w for w in data["warnings"]), data["warnings"]
+        assert any("so there is no median" in w for w in data["warnings"]), data["warnings"]
         return f"r21 clean=0 (no fake median), {s['bound_breakdown']['lower_bound']} lower_bound, {s['open_count']} open, anti-hallucination warning emitted"
 
     def q04(mcp: MCPHttpClient) -> str:
@@ -167,7 +167,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         assert not err
         s = data["summary"]
         assert s["clean_pairs"] >= 6 and s["bound_breakdown"].get("upper_bound", 0) >= 115, s
-        assert any("bounded/excluded" in w for w in data["warnings"]), data["warnings"]
+        assert any("carry a caveat" in w for w in data["warnings"]), data["warnings"]
         return f"medicine M1->M5 isolates all {s['bound_breakdown']['upper_bound']} Global Fund upper_bound rows; {s['clean_pairs']} exact non-GF deliveries in clean median ({s['median_low_months']} mo)"
 
     def q10(mcp: MCPHttpClient) -> str:
@@ -242,7 +242,7 @@ def build_benchmark_cases() -> list[dict[str, Any]]:
         mods = {r["modality"] for r in data["results"]}
         assert mods == {"vaccine", "medicine"}, mods
         assert len(data["summary"]["m6_scope_breakdown"]) >= 2
-        assert any("multiple m6_scope" in w for w in data["warnings"])
+        assert any("more than one type" in w for w in data["warnings"])
         return f"Malaria cross-modality Total query covers {sorted(mods)} with mixed-m6_scope warning"
 
     def q18(mcp: MCPHttpClient) -> str:

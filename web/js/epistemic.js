@@ -54,6 +54,10 @@ function fmtBoundPrefix(bound) {
 }
 
 // Plain words for every code a reader meets. atlas/words.py holds the same table for the static pages.
+// Counts by kind in words, in a fixed order: "39 at most, 17 direction unknown".
+const counted = (counts, names) =>
+  Object.keys(counts).sort().map((k) => `${counts[k]} ${names[k] ?? String(k).replaceAll("_", " ")}`).join(", ");
+
 export const STEP_WORDS = {
   M1: "first approval",
   M2: "WHO prequalification",
@@ -159,26 +163,20 @@ export function summarizeLags(rows) {
 
   const warnings = [];
   if (clean.length === 0 && bounded.length > 0) {
-    warnings.push(
-      `All ${bounded.length} computed lag(s) carry a bound or exclusion caveat (${JSON.stringify(boundCounts)}); no clean unbounded median exists.`
-    );
+    warnings.push(`All ${bounded.length} lag(s) carry a caveat (${counted(boundCounts, BOUND_WORDS)}), so there is no median.`);
   } else if (clean.length > 0 && clean.length < 5) {
     warnings.push(`Small sample size: clean median rests on only n=${clean.length} unbounded pair(s).`);
   }
   if (bounded.length > 0) {
-    warnings.push(
-      `${bounded.length} bounded/excluded computed row(s) (${JSON.stringify(boundCounts)}) are excluded from the clean median.`
-    );
+    warnings.push(`${bounded.length} lag(s) carry a caveat (${counted(boundCounts, BOUND_WORDS)}) and are left out of the median.`);
   }
   if (openRows.length > 0) {
-    warnings.push(`${openRows.length} pair(s) have open lags (not yet introduced through latest WHO data).`);
+    warnings.push(`${openRows.length} pair(s) are still waiting: the country had not introduced the vaccine type when the latest WHO data ended.`);
   }
   if (Object.keys(scopeCounts).length > 1) {
-    warnings.push(
-      `Results span multiple m6_scope categories (${Object.keys(scopeCounts).join(", ")}); filter by m6_scope for strict apples-to-apples comparisons.`
-    );
+    warnings.push(`The rollouts here are of more than one type (${counted(scopeCounts, SCOPE_WORDS)}); choose a rollout type to compare like with like.`);
   } else if (Object.keys(scopeCounts).length === 1 && !scopeCounts.national_programme) {
-    warnings.push(`Every rollout here is ${Object.keys(scopeCounts)[0]}, not a national programme.`);
+    warnings.push(`Every rollout here is of the type ${SCOPE_WORDS[Object.keys(scopeCounts)[0]] ?? Object.keys(scopeCounts)[0]}, not a national programme.`);
   }
 
   return {
@@ -401,11 +399,15 @@ export class AtlasStore {
     const Label = label[0].toUpperCase() + label.slice(1);
     const year = preview ? built.slice(0, 4) : this.bundle.release_date.slice(0, 4);
     const ctx = context ? ` [Query: ${context}]` : "";
+    // Where to find it. The DOI holds the archived release, so a preview names the website first and says what the DOI holds.
+    const archivedVersion = this.bundle.archived_release?.version ?? v;
+    const archived = `archived release ${archivedVersion}: ${doiUrl}`;
+    const siteAndArchive = `${url}; ${archived}`;
     return {
-      investment_memo_footnote: `Source: Access Lag Atlas${preview ? `, ${label}` : ` ${v}, built ${built}`} (${lic}, ${doiUrl})${ctx}. Medians use only lags with no caveat; each figure is a range set by the precision of its dates.`,
-      lancet_nature: `Access Lag Atlas, ${preview ? label : `version ${v}, built ${built}`} (${year}; ${doiUrl}; accessed ${today}).${ctx}`,
-      apa: `${authors.apa}. (${year}). Access Lag Atlas (${preview ? Label : `Version ${v}, built ${built}`}) [Data set]. Zenodo. ${doiUrl} (Website: ${url}; Repository: ${repo}; License: ${lic}).${ctx}`,
-      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}${preview ? ` (preview built ${built}, not archived)` : ""}},\n  year      = {${year}},\n  publisher = {Zenodo},\n  doi       = {${doi}},\n  url       = {${url}},\n  note      = {${preview ? Label : `Built ${built}`}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
+      investment_memo_footnote: `Source: Access Lag Atlas${preview ? `, ${label}` : ` ${v}, built ${built}`} (${lic}, ${preview ? siteAndArchive : doiUrl})${ctx}. Medians use only lags with no caveat; each figure is a range set by the precision of its dates.`,
+      lancet_nature: `Access Lag Atlas, ${preview ? label : `version ${v}, built ${built}`} (${year}; ${preview ? siteAndArchive : doiUrl}; accessed ${today}).${ctx}`,
+      apa: `${authors.apa}. (${year}). Access Lag Atlas (${preview ? Label : `Version ${v}, built ${built}`}) [Data set]. ${preview ? `${url}. A${archived.slice(1)}` : `Zenodo. ${doiUrl}`} (${preview ? "" : `Website: ${url}; `}Repository: ${repo}; License: ${lic}).${ctx}`,
+      bibtex: `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n  title     = {Access Lag Atlas},\n  author    = {${authors.bibtex}},\n  version   = {${v}${preview ? ` (preview built ${built}, not archived)` : ""}},\n  year      = {${year}},\n${preview ? "" : "  publisher = {Zenodo},\n"}  doi       = {${doi}},\n  url       = {${url}},\n  note      = {${preview ? `${Label}; the DOI holds archived release ${archivedVersion}` : `Built ${built}`}; Repository: ${repo}; License: ${lic}${ctx}}\n}`,
       inline: `Access Lag Atlas (${preview ? label : `${v}, built ${built}`})${ctx}`,
     };
   }

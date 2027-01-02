@@ -195,14 +195,14 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
         "SELECT COUNT(*) AS n FROM v_clean_lags WHERE bound IS NOT NULL AND bound != ''"
     )["results"][0]["n"]
     vax_clean = client.query_lags(modality="vaccine", segment="Total", role="first_introduction", include_rows=False)["summary"]
-    med_clean = client.query_lags(modality="medicine", segment="Total", include_rows=False)["summary"]
+    med_clean = client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
     dx_clean = client.query_lags(modality="diagnostic", segment="Total", m6_scope="national_programme", include_rows=False)["summary"]
     bio_clean = client.query_lags(modality="biologic", segment="approval_to_registration", include_rows=False)["summary"]
     findings_vax = client.run_sql(
         "SELECT pairs, median_low_months, median_high_months FROM findings WHERE modality='vaccine' AND figure='total_M1_to_M6' AND \"group\"='all first introductions'"
     )["results"][0]
     findings_med = client.run_sql(
-        f"SELECT pairs, median_low_months, median_high_months FROM findings WHERE modality='medicine' AND figure='total_M1_to_M6' AND \"group\"='all medicines ({n_countries} countries)'"
+        f"SELECT pairs, median_low_months, median_high_months FROM findings WHERE modality='medicine' AND figure='total_M1_to_M6' AND \"group\"='m6_scope: national_programme'"
     )["results"][0]
     findings_dx = client.run_sql(
         f"SELECT pairs, median_low_months, median_high_months FROM findings WHERE modality='diagnostic' AND figure='total_M1_to_M6' AND \"group\"='all diagnostics ({n_countries} countries)'"

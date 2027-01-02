@@ -134,9 +134,32 @@ const COUNTRY_MEDIAN_NOTE =
   "modality, and only when a modality is given. Read each product's lag with its label instead, and do not rank countries.";
 
 const plain = (code: unknown): string => String(code ?? "").replaceAll("_", " ");
+// The segments that end at rollout, where the rollout type decides what a lag measures.
+const ROLLOUT_SEGMENTS = ["Total", "E", "PQ_to_rollout", "reg_to_rollout"];
 const word = (bundle: AtlasBundle, table: string, code: unknown, fallback?: string): string =>
   bundle.words?.[table]?.[String(code ?? "")] ?? fallback ?? plain(code);
 const one = (n: unknown): string => Number(n).toFixed(1);
+/** Counts by kind in words, in a fixed order: "39 at most, 17 direction unknown". The same as `_counted` in atlas/query.py. */
+const counted = (bundle: AtlasBundle, counts: Record<string, number>, table: string): string =>
+  Object.keys(counts).sort().map((k) => `${counts[k]} ${table ? word(bundle, table, k) : plain(k)}`).join(", ");
+/** Rows in the order the local server gives them (SQLite ORDER BY on these columns), so a `limit` cuts the same rows. */
+function ordered<T extends Row>(rows: T[], ...keys: string[]): T[] {
+  return [...rows].sort((a, b) => {
+    for (const k of keys) {
+      const x = a[k] ?? "", y = b[k] ?? "";
+      if (x < y) return -1;
+      if (x > y) return 1;
+    }
+    return 0;
+  });
+}
+/** Refuse a filter value that no row can have. The same rule as `check_filter` in atlas/query.py. */
+function checkFilter(bundle: AtlasBundle, name: string, value: string | null): void {
+  const allowed = word(bundle, "filter_values", name, "").split(", ").filter(Boolean);
+  if (value && allowed.length && !allowed.includes(value)) {
+    throw Object.assign(new Error(`Unknown ${name} '${value}'. Use one of: ${allowed.join(", ")}.`), { httpStatus: 400 });
+  }
+}
 const capFirst = (text: string): string => text.slice(0, 1).toUpperCase() + text.slice(1);
 const notFound = (message: string): Error => Object.assign(new Error(message), { httpStatus: 404 });
 
@@ -310,7 +333,7 @@ function medianRound(values: number[], digits = 1): number | null {
   return Number(med.toFixed(digits));
 }
 
-function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warnings: string[] } {
+function summarizeLags(bundle: AtlasBundle, rows: Row[]): { summary: Record<string, unknown>; warnings: string[] } {
   const computed = rows.filter((r) => r.status === "computed");
   const clean = computed.filter((r) => !r.bound);
   const bounded = computed.filter((r) => Boolean(r.bound));
@@ -336,26 +359,20 @@ function summarizeLags(rows: Row[]): { summary: Record<string, unknown>; warning
 
   const warnings: string[] = [];
   if (clean.length === 0 && bounded.length > 0) {
-    warnings.push(
-      `All ${bounded.length} computed lag(s) carry a bound or exclusion caveat (${JSON.stringify(boundCounts)}); no clean unbounded median exists.`
-    );
+    warnings.push(`All ${bounded.length} lag(s) carry a caveat (${counted(bundle, boundCounts, "bounds")}), so there is no median.`);
   } else if (clean.length > 0 && clean.length < 5) {
     warnings.push(`Small sample size: clean median rests on only n=${clean.length} unbounded pair(s).`);
   }
   if (bounded.length > 0) {
-    warnings.push(
-      `${bounded.length} bounded/excluded computed row(s) (${JSON.stringify(boundCounts)}) are excluded from the clean median.`
-    );
+    warnings.push(`${bounded.length} lag(s) carry a caveat (${counted(bundle, boundCounts, "bounds")}) and are left out of the median.`);
   }
   if (openRows.length > 0) {
-    warnings.push(`${openRows.length} pair(s) have open lags (vaccine type not yet introduced through latest WHO data).`);
+    warnings.push(`${openRows.length} pair(s) are still waiting: the country had not introduced the vaccine type when the latest WHO data ended.`);
   }
   if (Object.keys(scopeCounts).length > 1) {
-    warnings.push(
-      `Results span multiple m6_scope categories (${JSON.stringify(scopeCounts)}); filter by m6_scope for strict apples-to-apples comparison.`
-    );
+    warnings.push(`The rollouts here are of more than one type (${counted(bundle, scopeCounts, "scopes")}); pass m6_scope to compare like with like.`);
   } else if (Object.keys(scopeCounts).length === 1 && !scopeCounts.national_programme) {
-    warnings.push(`Every rollout here is ${Object.keys(scopeCounts)[0]}, not a national programme.`);
+    warnings.push(`Every rollout here is of the type ${word(bundle, "scopes", Object.keys(scopeCounts)[0])}, not a national programme.`);
   }
   if (negClean.length > 0) {
     warnings.push(
@@ -415,13 +432,14 @@ function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
 
 /** Give a median only for lags that measure the same thing. Returns the warnings to put first. */
 function oneLikeForLikeMedian(
-  bundle: AtlasBundle, rows: Row[], summary: Record<string, unknown>, warnings: string[], segment: string | null, role: string | null
+  bundle: AtlasBundle, rows: Row[], summary: Record<string, unknown>, warnings: string[], segment: string | null, role: string | null,
+  m6Scope: string | null = null,
 ): string[] {
   const first: string[] = [];
   const clean = rows.filter((r) => r.status === "computed" && !r.bound);
   if (!segment) {
     const bySegment = [...new Set(rows.map((r) => String(r.segment)))].sort().map((seg) => {
-      const s = summarizeLags(rows.filter((r) => r.segment === seg)).summary;
+      const s = summarizeLags(bundle, rows.filter((r) => r.segment === seg)).summary;
       return { segment: seg, from_to: word(bundle, "segments", seg), clean_pairs: s.clean_pairs,
                median_low_months: s.median_low_months, median_high_months: s.median_high_months,
                bounded_or_excluded_count: s.bounded_or_excluded_count };
@@ -438,41 +456,51 @@ function oneLikeForLikeMedian(
     return first;
   }
   let basis = `lags with no caveat, segment ${segment}`;
+  let kept = clean;
   const roles: Record<string, number> = {};
   for (const r of clean) if (r.modality === "vaccine") roles[String(r.role)] = (roles[String(r.role)] || 0) + 1;
   if (!role && Object.keys(roles).length > 1 && roles.first_introduction) {
-    const kept = clean.filter((r) => r.modality !== "vaccine" || r.role === "first_introduction");
+    kept = kept.filter((r) => r.modality !== "vaccine" || r.role === "first_introduction");
+    basis += "; vaccines: first introductions only";
+    first.push(
+      `The vaccine lags here are of more than one kind (${counted(bundle, roles, "")}). The median counts the ` +
+      `${roles.first_introduction} first introductions only; pass role to choose another kind.`
+    );
+  } else if (role) basis += `, role ${role}`;
+  const scopes: Record<string, number> = {};
+  for (const r of clean) if (r.modality !== "vaccine" && r.m6_scope) scopes[String(r.m6_scope)] = (scopes[String(r.m6_scope)] || 0) + 1;
+  if (ROLLOUT_SEGMENTS.includes(segment) && !m6Scope && Object.keys(scopes).length > 1 && scopes.national_programme) {
+    kept = kept.filter((r) => r.modality === "vaccine" || r.m6_scope === "national_programme");
+    basis += "; medicines, diagnostics and biologics: national programmes only";
+    first.push(
+      `The rollouts here are of more than one type (${counted(bundle, scopes, "scopes")}). The median counts the ` +
+      `${scopes.national_programme} national programmes only; pass m6_scope to choose another type.`
+    );
+    for (let i = warnings.length - 1; i >= 0; i--) if (warnings[i].startsWith("The rollouts here are of more than one type")) warnings.splice(i, 1);
+  } else if (m6Scope) basis += `, rollout type ${m6Scope}`;
+  if (kept.length !== clean.length) {
     const lows = kept.map((r) => Number(r.lag_low_months)).filter((n) => !Number.isNaN(n));
     const highs = kept.map((r) => Number(r.lag_high_months)).filter((n) => !Number.isNaN(n));
     summary.median_low_months = medianRound(lows);
     summary.median_high_months = medianRound(highs);
     summary.shortest_low_months = lows.length ? Math.min(...lows) : null;
     summary.longest_high_months = highs.length ? Math.max(...highs) : null;
-    summary.pairs_in_median = kept.length;
-    basis += "; vaccines: first introductions only";
-    const kinds = Object.keys(roles).sort().map((k) => `${roles[k]} ${k}`).join(", ");
-    first.push(
-      `The vaccine lags here are of more than one kind (${kinds}). The median counts the ` +
-      `${roles.first_introduction} first introductions only; pass role to choose another kind.`
-    );
-  } else {
-    summary.pairs_in_median = clean.length;
-    if (role) basis += `, role ${role}`;
   }
+  summary.pairs_in_median = kept.length;
   summary.median_basis = basis;
   if (new Set(clean.map((r) => r.modality)).size > 1) {
     first.push("The lags here are of more than one modality; pass modality for a figure that compares like with like.");
   }
   if (Number(summary.excluded_other_brand_count) > 0) {
     first.push(
-      `${summary.excluded_other_brand_count} lag(s) have status excluded_other_brand: the country uses another ` +
-      "brand of the same vaccine type, so no lag is computed for this brand. This is not missing data."
+      `${summary.excluded_other_brand_count} lag(s) have no figure because the country uses another ` +
+      "brand of the same vaccine type. This is not missing data."
     );
   }
   if (Number(summary.missing_count) > 0) {
     first.push(
       `${summary.missing_count} lag(s) have no figure because no public source was found for one of the two ` +
-      "dates (status missing_*). A date that was not found is not evidence that the step did not happen."
+      "dates. A date that was not found is not evidence that the step did not happen."
     );
   }
   return first;
@@ -490,6 +518,10 @@ function formatCitation(bundle: AtlasBundle, style = "all", context?: string): R
   const year = preview ? built.slice(0, 4) : bundle.release_date.slice(0, 4);
   const suffix = context ? ` [Query: ${context}]` : "";
   const v = bundle.dataset_version;
+  // Where to find it. The DOI holds the archived release, so a preview names the website first and says what the DOI holds.
+  const archivedVersion = bundle.archived_release?.version ?? v;
+  const archived = `archived release ${archivedVersion}: ${doiUrl}`;
+  const siteAndArchive = `${bundle.canonical_url}; ${archived}`;
   const cites: Record<string, string> = {
     dataset_version: v,
     license: bundle.license,
@@ -501,19 +533,19 @@ function formatCitation(bundle: AtlasBundle, style = "all", context?: string): R
     built_at_utc: bundle.built_at_utc,
     bundle_sha256: bundle.bundle_sha256,
     inline: `Access Lag Atlas (${preview ? label : `${v}, built ${built}`})${suffix}`,
-    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (${preview ? Label : `Version ${v}, built ${built}`}) [Data set]. Zenodo. ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).${suffix}`,
-    lancet_nature: `Access Lag Atlas, ${preview ? label : `version ${v}, built ${built}`} (${year}; ${doiUrl}; accessed ${today}).${suffix}`,
-    investment_memo_footnote: `Source: Access Lag Atlas${preview ? `, ${label}` : ` ${v}, built ${built}`} (${bundle.license}, ${doiUrl})${suffix}. Medians use only lags with no caveat; each figure is a range set by the precision of its dates.`,
+    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (${preview ? Label : `Version ${v}, built ${built}`}) [Data set]. ${preview ? `${bundle.canonical_url}. A${archived.slice(1)}` : `Zenodo. ${doiUrl}`} (${preview ? "" : `Website: ${bundle.canonical_url}; `}Repository: ${bundle.repo_url}; License: ${bundle.license}).${suffix}`,
+    lancet_nature: `Access Lag Atlas, ${preview ? label : `version ${v}, built ${built}`} (${year}; ${preview ? siteAndArchive : doiUrl}; accessed ${today}).${suffix}`,
+    investment_memo_footnote: `Source: Access Lag Atlas${preview ? `, ${label}` : ` ${v}, built ${built}`} (${bundle.license}, ${preview ? siteAndArchive : doiUrl})${suffix}. Medians use only lags with no caveat; each figure is a range set by the precision of its dates.`,
     bibtex:
       `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n` +
       `  title     = {Access Lag Atlas},\n` +
       `  author    = {${bundle.citation_authors.bibtex}},\n` +
       `  version   = {${v}${preview ? ` (preview built ${built}, not archived)` : ""}},\n` +
       `  year      = {${year}},\n` +
-      `  publisher = {Zenodo},\n` +
+      (preview ? "" : `  publisher = {Zenodo},\n`) +
       `  doi       = {${bundle.doi}},\n` +
       `  url       = {${bundle.canonical_url}},\n` +
-      `  note      = {${preview ? Label : `Built ${built}`}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
+      `  note      = {${preview ? `${Label}; the DOI holds archived release ${archivedVersion}` : `Built ${built}`}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
   };
   if (style !== "all" && style in cites) {
     return { dataset_version: v, style, citation: cites[style] };
@@ -560,6 +592,9 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
   const segment = args.segment ? String(args.segment) : null;
   const role = args.role ? String(args.role) : null;
   const m6Scope = args.m6_scope ? String(args.m6_scope) : null;
+  for (const [name, value] of [["modality", modality], ["segment", segment], ["role", role], ["m6_scope", m6Scope]] as const) {
+    checkFilter(bundle, name, value);
+  }
   const therapeuticArea = args.therapeutic_area ? String(args.therapeutic_area).toLowerCase() : null;
   const gaviPhase = args.gavi_transition_phase ? String(args.gavi_transition_phase) : null;
   const includeBounded = args.include_bounded !== false;
@@ -594,12 +629,13 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
     if (gaviPhase && r.gavi_transition_phase !== gaviPhase) return false;
     return true;
   };
-  const matched = enriched.filter(
-    (r) => matchesPlace(r) && (!role || r.role === role) && (!m6Scope || r.m6_scope === m6Scope)
+  const matched = ordered(
+    enriched.filter((r) => matchesPlace(r) && (!role || r.role === role) && (!m6Scope || r.m6_scope === m6Scope)),
+    "modality", "product_id", "iso3", "segment",
   );
 
-  const { summary, warnings: tail } = summarizeLags(matched);
-  const first = oneLikeForLikeMedian(bundle, matched, summary, tail, segment, role);
+  const { summary, warnings: tail } = summarizeLags(bundle, matched);
+  const first = oneLikeForLikeMedian(bundle, matched, summary, tail, segment, role, m6Scope);
   if (iso3 && !productId && segment && withholdCountryMedian(summary, tail, !modality)) {
     summary.median_basis = modality
       ? `none: fewer than ${MIN_COUNTRY_PAIRS} clean lags in this country`
@@ -653,6 +689,7 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
   const iso3 = args.iso3 ? String(args.iso3).toUpperCase() : null;
   const role = args.role ? String(args.role) : null;
   const m6Scope = args.m6_scope ? String(args.m6_scope) : null;
+  for (const [name, value] of [["modality", modality], ["role", role], ["m6_scope", m6Scope]] as const) checkFilter(bundle, name, value);
   const warnings: string[] = [];
 
   if (groupBy === "regulatory_pathway") {
@@ -795,7 +832,7 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, grpRows]) => {
       const [mod, grpLabel] = k.split("|");
-      const { summary: s } = summarizeLags(grpRows);
+      const { summary: s } = summarizeLags(bundle, grpRows);
       return {
         modality: mod,
         group: grpLabel,
@@ -886,7 +923,9 @@ function getProductDossier(bundle: AtlasBundle, productName: string): Record<str
   const product = bundle.tables.products.find((p) => p.product_id === productId);
   const countryByIso = new Map(bundle.tables.countries.map((c) => [String(c.iso3), c]));
   const totalLags = bundle.tables.lags.filter((l) => l.product_id === productId && l.segment === "Total");
-  const { summary, warnings } = summarizeLags(totalLags);
+  const { summary, warnings: tail } = summarizeLags(bundle, totalLags);
+  // The same basis as queryLags, so the two give one median for one product.
+  const warnings = [...oneLikeForLikeMedian(bundle, totalLags, summary, tail, "Total", null), ...tail];
   const globalMs = bundle.tables.milestones.filter((m) => m.product_id === productId && !m.iso3);
   const countryMs = bundle.tables.milestones.filter((m) => m.product_id === productId && Boolean(m.iso3));
   const prices = bundle.tables.lag_prices.filter((p) => p.product_id === productId);
@@ -983,11 +1022,12 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
   );
   const priceByPid = new Map(bundle.tables.lag_prices.filter((p) => p.iso3 === iso).map((p) => [String(p.product_id), p]));
 
-  const vax = summarizeLags(totalLags.filter((l) => l.modality === "vaccine" && l.role === "first_introduction"));
+  const vax = summarizeLags(bundle, totalLags.filter((l) => l.modality === "vaccine" && l.role === "first_introduction"));
   const medLags = headlineScope(totalLags.filter((l) => l.modality === "medicine"));
-  const med = summarizeLags(medLags.rows);
-  const dx = summarizeLags(totalLags.filter((l) => l.modality === "diagnostic"));
+  const med = summarizeLags(bundle, medLags.rows);
+  const dx = summarizeLags(bundle, totalLags.filter((l) => l.modality === "diagnostic"));
   const bioReg = summarizeLags(
+    bundle,
     bundle.tables.lags.filter((l) => l.iso3 === iso && l.modality === "biologic" && l.segment === "approval_to_registration")
   );
 
@@ -1139,18 +1179,19 @@ function getPriceVsLag(bundle: AtlasBundle, args: Record<string, unknown>): Reco
   const iso3 = args.iso3 ? String(args.iso3).toUpperCase() : null;
   const modality = args.modality ? String(args.modality) : null;
 
-  const rows = bundle.tables.lag_prices.filter((r) => {
+  checkFilter(bundle, "modality", modality);
+  const rows = ordered(bundle.tables.lag_prices.filter((r) => {
     if (productId && r.product_id !== productId) return false;
     if (iso3 && r.iso3 !== iso3) return false;
     if (modality && r.modality !== modality) return false;
     return true;
-  });
-  const annual = bundle.tables.prices_annual.filter((r) => {
+  }), "modality", "product_id", "iso3");
+  const annual = ordered(bundle.tables.prices_annual.filter((r) => {
     if (productId && r.product_id !== productId) return false;
     if (modality && r.modality !== modality) return false;
     if (iso3 && r.iso3 !== iso3 && r.iso3 !== "") return false;
     return true;
-  });
+  }), "product_id", "scope", "year");
   return envelope(
     bundle,
     { tool: "get_price_vs_lag", product_id: productId, iso3, modality },
@@ -1837,14 +1878,15 @@ export default async function handler(req: Request): Promise<Response> {
       );
     }
     if (reqPath === "/v1/products") {
-      const prods = qp.modality ? bundle.tables.products.filter((p) => p.modality === qp.modality) : bundle.tables.products;
+      checkFilter(bundle, "modality", qp.modality ?? null);
+      const prods = ordered(qp.modality ? bundle.tables.products.filter((p) => p.modality === qp.modality) : bundle.tables.products, "modality", "product_id");
       return jsonResponse(envelope(bundle, { tool: "list_products", modality: qp.modality ?? null }, { count: prods.length, products: prods }), 200, v, 300);
     }
     if (reqPath.startsWith("/v1/products/")) {
       return jsonResponse(getProductDossier(bundle, decodeURIComponent(reqPath.slice("/v1/products/".length))), 200, v, 300);
     }
     if (reqPath === "/v1/countries") {
-      return jsonResponse(envelope(bundle, { tool: "list_countries" }, { count: bundle.tables.countries.length, countries: bundle.tables.countries }), 200, v, 300);
+      return jsonResponse(envelope(bundle, { tool: "list_countries" }, { count: bundle.tables.countries.length, countries: ordered(bundle.tables.countries, "iso3") }), 200, v, 300);
     }
     if (reqPath.startsWith("/v1/countries/")) {
       return jsonResponse(getCountryDossier(bundle, decodeURIComponent(reqPath.slice("/v1/countries/".length))), 200, v, 300);

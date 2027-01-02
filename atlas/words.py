@@ -83,6 +83,16 @@ ROLE_WORDS = {
     "not_needed": "the vaccine is not needed here",
 }
 
+# What a filter of the lag table may be set to. A value outside the list is an error, never an empty answer.
+FILTER_VALUES = {
+    "modality": ("vaccine", "medicine", "diagnostic", "biologic"),
+    "segment": ("A", "B", "C", "D", "E", "Total", "PQ_to_rollout", "reg_to_rollout", "to_first_doses", "PQ_to_first_doses",
+                "approval_to_registration", "approval_to_delivery", "registration_to_delivery"),
+    "role": ("first_introduction", "switch", "addition", "other_brand", "brand_unknown", "not_introduced", "not_needed",
+             "medicine_country", "diagnostic_country", "biologic_country"),
+    "m6_scope": ("national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample"),
+}
+
 STATUS_WORDS = {
     "not_found": "no date found",
     "not_applicable": "does not apply",

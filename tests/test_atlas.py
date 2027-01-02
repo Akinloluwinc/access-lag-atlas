@@ -24,7 +24,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from atlas import ARCHIVE_INCLUDED, BIO, DATA, DIST, DOI, DX, MED, RELEASE_DATE, UNIFIED
+from atlas import ARCHIVE_INCLUDED, ARCHIVED_RELEASE, BIO, CANONICAL_URL, DATA, DIST, DOI, DX, MED, RELEASE_DATE, UNIFIED
 from atlas.build import interval, months, run_build, sha256_file
 from atlas.check import run_check
 from atlas.compile import EPISTEMIC_VIEWS, TABLE_SPECS
@@ -459,7 +459,7 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             dossier = self.client.get_product_dossier(product["product_id"])
             scopes = set(dossier["total_lag_summary"]["m6_scope_breakdown"])
             if scopes - {"national_programme"}:
-                self.assertRegex(" ".join(dossier["warnings"]), "multiple m6_scope|not a national programme", product["product_id"])
+                self.assertRegex(" ".join(dossier["warnings"]), "more than one type|not a national programme", product["product_id"])
 
     def test_local_sql_tool_stops_long_and_large_queries(self) -> None:
         slow_rows = "SELECT COUNT(*) FROM lags a, lags b WHERE hex(zeroblob(40000)) || a.iso3 LIKE '%' || hex(zeroblob(490)) || '1'"
@@ -517,8 +517,15 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
         self.assertIn("accessed 2031-01-02", later["lancet_nature"])
         # Reference managers read the DOI and the publisher only from their own BibTeX fields.
         self.assertIn(f"  doi       = {{{DOI}}},\n", later["bibtex"])
-        self.assertIn("  publisher = {Zenodo},\n", later["bibtex"])
-        self.assertIn(f"[Data set]. Zenodo. https://doi.org/{DOI} ", later["apa"])
+        # The DOI holds the archived release. A preview names the website first and says what the DOI holds.
+        self.assertEqual("  publisher = {Zenodo},\n" in later["bibtex"], not preview)
+        where = (f"[Data set]. {CANONICAL_URL}. Archived release {ARCHIVED_RELEASE['version']}: https://doi.org/{DOI} " if preview
+                 else f"[Data set]. Zenodo. https://doi.org/{DOI} ")
+        self.assertIn(where, later["apa"])
+        if preview:
+            for style in ("lancet_nature", "investment_memo_footnote"):
+                self.assertIn(f"{CANONICAL_URL}; archived release {ARCHIVED_RELEASE['version']}: https://doi.org/{DOI}", later[style], style)
+            self.assertIn(f"the DOI holds archived release {ARCHIVED_RELEASE['version']}", later["bibtex"])
         built = json.loads((DIST / "atlas_bundle.json").read_bytes())["built_at_utc"][:10]
         for style in (*styles, "inline"):
             self.assertIn(f"uilt {built}", later[style], style)

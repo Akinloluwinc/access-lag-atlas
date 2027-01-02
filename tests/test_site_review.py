@@ -145,6 +145,38 @@ class TestOneProductInOneCountry(unittest.TestCase):
             self.assertEqual(pooled["summary"]["median_basis"], "none: no modality was given for a country")
             self.assertTrue(any("only when a modality is given" in w for w in pooled["warnings"]), iso3)
 
+    def test_one_question_has_one_median(self) -> None:
+        # A product's page and a query for its lags count the same lags.
+        for pid in ("rotarix", "bdq", "dtg50", "sof"):
+            asked = self.client.query_lags(product_id=pid, segment="Total", include_rows=False)["summary"]
+            dossier = self.client.get_product_dossier(pid)["total_lag_summary"]
+            for field in ("median_low_months", "median_high_months", "pairs_in_median", "median_basis"):
+                self.assertEqual(asked[field], dossier[field], (pid, field))
+        # Medicines without a rollout type give the headline: national programmes only, and say so.
+        pooled = self.client.query_lags(modality="medicine", segment="Total", include_rows=False)
+        national = self.client.query_lags(modality="medicine", segment="Total", m6_scope="national_programme", include_rows=False)
+        for field in ("median_low_months", "median_high_months"):
+            self.assertEqual(pooled["summary"][field], national["summary"][field])
+        self.assertEqual(pooled["summary"]["pairs_in_median"], national["summary"]["clean_pairs"])
+        self.assertGreater(pooled["summary"]["clean_pairs"], pooled["summary"]["pairs_in_median"])
+        self.assertTrue(any("national programmes only" in w for w in pooled["warnings"]))
+        # A step that does not end at rollout is not narrowed by rollout type.
+        step_a = self.client.query_lags(modality="medicine", segment="A", include_rows=False)["summary"]
+        self.assertEqual(step_a["pairs_in_median"], step_a["clean_pairs"])
+
+    def test_a_misspelt_filter_is_an_error_and_notices_are_in_words(self) -> None:
+        for wrong in ({"segment": "total"}, {"modality": "vaccines"}, {"role": "first"}, {"m6_scope": "national"}):
+            with self.assertRaisesRegex(ValueError, "Use one of: "):
+                self.client.query_lags(**wrong)
+        with self.assertRaisesRegex(ValueError, "Unknown modality 'drug'"):
+            self.client.list_products(modality="drug")
+        for query in ({"modality": "vaccine", "segment": "Total"}, {"modality": "medicine", "segment": "Total"},
+                      {"product_id": "r21", "segment": "Total"}, {"therapeutic_area": "Malaria", "segment": "Total"},
+                      {"modality": "biologic", "segment": "Total"}):
+            for notice in self.client.query_lags(include_rows=False, **query)["warnings"]:
+                for code in ("{", "_bound", "m6_scope categories", "excluded_other_brand", "missing_*", "first_introduction"):
+                    self.assertNotIn(code, notice)
+
     def test_what_a_rollout_type_means_fits_the_record(self) -> None:
         # For the TB medicines a "ministry pilot" is set by patient numbers, not by a pilot in part of the country.
         tb = [r for r in self.bundle["tables"]["milestones"]
@@ -274,7 +306,13 @@ class TestOneProductInOneCountry(unittest.TestCase):
                 "/v1/pairs/bdq/ZA", "/v1/pairs/bdq/ne", "/v1/pairs/bdq/SE", "/v1/pairs/bdq/Congo", "/v1/pairs/beda/KEN",
                 "/v1/pairs/injection/KEN", "/v1/pairs/artesunate/KEN", "/v1/pairs/dlm/RWA",
                 "/v1/pairs/rotarix/BRA", "/v1/pairs/as_inj/GHA",
-                "/v1/lags?iso3=ZMB&segment=Total&include_rows=false", "/v1/lags?iso3=ZA&segment=Total&modality=medicine&include_rows=false"]
+                "/v1/lags?iso3=ZMB&segment=Total&include_rows=false", "/v1/lags?iso3=ZA&segment=Total&modality=medicine&include_rows=false",
+                # One basis for a median, the same rows under a limit, and an error for a filter value that no row has.
+                "/v1/products/rotarix", "/v1/products/bdq", "/v1/lags?modality=medicine&segment=Total&include_rows=false",
+                "/v1/lags?modality=diagnostic&segment=Total&include_rows=false", "/v1/lags?segment=A&limit=100",
+                "/v1/lags?segment=Total&limit=40", "/v1/lags?therapeutic_area=Malaria&segment=Total&limit=30",
+                "/v1/lags?segment=total", "/v1/lags?modality=vaccines", "/v1/lags?role=first", "/v1/lags?m6_scope=national",
+                "/v1/products?modality=drug", "/v1/citation?style=apa"]
         rpc = {
             "discover": (modern("server/discover"), None),
             "list": (modern("tools/list"), None),
@@ -322,17 +360,26 @@ class TestOneProductInOneCountry(unittest.TestCase):
                 mine, theirs = body["result"]["structuredContent"], answer["body"]["result"]["structuredContent"]
                 self.assertEqual(without_citation(theirs), without_citation(mine), name)
                 self.assertEqual(json.loads(answer["body"]["result"]["content"][0]["text"])["warnings"], mine["warnings"])
-            elif status == 404:
+            elif status in (400, 404):
                 self.assertEqual(answer["body"]["error"], body["error"], name)
+            elif name.startswith("/v1/citation"):
+                self.assertEqual(answer["body"]["citation"], body["citation"], name)
             elif name.startswith("/v1/pairs/"):
                 self.assertEqual(without_citation(answer["body"]), without_citation(body), name)
             else:
                 for field in ("median_low_months", "median_high_months", "clean_pairs", "median_basis",
                               "pairs_in_median", "median_withheld", "median_by_segment"):
-                    self.assertEqual(answer["body"]["summary"].get(field), body["summary"].get(field), (name, field))
-                self.assertEqual(len(answer["body"]["warnings"]), len(body["warnings"]), name)
+                    theirs = answer["body"].get("summary") or answer["body"]["total_lag_summary"]
+                    mine = body.get("summary") or body["total_lag_summary"]
+                    self.assertEqual(theirs.get(field), mine.get(field), (name, field))
+                self.assertEqual(answer["body"]["warnings"], body["warnings"], name)
+                # With a limit both servers return the same rows, in the same order.
+                row_key = lambda rows: [(r["product_id"], r["iso3"], r["segment"]) for r in rows]
+                self.assertEqual(row_key(answer["body"].get("results", [])), row_key(body.get("results", [])), name)
         self.assertEqual(live[rest.index("/v1/pairs/aspirin/KEN")]["status"], 404)
         self.assertEqual(live[rest.index("/v1/lags?iso3=Kenia")]["status"], 404)
+        for path in ("/v1/lags?segment=total", "/v1/lags?modality=vaccines", "/v1/lags?role=first", "/v1/products?modality=drug"):
+            self.assertEqual(live[rest.index(path)]["status"], 400, path)
 
 
 class TestWordsAndPages(unittest.TestCase):

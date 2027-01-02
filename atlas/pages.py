@@ -626,7 +626,8 @@ def write_pages(out: Path) -> None:
               ("Not yet introduced (+)", "The country had not introduced the product when the latest data ended, so the wait is still running."),
               ("No date found", "The Atlas found no public source. It does not mean the step did not happen.")]
     cite = (f"{b['citation_authors']['apa']}. ({b['built_at_utc'][:4] if preview else b['release_date'][:4]}). Access Lag Atlas "
-            f"({label[0].upper()}{label[1:]}) [Data set]. Zenodo. {doi_url}")
+            f"({label[0].upper()}{label[1:]}) [Data set]. "
+            + (f"{origin}. Archived release {archived.get('version', '')}: {doi_url}" if preview else f"Zenodo. {doi_url}"))
     guide = (
         "<h2>What the Atlas measures</h2>"
         "<p>For each product in each country, the Atlas records up to six dated steps between the product's first approval "
