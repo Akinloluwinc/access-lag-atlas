@@ -1970,8 +1970,8 @@
   "x-atlas-build": {
     "engine_version": "1.3.1",
     "dataset_version": "1.3.1",
-    "built_at_utc": "2027-01-02T11:26:53Z",
-    "bundle_sha256": "9f51bb3275a4a951accb9c0b48be4e452a549f64a54a51866dd94a5ad745a551",
+    "built_at_utc": "2027-01-02T12:56:18Z",
+    "bundle_sha256": "5586fe18ef9a63d97e64a9f00c0a8a8238b33f12391354f397ec53a584c0c90c",
     "release_match": "preview",
     "doi_scope": "concept"
   },
@@ -2031,7 +2031,7 @@
       {
         "name": "query_lags",
         "title": "Lags across products and countries",
-        "description": "List lags in months across products and countries, each row with its label and a one-line reading, and a summary median. The median uses only lags with no caveat, and is returned only for one step: pass segment (Total is first approval to rollout). With no segment the answer gives a median per segment and no pooled figure. Vaccine medians count first introductions unless role is given; medicine medians should pass m6_scope=national_programme. A median for one country is withheld below 10 clean lags. Rows marked at most, at least or not counted are returned by default and never enter the median. Product and country may be ids or names. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
+        "description": "List lags in months across products and countries, each row with its label and a one-line reading, and a summary median. The median uses only lags with no caveat, and is returned only for one step: pass segment (Total is first approval to rollout). With no segment the answer gives a median per segment and no pooled figure. Vaccine medians count first introductions unless role is given, and rollout medians of medicines, diagnostics and biologics count national programmes unless m6_scope is given. A filter value that no row has is an error. A median for one country needs a modality and is withheld below 10 clean lags. Rows marked at most, at least or not counted are returned by default and never enter the median. Product and country may be ids or names. When you report a lag: (1) name the step it runs to (registration, delivery, rollout); (2) keep its label: 'no caveat', 'at most', 'at least' or 'not counted', with the reason given; (3) name the rollout type: national programme, ministry pilot, adopted policy or clinic network sample. A rollout is a programme event and does not show that a person could get the product. A date that was not found is not evidence that a step did not happen.",
         "annotations": {
           "readOnlyHint": true,
           "destructiveHint": false,

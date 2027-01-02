@@ -24,6 +24,7 @@ from typing import Any
 
 from atlas import (
     __version__,
+    ARCHIVED_RELEASE,
     CANONICAL_URL,
     CITATION_AUTHORS,
     DATA_LICENSE,
@@ -37,14 +38,17 @@ from atlas.cache import resolve_db_path
 from atlas.words import (
     BOUND_WORDS,
     CAVEAT_WORDS,
+    FILTER_VALUES,
+    GENERIC_NAME_WORDS,
+    ISO2,
     PRECISION_WORDS,
-    SCOPE_EXPLAINED,
     SCOPE_WORDS,
     SEGMENT_WORDS,
     STEP_WORDS,
     lag_sentence,
     lag_words,
     plain,
+    scope_explained,
 )
 
 EPISTEMIC_NOTICE = (
@@ -107,26 +111,35 @@ def _norm(text: Any) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).split())
 
 
-def _resolve(query: Any, rows: list[dict[str, Any]], id_field: str, name_fields: tuple[str, ...], what: str, listing: str) -> str:
-    """The id that a code or a name stands for. The same rule is in netlify/functions/api.mts."""
+def _resolve(query: Any, rows: list[dict[str, Any]], id_field: str, name_fields: tuple[str, ...], what: str, listing: str,
+             codes: dict[str, str] | None = None, whole_words: bool = False) -> str:
+    """The id that a code or a name stands for. The same rule is in netlify/functions/api.mts.
+
+    An answer is given only for an exact id, a code in `codes`, an exact name or, with `whole_words`, whole words of
+    one name of which at least one names the product. The beginning of a word is never enough: it only feeds
+    "Did you mean", because a near match would answer for another country or product without a word.
+    """
     q = _norm(query)
     if not q:
         raise UnknownName(f"Missing {what}.")
     for r in rows:
         if _norm(r[id_field]) == q:
             return str(r[id_field])
+    if codes and q.upper() in codes:
+        return codes[q.upper()]
     named = [r for r in rows if any(_norm(r.get(f)) == q for f in name_fields)]
-    if not named:
-        words = q.split()
-        named = [r for r in rows
-                 if all(any(t.startswith(w) for t in _norm(r.get(name_fields[0])).split()) for w in words)]
+    words = q.split()
+    if not named and whole_words and any(w not in GENERIC_NAME_WORDS and not w.isdigit() for w in words):
+        named = [r for r in rows if all(w in _norm(r.get(name_fields[0])).split() for w in words)]
     if len(named) == 1:
         return str(named[0][id_field])
     if named:
         options = ", ".join(f"{r[id_field]} ({r.get(name_fields[0])})" for r in named)
         raise UnknownName(f"{str(query)!r} fits more than one {what}: {options}. Pass one of these ids.")
-    stem = q[:3]
-    near = [r for r in rows if any(t.startswith(stem) for t in (_norm(r[id_field]) + " " + _norm(r.get(name_fields[0]))).split())]
+    # A code of two letters that is not in the table is another country's: no guess.
+    stems = [] if len(q) <= 2 else [w[:3] for w in words if len(w) >= 3]
+    near = [r for r in rows
+            if any(t.startswith(s) for s in stems for t in (_norm(r[id_field]) + " " + _norm(r.get(name_fields[0]))).split())]
     hint = ("Did you mean " + ", ".join(f"{r[id_field]} ({r.get(name_fields[0])})" for r in near[:5]) + "? ") if near else ""
     raise UnknownName(f"The Atlas has no {what} {str(query)!r}. {hint}The full list is at {listing}.")
 
@@ -162,7 +175,7 @@ def _sql_warnings(sql: str) -> list[str]:
         )
     if averages and re.search(r"group by[^;]*\b(?:iso3|country_name|name)\b", low):
         out.append(
-            f"This query aggregates lags by country. No country has more than a handful of clean lags and the "
+            f"This query aggregates lags by country. A country's lags are for different products, few of them carry no caveat, and the "
             f"products differ between countries, so these figures cannot rank countries. The API withholds a "
             f"country median below {MIN_COUNTRY_PAIRS} clean lags."
         )
@@ -195,6 +208,21 @@ def _headline_scope(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], l
     ]
 
 
+def _counted(counts: dict[str, int], names: dict[str, str]) -> str:
+    """Counts by kind in words, in a fixed order: '39 at most, 17 direction unknown'. The same in netlify/functions/api.mts."""
+    return ", ".join(f"{counts[k]} {names.get(k, plain(k))}" for k in sorted(counts))
+
+
+# The segments that end at rollout, where the rollout type decides what a lag measures.
+ROLLOUT_SEGMENTS = ("Total", "E", "PQ_to_rollout", "reg_to_rollout")
+
+
+def check_filter(name: str, value: Any) -> None:
+    """Refuse a filter value that no row can have. The same rule is in netlify/functions/api.mts."""
+    if value and str(value) not in FILTER_VALUES[name]:
+        raise ValueError(f"Unknown {name} {str(value)!r}. Use one of: {', '.join(FILTER_VALUES[name])}.")
+
+
 def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
     computed = [r for r in rows if r["status"] == "computed"]
     clean = [r for r in computed if not (r.get("bound") or "")]
@@ -212,26 +240,21 @@ def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[st
 
     warnings: list[str] = []
     if len(clean) == 0 and len(bounded) > 0:
-        warnings.append(
-            f"All {len(bounded)} computed lag(s) carry a bound or exclusion caveat "
-            f"({bound_counts}); no clean unbounded median exists."
-        )
+        warnings.append(f"All {len(bounded)} lag(s) carry a caveat ({_counted(bound_counts, BOUND_WORDS)}), so there is no median.")
     elif 0 < len(clean) < 5:
         warnings.append(f"Small sample size: clean median rests on only n={len(clean)} unbounded pair(s).")
     if len(bounded) > 0:
-        warnings.append(
-            f"{len(bounded)} bounded/excluded computed row(s) ({bound_counts}) are excluded from the clean median."
-        )
+        warnings.append(f"{len(bounded)} lag(s) carry a caveat ({_counted(bound_counts, BOUND_WORDS)}) and are left out of the median.")
     if len(open_rows) > 0:
         warnings.append(
-            f"{len(open_rows)} pair(s) have open lags (vaccine type not yet introduced through latest WHO data)."
+            f"{len(open_rows)} pair(s) are still waiting: the country had not introduced the vaccine type when the latest WHO data ended."
         )
     if len(scope_counts) > 1:
         warnings.append(
-            f"Results span multiple m6_scope categories ({scope_counts}); filter by m6_scope for strict apples-to-apples comparison."
+            f"The rollouts here are of more than one type ({_counted(scope_counts, SCOPE_WORDS)}); pass m6_scope to compare like with like."
         )
     elif scope_counts and "national_programme" not in scope_counts:
-        warnings.append(f"Every rollout here is {next(iter(scope_counts))}, not a national programme.")
+        warnings.append(f"Every rollout here is of the type {SCOPE_WORDS.get(next(iter(scope_counts)), plain(next(iter(scope_counts))))}, not a national programme.")
     if neg_clean:
         warnings.append(
             f"{len(neg_clean)} clean lag(s) are negative (real system findings such as pre-PQ rollout or pre-registration delivery)."
@@ -256,9 +279,12 @@ def _summarize_lags(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], list[st
     return summary, warnings
 
 
-def _withhold_country_median(summary: dict[str, Any], warnings: list[str]) -> bool:
-    """A median for one country rests on too few comparable lags to be a finding. Withhold it below the floor."""
-    if summary["clean_pairs"] >= MIN_COUNTRY_PAIRS:
+def _withhold_country_median(summary: dict[str, Any], warnings: list[str], force: bool = False) -> bool:
+    """A median for one country rests on too few comparable lags to be a finding. Withhold it below the floor.
+
+    `force` withholds it whatever the count: lags of different modalities in one country are not comparable.
+    """
+    if not force and summary.get("pairs_in_median", summary["clean_pairs"]) >= MIN_COUNTRY_PAIRS:
         return False
     summary["median_low_months"] = summary["median_high_months"] = None
     summary["median_withheld"] = True
@@ -268,17 +294,20 @@ def _withhold_country_median(summary: dict[str, Any], warnings: list[str]) -> bo
 
 COUNTRY_MEDIAN_NOTE = (
     f"A median for one country is given only where it rests on at least {MIN_COUNTRY_PAIRS} clean lags of one "
-    "modality. Read each product's lag with its label instead, and do not rank countries."
+    "modality, and only when a modality is given. Read each product's lag with its label instead, and do not rank countries."
 )
 
 
 def _one_like_for_like_median(
     rows: list[dict[str, Any]], summary: dict[str, Any], warnings: list[str], segment: str | None, role: str | None,
+    m6_scope: str | None = None,
 ) -> list[str]:
     """Give a median only for lags that measure the same thing. Returns the warnings to put first.
 
     Without a segment the rows cover different steps, so no median is given. Vaccine lags of more than one
     role (first introductions, switches, additions) are not pooled: the median counts first introductions.
+    Rollouts of medicines, diagnostics and biologics of more than one type are not pooled either: the median
+    counts national programmes. These are the bases of the headline figures, so one question has one answer.
     """
     first: list[str] = []
     clean = [r for r in rows if r["status"] == "computed" and not (r.get("bound") or "")]
@@ -306,37 +335,48 @@ def _one_like_for_like_median(
         )
         return first
     basis = f"lags with no caveat, segment {segment}"
+    kept = clean
     roles = collections.Counter(r["role"] for r in clean if r["modality"] == "vaccine")
     if not role and len(roles) > 1 and roles.get("first_introduction"):
-        kept = [r for r in clean if r["modality"] != "vaccine" or r["role"] == "first_introduction"]
+        kept = [r for r in kept if r["modality"] != "vaccine" or r["role"] == "first_introduction"]
+        basis += "; vaccines: first introductions only"
+        first.append(
+            f"The vaccine lags here are of more than one kind ({_counted(roles, {})}). The median counts the "
+            f"{roles['first_introduction']} first introductions only; pass role to choose another kind."
+        )
+    elif role:
+        basis += f", role {role}"
+    scopes = collections.Counter(r["m6_scope"] for r in clean if r["modality"] != "vaccine" and r.get("m6_scope"))
+    if segment in ROLLOUT_SEGMENTS and not m6_scope and len(scopes) > 1 and scopes.get("national_programme"):
+        kept = [r for r in kept if r["modality"] == "vaccine" or r["m6_scope"] == "national_programme"]
+        basis += "; medicines, diagnostics and biologics: national programmes only"
+        first.append(
+            f"The rollouts here are of more than one type ({_counted(scopes, SCOPE_WORDS)}). The median counts the "
+            f"{scopes['national_programme']} national programmes only; pass m6_scope to choose another type."
+        )
+        warnings[:] = [w for w in warnings if not w.startswith("The rollouts here are of more than one type")]
+    elif m6_scope:
+        basis += f", rollout type {m6_scope}"
+    if len(kept) != len(clean):
         lows = [float(r["lag_low_months"]) for r in kept if r["lag_low_months"] is not None]
         highs = [float(r["lag_high_months"]) for r in kept if r["lag_high_months"] is not None]
         summary["median_low_months"] = _median_round(lows)
         summary["median_high_months"] = _median_round(highs)
         summary["shortest_low_months"] = min(lows) if lows else None
         summary["longest_high_months"] = max(highs) if highs else None
-        summary["pairs_in_median"] = len(kept)
-        basis += "; vaccines: first introductions only"
-        first.append(
-            f"The vaccine lags here are of more than one kind ({', '.join(f'{n} {k}' for k, n in sorted(roles.items()))}). The median counts the "
-            f"{roles['first_introduction']} first introductions only; pass role to choose another kind."
-        )
-    else:
-        summary["pairs_in_median"] = len(clean)
-        if role:
-            basis += f", role {role}"
+    summary["pairs_in_median"] = len(kept)
     summary["median_basis"] = basis
     if len({r["modality"] for r in clean}) > 1:
         first.append("The lags here are of more than one modality; pass modality for a figure that compares like with like.")
     if summary["excluded_other_brand_count"]:
         first.append(
-            f"{summary['excluded_other_brand_count']} lag(s) have status excluded_other_brand: the country uses another "
-            "brand of the same vaccine type, so no lag is computed for this brand. This is not missing data."
+            f"{summary['excluded_other_brand_count']} lag(s) have no figure because the country uses another "
+            "brand of the same vaccine type. This is not missing data."
         )
     if summary["missing_count"]:
         first.append(
             f"{summary['missing_count']} lag(s) have no figure because no public source was found for one of the two "
-            "dates (status missing_*). A date that was not found is not evidence that the step did not happen."
+            "dates. A date that was not found is not evidence that the step did not happen."
         )
     return first
 
@@ -383,6 +423,7 @@ class AtlasClient:
         self.close()
 
     def list_products(self, modality: str | None = None) -> dict[str, Any]:
+        check_filter("modality", modality)
         if modality:
             rows = self._fetchall(
                 "SELECT * FROM products WHERE modality = ? ORDER BY modality, product_id",
@@ -417,12 +458,13 @@ class AtlasClient:
     def resolve_product(self, product: Any) -> str:
         """A product id from an id or a name ('bdq', 'Bedaquiline', 'lenacapavir')."""
         rows = self._fetchall("SELECT product_id, display_name FROM products ORDER BY product_id")
-        return _resolve(product, rows, "product_id", ("display_name",), "product", "/v1/products")
+        return _resolve(product, rows, "product_id", ("display_name",), "product", "/v1/products", whole_words=True)
 
     def resolve_country(self, country: Any) -> str:
-        """An ISO3 code from a code or a name ('KEN', 'ken', 'Kenya')."""
+        """An ISO3 code from a three-letter or two-letter code or a name ('KEN', 'ke', 'Kenya')."""
         rows = self._fetchall("SELECT iso3, name, who_name, global_fund_name, unicef_name FROM countries ORDER BY iso3")
-        return _resolve(country, rows, "iso3", ("name", "who_name", "global_fund_name", "unicef_name"), "country", "/v1/countries")
+        return _resolve(country, rows, "iso3", ("name", "who_name", "global_fund_name", "unicef_name"), "country",
+                        "/v1/countries", codes=ISO2)
 
     def list_findings(
         self,
@@ -476,9 +518,13 @@ class AtlasClient:
         # A preview build has data that no archive holds, so it may not pass as the version whose label it carries.
         preview = bool(day) and self.build.get("release_match") == "preview"
         label = f"preview after version {DATASET_VERSION}, built {day}, not archived"
+        # Where to find it. The DOI holds the archived release, so a preview names the website first and says what the DOI holds.
+        archived = f"archived release {ARCHIVED_RELEASE['version']}: {doi_url}"
+        where = f"Zenodo. {doi_url}"
         if preview:
             year = day[:4]
-            note = f"{label[0].upper()}{label[1:]}; "
+            note = f"{label[0].upper()}{label[1:]}; the DOI holds archived release {ARCHIVED_RELEASE['version']}; "
+            where = f"{CANONICAL_URL}. A{archived[1:]}"
         cites = {
             **self.build,
             "dataset_version": DATASET_VERSION,
@@ -489,15 +535,15 @@ class AtlasClient:
             "apa": (
                 f"{CITATION_AUTHORS['apa']}. ({year}). Access Lag Atlas "
                 f"({label[0].upper() + label[1:] if preview else 'Version ' + DATASET_VERSION + built}) "
-                f"[Data set]. Zenodo. {doi_url} (Website: {CANONICAL_URL}; Repository: {REPO_URL}; License: {DATA_LICENSE}).{ctx_suffix}"
+                f"[Data set]. {where} ({'' if preview else f'Website: {CANONICAL_URL}; '}Repository: {REPO_URL}; License: {DATA_LICENSE}).{ctx_suffix}"
             ),
             "lancet_nature": (
                 f"Access Lag Atlas, {label if preview else 'version ' + DATASET_VERSION + built} "
-                f"({year}; {doi_url}; accessed {today_str}).{ctx_suffix}"
+                f"({year}; {f'{CANONICAL_URL}; {archived}' if preview else doi_url}; accessed {today_str}).{ctx_suffix}"
             ),
             "investment_memo_footnote": (
                 f"Source: Access Lag Atlas{', ' + label if preview else ' ' + DATASET_VERSION + built} "
-                f"({DATA_LICENSE}, {doi_url}){ctx_suffix}. "
+                f"({DATA_LICENSE}, {f'{CANONICAL_URL}; {archived}' if preview else doi_url}){ctx_suffix}. "
                 f"Medians use only lags with no caveat; each figure is a range set by the precision of its dates."
             ),
             "bibtex": (
@@ -506,7 +552,7 @@ class AtlasClient:
                 f"  author    = {{{CITATION_AUTHORS['bibtex']}}},\n"
                 f"  version   = {{{DATASET_VERSION}{f' (preview built {day}, not archived)' if preview else ''}}},\n"
                 f"  year      = {{{year}}},\n"
-                f"  publisher = {{Zenodo}},\n"
+                + ("" if preview else f"  publisher = {{Zenodo}},\n") +
                 f"  doi       = {{{DOI}}},\n"
                 f"  url       = {{{CANONICAL_URL}}},\n"
                 f"  note      = {{{note}Repository: {REPO_URL}; License: {DATA_LICENSE}{ctx_suffix}}}\n"
@@ -612,6 +658,8 @@ class AtlasClient:
         include_rows: bool = True,
         limit: int = 100,
     ) -> dict[str, Any]:
+        for name, value in (("modality", modality), ("segment", segment), ("role", role), ("m6_scope", m6_scope)):
+            check_filter(name, value)
         clauses: list[str] = []
         params: list[Any] = []
         if product_id:
@@ -654,9 +702,10 @@ class AtlasClient:
         """
         all_rows = self._fetchall(sql, tuple(params))
         summary, warnings = _summarize_lags(all_rows)
-        first = _one_like_for_like_median(all_rows, summary, warnings, segment, role)
-        if iso3 and not product_id and segment and _withhold_country_median(summary, warnings):
-            summary["median_basis"] = f"none: fewer than {MIN_COUNTRY_PAIRS} clean lags in this country"
+        first = _one_like_for_like_median(all_rows, summary, warnings, segment, role, m6_scope)
+        if iso3 and not product_id and segment and _withhold_country_median(summary, warnings, force=not modality):
+            summary["median_basis"] = (f"none: fewer than {MIN_COUNTRY_PAIRS} clean lags in this country" if modality
+                                       else "none: no modality was given for a country")
             first.append(COUNTRY_MEDIAN_NOTE)
         warnings = first + warnings
         if role == "first_introduction":
@@ -737,6 +786,8 @@ class AtlasClient:
         role: str | None = None,
         m6_scope: str | None = None,
     ) -> dict[str, Any]:
+        for name, value in (("modality", modality), ("role", role), ("m6_scope", m6_scope)):
+            check_filter(name, value)
         warnings: list[str] = []
 
         if group_by == "regulatory_pathway":
@@ -979,6 +1030,8 @@ class AtlasClient:
         )
 
         summary, warnings = _summarize_lags(total_lags)
+        # The same basis as query_lags, so the two give one median for one product.
+        warnings = _one_like_for_like_median(total_lags, summary, warnings, "Total", None) + warnings
         by_country: dict[str, dict[str, Any]] = {}
         for m in country_ms:
             entry = by_country.setdefault(m["iso3"], {"iso3": m["iso3"], "role": m["role"], "milestones": {}})
@@ -1131,6 +1184,7 @@ class AtlasClient:
         iso3: str | None = None,
         modality: str | None = None,
     ) -> dict[str, Any]:
+        check_filter("modality", modality)
         clauses: list[str] = []
         params: list[Any] = []
         if product_id:
@@ -1253,7 +1307,7 @@ class AtlasClient:
             "bound": (head_row or {}).get("bound") or "",
             "interval_months": [head_row["lag_low_months"], head_row["lag_high_months"]] if head_row else [None, None],
             "rollout_type": SCOPE_WORDS.get(scope, ""),
-            "rollout_type_explained": SCOPE_EXPLAINED.get(scope, ""),
+            "rollout_type_explained": scope_explained(scope, pid),
         }
         warnings = []
         if headline["kind"] in ("bounded", "excluded", "weak", "open"):

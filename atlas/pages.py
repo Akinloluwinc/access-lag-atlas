@@ -25,6 +25,7 @@ from atlas.words import (
     PRECISION_WORDS,
     ROLE_WORDS,
     SCOPE_EXPLAINED,
+    scope_explained,
     SCOPE_WORDS,
     SEGMENT_WORDS,
     STATUS_WORDS,
@@ -344,14 +345,17 @@ def write_pages(out: Path) -> None:
                  if k[2] == "M6" and m["m6_scope"] else "")
         return f'<a href="{e(evidence_href(k))}">{e(m["date"])}</a>' + scope + notes
 
+    def figure_html(w):
+        """A lag that is not counted, or whose direction is unknown, has a label and no figure."""
+        return "" if w["figure"] == "—" else f'<span class="lag-figure">{e(w["figure"])}</span> '
+
     def lag_html(row):
         """The figure, its plain label and the reason, always together."""
         w = lag_words(row)
         if w["kind"] == "none":
             return f'<span class="lag-none">{e(w["label"])}</span>'
         reason = f'<div class="lag-reason">{e(w["reason"])}</div>' if w["reason"] else ""
-        return (f'<span class="lag-figure">{e(w["figure"])}</span> '
-                f'<span class="badge {LAG_BADGE[w["kind"]]}">{e(w["label"])}</span>{reason}')
+        return (figure_html(w) + f'<span class="badge {LAG_BADGE[w["kind"]]}">{e(w["label"])}</span>{reason}')
 
     def headline(pid, iso):
         """Biologics have no national-programme rollout figure, so their headline ends at registration."""
@@ -384,13 +388,20 @@ def write_pages(out: Path) -> None:
     highlights = "<ul>" + "".join(
         "<li>" + link(path, f"{pname[p]} · {cname[i]} · {STEP_WORDS[code]}") + "</li>"
         for (p, i, code), path in featured.items()) + "</ul>"
+    # How many lags without a caveat, from first approval to rollout, the best documented country has in one product group.
+    per_country: dict[tuple[str, str], int] = {}
+    for r in t["lags"]:
+        if r["segment"] == "Total" and r["status"] == "computed" and not r["bound"]:
+            per_country[(r["iso3"], r["modality"])] = per_country.get((r["iso3"], r["modality"]), 0) + 1
+    few_per_country = (f"from first approval to rollout, no country has more than {max(per_country.values(), default=0)} lags "
+                       "without a caveat in one product group, and they are for different products")
     directories = []
     for group, names in (("products", pname), ("countries", cname)):
         entries = "<ul>" + "".join("<li>" + link(f"/{group}/{k}", f"{name} ({k})") + "</li>"
                                    for k, name in sorted(names.items(), key=lambda pair: pair[1])) + "</ul>"
         directories.append(f"<h2>{group.title()}</h2>{entries}")
-        note = ("<p>In alphabetical order. The Atlas gives no median and no rank for a country: no country has more "
-                "than a handful of comparable dates.</p>" if group == "countries" else
+        note = (f"<p>In alphabetical order. The Atlas gives no median and no rank for a country: {few_per_country}.</p>"
+                if group == "countries" else
                 "<p>The project chose these products. They are not a sample of all health products.</p>")
         page("/" + group, group.title(), f"Browse {len(names)} tracked {group} and their dated milestones.", note + entries, False)
     both = sum((p, i, "M3") in dated and (p, i, "M6") in dated for p, i in observed)
@@ -404,6 +415,20 @@ def write_pages(out: Path) -> None:
     med = clean([r for r in totals if r["modality"] == "medicine" and r["m6_scope"] == "national_programme"])
     computed = [r for r in totals if r["status"] == "computed"]
     firm = sum(not r["bound"] for r in computed)
+    vax_pilots = sum(r["modality"] == "vaccine" and r["role"] == "first_introduction" and r["status"] == "computed"
+                     and not r["bound"] and r["m6_scope"] == "ministry_pilot" for r in totals)
+    # DEC-2026-12-25-01: the median of completed introductions is quoted beside the figure that counts waiting countries.
+    waiting = {f["group"]: f for f in t["findings"] if f["figure"] == "total_M1_to_M6_counting_waiting"}
+    wait_all = waiting.get("all vaccine types")
+    wait_no_mena = waiting.get("all vaccine types except meningococcal A")
+    waiting_note = ""
+    if wait_all and wait_no_mena:
+        waiting_note = (
+            f"<li><strong>Vaccines, counting countries that still wait:</strong> "
+            f"{fmt_interval(wait_all['median_low_months'], wait_all['median_high_months'])} "
+            f"({fmt_interval(wait_no_mena['median_low_months'], wait_no_mena['median_high_months'])} without meningococcal A), "
+            f"an estimate that counts the {wait_all['waiting']} cases where a country has not yet introduced a vaccine type. "
+            "The median above counts completed introductions only, so quote the two together.</li>")
 
     def typical(name, what, figures):
         lo, hi, n = figures
@@ -414,6 +439,7 @@ def write_pages(out: Path) -> None:
 
     summary = ("<h2>What the Atlas shows</h2><ul>"
                + typical("Vaccines", "first introductions", vax)
+               + waiting_note
                + typical("Medicines", "national programmes", med)
                + f"<li><strong>How firm the figures are:</strong> {firm} of {len(computed)} lags from first approval to "
                "rollout carry no caveat. The others are marked at most, at least or not counted, each with its reason.</li>"
@@ -468,7 +494,7 @@ def write_pages(out: Path) -> None:
         any_date = sum((p, i) in has_page for p in pname)
         counts = (f"<p>Of {len(pname)} products, {any_date} have at least one dated step in {e(country)}: "
                   f"{n['M6']} have a rollout date and {n['M3']} a registration date. The Atlas gives no median for a "
-                  "country, because no country has more than a handful of comparable dates. A product with no date "
+                  f"country: {few_per_country}. A product with no date "
                   "may still be registered or in use.</p>")
         page("/countries/" + i, f"{country} ({i})", f"Product milestones in {country}, including reported precision and caveats.",
              counts + table(rows, "Product"))
@@ -518,12 +544,12 @@ def write_pages(out: Path) -> None:
         if w["kind"] == "none":
             lead = f"<strong>From {span}:</strong> no figure, because {e(w['label'])}."
         else:
-            lead = (f'<strong>From {span}:</strong> <span class="lag-figure">{e(w["figure"])}</span> '
+            lead = (f'<strong>From {span}:</strong> ' + figure_html(w) +
                     f'<span class="badge {LAG_BADGE[w["kind"]]}">{e(w["label"])}</span>'
                     + (f" {e(w['reason'])}" if w["reason"] else ""))
         if scope:
             lead += (f" The rollout on record is: <strong>{e(SCOPE_WORDS.get(scope, plain(scope)))}</strong>. "
-                     f"{e(SCOPE_EXPLAINED.get(scope, ''))}")
+                     f"{e(scope_explained(scope, pid))}")
         steps = "".join(step_row(pid, iso, code) for code in STEPS)
         between = "".join(
             f'<tr><th scope="row">{e(cap(SEGMENT_WORDS.get(r["segment"], plain(r["segment"]))))}'
@@ -600,7 +626,8 @@ def write_pages(out: Path) -> None:
               ("Not yet introduced (+)", "The country had not introduced the product when the latest data ended, so the wait is still running."),
               ("No date found", "The Atlas found no public source. It does not mean the step did not happen.")]
     cite = (f"{b['citation_authors']['apa']}. ({b['built_at_utc'][:4] if preview else b['release_date'][:4]}). Access Lag Atlas "
-            f"({label[0].upper()}{label[1:]}) [Data set]. Zenodo. {doi_url}")
+            f"({label[0].upper()}{label[1:]}) [Data set]. "
+            + (f"{origin}. Archived release {archived.get('version', '')}: {doi_url}" if preview else f"Zenodo. {doi_url}"))
     guide = (
         "<h2>What the Atlas measures</h2>"
         "<p>For each product in each country, the Atlas records up to six dated steps between the product's first approval "
@@ -617,15 +644,22 @@ def write_pages(out: Path) -> None:
         "<p>The last step is the first use in a public programme. That can be four different things, and the Atlas names which:</p>"
         '<div class="matrix-wrap" tabindex="0"><table><thead><tr><th>Rollout type</th><th>What it is</th></tr></thead><tbody>'
         + rows_of((cap(SCOPE_WORDS[k]), SCOPE_EXPLAINED[k]) for k in SCOPE_WORDS) + "</tbody></table></div>"
+        "<p>For the TB medicines bedaquiline, delamanid and pretomanid the type is set by numbers: national programme from the "
+        "first year in which a country told WHO of at least 10 patients started on the medicine, ministry pilot where it "
+        "reported fewer or gave no number.</p>"
         "<p>A rollout date is a programme event. It does not show that any one person could get the product, how many people "
-        "did, or that supply lasted. Different rollout types are never pooled in one median.</p>"
+        "did, or that supply lasted. For medicines, diagnostics and biologics the headline median counts national programmes "
+        f"only. For vaccines it counts first introductions of a brand, {vax_pilots} of which "
+        f"{'was a ministry pilot' if vax_pilots == 1 else 'were ministry pilots'}; the overview says so beside the figure.</p>"
         "<h2>Medians</h2>"
         "<p>A median uses only lags with no caveat, and says how many product–country pairs it rests on. "
-        f"Under {MIN_PAIRS} pairs the site shows the count and no median. The vaccine headline counts first introductions of a brand. "
+        f"Under {MIN_PAIRS} pairs the site shows the count and no median. The one exception is the line on the Trends page, "
+        "which joins the median of each approval year however few lags that year has. "
+        "The vaccine headline counts first introductions of a brand. "
         "The medicine headline counts national programmes. Countries that still wait for a product are not in a median of completed "
         "lags, which makes such a median look shorter than the wait really is; the overview gives a second figure that counts them.</p>"
         "<h2>Why there is no country ranking</h2>"
-        "<p>No country has more than a handful of comparable dates, and each country's dates are for different products. "
+        f"<p>{cap(few_per_country)}. "
         "A country median would mostly reflect which products happen to be documented there. The country pages therefore say "
         "what is documented, and list every product with its own label.</p>"
         "<h2>What the Atlas does not show</h2><ul>"
@@ -656,7 +690,7 @@ def write_pages(out: Path) -> None:
         "in Africa, Asia and Latin America. It is built from public sources, and it is free to use.</p>"
         "<h2>Who makes it</h2>"
         f'<p>{e(AUTHOR["name"])} (<a href="{e(AUTHOR["orcid"])}">ORCID</a>) and contributors. Much of the collecting and checking '
-        "is done by AI agents that work under written rules. A person merges every change, and a change to the method needs that person's approval. "
+        "is done by AI agents that work under written rules. Nothing goes public before that person has approved it, and a change to the method needs that person's approval. "
         f'The rules are public: <a href="{e(repo_url)}/blob/main/AGENTS.md">how the agents work</a> and the {link("/methodology", "method")}.</p>'
         "<h2>How a date gets in</h2>"
         "<p>Each date names its source and quotes the passage it was read from. The project saves a copy of each source and records "

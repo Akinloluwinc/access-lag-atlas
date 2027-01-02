@@ -124,7 +124,7 @@ function lagCell(row, note = "") {
   const w = lagWords(row);
   if (w.kind === "none") return `<span class="lag-none">${esc(w.label)}</span>`;
   const reason = shortReason(w.reason);
-  return `<div class="lag-cell"><span class="mono lag-figure">${esc(w.figure)}</span>${note} <span class="badge ${LAG_BADGE[w.kind]}">${esc(w.label)}</span>${reason ? `<div class="lag-reason">${esc(reason)}</div>` : ""}</div>`;
+  return `<div class="lag-cell">${w.figure === "—" ? "" : `<span class="mono lag-figure">${esc(w.figure)}</span>`}${note} <span class="badge ${LAG_BADGE[w.kind]}">${esc(w.label)}</span>${reason ? `<div class="lag-reason">${esc(reason)}</div>` : ""}</div>`;
 }
 
 function noDate(m) {
@@ -137,6 +137,45 @@ function scopeWords(scope) {
 }
 
 const CAVEAT_LEGEND = `<p class="table-legend"><span class="click-date has-caveat legend-sample">date</span> An orange outline marks a date with a caveat. The lag column says what that caveat does to the figure. Select any date to read its source and the passage it was read from.</p>`;
+
+// A median over fewer lags than this is shown as a count, not a figure (the guide says so).
+const MIN_PAIRS = 5;
+function medianOrCount(lo, hi, n) {
+  if (!n) return "none";
+  return n >= MIN_PAIRS ? `${fmtInterval(lo, hi)} (n=${n})` : `n=${n}, too few for a median`;
+}
+
+// The lags a product's headline median counts: first introductions for a vaccine, national programmes for a
+// medicine or a diagnostic. The same basis as the overview, so a product card never pools unlike rollouts.
+function headlineLags(p) {
+  if (p.modality === "biologic") return { rows: store.filterLags({ product_id: p.product_id, segment: "approval_to_registration" }), what: "registrations" };
+  const totals = store.filterLags({ product_id: p.product_id, segment: "Total" });
+  return p.modality === "vaccine"
+    ? { rows: totals.filter((r) => r.role === "first_introduction"), what: "first introductions" }
+    : { rows: totals.filter((r) => r.m6_scope === "national_programme"), what: "national programmes" };
+}
+
+// The most lags without a caveat, from first approval to rollout, that one country has in one product group.
+function mostCleanPerCountry() {
+  const n = new Map();
+  for (const r of store.filterLags({ segment: "Total" })) {
+    if (r.status !== "computed" || r.bound) continue;
+    const k = `${r.iso3}|${r.modality}`;
+    n.set(k, (n.get(k) || 0) + 1);
+  }
+  return Math.max(0, ...n.values());
+}
+
+// Where a product's clock starts, in words.
+function approvalRouteWords(p) {
+  const by = p.nra_of_record ? ` (${p.nra_of_record})` : "";
+  return {
+    stringent_first: `First approved by a stringent regulator${by}`,
+    who_pq_first: "The clock starts at WHO prequalification",
+    authority_of_record: `First approved by the regulator of the country of manufacture${by}`,
+    ema_opinion_non_eu: "The clock starts at the European Medicines Agency's opinion for use outside the EU",
+  }[p.approval_route] || "";
+}
 
 function downloadTableButton(id, label = "Download this table (CSV)") {
   return `<button type="button" class="btn btn-sm" data-download-table="${esc(id)}">${esc(label)}</button>`;
@@ -627,7 +666,7 @@ function renderOverview(root) {
       <div class="panel-header">
         <div>
           <h2 class="panel-title">Where the time goes, step by step (M1 → M6)</h2>
-          <p class="panel-subtitle">Each bar is the median of the lags that carry no caveat. The dashed cap shows how far the precision of the dates can move it. Select a bar to list the products and countries behind it.</p>
+          <p class="panel-subtitle">Each bar is the median of the lags that carry no caveat. The dashed cap shows how far the precision of the dates can move it. Beside each bar, n is the number of lags with no caveat and (+N) the number with a caveat, which are left out. Under 5 lags no median is drawn. Select a bar to list the products and countries behind it.</p>
         </div>
         <div class="segmented" id="wf-modality-toggle">
           <button type="button" data-wf-mod="vaccine" class="${state.wfModality === "vaccine" ? "active" : ""}">Vaccines</button>
@@ -812,7 +851,7 @@ function renderCohorts(root) {
       <div class="panel-header">
         <div>
           <h2 class="panel-title">Year of first approval against months to rollout</h2>
-          <p class="panel-subtitle">The lines join the medians of lags with no caveat. Diamonds are lags with a caveat ("at most" or "at least") and stay out of the lines. Newer products have had less time to show a long lag, so a falling line does not by itself show that access got faster. Select a point to read its source.</p>
+          <p class="panel-subtitle">The lines join the median of each approval year over lags with no caveat, however few lags that year has. Diamonds are lags with a caveat ("at most" or "at least") and stay out of the lines. Newer products have had less time to show a long lag, so a falling line does not by itself show that access got faster. Select a point to read its source.</p>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <div class="segmented">
@@ -863,8 +902,8 @@ function renderCohorts(root) {
                     <td><span class="badge ${modBadge(r.modality)}">${esc(r.modality)}</span></td>
                     <td>${esc(fmtPhase(r.regulatory_pathway))}</td>
                     <td class="mono">${r.found}</td>
-                    <td class="mono">${r.clean_n ? `${fmtInterval(r.clean_med_lo, r.clean_med_hi)} (n=${r.clean_n})` : "none"}</td>
-                    <td class="mono">${r.ub_n ? `≤ ${Number(r.ub_med_hi).toFixed(1)} mo (n=${r.ub_n})` : "—"}</td>
+                    <td class="mono">${medianOrCount(r.clean_med_lo, r.clean_med_hi, r.clean_n)}</td>
+                    <td class="mono">${r.ub_n >= MIN_PAIRS ? `≤ ${Number(r.ub_med_hi).toFixed(1)} mo (n=${r.ub_n})` : r.ub_n ? `n=${r.ub_n}, too few for a median` : "—"}</td>
                   </tr>`
                 )
                 .join("")}
@@ -875,7 +914,7 @@ function renderCohorts(root) {
 
       <section class="panel">
         <h2 class="panel-title">Medicine rollouts by type</h2>
-        <p class="panel-subtitle" style="margin-bottom:12px">National programmes, ministry pilots, policy adoptions and clinic samples are different events and are never pooled (decision DEC-2026-12-22-03).</p>
+        <p class="panel-subtitle" style="margin-bottom:12px">National programmes, ministry pilots, policy adoptions and clinic samples are different events, so each has its own row and its own median (decision DEC-2026-12-22-03). For the TB medicines, "ministry pilot" means fewer than 10 patients a year reported to WHO.</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -893,7 +932,7 @@ function renderCohorts(root) {
                   <tr>
                     <td>${esc(scopeWords(s.scope))}</td>
                     <td class="mono">${s.clean_pairs}</td>
-                    <td class="mono">${s.clean_pairs ? fmtInterval(s.median_low_months, s.median_high_months) : "none: every pair carries a caveat"}</td>
+                    <td class="mono">${s.clean_pairs >= MIN_PAIRS ? fmtInterval(s.median_low_months, s.median_high_months) : s.clean_pairs ? "too few for a median" : "none: every pair carries a caveat"}</td>
                     <td class="mono">${s.bounded_or_excluded_count}</td>
                   </tr>`
                 )
@@ -1106,10 +1145,9 @@ function renderProductsDirectory(root) {
 
   const cards = prods
     .map((p) => {
-      const headlineSeg = p.modality === "biologic" ? "approval_to_registration" : "Total";
       const headlineLabel = p.modality === "biologic" ? "Approval to registration, median" : "Approval to rollout, median";
-      const totals = store.filterLags({ product_id: p.product_id, segment: headlineSeg });
-      const { summary } = summarizeLags(totals);
+      const headline = headlineLags(p);
+      const { summary } = summarizeLags(headline.rows);
       const m1 = store.m1ByProduct.get(p.product_id);
       return `
         <a class="entity-card" href="/products/${esc(p.product_id)}/" data-route="/products/${esc(p.product_id)}/">
@@ -1120,8 +1158,8 @@ function renderProductsDirectory(root) {
           <h3>${esc(p.display_name)}</h3>
           <div style="font-size:12px;color:var(--ink-muted)">${esc(p.specification || p.definition || "")}</div>
           <div class="entity-card-metrics">
-            <span><strong>${headlineLabel}:</strong> <span class="mono">${summary.clean_pairs >= 5 ? fmtInterval(summary.median_low_months, summary.median_high_months) : "too few countries"}</span></span>
-            <span>${summary.clean_pairs} ${summary.clean_pairs === 1 ? "country" : "countries"} with no caveat</span>
+            <span><strong>${headlineLabel}:</strong> <span class="mono">${summary.clean_pairs >= MIN_PAIRS ? fmtInterval(summary.median_low_months, summary.median_high_months) : "too few countries"}</span></span>
+            <span>${summary.clean_pairs} ${headline.what} with no caveat</span>
             ${summary.bounded_or_excluded_count ? `<span style="color:var(--warn)">${summary.bounded_or_excluded_count} with a caveat</span>` : ""}
             ${summary.open_count ? `<span>${summary.open_count} not yet introduced</span>` : ""}
           </div>
@@ -1178,7 +1216,10 @@ function renderProductDossier(root, productId) {
     : "First approval to rollout, typical country";
   const headlineColLabel = isBio ? "Approval to registration: lag, label and reason" : "Approval to rollout: lag, label and reason";
   const totalLags = store.filterLags({ product_id: productId, segment: headlineSeg });
-  const { summary, warnings } = summarizeLags(totalLags);
+  const { warnings } = summarizeLags(totalLags);
+  const headline = headlineLags(p);
+  const { summary } = summarizeLags(headline.rows);
+  const otherKinds = totalLags.filter((r) => r.status === "computed" && !r.bound).length - summary.clean_pairs;
   const priceByIso = new Map(store.t.lag_prices.filter((lp) => lp.product_id === productId).map((lp) => [lp.iso3, lp]));
   const totalByIso = new Map(totalLags.map((l) => [l.iso3, l]));
   const annualSeries = store.t.prices_annual.filter(
@@ -1231,7 +1272,7 @@ function renderProductDossier(root, productId) {
         <div class="kpi-value" style="font-size:20px">
           <button type="button" class="click-date ${(store.caveatsByKey.get(`${productId}||M1`) || []).length ? "has-caveat" : ""}" data-prov-product="${esc(productId)}" data-prov-iso="" data-prov-code="M1">${esc(m1?.date || "—")} (${esc(m1?.date_precision || "—")})</button>
         </div>
-        <div class="kpi-sub">${esc(p.approval_route || "Select the date to read its source")}</div>
+        <div class="kpi-sub">${esc(approvalRouteWords(p) || "Select the date to read its source")}</div>
       </div>
 
       <div class="kpi-card accent-ai">
@@ -1244,8 +1285,8 @@ function renderProductDossier(root, productId) {
 
       <div class="kpi-card ${p.modality === "vaccine" ? "accent-vax" : "accent-med"}">
         <div class="kpi-label">${headlineKpiLabel}</div>
-        <div class="kpi-value">${summary.clean_pairs >= 5 ? fmtYears(summary.median_low_months, summary.median_high_months) : "Too few countries for a median"}</div>
-        <div class="kpi-sub">${summary.clean_pairs >= 5 ? `Median ${fmtInterval(summary.median_low_months, summary.median_high_months, "months")} over ` : ""}${summary.clean_pairs} ${summary.clean_pairs === 1 ? "country" : "countries"} with no caveat · ${summary.bounded_or_excluded_count} with a caveat, left out · ${summary.open_count} not yet introduced</div>
+        <div class="kpi-value">${summary.clean_pairs >= MIN_PAIRS ? fmtYears(summary.median_low_months, summary.median_high_months) : "Too few countries for a median"}</div>
+        <div class="kpi-sub">${summary.clean_pairs >= MIN_PAIRS ? `Median ${fmtInterval(summary.median_low_months, summary.median_high_months, "months")} over ` : ""}${summary.clean_pairs} ${headline.what} with no caveat · ${summary.bounded_or_excluded_count} with a caveat, left out${otherKinds > 0 ? ` · ${otherKinds} of another kind (${p.modality === "vaccine" ? "a later switch or addition of the brand" : "a pilot, an adopted policy or a sample of clinics"}), not counted here` : ""}${p.modality === "vaccine" ? ` · ${store.filterLags({ product_id: productId, segment: "Total", role: "not_introduced" }).length} not yet introduced` : ""}</div>
       </div>
     </section>
 
@@ -1361,7 +1402,7 @@ function renderCountriesDirectory(root) {
     <section class="hero">
       <div class="hero-eyebrow">Countries</div>
       <h1>The ${countries.length} countries the Atlas follows</h1>
-      <p class="hero-lead">Each card says how much is documented for a country, in alphabetical order. The Atlas gives no median and no rank for a country: no country has more than a handful of comparable product dates, and a missing date means the Atlas found no public source, not that the product is absent.</p>
+      <p class="hero-lead">Each card says how much is documented for a country, in alphabetical order. The Atlas gives no median and no rank for a country: from first approval to rollout, no country has more than ${mostCleanPerCountry()} lags without a caveat in one product group, and they are for different products. A missing date means the Atlas found no public source, not that the product is absent.</p>
     </section>
     <div class="card-grid">${cards}</div>
   `;
@@ -1445,8 +1486,8 @@ function renderCountryDossier(root, iso3Raw) {
 
       <div class="kpi-card accent-ai">
         <div class="kpi-label">Why there is no country median</div>
-        <div class="kpi-value" style="font-size:18px">Too few comparable dates</div>
-        <div class="kpi-sub">No country in the Atlas has more than a handful of product lags without a caveat, and the products differ. Read each row with its label.</div>
+        <div class="kpi-value" style="font-size:18px">Too few comparable lags</div>
+        <div class="kpi-sub">From first approval to rollout, no country has more than ${mostCleanPerCountry()} lags without a caveat in one product group, and they are for different products. Read each row with its label.</div>
       </div>
     </section>
 

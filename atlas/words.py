@@ -17,7 +17,9 @@ STEP_WORDS = {
 }
 
 STEP_EXPLAINED = {
-    "M1": "The first approval by a stringent regulator such as the FDA or the EMA. The clock starts here.",
+    "M1": "The first approval by a stringent regulator such as the FDA or the EMA. The clock starts here. "
+          "For some products the clock starts at another approval, such as India's regulator or WHO prequalification; "
+          "the product's page says which.",
     "M2": "WHO prequalification, or for medicines the earlier of that and a tentative approval by the FDA.",
     "M3": "The first registration by the country's own regulator. A renewal never counts.",
     "M4": "The funding decision (Gavi, for vaccines) or the first order (the Global Fund, for medicines and tests).",
@@ -34,12 +36,44 @@ SCOPE_WORDS = {
 }
 
 SCOPE_EXPLAINED = {
-    "national_programme": "The product is in routine use in the country's national programme.",
-    "ministry_pilot": "A pilot or a first group of sites run with the ministry of health, in part of the country.",
+    "national_programme": "The date is the first use in the country's national programme. It does not show how widely "
+                          "the product was used, or that it is still in use.",
+    "ministry_pilot": "The date is the first use in a pilot or a first group of sites run with the ministry of health, "
+                      "in part of the country.",
+    # Bedaquiline, delamanid and pretomanid (DEC-2026-12-28-08): the label is given by the number of patients.
+    "ministry_pilot_tb": "The national TB programme told WHO of fewer than 10 patients started on this medicine in a year, "
+                         "or gave no number. The date is the first year with any patient. It does not mean a pilot in "
+                         "part of the country.",
     "policy_adoption": "The year a national guideline or policy adopted the product. Use itself is not shown.",
     "clinic_network_sample": "The earliest use seen in a network of clinics that share their records. "
                              "Use elsewhere may be earlier.",
 }
+
+# TB medicines whose rollout type is set by the number of patients a programme reports to WHO (DEC-2026-12-28-08).
+TB_THRESHOLD_PRODUCTS = ("bdq", "dlm", "pa")
+
+
+def scope_explained(scope: str, product_id: str = "") -> str:
+    """What a rollout type means for this product."""
+    if scope == "ministry_pilot" and product_id in TB_THRESHOLD_PRODUCTS:
+        return SCOPE_EXPLAINED["ministry_pilot_tb"]
+    return SCOPE_EXPLAINED.get(scope, "")
+
+
+# ISO 3166 two-letter codes of the countries in the Atlas. A two-letter code is read only from this table.
+ISO2 = {
+    "AO": "AGO", "AR": "ARG", "BJ": "BEN", "BF": "BFA", "BD": "BGD", "BR": "BRA", "BW": "BWA", "CI": "CIV", "CM": "CMR",
+    "CD": "COD", "CO": "COL", "EG": "EGY", "ET": "ETH", "GH": "GHA", "ID": "IDN", "IN": "IND", "KE": "KEN", "KH": "KHM",
+    "LK": "LKA", "MA": "MAR", "MX": "MEX", "ML": "MLI", "MZ": "MOZ", "MW": "MWI", "NA": "NAM", "NE": "NER", "NG": "NGA",
+    "NP": "NPL", "PK": "PAK", "PE": "PER", "PH": "PHL", "RW": "RWA", "SN": "SEN", "SL": "SLE", "SZ": "SWZ", "TH": "THA",
+    "TZ": "TZA", "UG": "UGA", "VN": "VNM", "ZA": "ZAF", "ZM": "ZMB", "ZW": "ZWE",
+}
+
+# Words in a product's name that say its form, strength or users. None of them names a product by itself.
+GENERIC_NAME_WORDS = (
+    "injection", "injectable", "long", "acting", "heat", "stable", "dispersible", "for", "children", "mg", "g",
+    "test", "self", "hiv", "syphilis", "duo", "mtb", "rif", "ultra", "xdr", "matrix", "m", "st",
+)
 
 # Why a vaccine has no rollout date in a country.
 ROLE_WORDS = {
@@ -47,6 +81,16 @@ ROLE_WORDS = {
     "not_introduced": "not yet introduced",
     "brand_unknown": "the brand used is not known",
     "not_needed": "the vaccine is not needed here",
+}
+
+# What a filter of the lag table may be set to. A value outside the list is an error, never an empty answer.
+FILTER_VALUES = {
+    "modality": ("vaccine", "medicine", "diagnostic", "biologic"),
+    "segment": ("A", "B", "C", "D", "E", "Total", "PQ_to_rollout", "reg_to_rollout", "to_first_doses", "PQ_to_first_doses",
+                "approval_to_registration", "approval_to_delivery", "registration_to_delivery"),
+    "role": ("first_introduction", "switch", "addition", "other_brand", "brand_unknown", "not_introduced", "not_needed",
+             "medicine_country", "diagnostic_country", "biologic_country"),
+    "m6_scope": ("national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample"),
 }
 
 STATUS_WORDS = {
@@ -191,8 +235,9 @@ def lag_words(row: dict[str, Any] | None) -> dict[str, str]:
         extra.append("The order of the two steps is not certain.")
     reason = short_reason(row.get("caveats") or "") or (BOUND_EXPLAINED[bound] if bound else "")
     kind = ("excluded" if bound == "excluded" else "bounded") if bound else ("weak" if low else "clean")
-    return {"figure": fmt_lag(bound, row.get("lag_low_months"), row.get("lag_high_months")),
-            "label": BOUND_WORDS.get(bound, plain(bound)), "kind": kind,
+    # "Not counted" and "direction unknown" are labels, not figures: they are said once.
+    figure = "—" if bound in ("excluded", "unknown_bound") else fmt_lag(bound, row.get("lag_low_months"), row.get("lag_high_months"))
+    return {"figure": figure, "label": BOUND_WORDS.get(bound, plain(bound)), "kind": kind,
             "reason": " ".join(x for x in [reason, *extra] if x)}
 
 
@@ -204,7 +249,7 @@ def lag_sentence(row: dict[str, Any] | None) -> str:
     if w["kind"] in ("bounded", "excluded") and (row or {}).get("bound") in ("upper_bound", "lower_bound"):
         head = fmt_lag(row["bound"], row.get("lag_low_months"), row.get("lag_high_months"), symbols=False)
     elif w["kind"] in ("bounded", "excluded"):
-        head = w["figure"]
+        head = w["label"]
     else:
         head = f"{w['figure']} ({w['label']})"
     return f"{head[0].upper()}{head[1:]}." + (f" {w['reason']}" if w["reason"] else "")

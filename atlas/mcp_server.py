@@ -126,8 +126,9 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "List lags in months across products and countries, each row with its label and a one-line reading, "
             "and a summary median. The median uses only lags with no caveat, and is returned only for one step: "
             "pass segment (Total is first approval to rollout). With no segment the answer gives a median per "
-            "segment and no pooled figure. Vaccine medians count first introductions unless role is given; "
-            "medicine medians should pass m6_scope=national_programme. A median for one country is withheld below "
+            "segment and no pooled figure. Vaccine medians count first introductions unless role is given, and rollout "
+            "medians of medicines, diagnostics and biologics count national programmes unless m6_scope is given. "
+            "A filter value that no row has is an error. A median for one country needs a modality and is withheld below "
             "10 clean lags. Rows marked at most, at least or not counted are returned by default and never enter "
             "the median. Product and country may be ids or names. " + THREE_RULES
         ),
