@@ -42,7 +42,7 @@ class TestPublishTree(unittest.TestCase):
     def test_exact_shell_routes(self):
         config = tomllib.loads((REPO / "netlify.toml").read_text())
         self.assertEqual(config["build"]["publish"], "dist")
-        routes = {"/waterfall", "/cohorts", "/prices", "/sql", "/methodology"}
+        routes = {"/waterfall", "/cohorts", "/prices", "/sql"}
         self.assertFalse(config.get("redirects"))
         # Published _redirects rules run before TOML, in file order. An old
         # catch-all 200 would hide every rewrite and turn misses into the home page.

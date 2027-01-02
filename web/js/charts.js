@@ -6,7 +6,7 @@
  * Every bar, point, and milestone node carries click hooks for the Provenance Drawer.
  */
 
-import { fmtLag, fmtInterval } from "./epistemic.js";
+import { fmtLag, fmtInterval, BOUND_WORDS } from "./epistemic.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -17,7 +17,7 @@ function esc(str) {
 }
 
 export const SEGMENT_LABELS = {
-  A: "A · M1 → WHO PQ (M2)",
+  A: "A · First approval (M1) → WHO PQ (M2)",
   B: "B · WHO PQ (M2) → National Reg (M3)",
   C: "C · WHO PQ (M2) → Funding/PO (M4)",
   D: "D · Funding (M4) → Delivery (M5)",
@@ -33,7 +33,7 @@ export const SEGMENT_LABELS = {
 };
 
 /**
- * 1. Investor Bottleneck Waterfall Chart (Horizontal Interval Bars)
+ * 1. Step-by-step lag chart (horizontal interval bars)
  */
 export function renderWaterfallSvg(segmentSummaries, { modality = "vaccine", selectedSegment = "Total" } = {}) {
   const width = 880;
@@ -98,7 +98,7 @@ export function renderWaterfallSvg(segmentSummaries, { modality = "vaccine", sel
           ${capW > 1 ? `<rect x="${xLo}" y="${barY}" width="${capW}" height="${barH}" rx="3" fill="${capFill}" opacity="0.42" stroke="${fill}" stroke-width="1" stroke-dasharray="2,2" />` : ""}
           ${s.median_low_months < 0 ? `<text x="${x0 + 6}" y="${barY + 15}" font-family="JetBrains Mono, monospace" font-size="10" fill="#B91C1C">${s.median_low_months.toFixed(1)} mo (pre-milestone)</text>` : ""}
         `;
-        annotText = `${fmtInterval(s.median_low_months, s.median_high_months)} · n=${s.clean_pairs}${s.bounded_or_excluded_count ? ` (+${s.bounded_or_excluded_count} bnd)` : ""}`;
+        annotText = `${fmtInterval(s.median_low_months, s.median_high_months)} · n=${s.clean_pairs}${s.bounded_or_excluded_count ? ` (+${s.bounded_or_excluded_count} with a caveat)` : ""}`;
       } else {
         barPart = `
           <rect x="${x(0)}" y="${barY + 2}" width="170" height="${barH - 4}" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-dasharray="3,2" />
@@ -216,7 +216,7 @@ export function renderCohortAccelerationSvg(rows, { showBounded = true } = {}) {
       const yHi = y(Number(r.lag_high_months));
       const yMid = (yLo + yHi) / 2;
       const color = modStroke[r.modality] || "#0F766E";
-      const tip = `${r.display_name} (${r.country_name}) · M1 ${r.m1_year} · ${fmtLag(r.bound, r.lag_low_months, r.lag_high_months)}${r.bound ? ` [${r.bound}]` : " [clean]"}`;
+      const tip = `${r.display_name} (${r.country_name}) · M1 ${r.m1_year} · ${fmtLag(r.bound, r.lag_low_months, r.lag_high_months)}${r.bound ? ` (${BOUND_WORDS[r.bound] || r.bound})` : " (no caveat)"}`;
 
       if (r.bound) {
         return `
@@ -507,7 +507,7 @@ export function renderProductSwimlaneSvg(productId, store) {
       const dx = closeRefs ? (anchor === "end" ? -4 : 4) : 0;
       return `
         <g class="chart-clickable" data-prov-product="${esc(productId)}" data-prov-iso="" data-prov-code="${esc(r.row.milestone_code)}">
-          <title>${esc(r.label)}: ${esc(r.row.date)} (${esc(r.row.date_precision)}) — click to verify</title>
+          <title>${esc(r.label)}: ${esc(r.row.date)} (${esc(r.row.date_precision)}) · select to read the source</title>
           <line x1="${r.rx}" y1="${padTop - 10}" x2="${r.rx}" y2="${height - padBottom}" stroke="${r.col}" stroke-width="1.6" stroke-dasharray="4,3" />
           <text x="${r.rx + dx}" y="${labelY}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${r.col}">${esc(r.label)} ${esc(r.row.date.slice(0, 4))}</text>
         </g>
@@ -529,7 +529,7 @@ export function renderProductSwimlaneSvg(productId, store) {
           const hasCav = (store.caveatsByKey.get(`${productId}|${lane.country.iso3}|${code}`) || []).length > 0;
           return `
             <g class="chart-clickable" data-prov-product="${esc(productId)}" data-prov-iso="${esc(lane.country.iso3)}" data-prov-code="${code}">
-              <title>${esc(lane.country.name)} ${code}: ${esc(m.date)} (${esc(m.date_precision)})${hasCav ? " · has caveat" : ""} — click to verify</title>
+              <title>${esc(lane.country.name)} ${code}: ${esc(m.date)} (${esc(m.date_precision)})${hasCav ? " · carries a caveat" : ""} · select to read the source</title>
               <circle cx="${x(m.yf)}" cy="${cy}" r="${code === "M6" ? 6 : 4.8}" fill="${markerColors[code]}" stroke="${hasCav ? "#F59E0B" : "#FFFFFF"}" stroke-width="${hasCav ? 2 : 1.3}" />
             </g>
           `;

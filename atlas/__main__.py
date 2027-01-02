@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_compile.add_argument("--no-duckdb", action="store_true", help="Skip DuckDB and Parquet generation")
 
-    p_mcp = sub.add_parser("mcp", help="Run the anti-hallucination MCP server over stdio (JSON-RPC 2.0)")
+    p_mcp = sub.add_parser("mcp", help="Run the MCP server over stdio (JSON-RPC 2.0)")
     p_mcp.add_argument("--db", type=pathlib.Path, default=None, help="Optional path to compiled atlas.sqlite")
 
     p_serve = sub.add_parser("serve", help="Run local read-only REST API (/v1/*) + Streamable HTTP MCP (/mcp) server")

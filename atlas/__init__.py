@@ -32,10 +32,32 @@ REPO_URL = "https://github.com/Akinloluwinc/access-lag-atlas"
 # The DOI stands for all versions, and the authors are those Zenodo has on record for it.
 RELEASE_DATE = "2026-12-28"
 DOI = "10.5281/zenodo.25713537"
+AUTHOR = {"name": "Olaoluwa Akinloluwa", "orcid": "https://orcid.org/0000-0002-8825-2629"}
 CITATION_AUTHORS = {
     "apa": "Akinloluwa, O., & Access Lag Atlas Contributors",
     "bibtex": "Akinloluwa, Olaoluwa and {Access Lag Atlas Contributors}",
 }
+
+# The release that Zenodo, PyPI and Hugging Face hold under DATASET_VERSION, named by the SHA-256 of its
+# data/unified/milestones.csv (data/unified/build_manifest.json at the release tag). A build whose milestones
+# differ carries the same version label but is a preview: nobody can cite it from the archive.
+# Set this at every release, in the commit that is tagged.
+ARCHIVED_RELEASE = {
+    "version": "1.3.1",
+    "date": "2026-12-28",
+    "products": 30,
+    "countries": 33,
+    "milestones_sha256": "213c404b23108bcedceba67f23dbc91dd139509d3198df9d59bb279fde3b4cfc",
+}
+
+
+def release_match() -> str:
+    """'archived' if the milestones table is the one the archived release holds, otherwise 'preview'."""
+    import hashlib
+
+    digest = hashlib.sha256((UNIFIED / "milestones.csv").read_bytes()).hexdigest()
+    return "archived" if digest == ARCHIVED_RELEASE["milestones_sha256"] else "preview"
+
 
 # The archived source files belong to their publishers and are kept in a separate archive.
 # This repository only lists them (address, date, SHA-256) in sources/manifest.csv.

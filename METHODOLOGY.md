@@ -113,7 +113,7 @@ When computing a segment from milestone $A$ to milestone $B$:
 4. Else if **$A$** carries `upper_bound` → `bound = "lower_bound"` (true lag is **at least** this value).
 5. Else → `bound = ""` (clean, unbounded lag).
 
-### 4.4 Rules for Quoting Summary Statistics (Anti-Hallucination Rule)
+### 4.4 Rules for Quoting Summary Statistics
 
 - **Headline medians use ONLY clean (`bound == ""`) computed lags.** Bounded and excluded lags are always counted alongside the median (`bounded_or_excluded` or stratified by bound type), never pooled silently into an unbounded median.
 - **One rollout scope per headline** (`DEC-2026-12-25-01`). The medicines headline uses `m6_scope=national_programme` only; other scopes are reported separately.

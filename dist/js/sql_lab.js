@@ -2,7 +2,7 @@
  * Access Lag Atlas — Browser DuckDB-WASM SQL Explorer (`sql_lab.js`)
  *
  * Loads DuckDB-WASM in-browser against compiled `/parquet/*.parquet` files and
- * registers all 6 epistemic SQL views (`v_clean_lags`, `v_bounded_or_excluded_lags`,
+ * registers all 6 ready-made SQL views (`v_clean_lags`, `v_bounded_or_excluded_lags`,
  * `v_open_lags`, `v_milestone_provenance`, `v_price_vs_lag`, `v_regulatory_pathways`).
  *
  * Automatic Graceful Fallback:
@@ -80,8 +80,8 @@ export const PRESET_QUERIES = [
     sql: `SELECT modality, COUNT(*) AS clean_n,
        ROUND_EVEN(MEDIAN(lag_low_months), 1) AS median_lo,
        ROUND_EVEN(MEDIAN(lag_high_months), 1) AS median_hi,
-       MIN(lag_low_months) AS fastest_lo,
-       MAX(lag_high_months) AS slowest_hi
+       MIN(lag_low_months) AS shortest_lo,
+       MAX(lag_high_months) AS longest_hi
 FROM v_clean_lags
 WHERE segment = 'Total'
   AND (modality != 'vaccine' OR role = 'first_introduction')
@@ -100,8 +100,8 @@ WHERE modality = 'biologic' AND segment = 'approval_to_registration'
 ORDER BY lag_low_months ASC;`,
   },
   {
-    id: "fastest_10",
-    label: "Fastest 10 Clean Launches (M1 → M6)",
+    id: "shortest_10",
+    label: "Ten shortest lags with no caveat (first approval to rollout)",
     sql: `SELECT modality, product_id, display_name, iso3, country_name,
        lag_low_months, lag_high_months, m6_scope
 FROM v_clean_lags
@@ -208,7 +208,7 @@ export class BrowserSqlEngine {
         }
         this.duckdbConn = conn;
         this.mode = "duckdb-wasm";
-        onStatus?.("Ready · DuckDB-WASM (12 Parquet tables + 6 epistemic views loaded in browser)");
+        onStatus?.("Ready. 12 tables and 6 ready-made views are loaded in your browser (DuckDB-WASM).");
         return this.mode;
       } catch (err) {
         worker?.terminate();
@@ -348,7 +348,7 @@ export function queryMetadata(result, store) {
     page_build: {
       engine_version: b.engine_version, dataset_version: b.dataset_version,
       built_at_utc: b.built_at_utc, bundle_sha256: store.bundleSha256 || null,
-      release_match: "unverified", concept_doi: b.doi, license: b.license,
+      release_match: b.release_match || "unverified", concept_doi: b.doi, license: b.license,
     },
     query_citation: result.citation || null,
     loaded_parquet_sha256: result.parquet_sha256 || null,

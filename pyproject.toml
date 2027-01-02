@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lag-atlas"
 version = "1.3.1"
-description = "AI-native, byte-provenance-verified global health Access Lag Atlas engine, SDK, and anti-hallucination MCP/REST server."
+description = "Access Lag Atlas: open data, SDK and MCP/REST server for how long essential health products take from approval to programme rollout. Every date cites its source."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "LICENSE-DATA"]

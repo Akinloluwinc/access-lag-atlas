@@ -39,7 +39,7 @@ class TestPublicPages(unittest.TestCase):
         for path in paths:
             self.assertEqual(path, path.lower().rstrip("/") + "/")
             body = fetch(path)
-            for href in re.findall(r'href="(/(?:products|countries|evidence)[^"]*)"', body):
+            for href in re.findall(r'href="(/(?:products|countries|evidence|guide|about|data|methodology)(?:/[^"#]*)?)["#]', body):
                 self.assertIn(href, paths)
             self.assertEqual(body.count('rel="canonical"'), 1)
             self.assertIn(f'rel="canonical" href="{canonical}{path}"', body)
@@ -54,7 +54,7 @@ class TestPublicPages(unittest.TestCase):
                       "/v1/provenance/len_inj/M6?iso3=NGA", "M1 → M6 · 9.2 months"):
             self.assertIn(token, claim)
         limit = fetch("/evidence/bdq/ETH/M6")
-        for token in ("upper_bound", "M1 → M6 · ≤ 60.1 months (reported endpoints 48.1..60.1)"):
+        for token in ("latest possible date", "M1 → M6 · ≤ 60.1 months (reported endpoints 48.1..60.1)"):
             self.assertIn(token, limit)
         ghana = fetch("/evidence/prevenar13/GHA/M3")
         self.assertIn("M3 → M6 · ≥ 2.8 months", ghana)

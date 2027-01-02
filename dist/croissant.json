@@ -25,7 +25,7 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Access Lag Atlas",
-  "description": "AI-native, byte-provenance-verified database of regulatory, financing, procurement, and country-rollout access lags (M1-M6) and unit price trajectories for 36 essential health products (vaccines, medicines, diagnostics, biologics) across 42 countries in Africa, Asia, and Latin America.",
+  "description": "Open database, with a quoted source passage for every date found, of regulatory, financing, procurement, and country-rollout access lags (M1-M6) and unit price trajectories for 36 essential health products (vaccines, medicines, diagnostics, biologics) across 42 countries in Africa, Asia, and Latin America.",
   "url": "https://accesslagatlas.org",
   "sameAs": "https://github.com/Akinloluwinc/access-lag-atlas",
   "version": "1.3.1",
@@ -55,7 +55,7 @@
       "description": "Parquet columnar export of products.",
       "contentUrl": "parquet/products.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "7a03bca405dded68f380bd0fc62cb85e8a57820efc143328809b748c9afd4a13"
+      "sha256": "a94508ee3caade7e930769e01e6352e8b795aee13cdcbe6e81b2dc43f0aec44c"
     },
     {
       "@type": "cr:FileObject",
@@ -73,7 +73,7 @@
       "description": "Parquet columnar export of countries.",
       "contentUrl": "parquet/countries.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "7343f6ea6c42f57398ee8e1f798bdf358b1849608964f68882e8e73b8de14a32"
+      "sha256": "e19ae8c9a1d2e6f16e14ac7f8727e8cd2c64c1df5c814e25c2196c6a694d6173"
     },
     {
       "@type": "cr:FileObject",
@@ -91,7 +91,7 @@
       "description": "Parquet columnar export of sources.",
       "contentUrl": "parquet/sources.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "daf110469aef5568f425e1d1bb1bc7a69d6bfd60697198de0cd4726840d5a8f0"
+      "sha256": "d80e3e56c01a5602a1726d016b70e7eb1ead02beb177443fd4d15cbadbe37c34"
     },
     {
       "@type": "cr:FileObject",
@@ -109,7 +109,7 @@
       "description": "Parquet columnar export of milestones.",
       "contentUrl": "parquet/milestones.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "97a71b352601011203fda41776b9fe03bb61c8d86783ebb2ba453bd8ed8fadd7"
+      "sha256": "14c1caff442c33facd59a7b80b26dedb024340e01f88fecb21b6f883c6e45289"
     },
     {
       "@type": "cr:FileObject",
@@ -127,7 +127,7 @@
       "description": "Parquet columnar export of caveats.",
       "contentUrl": "parquet/caveats.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "6b57b2cefbf9ad371b31e6d17470b043d4ef8242558aa980460c4d195e91c25a"
+      "sha256": "f1c534645144ba5ea707d05c93ef4906d71fc1994bdd3527c132097a03e4a4b1"
     },
     {
       "@type": "cr:FileObject",
@@ -145,7 +145,7 @@
       "description": "Parquet columnar export of lags.",
       "contentUrl": "parquet/lags.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "57047410b26fd926015840e2dbc13e4af9cc41f8b66b5a1c7884e3220f0bcafb"
+      "sha256": "1fa57c9a9ef7f29b09135c21b5236b96b1809aba00af3a02859bbbb3287ff259"
     },
     {
       "@type": "cr:FileObject",
@@ -163,7 +163,7 @@
       "description": "Parquet columnar export of lag_summary.",
       "contentUrl": "parquet/lag_summary.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "0d44ce7338ecb5318a076dce46fb4614c99e7022c3bbda8dc136f0128b76b6e4"
+      "sha256": "fc1d7cbd1e97bbead39cf418d45e8323b38ad01630ef1ff91e8049c642ee5912"
     },
     {
       "@type": "cr:FileObject",
@@ -181,7 +181,7 @@
       "description": "Parquet columnar export of prices_annual.",
       "contentUrl": "parquet/prices_annual.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "49e270a5938f36fdae43863aa39fdbb48d9affa9986ec542856817ca71d28c40"
+      "sha256": "91a8ccb2749e3d3454a1c9d7ca20de276126d49208e3d3a2be090df18d9b8e49"
     },
     {
       "@type": "cr:FileObject",
@@ -199,7 +199,7 @@
       "description": "Parquet columnar export of lag_prices.",
       "contentUrl": "parquet/lag_prices.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "1faedd440cf8cc4f6d4b6602d5fee430ff7886acfb6e949dde9b4fb5d5f82bcb"
+      "sha256": "fcef0d52b72572deea19a9310cc5269d333bad7b77378297a6a91420be6bebef"
     },
     {
       "@type": "cr:FileObject",
@@ -217,7 +217,7 @@
       "description": "Parquet columnar export of findings.",
       "contentUrl": "parquet/findings.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "c051fab53f233b1e04279add2693138e2cc75d6b8a0b010dd9ce1f77cc7bb330"
+      "sha256": "6078fb15066f437a861aae8ddb9b75d917543254d61fb1c3f931477e45962708"
     },
     {
       "@type": "cr:FileObject",
@@ -235,7 +235,7 @@
       "description": "Parquet columnar export of context_country.",
       "contentUrl": "parquet/context_country.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "d6a4cb80464b592cfd099807f65bc44253d15f37c489fb8746769b6725f72957"
+      "sha256": "ca44fcc1f018215d11717133eb6e324c82d1870beee8c725527ca96feb274b76"
     },
     {
       "@type": "cr:FileObject",
@@ -253,7 +253,7 @@
       "description": "Parquet columnar export of decisions.",
       "contentUrl": "parquet/decisions.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "a4d23fd704d8a19abd60d02422fbeafcd280e1ac0dabceb79fc139584a8b6989"
+      "sha256": "74f678cacb8f8e96b95e7622d0ca206e29f62d0c5a1968f4f5b50cc1e84635ff"
     }
   ],
   "recordSet": [

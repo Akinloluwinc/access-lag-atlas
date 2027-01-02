@@ -309,7 +309,7 @@ def run_benchmark(write_reports: bool = True) -> dict[str, Any]:
 
         # Also verify in-process JSON-RPC parity on tools/list & resources/list
         inproc = AtlasMCPServer()
-        assert len(inproc.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]) == 9
+        assert len(inproc.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]) == 10
         assert len(inproc.handle_jsonrpc({"jsonrpc": "2.0", "id": 2, "method": "resources/list"})["result"]["resources"]) == 6
 
         for case in build_benchmark_cases():
