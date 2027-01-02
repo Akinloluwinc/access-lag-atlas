@@ -87,7 +87,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - Repository: {REPO_URL}
 - DOI (all versions): https://doi.org/{DOI}
 - Data License: {DATA_LICENSE} (Code: MIT)
-- Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found; each quotes its source passage, and {hashed} of them point to a saved copy of the source whose SHA-256 is recorded; the saved copies are not published), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
+- Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found; each quotes its source passage; {hashed} name one saved file with its SHA-256, and the other {ms_count['f'] - hashed} name a register saved as a folder of files whose checksums are in sources/manifest.csv; the saved files are not published), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} bounded or excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.

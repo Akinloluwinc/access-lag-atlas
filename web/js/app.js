@@ -254,6 +254,8 @@ function openProvenanceDrawer(productId, milestoneCode, iso3 = "") {
                  <button type="button" class="btn btn-sm" data-copy-text="${esc(sha)}" data-copy-label="SHA-256 copied">Copy</button>
                </div>
                <p class="lag-reason">The checksum identifies the file the project saved. The saved files belong to their publishers and are not public, so check the date against the source link above.</p>`
+            : m.status === "found" && src.archive_status === "archived_dir"
+              ? `<p class="lag-reason">This source is a register saved as a folder of files. The checksum of each file is listed in <a href="${esc(store.bundle.repo_url)}/blob/main/sources/manifest.csv" target="_blank" rel="noopener">the source manifest</a>. Check the date against the source link above.</p>`
             : m.status === "found" ? `<p class="lag-reason">No checksum is recorded for this source. Check the date against the source link above.</p>` : ""
         }
       </div>

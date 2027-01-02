@@ -16,7 +16,7 @@ from html import escape as e
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from atlas import AUTHOR, CONTACT_EMAIL, REPO
+from atlas import AUTHOR, CONTACT_EMAIL, REPO, REPO_URL
 from atlas.words import (
     BOUND_EXPLAINED,
     cap,
@@ -576,7 +576,11 @@ def write_pages(out: Path) -> None:
                         f'{e(c["reason"])}</p>' for c in caveats[k])
         scope = f' · {e(SCOPE_WORDS.get(m["m6_scope"], plain(m["m6_scope"])))}' if code == "M6" and m["m6_scope"] else ""
         digest_note = (f'<p>SHA-256 of the project\'s saved copy <code>{e(src["sha256"])}</code>. The checksum names a file. '
-                       'The saved files belong to their publishers and are not public.</p>' if src["sha256"] else "")
+                       'The saved files belong to their publishers and are not public.</p>' if src["sha256"]
+                       else f'<p>This source is a register saved as a folder of files. The checksum of each file is listed in '
+                            f'<a href="{e(REPO_URL)}/blob/main/sources/manifest.csv">the source manifest</a>. '
+                            'The saved files belong to their publishers and are not public.</p>'
+                       if src.get("archive_status") == "archived_dir" else "")
         page(path, f"{pname[p]} in {cname[i]} · {STEP_WORDS[code]} ({code})",
              f"Source and dating limits for {pname[p]} in {cname[i]}. A latest possible date means the step happened on or before it.",
              f'<p><strong>{e(m["date"])}</strong> ({e(PRECISION_WORDS.get(m["date_precision"], m["date_precision"]))}){scope}</p>{notes}'
