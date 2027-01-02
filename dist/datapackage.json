@@ -4,7 +4,7 @@
   "id": "https://doi.org/10.5281/zenodo.25713537",
   "title": "Access Lag Atlas",
   "version": "1.3.1",
-  "created": "2027-01-02T04:13:58Z",
+  "created": "2027-01-02T06:12:05Z",
   "homepage": "https://accesslagatlas.org",
   "contributors": [
     {
@@ -229,8 +229,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 2171428,
-      "hash": "sha256:ceceae878b7c0d8c257fa71da6f774cb46ac2db58959707576fbb14821dd38b9",
+      "bytes": 2171774,
+      "hash": "sha256:7803c4c250453e420a8bbeb4031470af65caa8e8c5f77fdaa66b33d0e74069bc",
       "description": "Milestone dates (M1-M6) with exact source precision, verbatim evidence, m6_scope, and regulatory_pathway.",
       "schema": {
         "fields": [
@@ -350,7 +350,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 1999303,
-      "hash": "sha256:7a8de7b3a1407bce23337bb1e861ade5c466689b35de6396cd960e65608f508c",
+      "hash": "sha256:358298e6560d6c7f58cdf3497df2836c46368af3062249aac22f6daa3f94e1ed",
       "description": "Computed interval lags [lag_low_months, lag_high_months] across all segments with formal bound propagation.",
       "schema": {
         "fields": [
@@ -602,7 +602,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 235075,
-      "hash": "sha256:f84cb3faa499eaf33c30ac78788db854a62f65d202d490fa33c2f40a82895de6",
+      "hash": "sha256:8922b7cefdf66fa433c9183561a3ef45a8dd9272375021a3cb87ae22545555bf",
       "description": "Product-country join setting headline lags beside first-delivery/introduction and latest unit prices.",
       "schema": {
         "fields": [
@@ -706,7 +706,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 66609,
-      "hash": "sha256:6e9bba54b7eefb47765378ca4f0af7384f4d62b796202152240a878282d6939b",
+      "hash": "sha256:bcfa5f90c59a473eb2bc29655e5d874710205f8e40daf9ded1e8ea6cb785d3f2",
       "description": "Reproducible headline summary statistics across modalities, cohorts, areas, products, and countries.",
       "schema": {
         "fields": [
@@ -854,7 +854,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 34758,
-      "hash": "sha256:83330ccdab295f2423064832d2c908d1f94e4b0ae16e223f57f9c584ce91a0f9",
+      "hash": "sha256:a970aa62fd89ae323865558758dfab61b70cf5e12b9993baf971b723c089f5ca",
       "description": "Append-only Architecture and Methodological Decision Records (ADRs) ratified in DECISIONS.jsonl.",
       "schema": {
         "fields": [

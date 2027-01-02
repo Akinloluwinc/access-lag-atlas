@@ -7,7 +7,7 @@ All notable releases and epistemic milestones of **Access Lag Atlas** are docume
 - **Hepatitis C: when public programmes began to use sofosbuvir, in eight countries (`DEC-2027-01-02-01`).** The dates come from open articles and a page of WHO, each saved with its SHA-256.
   - National programmes: Egypt (October 2014), Brazil (October 2015, instead of the decision to adopt it on 23 June 2015), Pakistan (2016) and Ghana (2023).
   - Pilots run with the health ministry: Cambodia (2016, in Phnom Penh) and Indonesia (July 2017, in seven provinces).
-  - Decisions: Rwanda (August 2015) and Thailand (2018, on the national list of medicines). Their sources do not say when the first patient was treated.
+  - Decisions: Rwanda (June 2015, in the national guidelines) and Thailand (2018, on the national list of medicines). Their sources do not say when the first patient was treated.
   - India, Viet Nam and Colombia stay open. Their notes say what the saved sources show.
 - **Two more registrations of sofosbuvir:** Benin (2016), from its own register, and Pakistan (November 2014). Only an article gives Pakistan's, so it stays out of the figures until the regulator's records confirm it.
 - **The registers of Benin, Cameroon, Morocco and Senegal have been searched for the five new medicines.** Morocco lists linezolid, sofosbuvir and semaglutide, and Senegal lists sofosbuvir and heat-stable carbetocin. Neither says since when, so these five records stay open.

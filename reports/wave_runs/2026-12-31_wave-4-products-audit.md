@@ -154,12 +154,14 @@ On 2 January 2027 the agent that built the wave compared points 1 to 4 with the 
    | Ghana | `2023` | `national_programme` | WHO, 28 July 2023, with `PMC10289322` |
    | Cambodia | `2016` | `ministry_pilot` | `PMC7912833` |
    | Indonesia | `2017-07` | `ministry_pilot` | `PMC8360535` |
-   | Rwanda | `2015-08` | `policy_adoption` | `PMC5791867` |
+   | Rwanda | `2015-06` | `policy_adoption` | `PMC5791867` |
    | Thailand | `2018` | `policy_adoption` | `PMC5821370` |
 
-   For India, Viet Nam and Colombia the sources show a programme, an insurance rule and a central purchase, but not when the first patients were treated. Those records stay open, and their notes say so. Cameroon's treatment project was a study, which is not a rollout.
+   For India, Viet Nam and Colombia the sources show a programme, an insurance rule and a central purchase, but not when the first patients were treated. Those records stay open, and their notes say so. Cameroon's treatment project was a study, which is not a rollout. For Cambodia and Pakistan the dated sentence speaks of the new medicines (DAAs) without naming sofosbuvir; the notes say that too.
 4. **Pakistan's registration of sofosbuvir** (`2014-11`) stands in an article only (`PMC5407611`). It is marked `secondary_unverified` and `exclude`, so no figure counts it.
 
 The owner approved these additions on 2 January 2027. After them: `1,707` dated milestones, `4,079` computed lags, `771` pairs with a dated country milestone, `369` sources. Registrations of the six: `47`.
+
+The agent that built the wave compared these additions with the saved sources on 2 January 2027. All matched, apart from Rwanda's month (it had been August 2015, the ministry's authorisation, instead of June 2015, the national guidelines) and the wording for Cambodia. Both are corrected above.
 
 **Still open:** the starts of national programmes for semaglutide and the HIV/Syphilis Duo have not been searched for.

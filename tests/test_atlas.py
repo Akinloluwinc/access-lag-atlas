@@ -2150,7 +2150,7 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
                 ("sof", "GHA", ("2023", "national_programme")),
                 ("sof", "KHM", ("2016", "ministry_pilot")),
                 ("sof", "IDN", ("2017-07", "ministry_pilot")),
-                ("sof", "RWA", ("2015-08", "policy_adoption")),
+                ("sof", "RWA", ("2015-06", "policy_adoption")),
                 ("sof", "THA", ("2018", "policy_adoption")),
             ):
                 tr = client.trace_provenance(pid, "M6", iso)["milestone"]

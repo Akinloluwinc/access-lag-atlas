@@ -1,6 +1,6 @@
 {
   "atlas_engine_version": "1.3.1",
-  "built_at_utc": "2027-01-02T04:13:58Z",
+  "built_at_utc": "2027-01-02T06:12:05Z",
   "counts": {
     "caveats": 1151,
     "context_country": 42,
@@ -30,11 +30,11 @@
     },
     "findings.csv": {
       "bytes": 66609,
-      "sha256": "6e9bba54b7eefb47765378ca4f0af7384f4d62b796202152240a878282d6939b"
+      "sha256": "bcfa5f90c59a473eb2bc29655e5d874710205f8e40daf9ded1e8ea6cb785d3f2"
     },
     "lag_prices.csv": {
       "bytes": 235075,
-      "sha256": "f84cb3faa499eaf33c30ac78788db854a62f65d202d490fa33c2f40a82895de6"
+      "sha256": "8922b7cefdf66fa433c9183561a3ef45a8dd9272375021a3cb87ae22545555bf"
     },
     "lag_summary.csv": {
       "bytes": 4136,
@@ -42,11 +42,11 @@
     },
     "lags.csv": {
       "bytes": 1999303,
-      "sha256": "7a8de7b3a1407bce23337bb1e861ade5c466689b35de6396cd960e65608f508c"
+      "sha256": "358298e6560d6c7f58cdf3497df2836c46368af3062249aac22f6daa3f94e1ed"
     },
     "milestones.csv": {
-      "bytes": 2171428,
-      "sha256": "ceceae878b7c0d8c257fa71da6f774cb46ac2db58959707576fbb14821dd38b9"
+      "bytes": 2171774,
+      "sha256": "7803c4c250453e420a8bbeb4031470af65caa8e8c5f77fdaa66b33d0e74069bc"
     },
     "prices_annual.csv": {
       "bytes": 456607,

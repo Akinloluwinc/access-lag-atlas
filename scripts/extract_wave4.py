@@ -705,8 +705,8 @@ CURATED_MED_M6: dict[tuple[str, str], dict[str, str]] = {
     },
     ("sof", "KHM"): {
         "date": "2016", "date_precision": "year", "source_id": "med_web_pmc7912833_cambodia_hcv", "confidence": "medium",
-        "evidence": '"In 2016, the Cambodian Ministry of Health (MoH) and MSF established an HCV screening and treatment project in Phnom Penh"; "Two common DAAs, Sofosbuvir (Sof) and Daclatasvir (Dac), have reduced dramatically in cost"',
-        "notes": "Start of the treatment project of the health ministry and Médecins Sans Frontières in Phnom Penh, the earliest use with the ministry that was found. The article counts 9,731 patients started on the new medicines (DAAs) by the third quarter of 2018 (m6_scope=ministry_pilot).",
+        "evidence": '"In 2016, the Cambodian Ministry of Health (MoH) and MSF established an HCV screening and treatment project in Phnom Penh"; "initiated Direct Acting Antiviral (DAA)-based treatment for 9731 patients (8757 Phnom Penh & 974 Moung Ruessei)"',
+        "notes": "Start of the treatment project of the health ministry and Médecins Sans Frontières in Phnom Penh, the earliest use with the ministry that was found. These sentences say DAA-based treatment, not sofosbuvir; the article's background names sofosbuvir and daclatasvir as two common DAAs. The 9,731 patients are those started by the third quarter of 2018 (m6_scope=ministry_pilot).",
         "reason": "",
     },
     ("sof", "PAK"): {
@@ -728,9 +728,9 @@ CURATED_MED_M6: dict[tuple[str, str], dict[str, str]] = {
         "reason": "",
     },
     ("sof", "RWA"): {
-        "date": "2015-08", "date_precision": "month", "source_id": "med_web_pmc5791867_rwanda_hcv", "confidence": "medium",
-        "evidence": '"In August 2015, the health ministry officially authorized the use of sofosbuvir or sofosbuvir with ledipasvir for treatment of hepatitis C in Rwanda."',
-        "notes": "Month of the health ministry's decision, not of the first treatment. The article counts over 2,500 patients treated with the new medicines by June 2017 (m6_scope=policy_adoption).",
+        "date": "2015-06", "date_precision": "month", "source_id": "med_web_pmc5791867_rwanda_hcv", "confidence": "medium",
+        "evidence": '"The guidelines were updated in June 2015 to include detailed guidance for treatment with direct-acting antiviral drugs and avoidance of interferon-based therapy for treatment-naïve patients."; "The guidelines recommended sofosbuvir (400 mg) with ribavirin (1000–1200 mg) for 24 weeks"',
+        "notes": "Month in which the national guidelines took up sofosbuvir, not of the first treatment. The health ministry officially authorised its use in August 2015. The article counts over 2,500 patients treated with the new medicines by June 2017 (m6_scope=policy_adoption).",
         "reason": "",
     },
     ("sof", "THA"): {
