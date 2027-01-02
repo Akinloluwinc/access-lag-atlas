@@ -21,7 +21,9 @@ counts = {"type": "object", "additionalProperties": count}
 citation = obj({
     **strings("dataset_version engine_version license accessed doi inline apa lancet_nature bibtex investment_memo_footnote"),
     "doi_scope": {"const": "concept", "description": "Refers to all releases. Does not resolve this build."},
-    "release_match": {"const": "unverified"},
+    "release_match": {"enum": ["archived", "preview", "unverified"],
+                      "description": "archived: the data of the archived release. preview: newer data under the same "
+                                     "version label, which no archive holds. unverified: the build is unknown."},
     "built_at_utc": {"type": "string", "format": "date-time"},
     "bundle_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$",
                       "description": "Byte identity of the compiled bundle, not an immutable URL."},

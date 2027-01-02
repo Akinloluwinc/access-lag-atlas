@@ -2,7 +2,7 @@
 
 # Access Lag Atlas
 
-An open, AI-native, provenance-verified database measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **36 essential vaccines, medicines, diagnostics, and biologics across 42 countries in Africa, Asia, and Latin America** (`1,512` product-country pairs).
+An open database, with a quoted source passage for every date found, measuring **access lags** (from first approval through WHO prequalification, national registration, financing, procurement/delivery, and country rollout) and **price trajectories** for **36 essential vaccines, medicines, diagnostics, and biologics across 42 countries in Africa, Asia, and Latin America** (`1,512` product-country pairs).
 
 Every lag is deterministically computed from primary-source milestones (`M1–M6`) with exact precision intervals (`day`/`month`/`year`), formal bound propagation (`upper_bound`, `lower_bound`, `unknown_bound`, `excluded`), explicit rollout scopes (`m6_scope`), regulatory pathways (`regulatory_pathway`), and SHA-256-archived source files. The archived files belong to their publishers and are not in this repository; [`sources/manifest.csv`](sources/manifest.csv) lists each one with its address, retrieval time and SHA-256.
 
@@ -29,7 +29,7 @@ Every lag is deterministically computed from primary-source milestones (`M1–M6
 # 1. Pure deterministic rebuild of vaccine milestones, slice lags, and data/unified/
 python3 -m atlas build
 
-# 2. Compile AI-native distribution artifacts + Interactive Web Atlas into dist/
+# 2. Compile the distribution files and the website into dist/
 #    (SQLite, Web App, JSONL, CSV, Frictionless, Croissant 1.0, OpenAPI 3.1, llms.txt, bundle)
 python3 -m atlas compile
 # Or include DuckDB + ZSTD Parquet tables via uv:
@@ -64,21 +64,23 @@ python3 -m atlas serve --host 127.0.0.1 --port 8787
 # Open http://127.0.0.1:8787
 ```
 
-- **Overview & Investor Waterfall (`/`, `/waterfall`)** — Live KPI strip, interactive M1→M6 bottleneck waterfall across all 4 modalities with date-precision interval caps, segment drilldown, and a clickable 36 × 42 Access Lag Heatmap.
+- **Overview and step-by-step lag chart (`/`, `/waterfall`)** — Key figures, interactive M1→M6 chart of where the time goes across all 4 modalities with date-precision interval caps, segment drilldown, and a clickable 36 × 42 Access Lag Heatmap.
 - **Cohorts & Regulatory Pathways (`/cohorts`)** — Cohort Acceleration curves (M1 approval year vs. Total lag), `national_standard` vs. `who_crp` pathway breakdown, and `m6_scope` harmonization panel.
 - **Price vs. Lag Explorer (`/prices`)** — Nominal annual unit price trajectories (original USD/EUR, never FX-converted) and price-vs-lag scatter colored by Gavi transition tier.
-- **Canonical Dossiers (`/products/{id}`, `/countries/{iso3}`)** — 42-country M1→M6 swimlane timelines, anti-hallucination bounded-lag banners (e.g., `r21`), national register forensics, and World Bank/Gavi investment context.
-- **Click-to-Verify Provenance Drawer** — Opens from any date, bar, heatmap cell, or scatter point with the verbatim quote, 64-char SHA-256 digest, formal caveat explanation, and 1-click BibTeX / APA / Lancet-Nature / Investment Memo citations.
+- **Product and country pages (`/products/{id}`, `/countries/{iso3}`)** — 42-country M1→M6 timelines; every lag is shown with its label (no caveat, at most, at least, not counted) and the reason beside it, what each national register's dates mean, and World Bank/Gavi context. No country medians: no country has enough lags without a caveat.
+- **One product in one country (`/products/{id}/{iso3}/`)** — A plain page for each of the pairs with a dated country step: the headline lag with its label and reason, the rollout type, every dated step with its quoted source. Readable without JavaScript; the same answer as `/v1/pairs/{product}/{country}` and the MCP tool `get_pair`.
+- **Guide, About, Data and Method (`/guide/`, `/about/`, `/data/`, `/methodology/`)** — How to read and quote a figure in plain language, who makes the Atlas and what has and has not been reviewed, every download in one place, and the method as a plain page.
+- **Source drawer** — Opens from any date, bar, grid cell, or scatter point with the verbatim quote, the SHA-256 of the saved source file where one is recorded, the caveat in words, and citations (APA, Lancet/Nature, BibTeX).
 - **Browser DuckDB-WASM SQL Lab (`/sql`)** — Executes real SQL against all 12 compiled Parquet tables + 6 epistemic SQL views directly in the browser (with automatic read-only `/mcp` fallback and CSV/JSON export).
 - **1-Click "Connect AI Agent" Bar** — Ready-to-copy Streamable HTTP MCP, Local Stdio MCP, DuckDB Parquet CLI, REST, and Python SDK snippets.
 
 ---
 
-## AI-Native Query & Distribution Layer
+## Query and distribution layer
 
-### 1. Anti-Hallucination MCP Server (Stdio & Streamable HTTP)
+### 1. MCP Server (Stdio & Streamable HTTP)
 
-Every MCP tool enforces the **Epistemic Envelope**: clean medians never pool bounded or excluded lags, date-precision intervals `[low, high]` are preserved, small-`n` / mixed-`m6_scope` warnings are attached automatically, and every milestone traces to its archived SHA-256 digest.
+Every MCP tool returns each lag with its label (no caveat, at most, at least, not counted), a one-sentence reading and the rollout type. Medians never pool bounded or excluded lags and are given for one segment only; a country median is withheld below 10 lags without a caveat; date-precision intervals `[low, high]` are preserved; and every found date quotes its source passage. The server speaks MCP `2026-07-28` (`server/discover`) and still answers `2025-03-26` and `2024-11-05` clients.
 
 ```bash
 # Stdio MCP server (Claude Desktop, Cursor, Antigravity, MCP Inspector)
@@ -102,7 +104,7 @@ Example MCP client configuration:
 }
 ```
 
-**9 Epistemic MCP Tools:** `get_methodology`, `query_lags`, `get_bottleneck_breakdown`, `get_product_dossier`, `get_country_dossier`, `get_price_vs_lag`, `trace_provenance`, `format_citation`, `run_sql` (read-only `SELECT`/`WITH`, up to 5 seconds and 500 rows).  
+**10 MCP tools:** `get_methodology`, `get_pair` (one product in one country, by name or id), `query_lags`, `get_bottleneck_breakdown`, `get_product_dossier`, `get_country_dossier`, `get_price_vs_lag`, `trace_provenance`, `format_citation`, `run_sql` (read-only `SELECT`/`WITH`, up to 5 seconds and 500 rows).  
 **6 MCP Resources:** `atlas://methodology`, `atlas://decisions`, `atlas://manifest`, `atlas://llms.txt`, `atlas://llms-full.txt`, `atlas://openapi.json`.
 
 ### 2. Python SDK (`AtlasClient`) & Research Notebooks
@@ -181,7 +183,7 @@ Designed under [`AGENTS.md`](AGENTS.md) and `DEC-2026-12-22-05` so AI agents exe
 - `schemas/` — JSON Schema Draft 2020-12 contracts for registries, `DECISIONS.jsonl`, and all unified tables.
 - `data/unified/` — **Compiled multi-modality tables** generated by `python3 -m atlas build`: `products.csv`, `countries.csv`, `sources.csv`, `milestones.csv`, `caveats.csv`, `lags.csv`, `lag_summary.csv`, `prices_annual.csv`, `lag_prices.csv`, `findings.csv`, `context_country.csv`, and `build_manifest.json`.
 - `web/` — Source files for the Interactive Web Atlas (`index.html`, `styles.css`, `js/epistemic.js`, `js/charts.js`, `js/sql_lab.js`, `js/app.js`), automatically synced into `dist/` during `python3 -m atlas compile`.
-- `dist/` — **Compiled AI-native distribution + deployable static site** generated by `python3 -m atlas compile`: `index.html`, `styles.css`, `js/*.js`, `atlas.sqlite`, `atlas.duckdb`, `parquet/*.parquet`, `csv/*.csv`, `jsonl/*.jsonl`, `atlas_bundle.json`, `datapackage.json`, `croissant.json`, `openapi.json`, `llms.txt`, `llms-full.txt`, and `release_manifest.json`.
+- `dist/` — **Compiled distribution files + deployable static site** generated by `python3 -m atlas compile`: `index.html`, `styles.css`, `js/*.js`, `atlas.sqlite`, `atlas.duckdb`, `parquet/*.parquet`, `csv/*.csv`, `jsonl/*.jsonl`, `atlas_bundle.json`, `datapackage.json`, `croissant.json`, `openapi.json`, `llms.txt`, `llms-full.txt`, and `release_manifest.json`.
 - `atlas/` — Pure-stdlib core build, QC, compiler, epistemic query SDK (`AtlasClient`), discovery generator, and MCP/REST server.
 - `deploy/cloudflare-worker/` — Edge REST + Streamable HTTP MCP Worker serving directly from `dist/`.
 - `notebooks/` & `benchmarks/` — Reproducible Jupyter notebooks and 20-question AI Agent epistemic evaluation suite.

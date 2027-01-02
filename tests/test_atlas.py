@@ -329,7 +329,7 @@ class TestWeek3QueryEngineMcpAndRest(unittest.TestCase):
         )
         replies = [json.loads(ln) for ln in proc.stdout.strip().splitlines()]
         self.assertEqual(len(replies), 2)
-        self.assertEqual(len(replies[1]["result"]["tools"]), 9)
+        self.assertEqual(len(replies[1]["result"]["tools"]), 10)
 
         # 3. Live local HTTP REST + Streamable HTTP MCP server
         srv = create_http_server("127.0.0.1", 0)
@@ -505,9 +505,15 @@ class TestPublishedQueriesAndSqlLimits(unittest.TestCase):
             later = self.client.format_citation()
         for style in styles:
             self.assertIn(DOI, later[style], style)
+        # An archived release is cited by its release year. A preview build is not the
+        # release, so it is cited by the year it was built, and says it is not archived.
+        preview = self.client.build["release_match"] != "archived"
+        year = self.client.build["built_at_utc"][:4] if preview else RELEASE_DATE[:4]
         for style in ("apa", "lancet_nature"):
-            self.assertIn(f"({RELEASE_DATE[:4]}", later[style], style)
-        self.assertIn(f"year      = {{{RELEASE_DATE[:4]}}}", later["bibtex"])
+            self.assertIn(f"({year}", later[style], style)
+        self.assertIn(f"year      = {{{year}}}", later["bibtex"])
+        for style in styles:
+            self.assertEqual("not archived" in later[style], preview, style)
         self.assertIn("accessed 2031-01-02", later["lancet_nature"])
         # Reference managers read the DOI and the publisher only from their own BibTeX fields.
         self.assertIn(f"  doi       = {{{DOI}}},\n", later["bibtex"])
@@ -1427,7 +1433,8 @@ class TestWeek6PublicReleaseAndCredibility(unittest.TestCase):
         self.assertEqual(mcp_reg["version"], "1.3.1")
         self.assertEqual(mcp_reg["name"], "io.github.Akinloluwinc/access-lag-atlas")
         self.assertLessEqual(len(mcp_reg["description"]), 100)
-        self.assertEqual(len(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["tools"]), 9)
+        from atlas.mcp_server import MCP_TOOLS
+        self.assertEqual(mcp_reg["_meta"]["org.accesslagatlas/metadata"]["tools"], [tool["name"] for tool in MCP_TOOLS])
 
         manifest = json.loads((DIST / "release_manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["dataset_version"], "1.3.1")

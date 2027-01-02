@@ -21,6 +21,7 @@ import sqlite3
 from typing import Any
 
 from atlas import (
+    ARCHIVED_RELEASE,
     CANONICAL_URL,
     CONTACT_EMAIL,
     CITATION_AUTHORS,
@@ -33,7 +34,9 @@ from atlas import (
     REPO_URL,
     UNIFIED,
     __version__,
+    release_match,
 )
+from atlas import words
 from atlas.build import sha256_file
 from atlas.discovery import write_discovery_files
 from atlas.vaccines import read_csv, write_csv
@@ -493,7 +496,7 @@ def _write_datapackage(tables: dict[str, list[dict[str, Any]]], built_at: str) -
         "homepage": CANONICAL_URL,
         "contributors": [{"title": "Access Lag Atlas Contributors", "role": "maintainer", "email": CONTACT_EMAIL}],
         "description": (
-            "Provenance-verified global health database measuring regulatory, financing, "
+            "Open database measuring regulatory, financing, "
             "procurement, and rollout access lags (M1-M6) and price trajectories across "
             f"{len(tables['products'])} essential vaccines, medicines, diagnostics, and biologics in "
             f"{len(tables['countries'])} countries across Africa, Asia, and Latin America."
@@ -592,7 +595,7 @@ def _write_croissant(tables: dict[str, list[dict[str, Any]]], built_at: str, has
         "conformsTo": "http://mlcommons.org/croissant/1.0",
         "name": "Access Lag Atlas",
         "description": (
-            "AI-native, byte-provenance-verified database of regulatory, financing, procurement, "
+            "Open database, with a quoted source passage for every date found, of regulatory, financing, procurement, "
             f"and country-rollout access lags (M1-M6) and unit price trajectories for {len(tables['products'])} essential "
             f"health products (vaccines, medicines, diagnostics, biologics) across {len(tables['countries'])} countries "
             "in Africa, Asia, and Latin America."
@@ -620,8 +623,16 @@ def _write_bundle(tables: dict[str, list[dict[str, Any]]], built_at: str) -> Non
         "canonical_url": CANONICAL_URL,
         "repo_url": REPO_URL,
         "release_date": RELEASE_DATE,
+        "release_match": release_match(),
+        "archived_release": {k: v for k, v in ARCHIVED_RELEASE.items() if k != "milestones_sha256"},
         "doi": DOI,
         "citation_authors": CITATION_AUTHORS,
+        # The plain words for every code, so the hosted API words a lag exactly as the pages do.
+        "words": {
+            "steps": words.STEP_WORDS, "scopes": words.SCOPE_WORDS, "scopes_explained": words.SCOPE_EXPLAINED,
+            "status": words.STATUS_WORDS, "bounds": words.BOUND_WORDS, "bounds_explained": words.BOUND_EXPLAINED,
+            "caveats": words.CAVEAT_WORDS, "precision": words.PRECISION_WORDS, "segments": words.SEGMENT_WORDS,
+        },
         "tables": tables,
     }
     (DIST / "atlas_bundle.json").write_text(
@@ -663,6 +674,8 @@ def _write_release_manifest(tables: dict[str, list[dict[str, Any]]], built_at: s
         "dataset_version": DATASET_VERSION,
         "engine_version": __version__,
         "built_at_utc": built_at,
+        "release_match": release_match(),
+        "archived_release": {k: v for k, v in ARCHIVED_RELEASE.items() if k != "milestones_sha256"},
         "license": DATA_LICENSE,
         "duckdb_and_parquet_compiled": has_duckdb,
         "table_row_counts": {k: len(v) for k, v in tables.items()},

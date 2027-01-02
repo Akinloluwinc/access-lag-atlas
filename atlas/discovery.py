@@ -56,6 +56,19 @@ def generate_llms_txt(client: AtlasClient) -> str:
         else ""
     )
     ms_count = client.run_sql("SELECT COUNT(*) AS n, SUM(CASE WHEN status='found' THEN 1 ELSE 0 END) AS f FROM milestones")["results"][0]
+    hashed = client.run_sql(
+        "SELECT COUNT(*) AS n FROM milestones m JOIN sources s ON s.source_id = m.source_id "
+        "WHERE m.status = 'found' AND COALESCE(s.sha256, '') <> ''")["results"][0]["n"]
+    from atlas import ARCHIVED_RELEASE, release_match
+    if release_match() == "preview":
+        build_line = (
+            f"- Build: PREVIEW after release {ARCHIVED_RELEASE['version']}. This build is not archived and can change. "
+            f"The DOI, PyPI and Hugging Face hold release {ARCHIVED_RELEASE['version']} "
+            f"({ARCHIVED_RELEASE['products']} products, {ARCHIVED_RELEASE['countries']} countries), whose figures differ. "
+            "Cite a figure from this build with its build date and the words 'preview, not archived'."
+        )
+    else:
+        build_line = f"- Build: release {DATASET_VERSION}, the version held by the DOI, PyPI and Hugging Face."
     src_count = client.run_sql("SELECT COUNT(*) AS n FROM sources")["results"][0]["n"]
     lag_count = client.run_sql("SELECT COUNT(*) AS n, SUM(CASE WHEN status='computed' THEN 1 ELSE 0 END) AS c FROM lags")["results"][0]
 
@@ -66,14 +79,15 @@ def generate_llms_txt(client: AtlasClient) -> str:
 
     return f"""# Access Lag Atlas ({DATASET_VERSION})
 
-> Provenance-verified, AI-native global health database measuring regulatory, financing, procurement, and rollout access lags (M1-M6) and unit price trajectories for {len(products)} essential products ({vax_n} vaccines, {med_n} medicines, {dx_n} diagnostics, {bio_n} biologics) across {len(countries)} countries in Africa, Asia, and Latin America ({len(products) * len(countries)} product-country pairs).
+> Open database of how long essential health products take to go from first stringent approval to WHO prequalification, national registration, financing, first delivery and programme rollout (steps M1-M6), with unit prices, for {len(products)} essential products ({vax_n} vaccines, {med_n} medicines, {dx_n} diagnostics, {bio_n} biologics) across {len(countries)} countries in Africa, Asia, and Latin America ({len(products) * len(countries)} product-country pairs). Every date that was found quotes the passage it was read from. The figures have had automated checks only: no outside review yet.
 
 - Canonical URL: {CANONICAL_URL}
+{build_line}
 - Project contact: {CONTACT_EMAIL}
 - Repository: {REPO_URL}
 - DOI (all versions): https://doi.org/{DOI}
 - Data License: {DATA_LICENSE} (Code: MIT)
-- Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found, each tied to a source file recorded with its SHA-256), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
+- Corpus Coverage: {ms_count['n']} milestones ({ms_count['f']} found; each quotes its source passage, and {hashed} of them point to a saved copy of the source whose SHA-256 is recorded; the saved copies are not published), {src_count} primary sources, {lag_count['n']} lag rows ({lag_count['c']} computed).
 - Headline Clean Unbounded Lags:
   - Vaccines Total M1->M6 (first introductions, n={vax_total['clean_pairs']} clean; {vax_total['bounded_or_excluded_count']} bounded or excluded): {vax_total['median_low_months']}..{vax_total['median_high_months']} months (range {vax_total['shortest_low_months']}..{vax_total['longest_high_months']} mo). Completed introductions only.
   - Vaccines counting the {wait_all['waiting']} country and vaccine-type combinations still waiting (Kaplan-Meier estimate): {wait_all['median_low_months']}..{wait_all['median_high_months']} months; {wait_no_mena['median_low_months']}..{wait_no_mena['median_high_months']} without meningococcal A. Quote this beside the clean median.
@@ -81,7 +95,9 @@ def generate_llms_txt(client: AtlasClient) -> str:
   - Diagnostics Total M1->M6 (national programmes only): {dx_text}.
   - Biologics Approval->Registration M1->M3 (n={bio_reg['clean_pairs']} clean, in {bio_countries} countries only; {bio_reg['bounded_or_excluded_count']} upper-bounded excluded): {bio_reg['median_low_months']}..{bio_reg['median_high_months']} months (range {bio_reg['shortest_low_months']}..{bio_reg['longest_high_months']} mo).{bio_tot_text}
 
-## Mandatory Anti-Hallucination Rules for AI Agents
+## Rules for quoting a figure
+
+When you report a lag, do three things: **name the step it runs to** (registration, first delivery, rollout), **keep its label** (no caveat, at most, at least, not counted) and **name the rollout type** (national programme, ministry pilot, adopted policy, clinic network sample). A rollout is a programme event; it does not show that any one person could get the product. For one product in one country, call `get_pair` (`/v1/pairs/{{product}}/{{country}}`, names or ids) or read its page (`/products/{{product_id}}/{{iso3}}/`): the answer carries the label, the reason and the sources. Do not rank countries: no country has enough lags without a caveat for a median.
 
 1. **Never pool bounded or excluded lags into clean medians.** Use `v_clean_lags` (`status='computed' AND bound=''`) or the epistemic MCP/REST tools. Always report `bounded_or_excluded_count` alongside any clean median.
 2. **Always preserve date-precision intervals.** Dates carry explicit `date_precision` (`day`, `month`, `year`); quote `[lag_low_months, lag_high_months]` rather than collapsing to a single midpoint.
@@ -94,7 +110,9 @@ def generate_llms_txt(client: AtlasClient) -> str:
 
 - [Full Machine Manual]({CANONICAL_URL}/llms-full.txt): Complete schema, M1-M6 definitions, bound algebra, all ratified ADRs, product/country registries, and SQL examples.
 - [OpenAPI 3.1 Specification]({CANONICAL_URL}/openapi.json): Read-only REST API (`/v1/*`) + Streamable HTTP MCP (`/mcp`).
-- [Streamable HTTP MCP Endpoint]({CANONICAL_URL}/mcp): JSON-RPC 2.0 MCP server exposing 9 epistemic tools and 6 resources.
+- [Streamable HTTP MCP Endpoint]({CANONICAL_URL}/mcp): JSON-RPC 2.0 MCP server with 10 tools and 6 resources (protocol 2026-07-28 with `server/discover`; 2025-03-26 and 2024-11-05 clients are still answered).
+- [One product in one country]({CANONICAL_URL}/v1/pairs/bdq/KEN): `/v1/pairs/{{product}}/{{country}}` returns the lag with its label, reason, rollout type, every dated step and its source. The same as a page: {CANONICAL_URL}/products/bdq/ken/
+- [How to read the figures]({CANONICAL_URL}/guide/): plain-language guide. [Method]({CANONICAL_URL}/methodology/). [Downloads]({CANONICAL_URL}/data/).
 - [Frictionless Data Package]({CANONICAL_URL}/datapackage.json): Typed CSV table metadata with SHA-256 hashes.
 - [MLCommons Croissant 1.0 JSON-LD]({CANONICAL_URL}/croissant.json): Standardized dataset descriptor for ML/AI registries.
 - [Compiled SQLite Database]({CANONICAL_URL}/atlas.sqlite): Zero-dependency relational database with 6 epistemic SQL views.
@@ -112,8 +130,9 @@ def generate_llms_txt(client: AtlasClient) -> str:
 
 ## Core MCP Tools
 
+- `get_pair`: One product in one country: the headline lag with its label, reason and rollout type, every dated step with its source, and a citation. Accepts names or ids. Start here for a question about one product in one country.
 - `get_methodology`: Epistemic rules, M1-M6 definitions, vocabularies, bound algebra, and ratified ADRs.
-- `query_lags`: Filtered lag intervals with guaranteed separation of clean vs. bounded/excluded/open rows.
+- `query_lags`: Filtered lag intervals, each with its label and a one-sentence reading. A median is given for one segment only, over lags with no caveat; bounded, excluded and open rows are counted beside it.
 - `get_bottleneck_breakdown`: Bottleneck attribution by `segment`, `product`, `country`, `cohort`, `m6_scope`, or `regulatory_pathway`.
 - `get_product_dossier`: End-to-end M1-M6 timeline, clean lag summary, and price trajectory for one product.
 - `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 36 product timelines across 4 modalities.
@@ -292,7 +311,7 @@ def generate_llms_full_txt(client: AtlasClient, table_specs: dict[str, dict[str,
     lines.append("  AND (modality NOT IN ('medicine', 'diagnostic', 'biologic') OR m6_scope = 'national_programme')")
     lines.append("GROUP BY modality;")
     lines.append("")
-    lines.append("-- 2. Trace exact byte provenance for Lenacapavir Kenya M6")
+    lines.append("-- 2. Trace the source of the Lenacapavir Kenya rollout date (M6)")
     lines.append("SELECT product_id, iso3, milestone_code, date, m6_scope, evidence, source_url, source_sha256")
     lines.append("FROM v_milestone_provenance")
     lines.append("WHERE product_id = 'len_inj' AND iso3 = 'KEN' AND milestone_code = 'M6';")
@@ -324,7 +343,7 @@ def generate_openapi_spec() -> dict[str, Any]:
         "info": {
             "title": "Access Lag Atlas API",
             "version": DATASET_VERSION,
-            "summary": "AI-native epistemic REST and Streamable HTTP MCP API for global health access lags and unit prices.",
+            "summary": "Read-only REST and Streamable HTTP MCP API for global health access lags and unit prices. Every lag comes with its label, reason and source.",
             "description": EPISTEMIC_NOTICE,
             "license": {"name": DATA_LICENSE, "url": "https://creativecommons.org/licenses/by/4.0/"},
             "contact": {"name": "Access Lag Atlas Contributors", "url": REPO_URL, "email": CONTACT_EMAIL},
@@ -367,7 +386,8 @@ def generate_openapi_spec() -> dict[str, Any]:
                     "operationId": "postMcp",
                     "summary": "Streamable HTTP Model Context Protocol (JSON-RPC 2.0) endpoint",
                     "description": (
-                        "Supports initialize, ping, tools/list, tools/call, resources/list, and resources/read. "
+                        "Supports server/discover, initialize, ping, tools/list, tools/call, resources/list, and resources/read, "
+                        "for protocol 2026-07-28 (version in each request) and for 2025-03-26 (initialize handshake). "
                         "On the production API, SQL in one request may run for 5 seconds in all and a batch may hold 20 messages."
                     ),
                     "requestBody": {
@@ -405,17 +425,23 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/lags": {
                 "get": {
                     "operationId": "queryLags",
-                    "summary": "Query access lag intervals with clean vs. bounded separation",
+                    "summary": "Lags across products and countries, each row with its label, and a median for one step",
+                    "description": (
+                        "The median uses only lags with no caveat and is returned only for one segment (Total is first approval "
+                        "to rollout); with no segment the answer gives a median per segment. Vaccine medians count first "
+                        "introductions unless role is given. A median for one country is withheld below 10 clean lags. "
+                        "For one product in one country use /v1/pairs/{product}/{country}."
+                    ),
                     "parameters": [
-                        qparam("product_id", "Product ID (e.g., r21, bdq, len_inj, prevenar13, xpert_mtb_rif, trastuzumab)", {"type": "string"}),
-                        qparam("iso3", "ISO3 country code (e.g., KEN, NGA, ZAF, IND, BRA)", {"type": "string"}),
+                        qparam("product_id", "Product id or name (e.g., r21, bdq, Bedaquiline, len_inj, xpert_mtb_rif, trastuzumab)", {"type": "string"}),
+                        qparam("iso3", "ISO3 code or country name (e.g., KEN, Kenya, NGA, ZAF, IND, BRA)", {"type": "string"}),
                         qparam("modality", "Product modality", {"type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"]}),
                         qparam("segment", "Lag segment (e.g., Total, A, B, C, D, E, PQ_to_rollout, approval_to_registration, approval_to_delivery, registration_to_delivery)", {"type": "string"}),
                         qparam("role", "Country product role", {"type": "string", "enum": ["first_introduction", "switch", "addition", "not_introduced", "not_needed", "other_brand", "brand_unknown", "medicine_country", "diagnostic_country", "biologic_country"]}),
                         qparam("m6_scope", "Explicit M6 rollout scope", {"type": "string", "enum": ["national_programme", "ministry_pilot", "policy_adoption", "clinic_network_sample"]}),
                         qparam("therapeutic_area", "Therapeutic area (e.g., Malaria, HIV, TB, HPV, Pneumococcal, Rotavirus, Typhoid, Oncology, Diabetes)", {"type": "string"}),
                         qparam("gavi_transition_phase", "Gavi transition phase", {"type": "string", "enum": ["initial_self_financing", "preparatory_transition", "accelerated_transition", "not_eligible"]}),
-                        qparam("include_bounded", "Include bounded/excluded rows in results list (clean summary still excludes them)", {"type": "boolean", "default": False}),
+                        qparam("include_bounded", "Return rows marked at most, at least, direction unknown or not counted, each with its label (they never enter the median)", {"type": "boolean", "default": True}),
                         qparam("include_open", "Include open right-censored lags in results list", {"type": "boolean", "default": False}),
                         qparam("include_rows", "Return row-level results alongside summary statistics", {"type": "boolean", "default": True}),
                         qparam("limit", "Maximum rows to return (1-500)", {"type": "integer", "minimum": 1, "maximum": 500, "default": 100}),
@@ -426,7 +452,8 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/bottlenecks": {
                 "get": {
                     "operationId": "getBottleneckBreakdown",
-                    "summary": "Bottleneck attribution across segments, products, countries, cohorts, m6_scope, or regulatory pathways",
+                    "summary": "Medians of lags with no caveat by step, product, cohort, rollout type or registration route",
+                    "description": "group_by=country returns counts but withholds the median of any country with fewer than 10 clean lags. Do not rank countries.",
                     "parameters": [
                         qparam("modality", "Modality filter", {"type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"]}),
                         qparam("group_by", "Grouping dimension", {"type": "string", "enum": ["segment", "product", "country", "cohort", "m6_scope", "regulatory_pathway"], "default": "segment"}),
@@ -490,6 +517,18 @@ def generate_openapi_spec() -> dict[str, Any]:
                         qparam("figure", "Optional figure name filter (e.g., total_M1_to_M6, approval_to_registration_M1_to_M3)", {"type": "string"}),
                     ],
                     "responses": {"200": json_resp["200"]},
+                }
+            },
+            "/v1/pairs/{product}/{country}": {
+                "get": {
+                    "operationId": "getPair",
+                    "summary": "One product in one country: the headline lag with its label, reason and rollout type, every dated step with its source, and a citation",
+                    "description": "Start here for a question about one product in one country. Ids or names are accepted (bdq or Bedaquiline, KEN or Kenya).",
+                    "parameters": [
+                        pparam("product", "Product id or name (e.g., bdq, Bedaquiline, lenacapavir)"),
+                        pparam("country", "ISO3 code or country name (e.g., KEN, Kenya)"),
+                    ],
+                    "responses": json_resp,
                 }
             },
             "/v1/provenance/{product_id}/{milestone_code}": {
@@ -572,10 +611,14 @@ def write_discovery_files(
     bundle = json.loads(raw)
     identity = {"engine_version": bundle["engine_version"], "dataset_version": bundle["dataset_version"],
                 "built_at_utc": bundle["built_at_utc"], "bundle_sha256": hashlib.sha256(raw).hexdigest(),
-                "release_match": "unverified", "doi_scope": "concept"}
+                "release_match": bundle.get("release_match", "unverified"), "doi_scope": "concept"}
     build_note = "\n\nBuild identity `" + json.dumps(identity) + "`\n"
     spec = generate_openapi_spec()
     spec["x-atlas-build"] = identity
+    # The hosted MCP endpoint serves these tool definitions, so it describes the tools as the local server does.
+    from atlas.mcp_server import MCP_TOOLS, SERVER_INSTRUCTIONS
+    spec["x-mcp"] = {"instructions": SERVER_INSTRUCTIONS,
+                     "tools": [{k: v for k, v in tool.items() if k != "outputSchema"} for tool in MCP_TOOLS]}
     (out_dir / "llms.txt").write_text(generate_llms_txt(client) + build_note, encoding="utf-8")
     (out_dir / "llms-full.txt").write_text(
         generate_llms_full_txt(client, table_specs, table_descriptions) + build_note,

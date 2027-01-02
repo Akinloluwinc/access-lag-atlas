@@ -31,7 +31,7 @@ for (const key of ["clean_pairs", "median_low_months", "median_high_months", "bo
 }
 assert.equal(api.citation.bundle_sha256, digest);
 assert.equal(api.citation.doi_scope, "concept");
-assert.equal(api.citation.release_match, "unverified");
+assert.equal(api.citation.release_match, store.bundle.release_match);
 assert.equal(api.query.limit, 7);
 assert.equal(api.query.include_rows, false);
 assert.equal(api.query.role, filters.role);

@@ -1,9 +1,9 @@
 /**
  * Access Lag Atlas — Netlify Serverless Function (`netlify/functions/api.mts`)
  *
- * Serves the full Anti-Hallucination Epistemic REST API (`/v1/*`, `/health`, `/api`)
+ * Serves the read-only REST API (`/v1/*`, `/health`, `/api`)
  * and Streamable HTTP Model Context Protocol server (`POST /mcp`) — including all
- * 9 epistemic tools (with read-only `run_sql`) and all 6 `atlas://*` MCP resources —
+ * 10 tools (with read-only `run_sql`) and all 6 `atlas://*` MCP resources —
  * directly from compiled `dist/atlas_bundle.json` and `dist/atlas.sqlite`.
  */
 
@@ -23,8 +23,11 @@ interface AtlasBundle {
   canonical_url: string;
   repo_url: string;
   release_date: string;
+  release_match?: string;
+  archived_release?: { version: string; date: string; products: number; countries: number };
   doi: string;
   citation_authors: { apa: string; bibtex: string };
+  words?: Record<string, Record<string, string>>;
   tables: {
     products: Row[];
     countries: Row[];
@@ -49,7 +52,7 @@ const EPISTEMIC_NOTICE =
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name",
 };
 
 const METHODOLOGY_SECTIONS = {
@@ -115,6 +118,167 @@ async function loadBundle(origin: string): Promise<AtlasBundle> {
   }
   cachedBundle = parseBundle(Buffer.from(await res.arrayBuffer()));
   return cachedBundle;
+}
+
+// ---------------------------------------------------------------------------
+// One lag in words. The same rules as atlas/words.py and atlas/query.py; the word
+// tables themselves come from the bundle, so they are written in one place.
+// ---------------------------------------------------------------------------
+const MIN_COUNTRY_PAIRS = 10;
+const HOW_TO_QUOTE =
+  "Name the step the lag runs to, keep its label (no caveat, at most, at least, not counted), " +
+  "and name the rollout type (national programme, ministry pilot, adopted policy, clinic network sample). " +
+  "A rollout is a programme event: it does not show that any one person could get the product.";
+const COUNTRY_MEDIAN_NOTE =
+  `A median for one country is given only where it rests on at least ${MIN_COUNTRY_PAIRS} clean lags of one ` +
+  "modality. Read each product's lag with its label instead, and do not rank countries.";
+
+const plain = (code: unknown): string => String(code ?? "").replaceAll("_", " ");
+const word = (bundle: AtlasBundle, table: string, code: unknown, fallback?: string): string =>
+  bundle.words?.[table]?.[String(code ?? "")] ?? fallback ?? plain(code);
+const one = (n: unknown): string => Number(n).toFixed(1);
+const capFirst = (text: string): string => text.slice(0, 1).toUpperCase() + text.slice(1);
+const notFound = (message: string): Error => Object.assign(new Error(message), { httpStatus: 404 });
+
+function fmtLagWords(bound: string, lo: unknown, hi: unknown, symbols = true): string {
+  if (bound === "excluded") return "not counted";
+  if (bound === "unknown_bound") return "direction unknown";
+  if (lo === null || lo === undefined || lo === "" || hi === null || hi === undefined || hi === "") return "—";
+  if (bound === "upper_bound") return `${symbols ? "≤" : "at most"} ${one(hi)} months`;
+  if (bound === "lower_bound") return `${symbols ? "≥" : "at least"} ${one(lo)} months`;
+  return one(lo) === one(hi) ? `${one(lo)} months` : `${one(lo)} to ${one(hi)} months`;
+}
+
+function shortReason(bundle: AtlasBundle, text: unknown): string {
+  const byReason = new Map<string, string[]>();
+  for (const part of String(text ?? "").split(/(?=\bM[1-6]: )/).map((x) => x.trim()).filter(Boolean)) {
+    const m = part.match(/^(M[1-6]): ([\s\S]*)$/);
+    const reason = m ? m[2] : part;
+    const steps = byReason.get(reason) ?? [];
+    if (m) steps.push(word(bundle, "steps", m[1], m[1]));
+    byReason.set(reason, steps);
+  }
+  return [...byReason.entries()]
+    .map(([reason, steps]) => (steps.length ? `${capFirst(steps.join(" and "))}: ${reason}` : reason))
+    .join(" ");
+}
+
+function lagWords(bundle: AtlasBundle, row: Row | null | undefined): { figure: string; label: string; kind: string; reason: string } {
+  if (!row) return { figure: "—", label: "no record", kind: "none", reason: "" };
+  const status = String(row.status ?? "");
+  if (status === "excluded_other_brand") return { figure: "—", label: word(bundle, "status", status), kind: "none", reason: "" };
+  if (status.startsWith("missing_")) {
+    const special: Record<string, string> = { brand_unknown: "the brand used is not known", not_needed: "the vaccine is not needed here" };
+    const steps = status.slice(8).split("_").map((c) => word(bundle, "steps", c, c)).join(" and ");
+    return { figure: "—", label: special[String(row.role ?? "")] ?? `no date found for ${steps}`, kind: "none", reason: "" };
+  }
+  if (status === "open") {
+    return { figure: `${one(row.lag_low_months)}+ months`, label: word(bundle, "status", "open"), kind: "open",
+             reason: "Still waiting when the latest WHO data ended." };
+  }
+  if (status !== "computed") return { figure: "—", label: plain(status) || "no record", kind: "none", reason: "" };
+  const bound = String(row.bound ?? "");
+  const flags = String(row.flags ?? "");
+  const low = !bound && row.min_confidence === "low";
+  const extra: string[] = [];
+  if (low) extra.push("Rests on a date of low confidence.");
+  if (flags.includes("negative")) extra.push("The later step is dated before the earlier one.");
+  else if (flags.includes("order_uncertain")) extra.push("The order of the two steps is not certain.");
+  const reason = shortReason(bundle, row.caveats) || (bound ? word(bundle, "bounds_explained", bound, "") : "");
+  const kind = bound ? (bound === "excluded" ? "excluded" : "bounded") : low ? "weak" : "clean";
+  return { figure: fmtLagWords(bound, row.lag_low_months, row.lag_high_months), label: word(bundle, "bounds", bound), kind,
+           reason: [reason, ...extra].filter(Boolean).join(" ") };
+}
+
+function lagSentence(bundle: AtlasBundle, row: Row | null | undefined): string {
+  const w = lagWords(bundle, row);
+  if (w.kind === "none") return `${capFirst(w.label)}.`;
+  let head: string;
+  if ((w.kind === "bounded" || w.kind === "excluded") && (row?.bound === "upper_bound" || row?.bound === "lower_bound")) {
+    head = fmtLagWords(String(row.bound), row.lag_low_months, row.lag_high_months, false);
+  } else if (w.kind === "bounded" || w.kind === "excluded") head = w.figure;
+  else head = `${w.figure} (${w.label})`;
+  return `${capFirst(head)}.` + (w.reason ? ` ${w.reason}` : "");
+}
+
+function labelled(bundle: AtlasBundle, row: Row): Record<string, unknown> {
+  return {
+    ...row,
+    interval_months: [row.lag_low_months ?? null, row.lag_high_months ?? null],
+    label: lagWords(bundle, row).label,
+    reading: lagSentence(bundle, row),
+    rollout_type: row.m6_scope ? word(bundle, "scopes", row.m6_scope, "") : "",
+  };
+}
+
+const norm = (text: unknown): string =>
+  String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).join(" ");
+
+/** The id that a code or a name stands for. The same rule as `_resolve` in atlas/query.py. */
+function resolveName(query: unknown, rows: Row[], idField: string, nameFields: string[], what: string, listing: string): string {
+  const q = norm(query);
+  if (!q) throw notFound(`Missing ${what}.`);
+  const sorted = [...rows].sort((a, b) => (String(a[idField]) < String(b[idField]) ? -1 : String(a[idField]) > String(b[idField]) ? 1 : 0));
+  const byId = sorted.find((r) => norm(r[idField]) === q);
+  if (byId) return String(byId[idField]);
+  let named = sorted.filter((r) => nameFields.some((f) => norm(r[f]) === q));
+  if (named.length === 0) {
+    const words = q.split(" ");
+    named = sorted.filter((r) => {
+      const tokens = norm(r[nameFields[0]]).split(" ");
+      return words.every((w) => tokens.some((t) => t.startsWith(w)));
+    });
+  }
+  if (named.length === 1) return String(named[0][idField]);
+  const show = (r: Row) => `${r[idField]} (${r[nameFields[0]]})`;
+  if (named.length > 1) {
+    throw notFound(`'${String(query)}' fits more than one ${what}: ${named.map(show).join(", ")}. Pass one of these ids.`);
+  }
+  const stem = q.slice(0, 3);
+  const near = sorted.filter((r) => `${norm(r[idField])} ${norm(r[nameFields[0]])}`.split(" ").some((t) => t.startsWith(stem)));
+  const hint = near.length ? `Did you mean ${near.slice(0, 5).map(show).join(", ")}? ` : "";
+  throw notFound(`The Atlas has no ${what} '${String(query)}'. ${hint}The full list is at ${listing}.`);
+}
+const resolveProduct = (bundle: AtlasBundle, product: unknown): string =>
+  resolveName(product, bundle.tables.products, "product_id", ["display_name"], "product", "/v1/products");
+const resolveCountry = (bundle: AtlasBundle, country: unknown): string =>
+  resolveName(country, bundle.tables.countries, "iso3", ["name", "who_name", "global_fund_name", "unicef_name"], "country", "/v1/countries");
+
+function sqlWarnings(sql: string): string[] {
+  const low = sql.toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+  const out: string[] = [];
+  if (!/\b(?:from|join) lags\b/.test(low)) return out;
+  const averages = /\b(?:avg|median|sum|min|max)\s*\(/.test(low);
+  if (!low.includes("bound")) {
+    out.push(
+      "This query reads the lags table without looking at `bound`. The table holds lags marked at most " +
+      "(upper_bound), at least (lower_bound), direction unknown (unknown_bound) and not counted (excluded). " +
+      "For a median use v_clean_lags, or add status = 'computed' AND bound = ''."
+    );
+  }
+  if (averages && !low.includes("segment")) {
+    out.push(
+      "This query aggregates lags without choosing a `segment`. Each pair has one row per step, so the " +
+      "result mixes different steps. Add segment = 'Total' for first approval to rollout."
+    );
+  }
+  if (averages && /group by[^;]*\b(?:iso3|country_name|name)\b/.test(low)) {
+    out.push(
+      "This query aggregates lags by country. No country has more than a handful of clean lags and the " +
+      "products differ between countries, so these figures cannot rank countries. The API withholds a " +
+      `country median below ${MIN_COUNTRY_PAIRS} clean lags.`
+    );
+  }
+  return out;
+}
+
+function withholdCountryMedian(summary: Record<string, unknown>, warnings: string[]): boolean {
+  if (Number(summary.clean_pairs) >= MIN_COUNTRY_PAIRS) return false;
+  summary.median_low_months = null;
+  summary.median_high_months = null;
+  summary.median_withheld = true;
+  for (let i = warnings.length - 1; i >= 0; i--) if (warnings[i].startsWith("Small sample size")) warnings.splice(i, 1);
+  return true;
 }
 
 function medianRound(values: number[], digits = 1): number | null {
@@ -233,12 +397,81 @@ function headlineScope(rows: Row[]): { rows: Row[]; warnings: string[] } {
   };
 }
 
+/** Give a median only for lags that measure the same thing. Returns the warnings to put first. */
+function oneLikeForLikeMedian(
+  bundle: AtlasBundle, rows: Row[], summary: Record<string, unknown>, warnings: string[], segment: string | null, role: string | null
+): string[] {
+  const first: string[] = [];
+  const clean = rows.filter((r) => r.status === "computed" && !r.bound);
+  if (!segment) {
+    const bySegment = [...new Set(rows.map((r) => String(r.segment)))].sort().map((seg) => {
+      const s = summarizeLags(rows.filter((r) => r.segment === seg)).summary;
+      return { segment: seg, from_to: word(bundle, "segments", seg), clean_pairs: s.clean_pairs,
+               median_low_months: s.median_low_months, median_high_months: s.median_high_months,
+               bounded_or_excluded_count: s.bounded_or_excluded_count };
+    });
+    for (const field of ["median_low_months", "median_high_months", "shortest_low_months", "longest_high_months"]) summary[field] = null;
+    summary.median_by_segment = bySegment;
+    summary.median_basis = "none: no segment was given";
+    for (let i = warnings.length - 1; i >= 0; i--) if (warnings[i].startsWith("Small sample size")) warnings.splice(i, 1);
+    first.push(
+      "No segment was given, so no median is returned: the rows cover different steps, and a median across " +
+      "them has no meaning. Pass segment=Total for first approval to rollout, or read summary.median_by_segment. " +
+      "For one product in one country use get_pair (/v1/pairs/{product}/{country})."
+    );
+    return first;
+  }
+  let basis = `lags with no caveat, segment ${segment}`;
+  const roles: Record<string, number> = {};
+  for (const r of clean) if (r.modality === "vaccine") roles[String(r.role)] = (roles[String(r.role)] || 0) + 1;
+  if (!role && Object.keys(roles).length > 1 && roles.first_introduction) {
+    const kept = clean.filter((r) => r.modality !== "vaccine" || r.role === "first_introduction");
+    const lows = kept.map((r) => Number(r.lag_low_months)).filter((n) => !Number.isNaN(n));
+    const highs = kept.map((r) => Number(r.lag_high_months)).filter((n) => !Number.isNaN(n));
+    summary.median_low_months = medianRound(lows);
+    summary.median_high_months = medianRound(highs);
+    summary.shortest_low_months = lows.length ? Math.min(...lows) : null;
+    summary.longest_high_months = highs.length ? Math.max(...highs) : null;
+    summary.pairs_in_median = kept.length;
+    basis += "; vaccines: first introductions only";
+    const kinds = Object.keys(roles).sort().map((k) => `${roles[k]} ${k}`).join(", ");
+    first.push(
+      `The vaccine lags here are of more than one kind (${kinds}). The median counts the ` +
+      `${roles.first_introduction} first introductions only; pass role to choose another kind.`
+    );
+  } else {
+    summary.pairs_in_median = clean.length;
+    if (role) basis += `, role ${role}`;
+  }
+  summary.median_basis = basis;
+  if (new Set(clean.map((r) => r.modality)).size > 1) {
+    first.push("The lags here are of more than one modality; pass modality for a figure that compares like with like.");
+  }
+  if (Number(summary.excluded_other_brand_count) > 0) {
+    first.push(
+      `${summary.excluded_other_brand_count} lag(s) have status excluded_other_brand: the country uses another ` +
+      "brand of the same vaccine type, so no lag is computed for this brand. This is not missing data."
+    );
+  }
+  if (Number(summary.missing_count) > 0) {
+    first.push(
+      `${summary.missing_count} lag(s) have no figure because no public source was found for one of the two ` +
+      "dates (status missing_*). A date that was not found is not evidence that the step did not happen."
+    );
+  }
+  return first;
+}
+
 function formatCitation(bundle: AtlasBundle, style = "all", context?: string): Record<string, unknown> {
   const today = new Date().toISOString().slice(0, 10);
-  const year = bundle.release_date.slice(0, 4);
   const doiUrl = `https://doi.org/${bundle.doi}`;
   // Two builds can carry the same version, so the build date stands beside it.
   const built = bundle.built_at_utc.slice(0, 10);
+  // A preview build has data that no archive holds, so it may not pass as the version whose label it carries.
+  const preview = bundle.release_match === "preview";
+  const label = `preview after version ${bundle.dataset_version}, built ${built}, not archived`;
+  const Label = label[0].toUpperCase() + label.slice(1);
+  const year = preview ? built.slice(0, 4) : bundle.release_date.slice(0, 4);
   const suffix = context ? ` [Query: ${context}]` : "";
   const v = bundle.dataset_version;
   const cites: Record<string, string> = {
@@ -247,24 +480,24 @@ function formatCitation(bundle: AtlasBundle, style = "all", context?: string): R
     accessed: today,
     doi: bundle.doi,
     doi_scope: "concept",
-    release_match: "unverified",
+    release_match: bundle.release_match || "unverified",
     engine_version: bundle.engine_version,
     built_at_utc: bundle.built_at_utc,
     bundle_sha256: bundle.bundle_sha256,
-    inline: `Access Lag Atlas (${v}, built ${built})${suffix}`,
-    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (Version ${v}, built ${built}) [Data set]. Zenodo. ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).${suffix}`,
-    lancet_nature: `Access Lag Atlas, version ${v}, built ${built} (${year}; ${doiUrl}; accessed ${today}).${suffix}`,
-    investment_memo_footnote: `Source: Access Lag Atlas ${v}, built ${built} (${bundle.license}, ${doiUrl})${suffix}. Clean medians exclude bounded/excluded milestones; intervals preserve source precision.`,
+    inline: `Access Lag Atlas (${preview ? label : `${v}, built ${built}`})${suffix}`,
+    apa: `${bundle.citation_authors.apa}. (${year}). Access Lag Atlas (${preview ? Label : `Version ${v}, built ${built}`}) [Data set]. Zenodo. ${doiUrl} (Website: ${bundle.canonical_url}; Repository: ${bundle.repo_url}; License: ${bundle.license}).${suffix}`,
+    lancet_nature: `Access Lag Atlas, ${preview ? label : `version ${v}, built ${built}`} (${year}; ${doiUrl}; accessed ${today}).${suffix}`,
+    investment_memo_footnote: `Source: Access Lag Atlas${preview ? `, ${label}` : ` ${v}, built ${built}`} (${bundle.license}, ${doiUrl})${suffix}. Medians use only lags with no caveat; each figure is a range set by the precision of its dates.`,
     bibtex:
       `@dataset{access_lag_atlas_${v.replace(/[.-]/g, "_")},\n` +
       `  title     = {Access Lag Atlas},\n` +
       `  author    = {${bundle.citation_authors.bibtex}},\n` +
-      `  version   = {${v}},\n` +
+      `  version   = {${v}${preview ? ` (preview built ${built}, not archived)` : ""}},\n` +
       `  year      = {${year}},\n` +
       `  publisher = {Zenodo},\n` +
       `  doi       = {${bundle.doi}},\n` +
       `  url       = {${bundle.canonical_url}},\n` +
-      `  note      = {Built ${built}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
+      `  note      = {${preview ? Label : `Built ${built}`}; Repository: ${bundle.repo_url}; License: ${bundle.license}${suffix}}\n}`,
   };
   if (style !== "all" && style in cites) {
     return { dataset_version: v, style, citation: cites[style] };
@@ -305,15 +538,15 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
   const countryByIso = new Map(bundle.tables.countries.map((c) => [String(c.iso3), c]));
   const ctxByIso = new Map(bundle.tables.context_country.map((c) => [String(c.iso3), c]));
 
-  const productId = args.product_id ? String(args.product_id) : null;
-  const iso3 = args.iso3 ? String(args.iso3).toUpperCase() : null;
+  const productId = args.product_id ? resolveProduct(bundle, args.product_id) : null;
+  const iso3 = args.iso3 ? resolveCountry(bundle, args.iso3) : null;
   const modality = args.modality ? String(args.modality) : null;
   const segment = args.segment ? String(args.segment) : null;
   const role = args.role ? String(args.role) : null;
   const m6Scope = args.m6_scope ? String(args.m6_scope) : null;
   const therapeuticArea = args.therapeutic_area ? String(args.therapeutic_area).toLowerCase() : null;
   const gaviPhase = args.gavi_transition_phase ? String(args.gavi_transition_phase) : null;
-  const includeBounded = Boolean(args.include_bounded);
+  const includeBounded = args.include_bounded !== false;
   const includeOpen = Boolean(args.include_open);
   const includeRows = args.include_rows !== false;
   const requestedLimit = Number(args.limit ?? 100);
@@ -349,7 +582,13 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
     (r) => matchesPlace(r) && (!role || r.role === role) && (!m6Scope || r.m6_scope === m6Scope)
   );
 
-  const { summary, warnings } = summarizeLags(matched);
+  const { summary, warnings: tail } = summarizeLags(matched);
+  const first = oneLikeForLikeMedian(bundle, matched, summary, tail, segment, role);
+  if (iso3 && !productId && segment && withholdCountryMedian(summary, tail)) {
+    summary.median_basis = `none: fewer than ${MIN_COUNTRY_PAIRS} clean lags in this country`;
+    first.push(COUNTRY_MEDIAN_NOTE);
+  }
+  const warnings = [...first, ...tail];
   if (role === "first_introduction") {
     // Waiting pairs carry role 'not_introduced', so the role filter hides them.
     const waiting = new Set(
@@ -371,7 +610,7 @@ function queryLags(bundle: AtlasBundle, args: Record<string, unknown>): Record<s
       if (r.status === "open") return includeOpen;
       return false;
     })
-    .map((r) => ({ ...r, interval_months: [r.lag_low_months, r.lag_high_months] }));
+    .map((r) => labelled(bundle, r));
 
   const returned = includeRows ? filtered.slice(0, limit) : [];
   const truncated = includeRows && filtered.length > limit;
@@ -555,6 +794,23 @@ function getBottleneckBreakdown(bundle: AtlasBundle, args: Record<string, unknow
       };
     });
 
+  if (groupBy === "country") {
+    let withheld = 0;
+    for (const b of breakdown as Record<string, unknown>[]) {
+      b.median_withheld = Number(b.clean_pairs) < MIN_COUNTRY_PAIRS;
+      if (b.median_withheld) {
+        withheld += 1;
+        b.median_low_months = null;
+        b.median_high_months = null;
+      }
+    }
+    warnings.push(
+      `A country median is given only where it rests on at least ${MIN_COUNTRY_PAIRS} clean lags of one ` +
+      `modality; ${withheld} of ${breakdown.length} groups have fewer, so theirs is withheld. The products ` +
+      "differ between countries, so do not rank countries by these figures."
+    );
+  }
+
   return envelope(
     bundle,
     { tool: "get_bottleneck_breakdown", modality, group_by: groupBy },
@@ -607,11 +863,9 @@ function traceProvenance(bundle: AtlasBundle, productId: string, milestoneCode: 
   );
 }
 
-function getProductDossier(bundle: AtlasBundle, productId: string): Record<string, unknown> {
+function getProductDossier(bundle: AtlasBundle, productName: string): Record<string, unknown> {
+  const productId = resolveProduct(bundle, productName);
   const product = bundle.tables.products.find((p) => p.product_id === productId);
-  if (!product) {
-    throw Object.assign(new Error(`Unknown product_id '${productId}'.`), { httpStatus: 404 });
-  }
   const countryByIso = new Map(bundle.tables.countries.map((c) => [String(c.iso3), c]));
   const totalLags = bundle.tables.lags.filter((l) => l.product_id === productId && l.segment === "Total");
   const { summary, warnings } = summarizeLags(totalLags);
@@ -654,6 +908,8 @@ function getProductDossier(bundle: AtlasBundle, productId: string): Record<strin
           status: lg?.status ?? "",
           bound: lg?.bound ?? "",
           caveats: lg?.caveats ?? "",
+          label: lagWords(bundle, lg).label,
+          reading: lagSentence(bundle, lg),
         },
         pricing: {
           first_delivery_price_low: pr?.first_delivery_price_low ?? null,
@@ -687,11 +943,8 @@ function getProductDossier(bundle: AtlasBundle, productId: string): Record<strin
 }
 
 function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, unknown> {
-  const iso = iso3.toUpperCase();
+  const iso = resolveCountry(bundle, iso3);
   const country = bundle.tables.countries.find((c) => c.iso3 === iso);
-  if (!country) {
-    throw Object.assign(new Error(`Unknown iso3 '${iso}'.`), { httpStatus: 404 });
-  }
   const productById = new Map(bundle.tables.products.map((p) => [String(p.product_id), p]));
   const context = bundle.tables.context_country.find((c) => c.iso3 === iso) ?? null;
   const totalLags = bundle.tables.lags.filter((l) => l.iso3 === iso && l.segment === "Total");
@@ -720,6 +973,8 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
     bundle.tables.lags.filter((l) => l.iso3 === iso && l.modality === "biologic" && l.segment === "approval_to_registration")
   );
 
+  const withheld = [vax, med, dx, bioReg].map((x) => withholdCountryMedian(x.summary, x.warnings));
+
   const productsView = totalLags.map((r) => {
     const pid = String(r.product_id);
     const prod = productById.get(pid);
@@ -735,6 +990,8 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
       total_lag_months: [r.lag_low_months, r.lag_high_months],
       total_lag_status: r.status,
       total_lag_bound: r.bound,
+      total_lag_label: lagWords(bundle, r).label,
+      total_lag_reading: lagSentence(bundle, r),
       first_delivery_price_low: pr?.first_delivery_price_low ?? null,
       first_delivery_currency: pr?.first_delivery_currency ?? "",
       latest_price_low: pr?.latest_price_low ?? null,
@@ -756,12 +1013,103 @@ function getCountryDossier(bundle: AtlasBundle, iso3: string): Record<string, un
       total_lags: totalLags,
     },
     [
+      ...(withheld.some(Boolean) ? [COUNTRY_MEDIAN_NOTE] : []),
       ...vax.warnings.map((w) => `[vaccine] ${w}`),
       ...[...medLags.warnings, ...med.warnings].map((w) => `[medicine] ${w}`),
       ...dx.warnings.map((w) => `[diagnostic] ${w}`),
       ...bioReg.warnings.map((w) => `[biologic] ${w}`),
     ],
     `country_dossier(${iso})`
+  );
+}
+
+/** One product in one country. The same answer as AtlasClient.get_pair. */
+function getPair(bundle: AtlasBundle, product: unknown, country: unknown): Record<string, unknown> {
+  const pid = resolveProduct(bundle, product);
+  const iso = resolveCountry(bundle, country);
+  const prod = bundle.tables.products.find((x) => x.product_id === pid)!;
+  const ctry = bundle.tables.countries.find((x) => x.iso3 === iso)!;
+  const lags = bundle.tables.lags
+    .filter((l) => l.product_id === pid && l.iso3 === iso)
+    .sort((a, b) => (String(a.segment) < String(b.segment) ? -1 : String(a.segment) > String(b.segment) ? 1 : 0));
+  if (lags.length === 0) throw notFound(`${prod.display_name} is not tracked in ${ctry.name}.`);
+  const sourceById = new Map(bundle.tables.sources.map((x) => [String(x.source_id), x]));
+  const milestones = new Map(
+    bundle.tables.milestones
+      .filter((m) => m.product_id === pid && (!m.iso3 || m.iso3 === iso))
+      .map((m) => [String(m.milestone_code), m])
+  );
+  const caveatsOf = (code: string) =>
+    bundle.tables.caveats
+      .filter((c) => c.product_id === pid && (!c.iso3 || c.iso3 === iso) && c.milestone_code === code)
+      .sort((a, b) => `${a.caveat}|${a.segments}`.localeCompare(`${b.caveat}|${b.segments}`))
+      .map((c) => ({ caveat: c.caveat, meaning: word(bundle, "caveats", c.caveat), segments: c.segments, reason: c.reason }));
+  const steps = ["M1", "M2", "M3", "M4", "M5", "M6"].map((code) => {
+    const m = milestones.get(code);
+    if (!m) return { milestone_code: code, step: word(bundle, "steps", code), status: "no_record" };
+    const source = sourceById.get(String(m.source_id));
+    return {
+      milestone_code: code,
+      step: word(bundle, "steps", code),
+      status: m.status,
+      date: m.date || null,
+      date_precision: m.date_precision || null,
+      precision_in_words: word(bundle, "precision", m.date_precision, ""),
+      confidence: m.confidence || null,
+      rollout_type: code === "M6" && m.m6_scope ? word(bundle, "scopes", m.m6_scope, "") : "",
+      caveats: caveatsOf(code),
+      evidence: m.evidence || null,
+      source_id: m.source_id || null,
+      source_url: source?.url || null,
+      source_sha256: source?.sha256 || null,
+      notes: m.notes || null,
+    };
+  });
+  const segment = prod.modality === "biologic" ? "approval_to_registration" : "Total";
+  const headRow = lags.find((l) => l.segment === segment);
+  const words = lagWords(bundle, headRow);
+  const scope = String(milestones.get("M6")?.m6_scope ?? "");
+  const headline = {
+    segment,
+    from_to: word(bundle, "segments", segment),
+    figure: words.figure,
+    label: words.label,
+    kind: words.kind,
+    reason: words.reason,
+    reading: lagSentence(bundle, headRow),
+    status: headRow ? headRow.status : "no_record",
+    bound: headRow?.bound || "",
+    interval_months: headRow ? [headRow.lag_low_months ?? null, headRow.lag_high_months ?? null] : [null, null],
+    rollout_type: scope ? word(bundle, "scopes", scope, "") : "",
+    rollout_type_explained: scope ? word(bundle, "scopes_explained", scope, "") : "",
+  };
+  const warnings: string[] = [];
+  if (["bounded", "excluded", "weak", "open"].includes(headline.kind)) {
+    warnings.push(`The headline figure carries the label '${headline.label}'. Do not quote it without the label and its reason.`);
+  }
+  if (headline.kind === "none") {
+    warnings.push("There is no headline figure for this pair. A date that was not found is not evidence that the step did not happen.");
+  }
+  if (scope && scope !== "national_programme") {
+    warnings.push(`The rollout on record is a ${word(bundle, "scopes", scope)}, not a national programme.`);
+  }
+  if (segment !== "Total") {
+    warnings.push("Biologics have no national-programme rollout figure in the Atlas; the headline runs from first approval to national registration.");
+  }
+  return envelope(
+    bundle,
+    { tool: "get_pair", product_id: pid, iso3: iso },
+    {
+      product: { product_id: prod.product_id, display_name: prod.display_name, modality: prod.modality, therapeutic_area: prod.therapeutic_area },
+      country: { iso3: ctry.iso3, name: ctry.name },
+      headline,
+      how_to_quote: HOW_TO_QUOTE,
+      steps,
+      lags: lags.map((r) => ({ ...labelled(bundle, r), from_to: word(bundle, "segments", r.segment) })),
+      page: `${bundle.canonical_url.replace(/\/$/, "")}/products/${pid}/${iso.toLowerCase()}/`,
+    },
+    warnings,
+    `pair(${pid}/${iso})`
   );
 }
 
@@ -1089,7 +1437,7 @@ async function runReadOnlySql(
       const answer = await runSqlHelper(sqlitePath, cleaned, limit, sqlTime.leftMs);
       if (answer) {
         const { rows: results, truncated } = answer;
-        const warnings = truncated ? [`Result set truncated to limit=${limit} rows.`] : [];
+        const warnings = [...sqlWarnings(cleaned), ...(truncated ? [`Result set truncated to limit=${limit} rows.`] : [])];
         return envelope(bundle, { tool: "run_sql", sql: cleaned, limit }, { row_count: results.length, truncated, results }, warnings, "custom_sql_query");
       }
     } finally {
@@ -1128,10 +1476,10 @@ async function runReadOnlySql(
 }
 
 const MCP_RESOURCES = [
-  { uri: "atlas://methodology", name: "METHODOLOGY.md", description: "Epistemic constitution, M1-M6 definitions, register forensics, and bound rules.", mimeType: "text/markdown" },
+  { uri: "atlas://methodology", name: "METHODOLOGY.md", description: "Method: M1-M6 definitions, what each national register's dates mean, and the rules for bounds.", mimeType: "text/markdown" },
   { uri: "atlas://decisions", name: "DECISIONS.jsonl", description: "Append-only Architecture and Methodological Decision Records (ADRs).", mimeType: "application/x-ndjson" },
   { uri: "atlas://manifest", name: "release_manifest.json", description: "SHA-256 inventory of all compiled distribution artifacts.", mimeType: "application/json" },
-  { uri: "atlas://llms.txt", name: "llms.txt", description: "Concise AI-agent discovery file and anti-hallucination rules.", mimeType: "text/plain" },
+  { uri: "atlas://llms.txt", name: "llms.txt", description: "Short guide for AI agents: what the Atlas holds and the rules for quoting a figure.", mimeType: "text/plain" },
   { uri: "atlas://llms-full.txt", name: "llms-full.txt", description: "Complete machine-readable Atlas manual with schemas, ADRs, and benchmarks.", mimeType: "text/plain" },
   { uri: "atlas://openapi.json", name: "openapi.json", description: "OpenAPI 3.1.0 specification for REST and MCP endpoints.", mimeType: "application/json" },
 ];
@@ -1172,6 +1520,7 @@ async function readMcpResource(bundle: AtlasBundle, origin: string, uri: string)
 const MODALITY_ENUM = ["vaccine", "medicine", "diagnostic", "biologic"];
 
 const MCP_TOOLS = [
+  { name: "get_pair", description: "One product in one country: the headline lag with its label, reason and rollout type, every dated step with its source, and a citation. Accepts ids or names.", inputSchema: { type: "object", required: ["product", "country"], properties: { product: { type: "string" }, country: { type: "string" } } } },
   { name: "get_methodology", description: "Return epistemic rules and ratified ADRs from DECISIONS.jsonl.", inputSchema: { type: "object", properties: { topic: { type: "string" } } } },
   {
     name: "query_lags",
@@ -1207,16 +1556,84 @@ const MCP_TOOLS = [
   { name: "run_sql", description: "Execute a read-only SELECT/WITH SQL query against the compiled SQLite database (12 tables + 6 epistemic views). A query may run for 5 seconds and return 500 rows. MEDIAN(x) and ROUND_EVEN(x, digits) are available.", inputSchema: { type: "object", required: ["sql"], properties: { sql: { type: "string" }, limit: { type: "integer" } } } },
 ];
 
-// The packaged OpenAPI file carries the same self-contained schemas as Python MCP.
-function toolsWithOutputs() {
+const LEGACY_VERSIONS = ["2025-03-26", "2024-11-05"];
+const MODERN_VERSIONS = ["2026-07-28"];
+const META_VERSION = "io.modelcontextprotocol/protocolVersion";
+const FALLBACK_INSTRUCTIONS =
+  "Access Lag Atlas. For one product in one country call get_pair. When you report a lag, name the step it runs to, " +
+  "keep its label (no caveat, at most, at least, not counted) and name the rollout type. Do not rank countries.";
+
+// The packaged OpenAPI file carries the tool definitions and output schemas of the Python MCP server,
+// so both servers describe the tools in the same words. The short list above is used only without that file.
+function packagedMcp(): { tools: Record<string, unknown>[]; instructions: string } {
   const file = resolveBundledPath("dist/openapi.json", "openapi.json");
-  if (!file) return MCP_TOOLS;
-  const schemas = JSON.parse(fs.readFileSync(file, "utf8")).components.schemas;
-  return MCP_TOOLS.map((tool) => schemas[tool.name]
-    ? { ...tool, outputSchema: schemas[tool.name] } : tool);
+  if (!file) return { tools: MCP_TOOLS, instructions: FALLBACK_INSTRUCTIONS };
+  const spec = JSON.parse(fs.readFileSync(file, "utf8"));
+  const schemas = spec.components.schemas;
+  const tools: Record<string, unknown>[] = spec["x-mcp"]?.tools ?? MCP_TOOLS;
+  return {
+    tools: tools.map((tool) => (schemas[String(tool.name)] ? { ...tool, outputSchema: schemas[String(tool.name)] } : tool)),
+    instructions: spec["x-mcp"]?.instructions ?? FALLBACK_INSTRUCTIONS,
+  };
+}
+
+function modernVersion(msg: unknown): string | null {
+  const meta = (msg as { params?: { _meta?: Record<string, unknown> } })?.params?._meta;
+  const version = meta && typeof meta === "object" ? meta[META_VERSION] : undefined;
+  return version === undefined || version === null ? null : String(version);
+}
+
+/** Streamable HTTP, 2026-07-28: the version, method and name in the headers must equal those in the body. */
+function headerMismatch(msg: Record<string, unknown>, headers: Headers): Record<string, unknown> | null {
+  const version = modernVersion(msg);
+  if (version === null) return null;
+  const params = (msg.params ?? {}) as Record<string, unknown>;
+  const expected: [string, unknown][] = [["MCP-Protocol-Version", version], ["Mcp-Method", msg.method]];
+  if (msg.method === "tools/call" || msg.method === "prompts/get") expected.push(["Mcp-Name", params.name]);
+  else if (msg.method === "resources/read") expected.push(["Mcp-Name", params.uri]);
+  for (const [name, want] of expected) {
+    let got: string | null = headers.get(name);
+    let problem: string;
+    if (got === null) problem = `required header ${name} is missing`;
+    else {
+      got = got.trim();
+      if (name === "Mcp-Name" && got.startsWith("=?base64?") && got.endsWith("?=")) {
+        try {
+          got = Buffer.from(got.slice(9, -2), "base64").toString("utf8");
+        } catch {
+          got = null;
+        }
+      }
+      if (got === String(want)) continue;
+      problem = `${name} header value '${got}' does not match body value '${String(want)}'`;
+    }
+    return { jsonrpc: "2.0", id: msg.id ?? null, error: { code: -32020, message: `Header mismatch: ${problem}` } };
+  }
+  return null;
+}
+
+function modernHttpStatus(msg: Record<string, unknown>, out: Record<string, unknown>): number {
+  if (modernVersion(msg) === null && msg.method !== "server/discover") return 200;
+  const code = (out.error as { code?: number } | undefined)?.code;
+  return code === -32022 || code === -32020 ? 400 : code === -32601 ? 404 : 200;
 }
 
 async function dispatchMcpRpc(
+  bundle: AtlasBundle,
+  origin: string,
+  msg: Record<string, unknown>,
+  sqlTime: { leftMs: number }
+): Promise<Record<string, unknown> | null> {
+  const out = await answerMcpRpc(bundle, origin, msg, sqlTime);
+  // A request of protocol 2026-07-28 or later names its version in `_meta`, and every result says it is complete.
+  const modern = modernVersion(msg) !== null || msg.method === "server/discover";
+  if (out && modern && out.result && typeof out.result === "object") {
+    out.result = { resultType: "complete", ...(out.result as Record<string, unknown>) };
+  }
+  return out;
+}
+
+async function answerMcpRpc(
   bundle: AtlasBundle,
   origin: string,
   msg: Record<string, unknown>,
@@ -1227,24 +1644,43 @@ async function dispatchMcpRpc(
   const params = (msg.params ?? {}) as Record<string, unknown>;
   if (msg.id === undefined && method.startsWith("notifications/")) return null;
 
-  if (method === "initialize") {
+  const requested = modernVersion(msg);
+  if (requested !== null && !MODERN_VERSIONS.includes(requested)) {
+    return { jsonrpc: "2.0", id, error: { code: -32022, message: "Unsupported protocol version",
+                                           data: { supported: [...MODERN_VERSIONS, ...LEGACY_VERSIONS], requested } } };
+  }
+  if (method === "server/discover") {
     return {
       jsonrpc: "2.0",
       id,
       result: {
-        protocolVersion: "2025-03-26",
+        supportedVersions: [...MODERN_VERSIONS, ...LEGACY_VERSIONS],
+        capabilities: { tools: {}, resources: {} },
+        _meta: { "io.modelcontextprotocol/serverInfo": { name: "access-lag-atlas-mcp", version: bundle.engine_version } },
+        instructions: packagedMcp().instructions,
+        ttlMs: 3_600_000,
+        cacheScope: "public",
+      },
+    };
+  }
+  if (method === "initialize") {
+    const asked = String(params.protocolVersion ?? "");
+    return {
+      jsonrpc: "2.0",
+      id,
+      result: {
+        protocolVersion: LEGACY_VERSIONS.includes(asked) ? asked : "2025-03-26",
         capabilities: {
           tools: { listChanged: false },
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: { name: "access-lag-atlas-mcp", version: bundle.engine_version },
-        instructions:
-          "Access Lag Atlas epistemic MCP server. Never average or pool bounded/excluded lags into clean medians; always report [low, high] month intervals, m6_scope, and SHA-256 provenance from trace_provenance.",
+        instructions: packagedMcp().instructions,
       },
     };
   }
   if (method === "ping") return { jsonrpc: "2.0", id, result: {} };
-  if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: toolsWithOutputs() } };
+  if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: packagedMcp().tools } };
   if (method === "resources/list") return { jsonrpc: "2.0", id, result: { resources: MCP_RESOURCES } };
   if (method === "resources/read") {
     const uri = String(params.uri ?? "");
@@ -1264,7 +1700,10 @@ async function dispatchMcpRpc(
     const args = (params.arguments ?? {}) as Record<string, unknown>;
     try {
       let payload: Record<string, unknown>;
-      if (name === "get_methodology") payload = getMethodology(bundle, args.topic ? String(args.topic) : undefined);
+      if (name === "get_pair") {
+        if (!args.product || !args.country) throw new Error("Missing required parameters: product and country");
+        payload = getPair(bundle, args.product, args.country);
+      } else if (name === "get_methodology") payload = getMethodology(bundle, args.topic ? String(args.topic) : undefined);
       else if (name === "query_lags") payload = queryLags(bundle, args);
       else if (name === "get_bottleneck_breakdown") payload = getBottleneckBreakdown(bundle, args);
       else if (name === "get_product_dossier") payload = getProductDossier(bundle, String(args.product_id ?? ""));
@@ -1317,8 +1756,12 @@ export default async function handler(req: Request): Promise<Response> {
         }
         return outs.length === 0 ? new Response(null, { status: 202, headers: CORS_HEADERS }) : jsonResponse(outs, 200, v);
       }
+      const mismatch = headerMismatch(rpc as Record<string, unknown>, req.headers);
+      if (mismatch) return jsonResponse(mismatch, 400, v);
       const out = await dispatchMcpRpc(bundle, url.origin, rpc as Record<string, unknown>, sqlTime);
-      return out === null ? new Response(null, { status: 202, headers: CORS_HEADERS }) : jsonResponse(out, 200, v);
+      return out === null
+        ? new Response(null, { status: 202, headers: CORS_HEADERS })
+        : jsonResponse(out, modernHttpStatus(rpc as Record<string, unknown>, out), v);
     }
 
     if (req.method !== "GET") {
@@ -1344,6 +1787,7 @@ export default async function handler(req: Request): Promise<Response> {
             "/v1/countries",
             "/v1/prices",
             "/v1/findings",
+            "/v1/pairs/{product}/{country}",
             "/v1/provenance/{product_id}/{milestone_code}",
             "/v1/citation",
           ],
@@ -1361,7 +1805,7 @@ export default async function handler(req: Request): Promise<Response> {
       return jsonResponse(
         queryLags(bundle, {
           ...qp,
-          include_bounded: qp.include_bounded === "true",
+          include_bounded: qp.include_bounded !== "false",
           include_open: qp.include_open === "true",
           include_rows: qp.include_rows !== "false",
           limit: qp.limit ? Number(qp.limit) : 100,
@@ -1390,6 +1834,13 @@ export default async function handler(req: Request): Promise<Response> {
         (f) => (!qp.modality || f.modality === qp.modality) && (!qp.figure || f.figure === qp.figure)
       );
       return jsonResponse(envelope(bundle, { tool: "list_findings", ...qp }, { count: rows.length, findings: rows }), 200, v, 300);
+    }
+    if (reqPath.startsWith("/v1/pairs/")) {
+      const parts = reqPath.slice("/v1/pairs/".length).split("/").filter(Boolean).map(decodeURIComponent);
+      if (parts.length !== 2) {
+        return jsonResponse({ error: "Use /v1/pairs/{product}/{country}, for example /v1/pairs/bdq/KEN", status: 400 }, 400, v);
+      }
+      return jsonResponse(getPair(bundle, parts[0], parts[1]), 200, v, 300);
     }
     if (reqPath.startsWith("/v1/provenance/")) {
       const parts = reqPath.slice("/v1/provenance/".length).split("/").filter(Boolean).map(decodeURIComponent);

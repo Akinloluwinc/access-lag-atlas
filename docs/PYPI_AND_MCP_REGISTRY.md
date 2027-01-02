@@ -60,6 +60,11 @@ The registry manifest is pre-validated at [`distribution/mcp-registry/server.jso
 > **PyPI Ownership Verification:** When publishing a `packages` entry with `"registryType": "pypi"`, the Official MCP Registry inspects the live PyPI README for `<!-- mcp-name: io.github.Akinloluwinc/access-lag-atlas -->`. This marker is embedded at line 1 of `README.md` so PyPI releases automatically pass ownership validation. (Remote-only publishing without `packages` bypasses PyPI README validation.)
 
 ### Official MCP Registry (`registry.modelcontextprotocol.io`)
+
+**At every release** (the registry's latest entry was still `1.3.0` on 2 January 2027, one release behind):
+
+- In the commit that is tagged, set `ARCHIVED_RELEASE` in [`atlas/__init__.py`](../atlas/__init__.py) to the new version, date, product and country counts and the SHA-256 of `data/unified/milestones.csv`. The website, the API and `llms.txt` compare the build with it: a build whose milestones differ calls itself a preview and says it is not archived.
+- Publish `distribution/mcp-registry/server.json` again with the new version, after PyPI shows it. A test keeps its tool list equal to the server's.
 1. Download the official `mcp-publisher` macOS binary (no Homebrew needed):
    ```bash
    curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
