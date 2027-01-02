@@ -966,8 +966,8 @@ lzd,medicine,MLI,medicine_country,Total,,,missing_M6,,2017-03-22,USD,1.379,1.379
 lzd,medicine,NER,medicine_country,Total,,,missing_M6,,2023-03-06,USD,0.349,0.349,tablet,2025,USD,0.1703,0.1703,,,,
 lzd,medicine,SLE,medicine_country,Total,65.7,77.7,computed,unknown_bound,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,NGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,medicine,GHA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,medicine,RWA,medicine_country,Total,,,missing_M6,,2019-06-14,USD,0.57143,0.57143,tablet,2020,USD,0.48571,0.48571,,,,
+sof,medicine,GHA,medicine_country,Total,108.8,120.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,medicine,RWA,medicine_country,Total,17.8,18.8,computed,,2019-06-14,USD,0.57143,0.57143,tablet,2020,USD,0.48571,0.48571,,,,
 sof,medicine,ZWE,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,TZA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,UGA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
@@ -986,21 +986,21 @@ sof,medicine,BWA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fun
 sof,medicine,NAM,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,SWZ,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,IND,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,medicine,IDN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,medicine,IDN,medicine_country,Total,42.8,43.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,PHL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,BGD,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,medicine,PAK,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,medicine,PAK,medicine_country,Total,24.8,36.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,VNM,medicine_country,Total,,,missing_M6,,2021-01-02,USD,0.65,0.65,tablet,2021,USD,0.65,0.65,,,,
-sof,medicine,BRA,medicine_country,Total,18.5,18.5,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,medicine,BRA,medicine_country,Total,21.8,22.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,PER,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,COL,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,MEX,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,ARG,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,medicine,EGY,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,medicine,EGY,medicine_country,Total,9.8,10.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,MAR,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
-sof,medicine,THA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
+sof,medicine,THA,medicine_country,Total,48.9,60.8,computed,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,NPL,medicine_country,Total,,,missing_M6,,2021-01-27,USD,0.65,0.65,tablet,2021,USD,0.65,0.65,,,,
-sof,medicine,KHM,medicine_country,Total,,,missing_M6,,2024-09-02,USD,0.92857,0.92857,tablet,2024,USD,0.92857,0.92857,,,,
+sof,medicine,KHM,medicine_country,Total,24.8,36.8,computed,,2024-09-02,USD,0.92857,0.92857,tablet,2024,USD,0.92857,0.92857,,,,
 sof,medicine,LKA,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,AGO,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."
 sof,medicine,BEN,medicine_country,Total,,,missing_M6,,,,,,,,,,,,,,"No Global Fund delivery of this product to this country in the file, so no price."

@@ -9210,8 +9210,8 @@ sof,medicine,GHA,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,GHA,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
 sof,medicine,GHA,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,GHA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-sof,medicine,GHA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-sof,medicine,GHA,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
+sof,medicine,GHA,medicine_country,national_programme,E,core,M5,M6,,,2023,year,,,missing_M5,,,,
+sof,medicine,GHA,medicine_country,national_programme,Total,core,M1,M6,2013-12-06,day,2023,year,108.8,120.8,computed,,coarse_precision,medium,
 sof,medicine,GHA,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,,,,,missing_M3,,,,
 sof,medicine,GHA,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,GHA,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
@@ -9219,8 +9219,8 @@ sof,medicine,RWA,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,RWA,medicine_country,,B,core,M2,M3,2017-07-20,day,2023-05-12,day,69.7,69.7,computed,upper_bound,,medium,"M3: Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded."
 sof,medicine,RWA,medicine_country,,C,core,M2,M4,2017-07-20,day,2019-04-25,day,21.2,21.2,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,medicine,RWA,medicine_country,,D,core,M4,M5,2019-04-25,day,2019-06-14,day,1.6,1.6,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-sof,medicine,RWA,medicine_country,,E,core,M5,M6,2019-06-14,day,,,,,missing_M6,,,,
-sof,medicine,RWA,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
+sof,medicine,RWA,medicine_country,policy_adoption,E,core,M5,M6,2019-06-14,day,2015-06,month,-48.4,-47.5,computed,lower_bound,negative;coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+sof,medicine,RWA,medicine_country,policy_adoption,Total,core,M1,M6,2013-12-06,day,2015-06,month,17.8,18.8,computed,,coarse_precision,medium,
 sof,medicine,RWA,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,2023-05-12,day,113.1,113.1,computed,upper_bound,,medium,"M3: Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded."
 sof,medicine,RWA,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,2019-06-14,day,66.2,66.2,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,medicine,RWA,medicine_country,,registration_to_delivery,headline,M3,M5,2023-05-12,day,2019-06-14,day,-46.9,-46.9,computed,unknown_bound,negative,medium,"M3: Rwanda FDA register starts in April 2021 (floor_year=2021), so earlier registrations before 2021 cannot be excluded. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -9390,8 +9390,8 @@ sof,medicine,IDN,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,IDN,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
 sof,medicine,IDN,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,IDN,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-sof,medicine,IDN,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-sof,medicine,IDN,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
+sof,medicine,IDN,medicine_country,ministry_pilot,E,core,M5,M6,,,2017-07,month,,,missing_M5,,,,
+sof,medicine,IDN,medicine_country,ministry_pilot,Total,core,M1,M6,2013-12-06,day,2017-07,month,42.8,43.8,computed,,coarse_precision,medium,
 sof,medicine,IDN,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,,,,,missing_M3,,,,
 sof,medicine,IDN,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,IDN,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
@@ -9414,14 +9414,14 @@ sof,medicine,BGD,medicine_country,,approval_to_registration,headline,M1,M3,2013-
 sof,medicine,BGD,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,BGD,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
 sof,medicine,PAK,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43.4,43.4,computed,,,high,
-sof,medicine,PAK,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
+sof,medicine,PAK,medicine_country,,B,core,M2,M3,2017-07-20,day,2014-11,month,-32.6,-31.6,computed,excluded,negative;coarse_precision,low,M3: Month taken from a journal article that shows no record of the regulator; kept out of the figures until DRAP's records confirm it.
 sof,medicine,PAK,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,PAK,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-sof,medicine,PAK,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-sof,medicine,PAK,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
-sof,medicine,PAK,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,,,,,missing_M3,,,,
+sof,medicine,PAK,medicine_country,national_programme,E,core,M5,M6,,,2016,year,,,missing_M5,,,,
+sof,medicine,PAK,medicine_country,national_programme,Total,core,M1,M6,2013-12-06,day,2016,year,24.8,36.8,computed,,coarse_precision,medium,
+sof,medicine,PAK,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,2014-11,month,10.8,11.8,computed,excluded,coarse_precision,low,M3: Month taken from a journal article that shows no record of the regulator; kept out of the figures until DRAP's records confirm it.
 sof,medicine,PAK,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
-sof,medicine,PAK,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+sof,medicine,PAK,medicine_country,,registration_to_delivery,headline,M3,M5,2014-11,month,,,,,missing_M5,,,,
 sof,medicine,VNM,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43.4,43.4,computed,,,high,
 sof,medicine,VNM,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
 sof,medicine,VNM,medicine_country,,C,core,M2,M4,2017-07-20,day,2020-07-06,day,35.5,35.5,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
@@ -9435,8 +9435,8 @@ sof,medicine,BRA,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,BRA,medicine_country,,B,core,M2,M3,2017-07-20,day,2015-03-30,day,-27.7,-27.7,computed,,negative,high,
 sof,medicine,BRA,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,BRA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-sof,medicine,BRA,medicine_country,policy_adoption,E,core,M5,M6,,,2015-06-23,day,,,missing_M5,,,,
-sof,medicine,BRA,medicine_country,policy_adoption,Total,core,M1,M6,2013-12-06,day,2015-06-23,day,18.5,18.5,computed,,,high,
+sof,medicine,BRA,medicine_country,national_programme,E,core,M5,M6,,,2015-10,month,,,missing_M5,,,,
+sof,medicine,BRA,medicine_country,national_programme,Total,core,M1,M6,2013-12-06,day,2015-10,month,21.8,22.8,computed,,coarse_precision,medium,
 sof,medicine,BRA,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,2015-03-30,day,15.7,15.7,computed,,,high,
 sof,medicine,BRA,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,BRA,medicine_country,,registration_to_delivery,headline,M3,M5,2015-03-30,day,,,,,missing_M5,,,,
@@ -9480,8 +9480,8 @@ sof,medicine,EGY,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,EGY,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
 sof,medicine,EGY,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,EGY,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-sof,medicine,EGY,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-sof,medicine,EGY,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
+sof,medicine,EGY,medicine_country,national_programme,E,core,M5,M6,,,2014-10,month,,,missing_M5,,,,
+sof,medicine,EGY,medicine_country,national_programme,Total,core,M1,M6,2013-12-06,day,2014-10,month,9.8,10.8,computed,,coarse_precision,medium,
 sof,medicine,EGY,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,,,,,missing_M3,,,,
 sof,medicine,EGY,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,EGY,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
@@ -9498,8 +9498,8 @@ sof,medicine,THA,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,THA,medicine_country,,B,core,M2,M3,2017-07-20,day,2018-04-17,day,8.9,8.9,computed,upper_bound,,medium,M3: Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,medicine,THA,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,THA,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
-sof,medicine,THA,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-sof,medicine,THA,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
+sof,medicine,THA,medicine_country,policy_adoption,E,core,M5,M6,,,2018,year,,,missing_M5,,,,
+sof,medicine,THA,medicine_country,policy_adoption,Total,core,M1,M6,2013-12-06,day,2018,year,48.9,60.8,computed,,coarse_precision,medium,
 sof,medicine,THA,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,2018-04-17,day,52.3,52.3,computed,upper_bound,,medium,M3: Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,medicine,THA,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,THA,medicine_country,,registration_to_delivery,headline,M3,M5,2018-04-17,day,,,,,missing_M5,,,,
@@ -9516,8 +9516,8 @@ sof,medicine,KHM,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43
 sof,medicine,KHM,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
 sof,medicine,KHM,medicine_country,,C,core,M2,M4,2017-07-20,day,2024-06-07,day,82.6,82.6,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,medicine,KHM,medicine_country,,D,core,M4,M5,2024-06-07,day,2024-09-02,day,2.9,2.9,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
-sof,medicine,KHM,medicine_country,,E,core,M5,M6,2024-09-02,day,,,,,missing_M6,,,,
-sof,medicine,KHM,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
+sof,medicine,KHM,medicine_country,ministry_pilot,E,core,M5,M6,2024-09-02,day,2016,year,-104.0,-92.1,computed,lower_bound,negative;coarse_precision,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+sof,medicine,KHM,medicine_country,ministry_pilot,Total,core,M1,M6,2013-12-06,day,2016,year,24.8,36.8,computed,,coarse_precision,medium,
 sof,medicine,KHM,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,,,,,missing_M3,,,,
 sof,medicine,KHM,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,2024-09-02,day,128.9,128.9,computed,upper_bound,,medium,"M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,medicine,KHM,medicine_country,,registration_to_delivery,headline,M3,M5,,,2024-09-02,day,,,missing_M3,,,,
@@ -9540,14 +9540,14 @@ sof,medicine,AGO,medicine_country,,approval_to_registration,headline,M1,M3,2013-
 sof,medicine,AGO,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
 sof,medicine,AGO,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
 sof,medicine,BEN,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43.4,43.4,computed,,,high,
-sof,medicine,BEN,medicine_country,,B,core,M2,M3,2017-07-20,day,,,,,missing_M3,,,,
+sof,medicine,BEN,medicine_country,,B,core,M2,M3,2017-07-20,day,2016,year,-18.6,-6.6,computed,,negative;coarse_precision,medium,
 sof,medicine,BEN,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
 sof,medicine,BEN,medicine_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 sof,medicine,BEN,medicine_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
 sof,medicine,BEN,medicine_country,,Total,core,M1,M6,2013-12-06,day,,,,,missing_M6,,,,
-sof,medicine,BEN,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,,,,,missing_M3,,,,
+sof,medicine,BEN,medicine_country,,approval_to_registration,headline,M1,M3,2013-12-06,day,2016,year,24.8,36.8,computed,,coarse_precision,medium,
 sof,medicine,BEN,medicine_country,,approval_to_delivery,headline,M1,M5,2013-12-06,day,,,,,missing_M5,,,,
-sof,medicine,BEN,medicine_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
+sof,medicine,BEN,medicine_country,,registration_to_delivery,headline,M3,M5,2016,year,,,,,missing_M5,,,,
 sof,medicine,MLI,medicine_country,,A,core,M1,M2,2013-12-06,day,2017-07-20,day,43.4,43.4,computed,,,high,
 sof,medicine,MLI,medicine_country,,B,core,M2,M3,2017-07-20,day,2017,year,-6.6,5.4,computed,upper_bound,order_uncertain;coarse_precision,medium,M3: Mali DPM Nomenclature_2024.csv has sparse years and a 2011 floor; earlier lapsed registrations may be absent (DEC-2026-12-28-07).
 sof,medicine,MLI,medicine_country,,C,core,M2,M4,2017-07-20,day,,,,,missing_M4,,,,
@@ -11843,383 +11843,383 @@ oraquick_hiv_st,diagnostic,SLE,diagnostic_country,,Total,core,M1,M6,2012,year,,,
 oraquick_hiv_st,diagnostic,SLE,diagnostic_country,,approval_to_registration,headline,M1,M3,2012,year,,,,,missing_M3,,,,
 oraquick_hiv_st,diagnostic,SLE,diagnostic_country,,approval_to_delivery,headline,M1,M5,2012,year,2022-02-10,day,109.3,121.3,computed,upper_bound,coarse_precision,medium,"M5: Global Fund PQR records Global Fund-financed transactions only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
 oraquick_hiv_st,diagnostic,SLE,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2022-02-10,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NGA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,GHA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,RWA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ZWE,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,TZA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,C,core,M2,M4,2015,year,2020-06-16,day,53.5,65.5,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2020-06-16,day,55.6,55.6,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,D,core,M4,M5,2020-06-16,day,2020-11-27,day,5.4,5.4,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,E,core,M5,M6,2020-11-27,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2020-11-27,day,59.9,60.9,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2020-11-27,day,61.0,61.0,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,UGA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2020-11-27,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,C,core,M2,M4,2015,year,2021-06-23,day,65.7,77.7,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2021-06-23,day,67.8,67.8,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,D,core,M4,M5,2021-06-23,day,2022-01-10,day,6.6,6.6,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,E,core,M5,M6,2022-01-10,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2022-01-10,day,73.4,74.3,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2022-01-10,day,74.4,74.4,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,COD,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2022-01-10,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BFA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,C,core,M2,M4,2015,year,2021-02-25,day,61.9,73.8,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2021-02-25,day,64.0,64.0,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,D,core,M4,M5,2021-02-25,day,2022-01-22,day,10.9,10.9,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,E,core,M5,M6,2022-01-22,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2022-01-22,day,73.8,74.7,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2022-01-22,day,74.8,74.8,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,ZMB,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2022-01-22,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,C,core,M2,M4,2015,year,2021-04-27,day,63.9,75.8,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2021-04-27,day,66.0,66.0,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,D,core,M4,M5,2021-04-27,day,2022-02-02,day,9.2,9.2,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,E,core,M5,M6,2022-02-02,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2022-02-02,day,74.1,75.1,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2022-02-02,day,75.2,75.2,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,MOZ,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2022-02-02,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,KEN,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ETH,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,C,core,M2,M4,2015,year,2019-09-11,day,44.4,56.3,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2019-09-11,day,46.5,46.5,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,D,core,M4,M5,2019-09-11,day,2019-10-31,day,1.6,1.6,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,E,core,M5,M6,2019-10-31,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2019-10-31,day,47.0,48.0,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2019-10-31,day,48.1,48.1,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,SEN,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2019-10-31,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ZAF,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MWI,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,CIV,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,C,core,M2,M4,2015,year,2018-06-06,day,29.2,41.1,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2018-06-06,day,31.3,31.3,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,D,core,M4,M5,2018-06-06,day,2018-10-31,day,4.8,4.8,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,E,core,M5,M6,2018-10-31,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2018-10-31,day,35.0,36.0,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2018-10-31,day,36.1,36.1,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,CMR,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2018-10-31,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BWA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NAM,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,SWZ,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,IND,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,IDN,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,C,core,M2,M4,2015,year,2021-03-08,day,62.2,74.2,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2021-03-08,day,64.3,64.3,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,D,core,M4,M5,2021-03-08,day,2021-11-09,day,8.1,8.1,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,E,core,M5,M6,2021-11-09,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2021-11-09,day,71.3,72.3,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2021-11-09,day,72.4,72.4,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,PHL,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2021-11-09,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BGD,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,PAK,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,VNM,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,B,core,M2,M3,2015,year,2015-05-25,day,-7.2,4.7,computed,,order_uncertain;coarse_precision,high,
-bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,2015-05-25,day,-5.1,-5.1,computed,,negative,high,
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,2015-05-25,day,-6.2,-5.3,computed,lower_bound,negative;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,2015-05-25,day,-5.1,-5.1,computed,lower_bound,negative,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,BRA,diagnostic_country,,registration_to_delivery,headline,M3,M5,2015-05-25,day,,,,,missing_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,PER,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,COL,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MEX,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,ARG,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,EGY,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MAR,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,C,core,M2,M4,2015,year,2021-05-07,day,64.2,76.2,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2021-05-07,day,66.3,66.3,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,D,core,M4,M5,2021-05-07,day,2021-06-11,day,1.1,1.1,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,E,core,M5,M6,2021-06-11,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2021-06-11,day,66.4,67.3,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2021-06-11,day,67.4,67.4,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,THA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2021-06-11,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NPL,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,C,core,M2,M4,2015,year,2016-05-19,day,4.6,16.6,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2016-05-19,day,6.7,6.7,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,D,core,M4,M5,2016-05-19,day,2016-12-19,day,7.0,7.0,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,E,core,M5,M6,2016-12-19,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2016-12-19,day,12.6,13.6,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2016-12-19,day,13.7,13.7,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,KHM,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2016-12-19,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,LKA,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,AGO,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,C,core,M2,M4,2015,year,2019-04-04,day,39.1,51.1,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2019-04-04,day,41.2,41.2,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,D,core,M4,M5,2019-04-04,day,2019-10-16,day,6.4,6.4,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,E,core,M5,M6,2019-10-16,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2019-10-16,day,46.5,47.5,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2019-10-16,day,47.6,47.6,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,BEN,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2019-10-16,day,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,MLI,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,C,core,M2,M4,2015,year,,,,,missing_M4,,,,
+bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,C,core,M2,M4,2015-10-28,day,,,,,missing_M4,,,,
 bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,D,core,M4,M5,,,,,,,missing_M4_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,E,core,M5,M6,,,,,,,missing_M5_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,,,,,missing_M5,,,,
+bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,,,,,missing_M5,,,,
 bioline_hiv_syphilis_duo,diagnostic,NER,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,,,,,missing_M3_M5,,,,
-bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,A,core,M1,M2,2015-11,month,2015,year,-10.9,2.0,computed,lower_bound,order_uncertain;coarse_precision,medium,M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
-bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,B,core,M2,M3,2015,year,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,C,core,M2,M4,2015,year,2020-02-21,day,49.7,61.7,computed,upper_bound,coarse_precision,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,A,core,M1,M2,2015-10-28,day,2015-10-28,day,0.0,0.0,computed,lower_bound,,high,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
+bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,B,core,M2,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,C,core,M2,M4,2015-10-28,day,2020-02-21,day,51.8,51.8,computed,upper_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,D,core,M4,M5,2020-02-21,day,2021-02-08,day,11.6,11.6,computed,unknown_bound,,medium,"M4: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,E,core,M5,M6,2021-02-08,day,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,Total,core,M1,M6,2015-11,month,,,,,missing_M6,,,,
-bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-11,month,,,,,missing_M3,,,,
-bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-11,month,2021-02-08,day,62.3,63.3,computed,unknown_bound,coarse_precision,medium,"M1: WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
+bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,Total,core,M1,M6,2015-10-28,day,,,,,missing_M6,,,,
+bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,approval_to_registration,headline,M1,M3,2015-10-28,day,,,,,missing_M3,,,,
+bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,approval_to_delivery,headline,M1,M5,2015-10-28,day,2021-02-08,day,63.4,63.4,computed,unknown_bound,,medium,"M1: WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015. M5: The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,diagnostic,SLE,diagnostic_country,,registration_to_delivery,headline,M3,M5,,,2021-02-08,day,,,missing_M3,,,,
 trastuzumab,biologic,NGA,biologic_country,,A,core,M1,M2,1998-09-25,day,2019-12-18,day,254.8,254.8,computed,,,high,
 trastuzumab,biologic,NGA,biologic_country,,B,core,M2,M3,2019-12-18,day,,,,,missing_M3,,,,

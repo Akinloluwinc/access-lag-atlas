@@ -4,7 +4,7 @@ biologic,B,biologic_country,45,21,-156.7,-154.6,-271.5,-1.2,21,24,0,0,0
 biologic,Total,biologic_country,17,7,142.2,143.1,43.8,195.2,0,10,0,0,0
 biologic,approval_to_registration,biologic_country,45,21,15.2,20.4,-0.5,206.2,0,24,0,0,0
 diagnostic,A,diagnostic_country,168,126,48.0,72.0,36.0,94.0,0,0,42,0,0
-diagnostic,B,diagnostic_country,7,4,-26.4,-14.5,-82.4,100.8,2,3,0,0,0
+diagnostic,B,diagnostic_country,7,4,-25.4,-19.4,-82.4,100.8,3,3,0,0,0
 diagnostic,C,diagnostic_country,94,0,,,,,0,94,0,0,0
 diagnostic,D,diagnostic_country,122,0,,,,,0,0,0,122,0
 diagnostic,E,diagnostic_country,35,0,,,,,0,0,18,17,0
@@ -13,12 +13,12 @@ diagnostic,approval_to_registration,diagnostic_country,7,3,10.7,14.4,2.4,160.8,0
 diagnostic,approval_to_delivery,diagnostic_country,122,0,,,,,0,111,0,11,0
 diagnostic,registration_to_delivery,diagnostic_country,2,0,,,,,0,0,0,2,0
 medicine,A,medicine_country,546,420,19.7,19.7,0.0,130.6,0,0,126,0,0
-medicine,B,medicine_country,163,48,4.3,5.0,-193.1,157.2,16,115,0,0,0
+medicine,B,medicine_country,165,49,3.6,3.6,-193.1,157.2,17,115,0,0,1
 medicine,C,medicine_country,237,0,,,,,0,237,0,0,0
 medicine,D,medicine_country,244,0,,,,,0,0,0,244,0
-medicine,E,medicine_country,138,9,0.5,1.0,-0.9,13.9,0,2,66,61,0
-medicine,Total,medicine_country,206,89,44.2,52.6,5.0,131.0,0,53,25,39,0
-medicine,approval_to_registration,medicine_country,169,42,18.3,18.3,2.3,143.7,0,85,8,34,0
+medicine,E,medicine_country,140,9,0.5,1.0,-0.9,13.9,0,2,68,61,0
+medicine,Total,medicine_country,213,96,43.5,52.6,5.0,131.0,0,53,25,39,0
+medicine,approval_to_registration,medicine_country,171,43,19.1,19.1,2.3,143.7,0,85,8,34,1
 medicine,approval_to_delivery,medicine_country,263,12,9.1,9.1,4.5,36.4,0,198,0,53,0
 medicine,registration_to_delivery,medicine_country,103,4,8.1,8.1,1.0,32.8,0,16,5,78,0
 vaccine,A,addition,4,1,11.6,12.6,11.6,12.6,0,0,3,0,0

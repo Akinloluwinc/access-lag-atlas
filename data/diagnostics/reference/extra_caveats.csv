@@ -72,7 +72,7 @@ oraquick_hiv_st,NER,M4,upper_bound,,"Global Fund PQR records Global Fund-finance
 oraquick_hiv_st,NER,M5,upper_bound,,"Global Fund PQR records Global Fund-financed transactions only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
 oraquick_hiv_st,SLE,M4,upper_bound,,"Global Fund PQR records Global Fund-financed transactions only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
 oraquick_hiv_st,SLE,M5,upper_bound,,"Global Fund PQR records Global Fund-financed transactions only; earlier PEPFAR, Unitaid, or domestic procurement may exist."
-bioline_hiv_syphilis_duo,,M1,upper_bound,,WHO PQ (Nov 2015) is a latest-possible global regulatory date; pre-PQ approvals including Brazil ANVISA (2015-05-25) preceded it.
+bioline_hiv_syphilis_duo,,M1,upper_bound,,"WHO prequalification (28 October 2015) is a latest-possible date for the first approval: Brazil registered the test before it, on 25 May 2015."
 bioline_hiv_syphilis_duo,UGA,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,UGA,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 bioline_hiv_syphilis_duo,COD,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."

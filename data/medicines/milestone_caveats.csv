@@ -693,6 +693,7 @@ sof,UGA,M3,upper_bound,,"Uganda NDA register lists only licences in force (DEC-2
 sof,ZMB,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,MWI,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
 sof,PHL,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
+sof,PAK,M3,exclude,,Month taken from a journal article that shows no record of the regulator; kept out of the figures until DRAP's records confirm it.
 sof,VNM,M4,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,VNM,M5,upper_bound,,"The Global Fund file shows only orders it financed; another buyer (the United States programme, the government or a donation) may have ordered or delivered earlier."
 sof,THA,M3,upper_bound,,Registered via WHO Collaborative Registration Procedure; an earlier non-CRP national registration cannot be excluded.
