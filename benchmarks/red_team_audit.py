@@ -61,7 +61,7 @@ def run_red_team_audit(write_reports: bool = True) -> dict[str, Any]:
     record(
         "RT-01",
         "Stringent Regulatory & M1 Clock Equity Auditor",
-        len(m1_rows) == n_products and n_products == 30 and m1_all_found and m1_all_archived and r21_m1_ub,
+        len(m1_rows) == n_products and n_products == 36 and m1_all_found and m1_all_archived and r21_m1_ub,
         f"All {len(m1_rows)} products across 4 modalities have archived M1 dates; R21 CDSCO M1 properly bounded (upper_bound).",
         {"m1_products": len(m1_rows), "all_found": m1_all_found, "all_archived": m1_all_archived, "r21_m1_upper_bound": r21_m1_ub},
     )

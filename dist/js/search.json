@@ -457,6 +457,58 @@
       "Avtozma",
       "Tofidence",
       "Tosmova"
+    ],
+    "lzd": [
+      "linezolid 600 mg",
+      "linezolid 600mg",
+      "linezolid * 600mg",
+      "linezolid * 600 mg",
+      "Zyvox",
+      "linezolida",
+      "linezolid",
+      "LZD",
+      "BPaLM",
+      "BPaL"
+    ],
+    "sof": [
+      "sofosbuvir 400 mg",
+      "sofosbuvir 400mg",
+      "sofosbuvir * 400mg",
+      "Sovaldi",
+      "sofosbuvir",
+      "SOF"
+    ],
+    "carbetocin": [
+      "heat-stable carbetocin",
+      "heat stable carbetocin",
+      "Carbetocin Ferring",
+      "carbetocin 100 mcg",
+      "carbetocin 100 micrograms",
+      "HSC",
+      "carbetocin",
+      "carbetocina",
+      "Pabal",
+      "Duratocin"
+    ],
+    "cefiderocol": [
+      "cefiderocol",
+      "Fetroja",
+      "Fetcroja"
+    ],
+    "semaglutide": [
+      "semaglutide",
+      "semaglutida",
+      "Ozempic",
+      "Wegovy",
+      "GLP-1"
+    ],
+    "bioline_hiv_syphilis_duo": [
+      "Bioline HIV/Syphilis Duo",
+      "SD Bioline HIV/Syphilis Duo",
+      "HIV/Syphilis Duo",
+      "0179-012-00",
+      "HIV/Syphilis",
+      "Bioline"
     ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "dataset_version": "1.3.1",
   "engine_version": "1.3.1",
-  "built_at_utc": "2027-01-01T17:45:25Z",
+  "built_at_utc": "2027-01-02T03:04:19Z",
   "license": "CC-BY-4.0",
   "duckdb_and_parquet_compiled": true,
   "table_row_counts": {
-    "products": 30,
+    "products": 36,
     "countries": 42,
-    "sources": 336,
-    "milestones": 5100,
-    "caveats": 1007,
-    "lags": 11844,
+    "sources": 345,
+    "milestones": 6120,
+    "caveats": 1150,
+    "lags": 14112,
     "lag_summary": 61,
-    "prices_annual": 1597,
-    "lag_prices": 1260,
-    "findings": 209,
+    "prices_annual": 1837,
+    "lag_prices": 1512,
+    "findings": 218,
     "context_country": 42,
-    "decisions": 30
+    "decisions": 32
   },
-  "artifact_count": 134,
+  "artifact_count": 140,
   "artifacts": {
     "404.html": {
       "bytes": 663,
@@ -26,271 +26,271 @@
     },
     "_headers": {
       "bytes": 685,
-      "sha256": "307160722dd9d43753836d51eda129094421d641a2e659c639ad35a4f6bbcb1a"
+      "sha256": "a0de429acdb11d359f44410baf69d630f28972d7b23a711dbd499a8635adf3a1"
     },
     "_redirects": {
       "bytes": 322,
       "sha256": "649817a801a190f21db66ad16572f72523e9426e3509a90e11905c2f773eac61"
     },
     "atlas.duckdb": {
-      "bytes": 3944448,
-      "sha256": "a146ea7a63fe4216adb5e816fc750e897066b12960d3d3c4577f53545141b35c"
+      "bytes": 4206592,
+      "sha256": "d612ab9f72242444eaea2c3138cb732ee826637950b620d3366d64b3aad2c607"
     },
     "atlas.sqlite": {
-      "bytes": 6520832,
-      "sha256": "56d134f4088b71b1cdd87775ae15b917b03c646ec20ffdea86ffcc05adfaaa52"
+      "bytes": 7581696,
+      "sha256": "43928693eb5f90cf30efb3eeb899fb9a30cc1dd44c358faac3eb724587a2f9a2"
     },
     "atlas_bundle.json": {
-      "bytes": 10160494,
-      "sha256": "11e4c56a9eab128c08a2d0378468c5e2efe585cdadf9688e22be778916a4cc87"
+      "bytes": 11918735,
+      "sha256": "9cdd709d1d24aae0f2ec25898f717b6bace279c73f5906e9188df97e51404f1d"
     },
     "countries/ago/index.html": {
-      "bytes": 18100,
-      "sha256": "1cd66dc8877474b0e677ec56be8cb02229fac27f25945653acc8dad780ab73ba"
+      "bytes": 19653,
+      "sha256": "7f24fd3d833e744df83bde08ec8debc8521631636ade9ede894f5863c48516e4"
     },
     "countries/arg/index.html": {
-      "bytes": 13583,
-      "sha256": "48ee2b0de8f5ebffe9822a2d03088e5aa1aa7ec9e87e3dcaa9a3f8f6fbf341a3"
+      "bytes": 14676,
+      "sha256": "5704ebe39e8a6d1e59aa019baf3fcefa1d3a4018fd440a6bc47794b2d0abc43a"
     },
     "countries/ben/index.html": {
-      "bytes": 20625,
-      "sha256": "234a336698aa06ab4fcc33a165cb036c84f128854ae592402459afc4489fa4d7"
+      "bytes": 22680,
+      "sha256": "0fa612c9e5ccb0acda7acb8d5a9a10d830fa42009e6dc6aa687e0070b833ccc8"
     },
     "countries/bfa/index.html": {
-      "bytes": 20082,
-      "sha256": "d602842fb65dfda5fb211b0e96e8b5b9c5e8998d8ca479ed373f943196d0fd70"
+      "bytes": 21973,
+      "sha256": "6eab09a91449a686a94e5a4ac1389f890bb4be170178e78f8c31477e1259a54a"
     },
     "countries/bgd/index.html": {
-      "bytes": 18895,
-      "sha256": "312820274746b0b1d9ec449d0ad08127690b5672362942d5e6d571f680da55a0"
+      "bytes": 20711,
+      "sha256": "2d1803229d7c8b26c506dae93b1942906a70dc7f81885d88653ecb63cb09c46f"
     },
     "countries/bra/index.html": {
-      "bytes": 15583,
-      "sha256": "bc96d6bd1fb6021c46e5aedad657351db81f8e1c8f863ea4cb2fb0ddae67b995"
+      "bytes": 16934,
+      "sha256": "e32a7ff6b948bc196621ea407be49467921dc230d098e25d8d1dd0234241d735"
     },
     "countries/bwa/index.html": {
-      "bytes": 16612,
-      "sha256": "546d8f1c355c651508df60a7315a0e61de25801f7b39d2569449dac4a0a168ae"
+      "bytes": 18167,
+      "sha256": "4ae988137d5546ad9dcee7d43bf9cf96eb90f1ba20b1acbb21e9c86defdc388c"
     },
     "countries/civ/index.html": {
-      "bytes": 20096,
-      "sha256": "5d4834d1b5ab31b04c9296026a714936c7a4f900379f45048e79cd3d4e7a3ef8"
+      "bytes": 21850,
+      "sha256": "4e38fd5c5d970a79eed6426a87044280b6177e8fe1f4105dae65d681506eb28e"
     },
     "countries/cmr/index.html": {
-      "bytes": 19687,
-      "sha256": "69cdf8b8ee511218a653359f953cb3de8745b09fbfb858e3e2be7f9ae76009c2"
+      "bytes": 21742,
+      "sha256": "b65005fc909e83ab4b1afdad9c573f168220571884d9c05df972ef9672aa583e"
     },
     "countries/cod/index.html": {
-      "bytes": 20424,
-      "sha256": "612a10c6b94055ba60aeca883b2177b3b6e5b4d119313f31f590258250d344db"
+      "bytes": 22680,
+      "sha256": "c8bd6cf81a745be57dab34db62bfdf9999b40930723e1e256b9745604b7f0cac"
     },
     "countries/col/index.html": {
-      "bytes": 14369,
-      "sha256": "6c10fd319cf3de0618db0210fcd22b95ca89e7850f28adcbc0933b350d378f9d"
+      "bytes": 15648,
+      "sha256": "8cc62f4cb5f0c4e786d0923dbe7fb689d5dd93c8752e9412a97e60eadaa05daa"
     },
     "countries/egy/index.html": {
-      "bytes": 15989,
-      "sha256": "904d7dd1f85ed09bf84ecda6f8c452b70429b58a54040802b65004ba5ebe390f"
+      "bytes": 17082,
+      "sha256": "e8eab9d5879a9a3429269e76e7d55444886ecb4eba563df12d0f71e5eab0229e"
     },
     "countries/eth/index.html": {
-      "bytes": 22711,
-      "sha256": "14cfeb7a1326250207dffc022508725eb5fd73b65040bb3c516527bf5554b603"
+      "bytes": 24514,
+      "sha256": "bbb1041a92599e46e058e32c3e0906d0a7eb3984ba88997f44ceaf38fc3f8a5f"
     },
     "countries/gha/index.html": {
-      "bytes": 19284,
-      "sha256": "032fa57c67b040d24ee4119547ed7a37d9fcda962fa896c5c4ce6fa45b063126"
+      "bytes": 20623,
+      "sha256": "9965d4d28ba72ee232c190afeb9fd70d6d5f3e7eed4d070a5e3a942b783276e2"
     },
     "countries/idn/index.html": {
-      "bytes": 18930,
-      "sha256": "feb96ecf1ca0477d2272811981519d8913d1f8313e9ec8cf6eb18f6406840090"
+      "bytes": 20746,
+      "sha256": "0e8e59211e98e1569b0c6688eaf159696c616125eb1fb7e6482877d7f3fa851d"
     },
     "countries/ind/index.html": {
-      "bytes": 15774,
-      "sha256": "070a471e29794a19a83b4cb6284ba01b84b878dec1e51985dae8a8f88afcf04d"
+      "bytes": 17590,
+      "sha256": "45e53ae9d6ad7e4dfc76959a72407513c19976b9b8e04e2e3c0a0f3e2f7815f3"
     },
     "countries/index.html": {
       "bytes": 9247,
-      "sha256": "1e703f7b1cea3aa08c1571eb2d9ed4347217f3ac74a6b7ee929cbd176bed9bcf"
+      "sha256": "331221db9776f7a9a5f6c449cf38dacf423c0eaf7dd72efc3ec3e45f9bd9c376"
     },
     "countries/ken/index.html": {
-      "bytes": 22563,
-      "sha256": "d6f77a9b8ab219b42f40ff301a9bd0d0597341ce331667c103fa024171e8b645"
+      "bytes": 24749,
+      "sha256": "6059d01fda635e85d36b24a634d536b10da13d951a9ae0547aefa3913e29a06e"
     },
     "countries/khm/index.html": {
-      "bytes": 18484,
-      "sha256": "f76c433caf303cd81155ccca630d643608d149f31b0e85033dc1ab523ee4e4ac"
+      "bytes": 20999,
+      "sha256": "931c49947f2e731d93ddb8d8d65aa0e2f29eb03faf7dab994992be3373d01a56"
     },
     "countries/lka/index.html": {
-      "bytes": 17218,
-      "sha256": "44b5ee0283ee541206ecb82dccebe4512654111c5491a917702b9b9640647d6a"
+      "bytes": 18497,
+      "sha256": "a0d78b368611603d78048ebcc4bd8ad30f6ee111b03af43949f0fbb3259af376"
     },
     "countries/mar/index.html": {
-      "bytes": 17532,
-      "sha256": "ed169d1f5ff5942554b178e7f5612e7ea7a13c4eada805c6db57152a36303396"
+      "bytes": 19085,
+      "sha256": "c5fdefd267c58c906c2d6522fafff4d72badc0dcffd2ee06e59adbe34ca3ab17"
     },
     "countries/mex/index.html": {
-      "bytes": 15732,
-      "sha256": "7df52858342f6badb9879f043d30fa4cb06cb6415ee720a27e2b0d29b11248aa"
+      "bytes": 17185,
+      "sha256": "c5494869475739a5343166c99ca6acaba1e9b8ec0189952e2aea2dd4ebd5283a"
     },
     "countries/mli/index.html": {
-      "bytes": 19182,
-      "sha256": "de08c6fe358dbf9e183a6f77c417ba8b692edbd60aeb701e02339f52a20fe82a"
+      "bytes": 21120,
+      "sha256": "3e2f322721e098a2b5657c753a58054c49542ec227f2c427862f5b1b089a7b66"
     },
     "countries/moz/index.html": {
-      "bytes": 21787,
-      "sha256": "eaeeefdab7d0089419f1ff6e7a0b571010bbf52894fc25f2f4d54bbb7d2645ff"
+      "bytes": 24025,
+      "sha256": "ab64a5084106efcb95fdf004931d12fc92e35ac7b9d039b7ae93a9abed539291"
     },
     "countries/mwi/index.html": {
-      "bytes": 20061,
-      "sha256": "77a4a4a2b98f1931406ba8543919eff51e5c76d141cbd2da9b2d192b050ea432"
+      "bytes": 21980,
+      "sha256": "1b4c4c4adc61572a28830038651664c3c969355f953212dcb74625c9dbc32e35"
     },
     "countries/nam/index.html": {
-      "bytes": 16460,
-      "sha256": "1edb6cd078529340d99ed6ac1f5b7fdd22964d5da585937824071f91c9956b6c"
+      "bytes": 17999,
+      "sha256": "2d977b64f60113fb199867917db6d6800c3a3fa28024186447b40dde41fbe529"
     },
     "countries/ner/index.html": {
-      "bytes": 19740,
-      "sha256": "58e1bf43cb6d5af9af66079a81c3cfba6e440c5721ae0e7003810334bac3ff2a"
+      "bytes": 21293,
+      "sha256": "8a5936b6944ec5dcc98afc896a3ad5126b829e73dad66cd2cce54fdb185ac44a"
     },
     "countries/nga/index.html": {
-      "bytes": 23960,
-      "sha256": "425615ee009fa108ce3da32343e54339a719fe92920ffbd0c6294e0c536ce08d"
+      "bytes": 25959,
+      "sha256": "9607d556b2a64ac0eb5c2e6a0dd5056d10d9659951fc5d7f180513c27b65ccde"
     },
     "countries/npl/index.html": {
-      "bytes": 18348,
-      "sha256": "8faa31b94ed87a5f2a3b88ad0ac05cfb3b141bd47f7fea43d7db8137be558677"
+      "bytes": 20361,
+      "sha256": "0537c72182c513b5d66a2e53fb0ff79baea13c35e3b8cdc8362c9bbc987869af"
     },
     "countries/pak/index.html": {
-      "bytes": 19732,
-      "sha256": "8dec9b962f86d27f6efa96daf393361bc6d7c0299f2e9634e6eed257670728f4"
+      "bytes": 21548,
+      "sha256": "7bd1a1e1b52232c8932f447e9e88468cf712e16e073eb8792697e2534dfc1053"
     },
     "countries/per/index.html": {
-      "bytes": 15978,
-      "sha256": "217b9c525dbd105e684d67011efa36ab4b0fdbcc3b1b26f0c13d999077ad5993"
+      "bytes": 17531,
+      "sha256": "129a7d313c866449c9e434ef17b6dfcc13e810572705e994e8347117c1b866b7"
     },
     "countries/phl/index.html": {
-      "bytes": 19023,
-      "sha256": "719a3f02cbabda8fb18f661023387d05124c795fd781646cc17c1dfcf3def73a"
+      "bytes": 21707,
+      "sha256": "ca17ecf2de14045c33013f96f00455dd98c8848ce76d0e9d7f583f7bb6b68ac3"
     },
     "countries/rwa/index.html": {
-      "bytes": 21719,
-      "sha256": "0d31d082ad0841e97322944ffdc9e1ee902bb030c924540e578b0669e505c37a"
+      "bytes": 23826,
+      "sha256": "eb3cb651a6898841f86e625930b9e7c8a5d3ef65dddb8e6f7fc32757c822cfe1"
     },
     "countries/sen/index.html": {
-      "bytes": 18047,
-      "sha256": "7b7c9fbe182b450e2b09d4704d0c205682dfbcf558fbd62b8a582eaf0a1cadff"
+      "bytes": 20102,
+      "sha256": "4428a552476ad5cd4a607d19d15c1c68524e84c8401177727f52af947cf899ce"
     },
     "countries/sle/index.html": {
-      "bytes": 18042,
-      "sha256": "aa90bb88f4fefdce75c7bf58e57d919eedf621649ec7bcae8a76c208220579df"
+      "bytes": 20132,
+      "sha256": "e54ab889fe882ea372f77f2a6bd2f7be26da48c8a310cc86518f14c43ccbe54d"
     },
     "countries/swz/index.html": {
-      "bytes": 17105,
-      "sha256": "6d8007e3b0eece6d497408ddf1baabdffaf53d574aa01eb20688a8ab6bab31b7"
+      "bytes": 18399,
+      "sha256": "65150b2d7fb2246305ff46a74fb64fd902294e08d6de0f2ae7cd8f01e9591707"
     },
     "countries/tha/index.html": {
-      "bytes": 20445,
-      "sha256": "60ba929cf7f5cdd0c2933fe9a4538d84f02d65d28b553314f55f31af6f411d08"
+      "bytes": 23067,
+      "sha256": "2337f103e1c680c0e49073c9cd58a3fe1e1433e04d64f220be6914eff62dad98"
     },
     "countries/tza/index.html": {
-      "bytes": 25699,
-      "sha256": "31ddb2d9fea32404e2f6f90e5908be1bee7fd34abaf8739a0d31d4ce9bed60b2"
+      "bytes": 28011,
+      "sha256": "69d19b56d939fbe690bfa631a5dbfcf96621f1496dbfddc434465a17b7537abd"
     },
     "countries/uga/index.html": {
-      "bytes": 26156,
-      "sha256": "1a280a3b2140800e93edcbc0bbea875a2f2018e3fd0139c1f502a4837afe0748"
+      "bytes": 28818,
+      "sha256": "b13119ce3698420919aa450190c87e418a7eeb379519aa004552952c47dd3414"
     },
     "countries/vnm/index.html": {
-      "bytes": 18872,
-      "sha256": "0a9d87df779e36c41095503800fd7e81bf6c6821e29b2627b85d456ee9ae41b1"
+      "bytes": 21148,
+      "sha256": "90c6323a766cdbb30a029984421faf58d0a83cea7c4c1df0e4ba2c7216e718cf"
     },
     "countries/zaf/index.html": {
-      "bytes": 19105,
-      "sha256": "71848888d1d513a5e1c38666aa84cea4851201f954b7f6ce8d15d783e57d3d30"
+      "bytes": 20561,
+      "sha256": "fafca5c728215fc721a4608026ba57c04318cb96b7b71e7950e44c9316f91b6c"
     },
     "countries/zmb/index.html": {
-      "bytes": 19372,
-      "sha256": "cefc34b778e0ec9f925b6991569ccfbfed40a9b5eda0fe886bffd767a0bf1682"
+      "bytes": 21515,
+      "sha256": "0ade4e80525c0fb6ab83fe9653e6cd12a61a16c74bc5f4e55754a3716bfa12d4"
     },
     "countries/zwe/index.html": {
-      "bytes": 26646,
-      "sha256": "fe3d1708d26d05f4d99e484fde5683c59ccbe7fa0a0830665d4dc8bbddfa933c"
+      "bytes": 29168,
+      "sha256": "a46677c6c4f6e01556a434baab72b23cbb46733440d1cc2fea91051ae943fbc5"
     },
     "croissant.json": {
       "bytes": 73970,
-      "sha256": "bfc398e7ea33aef16e85cc899398543566e9f9679180e97a728876b29739efd7"
+      "sha256": "af3a0362cca0d7abd0da338b84bf784231b4b32df53ab29b6a6cc95ac527c195"
     },
     "csv/caveats.csv": {
-      "bytes": 194908,
-      "sha256": "c329b484e36bd4b0581fa4946c96fe0b980ab1061434b6dbabae488dd671a77f"
+      "bytes": 222940,
+      "sha256": "b2dc9e2115dfd9a70eb5a8f2ad91f89cdc16070bb2fc1db8200a107b7a749e51"
     },
     "csv/context_country.csv": {
-      "bytes": 12134,
-      "sha256": "224caa8b132a43f5354618aa60588c2e8ae3ff672b5364d94a0e00276cee701d"
+      "bytes": 12136,
+      "sha256": "3abc1f65347e26069368a8ad3902fdb5b7dee3305635a064b502aa41a5facb6f"
     },
     "csv/countries.csv": {
       "bytes": 18026,
       "sha256": "72e4c6722927b3905230351e6c29e726eef19b9d647fc9bfd191f6cbda690a4f"
     },
     "csv/decisions.csv": {
-      "bytes": 29460,
-      "sha256": "ef43195010113678312854498b245af3800fa743789f7a75ffbb26320492ceda"
+      "bytes": 33497,
+      "sha256": "17973beaa2a0506955286851ac1de67fc9c497d1133a900f8a91cc0d362adcf0"
     },
     "csv/findings.csv": {
-      "bytes": 63226,
-      "sha256": "bfdb9ac802271f2e33bc2b9f72414050e493ebd78c03a6566ffee98d18392c3c"
+      "bytes": 66111,
+      "sha256": "cc39e1564d87de08e3c4b8b23143e04ad67d0f91523248c3ba17ed2d9bb8498a"
     },
     "csv/lag_prices.csv": {
-      "bytes": 193943,
-      "sha256": "314b19a29be5963d9a64dc478fdde1e3a62440bdaa6c4469ec052cab5d8c6808"
+      "bytes": 235032,
+      "sha256": "7c7829b3d671768f02bd25791355422d3d610e5f7a4f564b1b4b1fd1621b58ce"
     },
     "csv/lag_summary.csv": {
-      "bytes": 4132,
-      "sha256": "21b6788fe98c907c473eeea80b4678f0d232156e7e0389e0cb4a71ae19511ac7"
+      "bytes": 4136,
+      "sha256": "207b9c67edc792480061cf40b283d9ec2e911827a8ce575cd5b4f1410745f8c7"
     },
     "csv/lags.csv": {
-      "bytes": 1664312,
-      "sha256": "786c4f6e370da0a57c0251eb87519ac7b929b49811555d53262cebbaa18631a0"
+      "bytes": 1998154,
+      "sha256": "bbf4534ae5a5ef5300e405dc16f56e13c92c8a422b5b476dd8744d3406560836"
     },
     "csv/milestones.csv": {
-      "bytes": 1910348,
-      "sha256": "58411fff81bccf0cccf396815d1973301d8ca26f729909c2846a5083f1035503"
+      "bytes": 2167192,
+      "sha256": "bd077bc93d717948c495a451a9fafb91f75e1f4f6ec15925b259b74c2fffe6f8"
     },
     "csv/prices_annual.csv": {
-      "bytes": 402333,
-      "sha256": "6b8f5c14c687bf0d0581c6eb92377a0311a84dbec850a1f3717b138df110fd6a"
+      "bytes": 456607,
+      "sha256": "3fde4508b3326bdc876de2b6b2d8da8c9012398324e491cd4a93a981fd6a7caf"
     },
     "csv/products.csv": {
-      "bytes": 7590,
-      "sha256": "c68f11ed6df9f19c4b4919f3c5957d3bef484e4cfa48957cb80f9f1a8e4f6bf5"
+      "bytes": 9912,
+      "sha256": "e2e4780d3c07405c7929f877346700017b873a7dba73900f42f22b20b109a82b"
     },
     "csv/sources.csv": {
-      "bytes": 147738,
-      "sha256": "abde1f1b9c0424812ca057d8355a7c485da6a29292a2111cfe93db5f7c9b012f"
+      "bytes": 151509,
+      "sha256": "182feee65eaf941ab38deaee853dfe8db0c5c207a9e22f805eda659a410ec262"
     },
     "datapackage.json": {
       "bytes": 22498,
-      "sha256": "b66c6d6c73c56b5b98ff450581c2989e91469cb524a620b031fc28bfa65b2b98"
+      "sha256": "60f0a113c0f6c8bd4712b0d5d8737fdf8a2c206081a3a9704af145b7fdcb2a09"
     },
     "evidence/bdq/eth/m6/index.html": {
       "bytes": 8406,
-      "sha256": "accb1370e103b366551c5dde80a3c6551fa8e71338385e4996ff1a70687ffd41"
+      "sha256": "ea3d224da43a2f2448f950913434f41e0728786552d4349a0845595675b4d4ad"
     },
     "evidence/len_inj/nga/m6/index.html": {
       "bytes": 8384,
-      "sha256": "4a55c96346989b0c446775a6e73687dd905ff163fdd71a2761da394852b196cf"
+      "sha256": "31ed1a6470cbb3a4793bfae9c089d221472b24229c5b2b51704c8bc79d29846d"
     },
     "evidence/prevenar13/gha/m3/index.html": {
       "bytes": 8498,
-      "sha256": "c02a83e94613ccaccbe567ba2058822d68dc564ba3f667333e7b34388aad2e81"
+      "sha256": "fb622927a058698de8c0049e1df15d891ae3cbf0d68eef2d12155bf6481b1851"
     },
     "index.html": {
-      "bytes": 12816,
-      "sha256": "26136fc41abcf223f57a25094b91d4e11684171a8d13db0f866d893c9936fa58"
+      "bytes": 13273,
+      "sha256": "a7cb9e0ca63a63911003e173936f18a040fe758165c8ca3b667dd091b2d9553d"
     },
     "js/app.js": {
-      "bytes": 95798,
-      "sha256": "30ecebb5eb55164c1b03b9a9419f81aaf66f9a2391fbbb96d3071b4a00674d6f"
+      "bytes": 95795,
+      "sha256": "eeb150e72832b4678696337a1117d6ade350a5fc001eb2a73eb26cfc078f0fa5"
     },
     "js/charts.js": {
       "bytes": 25964,
@@ -301,256 +301,280 @@
       "sha256": "c7950c3168c83225a644bd0f1eaf5bd5ef1a2039884839da142c65e98b4e4cd3"
     },
     "js/search.json": {
-      "bytes": 8089,
-      "sha256": "be4253bc5e4dac93412121bb5c218c2bd913ebcb00c4141e0e01117ae5df4817"
+      "bytes": 9126,
+      "sha256": "41f8514a23a97cceb5ea7517f762583315155812c5a33d4d6809e2e6e54d4d41"
     },
     "js/sql_lab.js": {
       "bytes": 15208,
       "sha256": "72ab8db4904abb4dc1f3c11a7d047a0488ea043c0976111c6e78657da476286a"
     },
     "jsonl/caveats.jsonl": {
-      "bytes": 299807,
-      "sha256": "f1c6271627a47039f3b97f49e15626f52602259b5cbf564e8c38345ad1378d96"
+      "bytes": 342785,
+      "sha256": "48870db585cc776499f3f6a90137673b168e8763c879dd3c5d476ef42ca4a4fc"
     },
     "jsonl/context_country.jsonl": {
-      "bytes": 23765,
-      "sha256": "661f9b9464754649afdfa253d94d374536948a13c8c4ebad8539ebc42e412c86"
+      "bytes": 23767,
+      "sha256": "12e2374b05a11f2e23eab1763f5c08d7ccbedc39cc979ed2c15804a2fb80beea"
     },
     "jsonl/countries.jsonl": {
       "bytes": 29947,
       "sha256": "02c696868730327f0c4457b1cd32905ead2445b606e36c1edad767c3ac7cf101"
     },
     "jsonl/decisions.jsonl": {
-      "bytes": 32871,
-      "sha256": "ed9da7af54e1a97cbf72831595893425bfbf56646c0816ef8a8d912332162d46"
+      "bytes": 37140,
+      "sha256": "1f2b84267f9a8c3e566038efadfb8d050e34b53d3ef74f988cd6b6e89ef6378d"
     },
     "jsonl/findings.jsonl": {
-      "bytes": 125497,
-      "sha256": "c358f494ec5c12a999c4b1fe928c6217344dbcbfd35dcbe3d353902e471c2bf0"
+      "bytes": 131120,
+      "sha256": "0f4065b6165b7aa57a88d754f6643aaa3a541319d49dfc41a7543a1e4ca787f1"
     },
     "jsonl/lag_prices.jsonl": {
-      "bytes": 853499,
-      "sha256": "3693ddc22422b2de2f941c7d508cc7ce280866c12d6575608d40c716c41aacee"
+      "bytes": 1028894,
+      "sha256": "09ee92cdc5ab303de0b5b8516d1cede3d6bb5d5cc214e926f8fc634f9cde92d6"
     },
     "jsonl/lag_summary.jsonl": {
-      "bytes": 20887,
-      "sha256": "03b611e946ab7dee22679f21de7f635d7d188688e31868e2e024de5bcba62ee3"
+      "bytes": 20891,
+      "sha256": "cd5e8d8161d513d88643d19fb634498d1ffd18372c905f62991994a01c0af797"
     },
     "jsonl/lags.jsonl": {
-      "bytes": 5350431,
-      "sha256": "39f84d1605ace9a8153d5f84ee516ba9aaf28bd99019a16647418c9bd0e9e7e5"
+      "bytes": 6391733,
+      "sha256": "28748048766c6f8e496dae68d8ae0d5c528cf1d9455b0676a338f25f4b536275"
     },
     "jsonl/milestones.jsonl": {
-      "bytes": 3133242,
-      "sha256": "b635866480a4fb733e66e74a5026a29ba1fa5cb849ceb78c469e30854211409b"
+      "bytes": 3635430,
+      "sha256": "3b6d457499bd26935633727799969ade4109f2aac006d097fbb0bb4d5e4ae064"
     },
     "jsonl/prices_annual.jsonl": {
-      "bytes": 819322,
-      "sha256": "e8efcd4575a7bbba585e81a06b6e4fc63f978bd6f0ab29b75a9e72d840b79c3b"
+      "bytes": 936154,
+      "sha256": "3558708a76e0303be019b3e0ea93822c86cd6fdef2fcdd41d31b2f293993c6b3"
     },
     "jsonl/products.jsonl": {
-      "bytes": 13962,
-      "sha256": "669c0f833b269ec8da9531762f37070d17bb7a5ac467b85f6f3e2a8f133a02ac"
+      "bytes": 17578,
+      "sha256": "8415f73d5814dedbd091ccd1c360f1d9509c773de782cbd0f306184a7b68a58b"
     },
     "jsonl/sources.jsonl": {
-      "bytes": 204279,
-      "sha256": "f531b6453d297ba43a3aa258746c5fd90fce5c2f8cb70b9c960a3f0ce91134e4"
+      "bytes": 209568,
+      "sha256": "8d3d7654c5bf93469c6061612311b31c48eac648f24364a1fee337f6e76760f0"
     },
     "llms-full.txt": {
-      "bytes": 53051,
-      "sha256": "45239eaad0e31ffeaa7e76b2912ff9ccb5d910d24820a0910d87f6feee4d3157"
+      "bytes": 57876,
+      "sha256": "4e3fb1f11df448ae94d308c78582830d8e305196b3e2cefddab72b285919ba15"
     },
     "llms.txt": {
       "bytes": 6272,
-      "sha256": "efb9232e651400b89a0b2b25003f6a0fbc633637d58ff46e5ea79513bd939fd6"
+      "sha256": "17ceca9019e528f2aa68cac27b4443ee05de95dc83940d86fe5e4350cf783617"
     },
     "openapi.json": {
       "bytes": 53285,
-      "sha256": "6fd69c7dcc93c36c42d80b397c65e31dd7f53b0cae482940541f1cf6171eb5e6"
+      "sha256": "ea2961f855d05d0046ebd8279b3519539027d92e01bbcd5ee7d91e1329385b4c"
     },
     "parquet/caveats.parquet": {
-      "bytes": 10807,
-      "sha256": "c210dcddc2b57118a11bdc49df04d4a61e623d40d7a131c71e1397197927656d"
+      "bytes": 11709,
+      "sha256": "ca0b0986845a2d63ddc9c2d72b11655030200b4ed68599b23497c6e391dd4cf8"
     },
     "parquet/context_country.parquet": {
       "bytes": 4971,
-      "sha256": "3cf664f9bc393558a4bf9358004ff6ef2df8c3ca8ef5af487be17c9a21d1d66b"
+      "sha256": "d6a4cb80464b592cfd099807f65bc44253d15f37c489fb8746769b6725f72957"
     },
     "parquet/countries.parquet": {
       "bytes": 12318,
       "sha256": "7343f6ea6c42f57398ee8e1f798bdf358b1849608964f68882e8e73b8de14a32"
     },
     "parquet/decisions.parquet": {
-      "bytes": 17302,
-      "sha256": "f5b9b24a4df8997a6fdc6c14fe767fa55a765b659fd3e61df947f6823e6d2357"
+      "bytes": 19198,
+      "sha256": "803af35bd6bed381506a37e44f1c8e563f1e396aca982cef2137130a88488cf1"
     },
     "parquet/findings.parquet": {
-      "bytes": 13566,
-      "sha256": "b2728ce57b5a4579f6647b8510d2188184d462608a394d210218d7129ea651b6"
+      "bytes": 14061,
+      "sha256": "ccabd8b25d280dc4f316646768b05bbc97deac50cdcb2f72538e8059604ebce7"
     },
     "parquet/lag_prices.parquet": {
-      "bytes": 23077,
-      "sha256": "785e9c5d0a56ba6037ad8e593215f1928102bcd072afc8006591802ecadf9d4f"
+      "bytes": 24238,
+      "sha256": "9e49dc49726f413590232877137fef112f2ebd5eddd826e813e7aaddbd2dddef"
     },
     "parquet/lag_summary.parquet": {
-      "bytes": 4479,
-      "sha256": "0eefdef07f19518e583ea6d5b03efe76decf78c8f62bbbd6ee174b51e5c8a0c7"
+      "bytes": 4407,
+      "sha256": "277f6075b78890dad446cef7f698de4846d4ed02d7b55e3008445b16b074414a"
     },
     "parquet/lags.parquet": {
-      "bytes": 68658,
-      "sha256": "1a441a71d32858d8d00f6e82601fc2645faa1ceeb5955a14f8741631c29e7b34"
+      "bytes": 76855,
+      "sha256": "6751aefce3f09a11710e852787ec495b78000f7105584ce2b9bb7a6daf04df25"
     },
     "parquet/milestones.parquet": {
-      "bytes": 153388,
-      "sha256": "d027323da367a0fce7646ac5a4b78eac76bcfa3e890eab9da6de7e409aef6f8e"
+      "bytes": 165987,
+      "sha256": "10659ebe04a637c4284cdf3db5f5d20d38068ee9c673a55c7c2e34241f48ab3f"
     },
     "parquet/prices_annual.parquet": {
-      "bytes": 28830,
-      "sha256": "75b43b89454d5aeb796917293d192085d04e3034990a3c3dc74931835cd10ca8"
+      "bytes": 31393,
+      "sha256": "49e270a5938f36fdae43863aa39fdbb48d9affa9986ec542856817ca71d28c40"
     },
     "parquet/products.parquet": {
-      "bytes": 6090,
-      "sha256": "0335ef46dbeff4e6087e731756693c0172c4db5317c6dcb5f3e66e4239cd1819"
+      "bytes": 7191,
+      "sha256": "7a03bca405dded68f380bd0fc62cb85e8a57820efc143328809b748c9afd4a13"
     },
     "parquet/sources.parquet": {
-      "bytes": 49100,
-      "sha256": "0bcf4d81cedcc76fa0353ff3580a3bb2a2209bf9c52ecc612bdd262fdcfad37f"
+      "bytes": 50026,
+      "sha256": "5a933e03e40c40638353eb4d314d5e26340f0d259226feef9c60253c3ee09b76"
     },
     "products/as_inj/index.html": {
       "bytes": 34371,
-      "sha256": "2bd632f4e9d611163b1d97933cd8531782129729e44023f42a307a4884fe5fff"
+      "sha256": "2fd1b2253c12a14cab2efe0a5969ee0730ec4f579f5dad5f1b05df82a3b87ccb"
     },
     "products/bdq/index.html": {
       "bytes": 35078,
-      "sha256": "df2b5d0b29b35cc54c26ac3cf3522aebc0c71b3d47c064e910b690858bdf4e2e"
+      "sha256": "61786f34d0fcd3c9898c4f264eb68150751f9d59fdebf675e822234a92f397e4"
+    },
+    "products/bioline_hiv_syphilis_duo/index.html": {
+      "bytes": 21096,
+      "sha256": "27045f88edcdeb17886b0ddceab57b9f497779144b5e622cc49343045be4be26"
     },
     "products/cab_la/index.html": {
       "bytes": 17763,
-      "sha256": "9bfdbb80bb69264253cf5ed3992fed2461892d181ef8e6417c68479053ff8452"
+      "sha256": "f1a3044f2ddcad63a533ceca28dbdd765d1f218a5674f2fe1b1648755db00b90"
+    },
+    "products/carbetocin/index.html": {
+      "bytes": 17498,
+      "sha256": "7fcdd510b5d977038a62e9da749703d515cc7039d3284e132aaaec9f832f44c2"
+    },
+    "products/cefiderocol/index.html": {
+      "bytes": 15548,
+      "sha256": "5ffefe24f2bf9d009da1f0089083fa38f29093228c31bbfee77a29d610009705"
     },
     "products/dlm/index.html": {
       "bytes": 31836,
-      "sha256": "61ac86a138fb81d7d26b9487fa3b3f9e307fa599d929da33c525c85ee8abeb48"
+      "sha256": "43dcc0a2273db8828851b90c23f588cc6529c436772058a33e8e57e13ddf17c4"
     },
     "products/dtg50/index.html": {
       "bytes": 35103,
-      "sha256": "cf375a8410eb18f12a5c81e8badd03a49b196a25f47acb6d160eb3bd085755c1"
+      "sha256": "4bb8dc72c20f492b81dd917ed6cfaffe0e2f5a7af869be25585456fcd38ba5ea"
     },
     "products/dtg_ped/index.html": {
       "bytes": 32498,
-      "sha256": "e6732f6ceccd5be6fbaf8232e845b728b0c91404d81a05605ffb28d407c8b03a"
+      "sha256": "4ddabda08d40a35a269ad90bc2ccad300a8ec7f828abf348a62d85c09b1c562e"
     },
     "products/gardasil4/index.html": {
       "bytes": 22647,
-      "sha256": "4f2c2ed092df71c0a6ec6cad802519790558bd59ff70e2b59b35a9af90eebfd5"
+      "sha256": "e9bcead42c3099dd066ee85133adc16613bd74286d8d08f62eefa45e43014320"
     },
     "products/gardasil9/index.html": {
       "bytes": 16258,
-      "sha256": "cad960882127e156f0be4fffafc5171e468cd61dbb7db32b315a2e05c7c0200c"
+      "sha256": "e103db0a48acade306e9bdaacc6304f9cb85180af9c08908272c573929a6b2fc"
     },
     "products/index.html": {
-      "bytes": 9099,
-      "sha256": "cdfec693da7f914ee2d3070e81889f1feaa38604e0ef8f4e7ea688e8e7379b1e"
+      "bytes": 9556,
+      "sha256": "7b7a1fe5b1a1918bb54bce23ff9900cfb8b0c2fc05c5cac3604ef1d31f4e1b9d"
     },
     "products/insulin_glargine/index.html": {
       "bytes": 17925,
-      "sha256": "f266527a8e0e8aa406482d949d09e38ce51b2aa8f127cb353cdd78c8e85fa79f"
+      "sha256": "61f57ec3e66be2f5973fc587568e7f63c5a7fe618b828526ce15fbdfdef95338"
     },
     "products/len_inj/index.html": {
       "bytes": 19121,
-      "sha256": "66e07443ec4b52b788d1e83751a417a659e5359f9850f8a61a492454f877a49a"
+      "sha256": "e3ae5e3da2bde8d0f5aa0414d4d44930e0d95d7e5474e6bdb535ec158858b8c5"
+    },
+    "products/lzd/index.html": {
+      "bytes": 36001,
+      "sha256": "c65da114fe76e6ecef50ae6a8909f1c4bd6787c29b62568715e2d763932de84b"
     },
     "products/menafrivac/index.html": {
       "bytes": 18334,
-      "sha256": "b66e5fe37af39d372b6fbdb82bf8309a5131e3f88d8875151f1e9acc5cc5c735"
+      "sha256": "515e7981b2bc1ce6775731385e34f93c536d2b132f243df13339999cb3dd0892"
     },
     "products/mosquirix/index.html": {
       "bytes": 17615,
-      "sha256": "fb5b000ce784d75500f74c9b0a948b33c081985fb1fc88764740f8d601394a5f"
+      "sha256": "16041a2a09bee3749facbf0073fbb5cff46b6191caec470afc8cd0e48a214a82"
     },
     "products/oraquick_hiv_st/index.html": {
       "bytes": 29654,
-      "sha256": "2d920e96c66d89e85a76f80b48fffc081e7003ff41ad454a4bbadf6691be8d40"
+      "sha256": "c83f64710ac79b400f3cf249929f786ebb2bf738637216980d9a2b0c4b107830"
     },
     "products/pa/index.html": {
       "bytes": 30056,
-      "sha256": "4fc7443a8593f9c77ccb1cd7e9c1054cdb7cffc2ba52969608be1e2d3c6286f7"
+      "sha256": "30ed738010c26eaba02f5ab69e2ca33edde85cef161fd8a1bbb7d06fad9b83fe"
     },
     "products/pneumosil/index.html": {
       "bytes": 18195,
-      "sha256": "a9ecfc244c093258c55da25f66ac5cf5cbc526fe95a69dcad53638cc8c034f43"
+      "sha256": "46c223831593025d440cf7118c7aae9d766bc57391e49cc21fc6da30e6f366e2"
     },
     "products/prevenar13/index.html": {
       "bytes": 19642,
-      "sha256": "202f85d79e5bee440cde385527a964019a9b3d6a5fa782e597ed071162278c7e"
+      "sha256": "5dac3151333b3e0dc32733a442193ffb8bfd5c7203b85c3f855e2daf39517769"
     },
     "products/pyras/index.html": {
       "bytes": 20069,
-      "sha256": "6927fdcb5bb512ba9fc0601901a83a40fda9c1c08aa35b2b63d98e885c371b94"
+      "sha256": "23c13ff7304f3651b3319db29318530f6cc51aa690c6a041c1f75735438bbcbc"
     },
     "products/r21/index.html": {
       "bytes": 20762,
-      "sha256": "2a6ed366e8c1098d056a64c95c1d43e4be7b59d9d80a5952cdfd47b9dcaf9f48"
+      "sha256": "706678d80cb41c5e5ecbfb0f72ea3be1c8ca7974ced2f8e0ead69804f8eaf06a"
     },
     "products/rituximab/index.html": {
       "bytes": 18607,
-      "sha256": "ecfdfcdbe8dff8cba3da519b8eb93dddbed9b2d363cfa67382c6d8d6994d3b56"
+      "sha256": "15052fcd58ef516d4b1d6801cdc5de055955a406fd127f1905b3baadfe905e50"
     },
     "products/rotarix/index.html": {
       "bytes": 22012,
-      "sha256": "a5a6f6b92f00bb29e23ffc84d33221a63b201e6564d1f9c75327daf84a76e762"
+      "sha256": "21610d35ad8816789bc02eae27ee78871eba18490574b9b0813b6e44e2dcddac"
     },
     "products/rotateq/index.html": {
       "bytes": 16377,
-      "sha256": "0247f4e3094db27bdba5f7bfcdee6dab9bc91884c4446dead2aced7a455eea81"
+      "sha256": "373c88910dc415a7100f64f7811dd8c8cd2c69e50c1b13398ab9bd7ece30a52e"
     },
     "products/rotavac/index.html": {
       "bytes": 20350,
-      "sha256": "cc95aea305536bad9f6d744b37b910ac97f5dde5bc5a360964dbb2f1abcc5876"
+      "sha256": "1c0d53b7aad01158a2d1f3f6713fe848b00ab54d011edcff4e795d49c0cf422b"
+    },
+    "products/semaglutide/index.html": {
+      "bytes": 16332,
+      "sha256": "953ba8ffba37919d13e03689273bef67b3f6e1f838420f54358e3a0c1d853a2e"
+    },
+    "products/sof/index.html": {
+      "bytes": 18795,
+      "sha256": "1874a5571a1e264007bb395404ae964b443103327c5e56db6fb3b49c29d29515"
     },
     "products/synflorix/index.html": {
       "bytes": 16341,
-      "sha256": "073509025907a62bc38433e4571c1c8a482691130df52fcbdfa5578c95e981a2"
+      "sha256": "05d6370a26b722ba2fd234b7a203b5216424f046a3df8b22eb4f9bb3a2b0e52e"
     },
     "products/tld/index.html": {
       "bytes": 37174,
-      "sha256": "1b900104109c6f10c88680c9822e5e34971aaa6d0cc57eab833c58da19c2c13c"
+      "sha256": "210e8e6146c4a6c45314778ebdc187c134889854d3c3100765862bdae07cf297"
     },
     "products/tocilizumab/index.html": {
       "bytes": 16171,
-      "sha256": "810a04d3b50fde3df6aa05a3ecd21262dd492991a82ee48366e9abd4ea712cd5"
+      "sha256": "f1e2cb6ac4af72124175598be51a05e007bd7a2b6ca0d74c098629325ff91def"
     },
     "products/trastuzumab/index.html": {
       "bytes": 18634,
-      "sha256": "fe7f9790f7417c829609c058879463b11f8d6e4b7021efd9a12d5660c6359f39"
+      "sha256": "4e4aee2ac77c676ba2986cad772ada2f75b793448a43ce55b61e2bfdf0039f45"
     },
     "products/typbar_tcv/index.html": {
       "bytes": 17889,
-      "sha256": "6e69c01e5a2742defe6773ed057613e18efd85d69cb17f1a24e6a55e1efb098f"
+      "sha256": "0400ee0b8c0b8fc16406fe70769152e50aee5bc4739911e6a0e83eac9369d0fe"
     },
     "products/xpert_mtb_rif/index.html": {
       "bytes": 30817,
-      "sha256": "9f1277bbee1c964f225afbdb36a135adb8de204ee7569d47efcf448598635ddf"
+      "sha256": "7a589fe70922970f14ec4e42440340396940bbb560c1ad4226c538bfd1651c27"
     },
     "products/xpert_mtb_ultra/index.html": {
       "bytes": 27904,
-      "sha256": "6a3b3e96f6514562570d8029049fba0e08e1ee5a03e7e30d621e51afa4310858"
+      "sha256": "2dddcfd3c19caed0f376c7d4b8ca7f8b0e0b158f08c6e239e781003749e3c4f8"
     },
     "products/xpert_mtb_xdr/index.html": {
       "bytes": 23478,
-      "sha256": "5e8919c8f569636a41e0dcc28825b16688d1fa4d2e761fd8d778a165f0c01b58"
+      "sha256": "c7d02faab35723ccc6e6636660fbf3c50607ad09906df85b4e647c533652acbe"
     },
     "robots.txt": {
       "bytes": 336,
       "sha256": "541172750957f5f675560f73f095d1e714d5728ad8e9f07a8f216fb26d583a25"
     },
     "sitemap.xml": {
-      "bytes": 6016,
-      "sha256": "e297988aa7e894c9a0baf1ec31c5d724a05c2a5e4da46a6b069edc4245207a44"
+      "bytes": 6498,
+      "sha256": "f3d2a23fd98597bee870ef47e473170a2a1b9c1e529c776758b262d68c03c5dc"
     },
     "spa.html": {
       "bytes": 7319,
-      "sha256": "6f72d6da3a2fdc4ef7e1362070084f83c99a212d5c90b52784c39e504d9c7420"
+      "sha256": "80f87ebbfb2498955ddf71beb8e3505697507b898f5ad04cc160c08d3c68356d"
     },
     "styles.css": {
       "bytes": 19511,

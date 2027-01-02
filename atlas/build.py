@@ -157,7 +157,7 @@ def classify_m6_scope(modality: str, row: dict[str, str]) -> str:
         ("cab_la", "RWA"),
         ("cab_la", "MOZ"),
         ("pyras", "BFA"),
-    }:
+    } or sid == "pmc11583826_rushwan_carbetocin":
         return "ministry_pilot"
     return "national_programme"
 
@@ -796,6 +796,7 @@ def compile_prices(
         "xpert_mtb_ultra": "cartridge",
         "xpert_mtb_xdr": "cartridge",
         "oraquick_hiv_st": "test",
+        "bioline_hiv_syphilis_duo": "test",
     }
     for p in load_products("diagnostic"):
         pid = p["product_id"]
@@ -1003,7 +1004,7 @@ def compile_findings(lags: list[dict[str, Any]]) -> list[dict[str, str]]:
         add_med(label, f"all medicines ({len(country_names)} countries)", seg_rows, "Clean unbounded lags only; bounded pairs counted separately")
 
     total_med = [r for r in med_lags if r["segment"] == "Total"]
-    for area in ("HIV", "TB", "Malaria"):
+    for area in sorted({p["therapeutic_area"] for p in load_products("medicine")}):
         add_med(
             "total_M1_to_M6",
             f"area: {area}",

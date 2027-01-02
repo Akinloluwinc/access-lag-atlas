@@ -16,7 +16,7 @@ body:
     id: product_id
     attributes:
       label: Product ID
-      description: Select the tracked vaccine, medicine, diagnostic, or biologic (all 30 products).
+      description: Select the tracked vaccine, medicine, diagnostic, or biologic (all 36 products).
       options:
         - prevenar13 — Prevenar 13 (PCV13)
         - synflorix — Synflorix (PCV10)
@@ -48,6 +48,12 @@ body:
         - rituximab — Rituximab
         - insulin_glargine — Insulin glargine
         - tocilizumab — Tocilizumab
+        - lzd — Linezolid 600 mg
+        - sof — Sofosbuvir 400 mg
+        - carbetocin — Heat-stable carbetocin
+        - cefiderocol — Cefiderocol 1 g
+        - semaglutide — Semaglutide
+        - bioline_hiv_syphilis_duo — Bioline HIV/Syphilis Duo
     validations:
       required: true
 

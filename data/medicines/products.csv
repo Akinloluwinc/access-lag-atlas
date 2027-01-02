@@ -9,3 +9,7 @@ dlm,Delamanid,TB,"Tablet, 50 mg","Delamanid as the only active ingredient, 50 mg
 pa,Pretomanid,TB,"Tablet, 200 mg",Pretomanid as the only active ingredient.
 as_inj,Injectable artesunate,Malaria,"Powder for injection, 30 mg, 60 mg, 120 mg or 180 mg","Artesunate as the only antimalarial ingredient, for injection, with or without its solvents. Tablets, suppositories and rectal capsules are not counted."
 pyras,Pyronaridine + artesunate,Malaria,Tablet 180 mg + 60 mg or granules 60 mg + 20 mg,Pyronaridine with artesunate as tablets or granules.
+lzd,Linezolid 600 mg,TB,"Film-coated tablet, 600 mg","Linezolid as the only active ingredient, 600 mg film-coated tablet (part of the BPaLM regimen for drug-resistant TB, and a Reserve antibiotic in WHO's AWaRe classification; excludes 150 mg dispersible tablets and IV solution)."
+sof,Sofosbuvir 400 mg,Hepatitis C,"Film-coated tablet, 400 mg","Sofosbuvir as the only active ingredient, 400 mg film-coated tablet (curative direct-acting antiviral for chronic Hepatitis C; excludes fixed-dose combinations)."
+carbetocin,Heat-stable carbetocin,Maternal Health,"Solution for injection, 100 mcg/mL","Heat-stable carbetocin 100 mcg/mL single-dose ampoule for prevention of postpartum haemorrhage in all births (WHO PQ RH095; excludes older refrigerated Duratocin)."
+cefiderocol,Cefiderocol 1 g,AMR,"Powder for concentrate for solution for infusion, 1 g/vial","Cefiderocol (as sulfate tosylate) single-agent IV siderophore cephalosporin, 1 g vial (WHO Reserve AMR antibiotic; WHO PQ MR001)."

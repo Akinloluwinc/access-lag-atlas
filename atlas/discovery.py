@@ -116,7 +116,7 @@ def generate_llms_txt(client: AtlasClient) -> str:
 - `query_lags`: Filtered lag intervals with guaranteed separation of clean vs. bounded/excluded/open rows.
 - `get_bottleneck_breakdown`: Bottleneck attribution by `segment`, `product`, `country`, `cohort`, `m6_scope`, or `regulatory_pathway`.
 - `get_product_dossier`: End-to-end M1-M6 timeline, clean lag summary, and price trajectory for one product.
-- `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 30 product timelines across 4 modalities.
+- `get_country_dossier`: Country regulatory profile, World Bank/Gavi investment context, and all 36 product timelines across 4 modalities.
 - `get_price_vs_lag`: Annual UNICEF/Global Fund unit prices joined with headline access lags.
 - `trace_provenance`: Exact verbatim quote, archived file path, and SHA-256 digest for any `(product_id, milestone_code, iso3)`.
 - `format_citation`: Build-aware APA, Lancet/Nature, BibTeX, inline, and investment-memo citations.
@@ -441,7 +441,7 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/products": {
                 "get": {
                     "operationId": "listProducts",
-                    "summary": "List all 30 tracked vaccines, medicines, diagnostics, and biologics",
+                    "summary": "List all 36 tracked vaccines, medicines, diagnostics, and biologics",
                     "parameters": [qparam("modality", "Optional modality filter", {"type": "string", "enum": ["vaccine", "medicine", "diagnostic", "biologic"]})],
                     "responses": {"200": json_resp["200"]},
                 }
@@ -464,7 +464,7 @@ def generate_openapi_spec() -> dict[str, Any]:
             "/v1/countries/{iso3}": {
                 "get": {
                     "operationId": "getCountryDossier",
-                    "summary": "Country dossier with register forensics, investment context, and all 30 product lags across 4 modalities",
+                    "summary": "Country dossier with register forensics, investment context, and all 36 product lags across 4 modalities",
                     "parameters": [pparam("iso3", "ISO-3166-1 alpha-3 code (e.g., KEN, NGA, ZAF, IND, BRA)")],
                     "responses": json_resp,
                 }

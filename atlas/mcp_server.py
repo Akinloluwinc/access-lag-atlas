@@ -164,7 +164,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "name": "get_country_dossier",
         "description": (
             "Return the complete dossier for one tracked country (42 countries across Africa, Asia, Latin America, and MENA): "
-            "national regulator register forensics, World Bank/Gavi investment context, 4-modality summaries, and all 30 product timelines."
+            "national regulator register forensics, World Bank/Gavi investment context, 4-modality summaries, and the timelines of all tracked products."
         ),
         "annotations": READ_ONLY_ANNOTATIONS,
         "inputSchema": {

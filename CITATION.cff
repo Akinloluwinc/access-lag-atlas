@@ -11,9 +11,9 @@ repository-code: "https://github.com/Akinloluwinc/access-lag-atlas"
 abstract: >-
   Access Lag Atlas is an open, AI-native, byte-provenance-verified database
   measuring regulatory, financing, procurement, and country-rollout access lags
-  (M1-M6) and nominal unit price trajectories across 30 essential vaccines,
-  HIV/TB/malaria medicines, in vitro diagnostics, and biologics
-  in 42 countries across Africa, Asia, and Latin America (1,260 product-country pairs).
+  (M1-M6) and nominal unit price trajectories across 36 essential vaccines,
+  medicines, in vitro diagnostics, and biologics
+  in 42 countries across Africa, Asia, and Latin America (1,512 product-country pairs).
   Every milestone preserves exact date precision (day/month/year), formal bound
   propagation (clean, upper_bound, lower_bound, unknown_bound, excluded),
   explicit rollout scope (m6_scope), regulatory pathway, and a reference to its
